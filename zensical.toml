@@ -1,0 +1,49 @@
+[project]
+site_name = "Physiologically based pharmacokinetic (PBPK) model of glimepiride"
+site_url = "https://matthiaskoenig.github.io/glimepiride-model/"
+site_description = "This repository provides the glimepiride physiologically based pharmacokinetic (PBPK) model: the absorption of glimepiride, its metabolism by CYP2C9 in the liver to hydroxy-glimepiride (M1) and carboxy-glimepiride (M2), the renal and biliary excretion of the metabolites and the effects of the CYP2C9 genotype, of impaired renal and hepatic function and of the body weight."
+site_author = "Michelle Elias and Matthias König"
+
+copyright = "Copyright &copy; 2024-2026 Michelle Elias and Matthias König"
+
+# pages as `simulations.html`, so the reports which the docs workflow copies into
+# the site (`simulations/`, `fit/`) do not replace the pages of the same name
+use_directory_urls = false
+
+repo_url = "https://github.com/matthiaskoenig/glimepiride-model"
+repo_name = "matthiaskoenig/glimepiride-model"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Running the model" = "running.md" },
+  { "Models" = "models.md" },
+  { "Simulations" = "simulations.md" },
+  { "Fit" = "fit.md" },
+  { "Release notes" = "release-notes.md" },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.top",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "teal"
+accent = "teal"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "teal"
+accent = "teal"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/matthiaskoenig/glimepiride-model"

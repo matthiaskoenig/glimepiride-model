@@ -29,9 +29,9 @@ Choi2014	all	23.0	GLI4, GEM50	cmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	29.58	NA
 Choi2014	all	23.0	GLI4, GEM50	auc_end	glimepiride-M1	plasma	LC MS/MS	24.0	hr	191.85	NA	NA	NA	46.85	NA	24.42	ng/ml*hr	AUC end steady state
 Choi2014	all	23.0	GLI4, GEM50	tmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	NA	4.0	3.0	6.0	NA	NA	21.52	hr	NA
 Choi2014	all	23.0	GLI4, GEM50	thalf	glimepiride-M1	plasma	LC MS/MS	NA	NA	5.87	NA	NA	NA	2.19	NA	37.24	hr	NA
-Choi2014	all	23.0	GLI4, GEM50	auc_ratio	glimepiride-M1/glimpepiride	plasma	LC MS/MS	NA	NA	0.18	NA	NA	NA	0.03	NA	16.01	ng/ml*hr	NA
+Choi2014	all	23.0	GLI4, GEM50	auc_ratio	glimepiride-M1/glimepiride	plasma	LC MS/MS	NA	NA	0.18	NA	NA	NA	0.03	NA	16.01	ng/ml*hr	NA
 Choi2014	all	23.0	GLI4	cmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	28.26	NA	NA	NA	8.4	NA	29.74	ng/ml	cmax steady state
 Choi2014	all	23.0	GLI4	auc_end	glimepiride-M1	plasma	LC MS/MS	24.0	hr	189.88	NA	NA	NA	52.77	NA	27.79	ng/ml*hr	AUC end steady state
 Choi2014	all	23.0	GLI4	tmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	NA	4.0	3.0	6.0	NA	NA	25.57	hr	NA
 Choi2014	all	23.0	GLI4	thalf	glimepiride-M1	plasma	LC MS/MS	NA	NA	6.42	NA	NA	NA	2.18	NA	33.93	hr	NA
-Choi2014	all	23.0	GLI4	auc_ratio	glimepiride-M1/glimpepiride	plasma	LC MS/MS	NA	NA	0.18	NA	NA	NA	0.03	NA	19.51	ng/ml*hr	NA
+Choi2014	all	23.0	GLI4	auc_ratio	glimepiride-M1/glimepiride	plasma	LC MS/MS	NA	NA	0.18	NA	NA	NA	0.03	NA	19.51	ng/ml*hr	NA

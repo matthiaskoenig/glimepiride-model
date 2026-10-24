@@ -1,0 +1,14 @@
+study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	mean_unit	value_unit	count_unit
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	0.5	hr		1.921043238747468e-05					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	0.75	hr		6.627578947912933e-05					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	1.0	hr		0.0001133412345088962					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	1.25	hr		0.00016520924366647565					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	1.5	hr		0.0001767354679237156					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	2.0	hr		0.00016905134773159312					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	2.5	hr		0.0001459988992171134					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	3.0	hr		0.0001517620113457333					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	3.5	hr		9.028878599441653e-05					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	4.0	hr		8.068356980067921e-05					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	5.0	hr		6.723633747993663e-05					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	6.0	hr		3.938132483764438e-05					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	7.0	hr		2.4012996515287195e-05					mole/meter^3	ng/ml	dimensionless

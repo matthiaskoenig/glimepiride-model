@@ -1,56 +1,68 @@
-from typing import Dict
+"""Dependency of the pharmacokinetics of glimepiride on the dose."""
+
+from typing import ClassVar, override
+
+from sbmlsim import Q
 from sbmlsim.plot import Axis, Figure
-from sbmlsim.simulation import Timecourse, TimecourseSim
-from pkdb_models.models.glimepiride.experiments.base_experiment import GlimepirideSimulationExperiment
-from pkdb_models.models.glimepiride.helpers import run_experiments
+from sbmlsim.simulation import Simulation
+
+from pkdb_models.models.glimepiride import MODEL
+from pkdb_models.models.glimepiride.experiments.base_experiment import (
+    GlimepirideSimulationExperiment,
+)
 
 
 class DoseDependencyExperiment(GlimepirideSimulationExperiment):
     """Dose-response simulation for glimepiride administration."""
 
-    # routes = {"gli": ["PO", "IV"], "m1": ["IV"]}
-    routes = {"gli": ["PO"]}
+    routes: ClassVar[dict[str, list[str]]] = {"gli": ["PO"]}
 
-    def simulations(self) -> Dict[str, TimecourseSim]:
-        Q_ = self.Q_
+    @override
+    def simulations(self) -> dict[str, Simulation]:
         tcsims = {}
 
         for substance, routes in self.routes.items():
             for route in routes:
                 for dose in self.dose_values:
-                    tcsims[f"{substance}_{route}_{dose}"] = TimecourseSim(
-                        Timecourse(
-                            start=0,
-                            end=24 * 60,  # [min]
-                            steps=500,
-                            changes={
-                                **self.default_changes(),
-                                f"{route}DOSE_{substance}": Q_(dose, "mg"),
-                            },
-                        )
+                    tcsims[self.to_sid(f"{substance}_{route}_{dose}")] = Simulation(
+                        time_unit="hr",
+                        end=24,
+                        preinit_changes={
+                            **self.default_changes(),
+                            f"{route}DOSE_{substance}": Q(dose, "mg"),
+                        },
                     )
         return tcsims
 
-    def figures(self) -> Dict[str, Figure]:
-        Figure.legend_fontsize = 10
-        figures = {}
+    @override
+    def figures(self) -> dict[str, Figure]:
+        figures = []
         for substance, routes in self.routes.items():
             for route in routes:
                 fig = Figure(
                     experiment=self,
-                    sid=f"timecourse_po_dose",
+                    sid="timecourse_po_dose",
                     num_rows=3,
                     num_cols=3,
-                    name=f"Glimepiride - Dose Dependency",
+                    name="Glimepiride - Dose Dependency",
+                    settings={"legend_scope": "row"},
                 )
 
-                plots = fig.create_plots(xaxis=Axis(label=self.label_time, unit=self.unit_time), legend=True)
+                plots = fig.create_plots(
+                    xaxis=Axis(label=self.label_time, unit=self.unit_time), legend=True
+                )
 
                 # Define plot contents (plasma, urine, feces)
                 sids = [
-                    "[Cve_gli]", "[Cve_m1]", "[Cve_m2]",  # plasma
-                    "Aurine_m1_m2", "Aurine_m1", "Aurine_m2",  # urine
-                    "Afeces_m1_m2", "Afeces_m1", "Afeces_m2",  # feces
+                    "[Cve_gli]",
+                    "[Cve_m1]",
+                    "[Cve_m2]",  # plasma
+                    "Aurine_m1_m2",
+                    "Aurine_m1",
+                    "Aurine_m2",  # urine
+                    "Afeces_m1_m2",
+                    "Afeces_m1",
+                    "Afeces_m2",  # feces
                 ]
 
                 # Set axis labels and units
@@ -59,17 +71,19 @@ class DoseDependencyExperiment(GlimepirideSimulationExperiment):
 
                 # Add data for each dose
                 for ksid, sid in enumerate(sids):
-                    for kval, dose in enumerate(self.dose_values):
+                    for dose in self.dose_values:
                         plots[ksid].add_data(
-                            task=f"task_{substance}_{route}_{dose}",
+                            task=self.to_sid(f"task_{substance}_{route}_{dose}"),
                             xid="time",
                             yid=sid,
                             label=f"{dose} mg",
                             color=self.dose_colors[dose],
                         )
-                figures[fig.sid] = fig
-        return figures
+                figures.append(fig)
+        return self.figures_by_sid(*figures)
 
 
 if __name__ == "__main__":
-    run_experiments(DoseDependencyExperiment, output_dir=DoseDependencyExperiment.__name__)
+    MODEL.run_experiments(
+        DoseDependencyExperiment, output_dir=DoseDependencyExperiment.__name__
+    )

@@ -1,149 +1,161 @@
-from typing import Dict
-from sbmlsim.data import DataSet, load_pkdb_dataframe
-from sbmlsim.fit import FitMapping, FitData
-from sbmlutils.console import console
-from pkdb_models.models.glimepiride.experiments.base_experiment import GlimepirideSimulationExperiment
-from pkdb_models.models.glimepiride.experiments.metadata import (
-    Tissue, Route, Dosing, ApplicationForm, Health, Fasting,
-    GlimepirideMappingMetaData, Coadministration
+"""Simulation experiment of the study Kim2017."""
+
+from typing import ClassVar, override
+
+from pkpdsim.metadata import (
+    ApplicationForm,
+    Coadministration,
+    Dosing,
+    Fasting,
+    Health,
+    PKPDMappingMetaData,
+    Route,
+    Tissue,
 )
+from sbmlsim import Q
+from sbmlsim.data import DataSet
+from sbmlsim.fit import FitData, FitMapping
 from sbmlsim.plot import Axis, Figure
-from sbmlsim.simulation import Timecourse, TimecourseSim
-from pkdb_models.models.glimepiride.helpers import run_experiments
-from pathlib import Path
-import pkdb_models.models.glimepiride as glimepiride
+from sbmlsim.simulation import Simulation
+
+from pkdb_models.models.glimepiride import MODEL
+from pkdb_models.models.glimepiride.experiments.base_experiment import (
+    GlimepirideSimulationExperiment,
+)
 
 
 class Kim2017(GlimepirideSimulationExperiment):
-    """Simulation experiment of Kim2017."""
-    bodyweight = 69.6  # 69.6 ± 8.6 kg
-    info = {"gli": "glimepiride"}
-    interventions = [
-        "GLI4",               # glimepiride only
-        "GLI4, ROS20",        # glimepiride + rosuvastatin
+    """Simulation experiment of Kim2017.
+
+    24 healthy Korean men, glimepiride 4 mg once daily for 7 days alone and
+    with rosuvastatin 20 mg once daily (crossover), plasma after the dose of
+    day 7. The group mixes the CYP2C9 genotypes *1/*1 (19) and *1/*3 (3) of
+    the 22 genotyped subjects (mean activity 0.95), simulated as *1/*1.
+    Rosuvastatin is no inhibitor of CYP2C9 and does not change the
+    pharmacokinetics of glimepiride (GMR of the AUC 1.03, 0.94-1.14), the
+    model simulates both arms without an interaction.
+    """
+
+    bodyweight = 68.8  # 68.8 ± 7.1 kg (all 24 subjects, Table 1)
+    info: ClassVar[dict[str, str]] = {"gli": "glimepiride"}
+    interventions: ClassVar[list[str]] = [
+        "GLI4",  # glimepiride only
+        "GLI4_ROS20",  # glimepiride + rosuvastatin
     ]
 
-    def datasets(self) -> Dict[str, DataSet]:
+    @override
+    def datasets(self) -> dict[str, DataSet]:
         dsets = {}
         for fig_id in ["Fig1"]:
-            df = load_pkdb_dataframe(f"{self.sid}_{fig_id}", data_path=self.data_path)
+            df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
+                label = str(label)
                 dset = DataSet.from_df(df_label, self.ureg)
                 # Unit conversion
                 if label.startswith("glimepiride"):
                     dset.unit_conversion("mean", 1 / self.Mr.gli)
-                dsets[label] = dset
+                dsets[self.to_sid(label)] = dset
         return dsets
 
-    def simulations(self) -> Dict[str, TimecourseSim]:
-        Q_ = self.Q_
-        tcsims = {}
+    @override
+    def simulations(self) -> dict[str, Simulation]:
+        simulations = {}
 
-        t0 = Timecourse(
-            start=0,
-            end=24 * 60,
-            steps=500,
-            changes={
+        # 4 mg every 24 hr for 7 days, the time is relative to the last dose
+        dose = Q(4, "mg")
+        sim = Simulation(
+            time_unit="hr",
+            end=6 * 24 + 49,
+            preinit_changes={
                 **self.default_changes(),
-                "PODOSE_gli": Q_(4, "mg"),
-                "BW": Q_(self.bodyweight, "kg"),
+                "PODOSE_gli": dose,
+                "BW": Q(self.bodyweight, "kg"),
             },
+            changes=[self.add_doses([24, 48, 72, 96, 120, 144], {"PODOSE_gli": dose})],
+            time_shift=-6 * 24,
         )
-        t1 = Timecourse(
-            start=0,
-            end=24 * 60,
-            steps=500,
-            changes={
-                "PODOSE_gli": Q_(4, "mg"),
-                "BW": Q_(self.bodyweight, "kg"),
-            },
-        )
-        tend = Timecourse(
-            start=0,
-            end=49 * 60,
-            steps=500,
-            changes={
-                "PODOSE_gli": Q_(4, "mg"),
-            },
-        )
-        sim_seq = [t0] + [t1 for _ in range(5)] + [tend]
-        offset = -6 * 24 * 60
-        tcsims["po_gli4"] = TimecourseSim(sim_seq, time_offset=offset)
-        tcsims["po_gli4_ros20"] = TimecourseSim(sim_seq, time_offset=offset)
-        return tcsims
+        # both arms: rosuvastatin does not change glimepiride (no factor)
+        simulations["po_gli4"] = sim
+        return simulations
 
-    def fit_mappings(self) -> Dict[str, FitMapping]:
+    @override
+    def fit_mappings(self) -> dict[str, FitMapping]:
         mappings = {}
         for sid, name in self.info.items():
             for intervention in self.interventions:
-                dataset_label = f"{name}_{intervention}"
-                observable_yid = f"[Cve_{sid}]"
-                mappings[f"fm_{intervention}_{sid}"] = FitMapping(
-                    self,
-                    reference=FitData(
+                mappings[self.to_sid(f"fm_kim2017_po_{intervention}_{sid}")] = (
+                    FitMapping(
                         self,
-                        dataset=dataset_label,
-                        xid="time",
-                        yid="mean",
-                        yid_sd="mean_sd",
-                        count="count",
-                    ),
-                    observable=FitData(
-                        self,
-                        task=f"task_po_{intervention.replace(', ', '_').lower()}",
-                        xid="time",
-                        yid=observable_yid,
-                    ),
-                    metadata=GlimepirideMappingMetaData(
-                        tissue=Tissue.PLASMA,
-                        route=Route.PO,
-                        application_form=ApplicationForm.TABLET,
-                        dosing=Dosing.MULTIPLE,
-                        health=Health.HEALTHY,
-                        fasting=Fasting.FASTED, # "under fasting conditions"
-                        coadministration=(Coadministration.NONE if intervention == "GLI4"
-                                          else Coadministration.ROSUVASTATIN),
-                ),
-            )
+                        reference=FitData(
+                            self,
+                            dataset=self.to_sid(f"{name}_{intervention}"),
+                            xid="time",
+                            yid="mean",
+                            yid_sd="mean_sd",
+                            count="count",
+                        ),
+                        observable=FitData(
+                            self,
+                            task="task_po_gli4",
+                            xid="time",
+                            yid=f"[Cve_{sid}]",
+                        ),
+                        metadata=PKPDMappingMetaData(
+                            tissue=Tissue.PLASMA,
+                            route=Route.PO,
+                            application_form=ApplicationForm.TABLET,
+                            dosing=Dosing.MULTIPLE,
+                            health=Health.HEALTHY,
+                            fasting=Fasting.FASTED,  # "under fasting conditions"
+                            coadministration=(
+                                Coadministration.NONE
+                                if intervention == "GLI4"
+                                else Coadministration.ROSUVASTATIN
+                            ),
+                        ),
+                    )
+                )
         return mappings
 
-    def figures(self) -> Dict[str, Figure]:
+    @override
+    def figures(self) -> dict[str, Figure]:
         fig = Figure(
             experiment=self,
             sid="Fig1",
             num_rows=1,
             name=f"{self.__class__.__name__} (Healthy, Coadmin)",
         )
-        plots = fig.create_plots(xaxis=Axis(self.label_time, unit=self.unit_time), legend=True)
+        plots = fig.create_plots(
+            xaxis=Axis(self.label_time, unit=self.unit_time, min=-25, max=52),
+            legend=True,
+        )
         plots[0].set_yaxis(self.label_gli_plasma, unit=self.unit_gli)
-        plots[0].xaxis.min = -25
-        plots[0].xaxis.max = 52
 
         # Add simulation data
         plots[0].add_data(
-            task=f"task_po_gli4",
+            task="task_po_gli4",
             xid="time",
-            yid=f"[Cve_gli]",
-            label=f"Sim 4mg GLI PO",
+            yid="[Cve_gli]",
+            label="Sim 4mg GLI PO",
             color="black",
         )
 
         # Add experimental data
-        for sid, name in self.info.items():
+        for name in self.info.values():
             for intervention in self.interventions:
                 plots[0].add_data(
-                    dataset=f"{name}_{intervention}",
+                    dataset=self.to_sid(f"{name}_{intervention}"),
                     xid="time",
                     yid="mean",
                     yid_sd="mean_sd",
                     count="count",
-                    label=f"Data 4mg GLI PO" if intervention == "GLI4" else f"Data 4mg GLI & 20mg ROS PO",
+                    label="Data 4mg GLI PO"
+                    if intervention == "GLI4"
+                    else "Data 4mg GLI & 20mg ROS PO",
                     color="tab:blue" if "ROS20" in intervention else "black",
                 )
-        return {fig.sid: fig}
+        return self.figures_by_sid(fig)
 
 
 if __name__ == "__main__":
-    out = glimepiride.RESULTS_PATH_SIMULATION / Kim2017.__name__
-    out.mkdir(parents=True, exist_ok=True)
-    run_experiments(Kim2017, output_dir=out)
+    MODEL.run_experiments(Kim2017, output_dir=Kim2017.__name__)

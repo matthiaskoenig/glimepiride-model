@@ -1,0 +1,14 @@
+study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	mean_unit	value_unit	count_unit
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	0.25	hr		5.8519270445830756e-05					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	0.5	hr		0.00040070787075560926					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	0.75	hr		0.0007111572234384407					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	1.0	hr		0.0007052061173460977					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	1.25	hr		0.0005306403235028943					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	1.5	hr		0.00040963452989412497					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	2.0	hr		0.0002459791123546664					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	2.5	hr		0.00017258207667797545					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	3.0	hr		0.00015869619273139706					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	3.5	hr		9.819325052367575e-05					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	4.0	hr		6.744592958434682e-05					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	5.0	hr		6.248661396961167e-05					mole/meter^3	ng/ml	dimensionless
+Lehr1990		all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	6.0	hr		4.2649623930689386e-05					mole/meter^3	ng/ml	dimensionless

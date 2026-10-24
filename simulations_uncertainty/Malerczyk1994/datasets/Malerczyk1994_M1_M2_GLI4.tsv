@@ -1,0 +1,8 @@
+study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	mean_unit	value_unit	count_unit
+Malerczyk1994		all	12.0	GLI4	cumulative amount	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_GLI4	0.0	hr		0.0					µmole	µmole	dimensionless
+Malerczyk1994		all	12.0	GLI4	cumulative amount	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_GLI4	2.0	hr		0.3236747272816214					µmole	µmole	dimensionless
+Malerczyk1994		all	12.0	GLI4	cumulative amount	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_GLI4	4.0	hr		1.3574771307906794					µmole	µmole	dimensionless
+Malerczyk1994		all	12.0	GLI4	cumulative amount	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_GLI4	8.0	hr		2.729629690022339					µmole	µmole	dimensionless
+Malerczyk1994		all	12.0	GLI4	cumulative amount	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_GLI4	12.0	hr		3.345182382963458					µmole	µmole	dimensionless
+Malerczyk1994		all	12.0	GLI4	cumulative amount	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_GLI4	24.0	hr		3.842516346796681					µmole	µmole	dimensionless
+Malerczyk1994		all	12.0	GLI4	cumulative amount	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_GLI4	48.0	hr		3.928938314282453					µmole	µmole	dimensionless

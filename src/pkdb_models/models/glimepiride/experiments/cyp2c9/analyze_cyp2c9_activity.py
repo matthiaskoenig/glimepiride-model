@@ -1,34 +1,47 @@
-"""Module for determining distributions of CYP2C9 activities."""
+"""Distributions of the CYP2C9 activities.
 
+The intrinsic clearances of CYP2C9 of Yang2012 are fitted with a lognormal
+distribution, whose shape describes the variability of the activity of every
+allele and genotype. The analysis writes its figures into `_figures` of the
+output directory:
+
+    python -m pkdb_models.models.glimepiride.experiments.cyp2c9.analyze_cyp2c9_activity [output_dir]
+"""
+
+import argparse
 from pathlib import Path
-import numpy as np
-import scipy.stats as stats
+
 import matplotlib.pyplot as plt
-import seaborn as sns
+import numpy as np
 import pandas as pd
 from sbmlutils.console import console
-from pkdb_models.models.glimepiride import DATA_PATH_GLIMEPIRIDE
-import pkdb_models.models.glimepiride as glimepiride
-from pkdb_models.models.glimepiride.experiments.base_experiment import GlimepirideSimulationExperiment
-import os
-from pathlib import Path
+from scipy import stats
+
+from pkdb_models.models.glimepiride import (
+    DATA_PATH_GLIMEPIRIDE,
+    RESULTS_PATH_ANALYSES,
+)
+from pkdb_models.models.glimepiride.experiments.base_experiment import (
+    GlimepirideSimulationExperiment,
+)
+
+#: seed of the random samples of the analysis
+SEED = 1234
+
+#: activities of the CYP2C9 alleles
 cyp2c9_allele_activity = GlimepirideSimulationExperiment.cyp2c9_allele_activity
 
-_override = os.getenv("GLIMEPIRIDE_RESULTS_PATH")
-if _override:
-    p = Path(_override).resolve()
-    p.mkdir(parents=True, exist_ok=True)
-    glimepiride.RESULTS_PATH = p
-    glimepiride.RESULTS_PATH_SIMULATION = p / "simulation"
-    glimepiride.RESULTS_PATH_ANALYSES = p / "cyp2c9_analyses"
-    glimepiride.RESULTS_PATH_FIT = p / "fit"
+#: the lognormal parameters by group of the data
+LognormParameters = dict[str, dict[str, float]]
 
-# Set random seed for reproducibility
-np.random.seed(1234)
 
-def load_data(verbose=True) -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
+def load_data(verbose: bool = True) -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
     """Load CYP2C9 data and return dataframe and clearance values."""
-    df = pd.read_excel(DATA_PATH_GLIMEPIRIDE / "cyp2c9_data.xlsx", sheet_name="Yang2012_Tab5", comment="#")
+    df = pd.read_excel(
+        DATA_PATH_GLIMEPIRIDE / "cyp2c9_data.xlsx",
+        sheet_name="Yang2012_Tab5",
+        comment="#",
+    )
 
     # Combined data
     all_data = df["CLint"].dropna().values
@@ -47,8 +60,8 @@ def load_data(verbose=True) -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
                 f"{np.min(d):.2f}",
                 f"{np.max(d):.2f}",
                 f"{np.percentile(d, 25):.2f}",
-                f"{np.percentile(d, 75):.2f}"
-            ]
+                f"{np.percentile(d, 75):.2f}",
+            ],
         }
         console.print(pd.DataFrame(stats_table).to_string(index=False))
         console.print("\n")
@@ -56,7 +69,7 @@ def load_data(verbose=True) -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
     return df, data
 
 
-def fit_lognorm(data: dict[str, np.ndarray]) -> dict[str, dict]:
+def fit_lognorm(data: dict[str, np.ndarray]) -> LognormParameters:
     """Fit lognormal distribution for combined data."""
     lognormal_pars = {}
     ethnicity = "All"
@@ -65,29 +78,33 @@ def fit_lognorm(data: dict[str, np.ndarray]) -> dict[str, dict]:
     return lognormal_pars
 
 
-def lognorm_stats(shape: float, scale: float):
+def lognorm_stats(shape: float, scale: float) -> tuple[float, float, float]:
     """Compute arithmetic mean, SD, and CV for a lognormal distribution."""
-    mean_val = scale * np.exp((shape ** 2) / 2)
-    sd_val = mean_val * np.sqrt(np.exp(shape ** 2) - 1)
+    mean_val = scale * np.exp((shape**2) / 2)
+    sd_val = mean_val * np.sqrt(np.exp(shape**2) - 1)
     cv_val = sd_val / mean_val
     return mean_val, sd_val, cv_val
 
 
-def get_lognorm_pars() -> dict[str, dict]:
+def get_lognorm_pars() -> LognormParameters:
     """Return lognormal parameters for use by other scripts."""
-    df, data = load_data(verbose=False)
+    _, data = load_data(verbose=False)
     return fit_lognorm(data)
 
 
-def plot_fit(data: dict[str, np.ndarray], bins: int, fig_path: Path) -> dict[str, dict]:
+def plot_fit(
+    data: dict[str, np.ndarray], bins: int, fig_path: Path
+) -> LognormParameters:
     """Fit and plot lognormal distribution for 'All' data."""
     lognormal_pars = fit_lognorm(data)
 
-    fig, ax = plt.subplots(1, 1, figsize=(10, 7), sharey=True, sharex=True, layout="constrained")
+    fig, ax = plt.subplots(
+        1, 1, figsize=(10, 7), sharey=True, sharex=True, layout="constrained"
+    )
 
     # Set grid style
-    plt.style.use('seaborn-v0_8-whitegrid')
-    ax.grid(True, linestyle='-', alpha=0.6, color='lightgrey')
+    plt.style.use("seaborn-v0_8-whitegrid")
+    ax.grid(True, linestyle="-", alpha=0.6, color="lightgrey")
 
     # "All" data only
     ethnicity = "All"
@@ -98,16 +115,27 @@ def plot_fit(data: dict[str, np.ndarray], bins: int, fig_path: Path) -> dict[str
 
     # Calculate statistics
     mean_v, sd_v, cv_v = lognorm_stats(shape, scale)
-    mode_v = scale * np.exp(-shape**2)
+    mode_v = scale * np.exp(-(shape**2))
 
     # Kolmogorov-Smirnov test
-    D, p_value = stats.kstest(d, lambda x: stats.lognorm.cdf(x, shape, loc=0, scale=scale))
+    D, p_value = stats.kstest(
+        d, lambda x: stats.lognorm.cdf(x, shape, loc=0, scale=scale)
+    )
 
     # Print statistics
     console.rule("LOGNORMAL DISTRIBUTION PARAMETERS", align="left", style="bold white")
     params_table = {
-        "Parameter": ["Shape (σ)", "Scale (s)", "Location", "Arithmetic Mean", "SD", "CV", "Mode", "K-S test D",
-                      "K-S test p-value"],
+        "Parameter": [
+            "Shape (σ)",
+            "Scale (s)",
+            "Location",
+            "Arithmetic Mean",
+            "SD",
+            "CV",
+            "Mode",
+            "K-S test D",
+            "K-S test p-value",
+        ],
         "Value": [
             f"{shape:.2f}",
             f"{scale:.2f}",
@@ -117,8 +145,8 @@ def plot_fit(data: dict[str, np.ndarray], bins: int, fig_path: Path) -> dict[str
             f"{cv_v:.2f}",
             f"{mode_v:.2f}",
             f"{D:.2f}",
-            f"{p_value:.2f}"
-        ]
+            f"{p_value:.2f}",
+        ],
     }
     console.print(pd.DataFrame(params_table).to_string(index=False))
     console.print("\n")
@@ -131,12 +159,12 @@ def plot_fit(data: dict[str, np.ndarray], bins: int, fig_path: Path) -> dict[str
     # Plot histogram
     ax.hist(
         d,
-        bins=bin_edges,
+        bins=bin_edges.tolist(),
         color="black",
         density=True,
         label="Combined Data",
-        histtype='step',
-        linewidth=1.5
+        histtype="step",
+        linewidth=1.5,
     )
 
     # Plot fitted PDF
@@ -147,45 +175,54 @@ def plot_fit(data: dict[str, np.ndarray], bins: int, fig_path: Path) -> dict[str
         color="black",
         linestyle="solid",
         linewidth=3,
-        label=f"Lognormal Fit"
+        label="Lognormal Fit",
     )
 
     # Set labels and styling
-    ax.set_title("Intrinsic Clearance Distribution", fontsize=22, fontweight='bold')
-    ax.set_xlabel("Intrinsic Clearance [mL/min]", fontsize=16, fontweight='bold')
-    ax.set_ylabel("Probability Density", fontsize=16, fontweight='bold')
+    ax.set_title("Intrinsic Clearance Distribution", fontsize=22, fontweight="bold")
+    ax.set_xlabel("Intrinsic Clearance [mL/min]", fontsize=16, fontweight="bold")
+    ax.set_ylabel("Probability Density", fontsize=16, fontweight="bold")
     ax.set_xlim(0, x_max)
 
     # Add legend
-    legend = ax.legend(fontsize=14, frameon=True, framealpha=0.9, edgecolor='black')
+    legend = ax.legend(fontsize=14, frameon=True, framealpha=0.9, edgecolor="black")
     for text in legend.get_texts():
-        text.set_fontweight('bold')
+        text.set_fontweight("bold")
 
     # Set tick parameters
-    ax.tick_params(axis='both', labelsize=12)
+    ax.tick_params(axis="both", labelsize=12)
 
     fig.savefig(fig_path, dpi=300, bbox_inches="tight")
-    plt.show()
     plt.close()
 
     return lognormal_pars
 
 
-def plot_activity(lognormal_pars: dict[str, dict], allele_activity: dict[str, float], fig_path: Path) -> None:
+def plot_activity(
+    lognormal_pars: LognormParameters,
+    allele_activity: dict[str, float],
+    fig_path: Path,
+) -> None:
     """Plot activity distributions for alleles using lognormal model."""
     fig, ax = plt.subplots(1, 1, figsize=(10, 7), sharey=True)
 
     # Set style
-    plt.style.use('seaborn-v0_8-whitegrid')
-    ax.grid(True, linestyle='--', alpha=0.5, color='lightgrey')
+    plt.style.use("seaborn-v0_8-whitegrid")
+    ax.grid(True, linestyle="--", alpha=0.5, color="lightgrey")
 
     x_vals = np.linspace(0, 2.5, 1000)
     color_map = {"*1": "black", "*2": "#bc66ff", "*3": "#440c6f"}
     label_map = {"*1": "*1", "*2": "*2", "*3": "*3"}
 
-
     # Table to store statistics for all alleles
-    allele_stats = {"Allele": [], "Activity": [], "Mean": [], "Median": [], "SD": [], "Mode": []}
+    allele_stats: dict[str, list[str]] = {
+        "Allele": [],
+        "Activity": [],
+        "Mean": [],
+        "Median": [],
+        "SD": [],
+        "Mode": [],
+    }
 
     # Use shape from combined data
     shape = lognormal_pars["All"]["shape"]
@@ -193,29 +230,35 @@ def plot_activity(lognormal_pars: dict[str, dict], allele_activity: dict[str, fl
     # Plot PDFs and histograms for each allele
     for allele, activity in allele_activity.items():
         color = color_map[allele]
-        scale_new = activity / np.exp(shape ** 2 / 2)
+        scale_new = activity / np.exp(shape**2 / 2)
 
         # Plot fitted PDF
         pdf_vals = stats.lognorm.pdf(x_vals, s=shape, loc=0, scale=scale_new)
-        ax.plot(x_vals, pdf_vals, color=color, linewidth=3, label=f"{label_map[allele]} - Lognorm Fit")
+        ax.plot(
+            x_vals,
+            pdf_vals,
+            color=color,
+            linewidth=3,
+            label=f"{label_map[allele]} - Lognorm Fit",
+        )
 
         # Generate and plot samples
         samples = stats.lognorm.rvs(s=shape, loc=0, scale=scale_new, size=10000)
         ax.hist(
             samples,
-            bins=np.linspace(0, 4, num=20),
+            bins=np.linspace(0, 4, num=20).tolist(),
             color=color,
             density=True,
             label=f"{label_map[allele]} - Samples",
-            histtype='step',
-            linewidth=1.5
+            histtype="step",
+            linewidth=1.5,
         )
 
         # Calculate statistics
         mean = np.mean(samples)
         median = np.median(samples)
         sd = np.std(samples)
-        mode = scale_new * np.exp(-shape ** 2)
+        mode = scale_new * np.exp(-(shape**2))
 
         # Add to statistics table
         allele_stats["Allele"].append(allele)
@@ -228,8 +271,14 @@ def plot_activity(lognormal_pars: dict[str, dict], allele_activity: dict[str, fl
         # Add mean line and annotation
         ax.axvline(mean, color=color, linestyle="dotted", linewidth=2)
         y_pos = stats.lognorm.pdf(mean, s=shape, loc=0, scale=scale_new) * 0.7
-        ax.annotate(f"Mean: {mean:.2f}", xy=(mean, y_pos), xytext=(mean + 0.05, y_pos + 0.7),
-                    fontsize=13, color=color, fontweight='bold')
+        ax.annotate(
+            f"Mean: {mean:.2f}",
+            xy=(mean, y_pos),
+            xytext=(mean + 0.05, y_pos + 0.7),
+            fontsize=13,
+            color=color,
+            fontweight="bold",
+        )
 
     # Print allele statistics table
     console.rule("ALLELE ACTIVITY STATISTICS", align="left", style="bold white")
@@ -238,44 +287,60 @@ def plot_activity(lognormal_pars: dict[str, dict], allele_activity: dict[str, fl
     console.print("\n")
 
     # Set labels and styling
-    ax.set_title("CYP2C9 Allele Activity Distribution", fontsize=22, fontweight='bold')
-    ax.set_xlabel("Relative Enzymatic Activity", fontsize=16, fontweight='bold')
-    ax.set_ylabel("Probability Density", fontsize=16, fontweight='bold')
+    ax.set_title("CYP2C9 Allele Activity Distribution", fontsize=22, fontweight="bold")
+    ax.set_xlabel("Relative Enzymatic Activity", fontsize=16, fontweight="bold")
+    ax.set_ylabel("Probability Density", fontsize=16, fontweight="bold")
     ax.set_xlim(0, 2.5)
-    ax.tick_params(axis='both', labelsize=12)
+    ax.tick_params(axis="both", labelsize=12)
 
     # Add legend
     handles, labels = ax.get_legend_handles_labels()
-    by_label = dict(zip(labels, handles))
-    ax.legend(by_label.values(), by_label.keys(),
-              fontsize=12, frameon=True, framealpha=0.9,
-              edgecolor='black', loc='upper right')
-
+    by_label = dict(zip(labels, handles, strict=True))
+    ax.legend(
+        by_label.values(),
+        by_label.keys(),
+        fontsize=12,
+        frameon=True,
+        framealpha=0.9,
+        edgecolor="black",
+        loc="upper right",
+    )
 
     plt.tight_layout()
     fig.savefig(fig_path, dpi=300, bbox_inches="tight")
-    plt.show()
     plt.close()
 
 
-def visualize_genotype_distributions(shape: float, n_samples, fig_path: Path = None):
+def visualize_genotype_distributions(
+    shape: float, n_samples: int, fig_path: Path | None = None
+) -> None:
     """Visualize activity distributions for genotypes of interest."""
-    plt.style.use('seaborn-v0_8-whitegrid')
+    plt.style.use("seaborn-v0_8-whitegrid")
 
     # Define genotypes and color mapping
     genotypes_of_interest = ["*1/*1", "*1/*2", "*1/*3", "*3/*3"]
     cyp2c9_colors = GlimepirideSimulationExperiment.cyp2c9_colors
 
     # Create table for genotype statistics
-    genotype_stats = {"Genotype": [], "Mean": [], "Median": [], "SD": [], "Q1": [], "Q3": [], "Mode": []}
+    genotype_stats: dict[str, list[str]] = {
+        "Genotype": [],
+        "Mean": [],
+        "Median": [],
+        "SD": [],
+        "Q1": [],
+        "Q3": [],
+        "Mode": [],
+    }
 
-    def sample_allele(allele: str, shape: float, n=10000) -> np.ndarray:
+    def sample_allele(allele: str, shape: float, n: int = 10000) -> np.ndarray:
         """Sample from an allele's distribution using mean-based scaling."""
         mean_val = cyp2c9_allele_activity[allele]
-        scale = mean_val / np.exp(shape ** 2 / 2)
+        scale = mean_val / np.exp(shape**2 / 2)
         return stats.lognorm.rvs(s=shape, scale=scale, size=n)
 
-    def sample_diplotype(allele1: str, allele2: str, shape: float, n=10000) -> np.ndarray:
+    def sample_diplotype(
+        allele1: str, allele2: str, shape: float, n: int = 10000
+    ) -> np.ndarray:
         """Sample genotype-level activity by averaging allele activities."""
         s1 = sample_allele(allele1, shape, n=n)
         s2 = sample_allele(allele2, shape, n=n)
@@ -297,7 +362,7 @@ def visualize_genotype_distributions(shape: float, n_samples, fig_path: Path = N
 
         # Fit lognormal to samples
         shape_fit, loc_fit, scale_fit = stats.lognorm.fit(samples, floc=0)
-        mode_val = scale_fit * np.exp(-shape_fit ** 2)
+        mode_val = scale_fit * np.exp(-(shape_fit**2))
 
         # Add to statistics table
         genotype_stats["Genotype"].append(genotype)
@@ -309,25 +374,42 @@ def visualize_genotype_distributions(shape: float, n_samples, fig_path: Path = N
         genotype_stats["Mode"].append(f"{mode_val:.2f}")
 
         # Plot histogram
-        ax.hist(samples, bins=30, density=True, alpha=1.0,
-                color=cyp2c9_colors[genotype],
-                label=f"{genotype} - Samples", histtype='step', linewidth=2.0)
+        ax.hist(
+            samples,
+            bins=30,
+            density=True,
+            alpha=1.0,
+            color=cyp2c9_colors[genotype],
+            label=f"{genotype} - Samples",
+            histtype="step",
+            linewidth=2.0,
+        )
 
         # Plot lognormal fit
         x_vals = np.linspace(0, 3, 500)
         y_vals = stats.lognorm.pdf(x_vals, shape_fit, loc=loc_fit, scale=scale_fit)
-        ax.plot(x_vals, y_vals, color=cyp2c9_colors[genotype],
-                linewidth=3, label=f"{genotype} - Lognorm Fit")
+        ax.plot(
+            x_vals,
+            y_vals,
+            color=cyp2c9_colors[genotype],
+            linewidth=3,
+            label=f"{genotype} - Lognorm Fit",
+        )
 
         # Add mean line and annotation
         y_at_mean = stats.lognorm.pdf(mean_val, shape_fit, loc=loc_fit, scale=scale_fit)
-        ax.axvline(x=mean_val, color=cyp2c9_colors[genotype],
-                   linestyle='--', linewidth=1.5)
-        ax.text(mean_val + 0.02, y_at_mean + 1.0,
-                f'Mean: {mean_val:.2f}',
-                color=cyp2c9_colors[genotype],
-                fontweight='bold', fontsize=11,
-                verticalalignment='center')
+        ax.axvline(
+            x=mean_val, color=cyp2c9_colors[genotype], linestyle="--", linewidth=1.5
+        )
+        ax.text(
+            mean_val + 0.02,
+            y_at_mean + 1.0,
+            f"Mean: {mean_val:.2f}",
+            color=cyp2c9_colors[genotype],
+            fontweight="bold",
+            fontsize=11,
+            verticalalignment="center",
+        )
 
     # Print genotype statistics table
     console.rule("GENOTYPE ACTIVITY STATISTICS", align="left", style="bold white")
@@ -336,48 +418,70 @@ def visualize_genotype_distributions(shape: float, n_samples, fig_path: Path = N
     console.print("\n")
 
     # Set labels and styling
-    ax.set_title('Genotype Activity Distributions', fontsize=20, fontweight='bold')
-    ax.set_xlabel('Activity', fontsize=16, fontweight='bold')
-    ax.set_ylabel('Probability Density', fontsize=16, fontweight='bold')
-    ax.grid(True, linestyle='--', alpha=0.5, color='lightgrey')
+    ax.set_title("Genotype Activity Distributions", fontsize=20, fontweight="bold")
+    ax.set_xlabel("Activity", fontsize=16, fontweight="bold")
+    ax.set_ylabel("Probability Density", fontsize=16, fontweight="bold")
+    ax.grid(True, linestyle="--", alpha=0.5, color="lightgrey")
     ax.legend(fontsize=12)
     ax.set_xlim(0, 2.3)
 
     plt.tight_layout()
     if fig_path is not None:
         fig.savefig(fig_path, dpi=300, bbox_inches="tight")
+    plt.close()
 
-    plt.show()
 
+def run(output_dir: Path) -> None:
+    """Run the analysis of the CYP2C9 activities.
 
-if __name__ == "__main__":
-    # Load data
-    df, data = load_data()
-    output_figure_dir = glimepiride.RESULTS_PATH_ANALYSES / "_figures"
+    The analysis sets the seed of the random numbers and the matplotlib style
+    globally, `run_cyp2c9_analyses` runs it in a process of its own.
+
+    Args:
+        output_dir: directory of the results, the figures are written into its
+            `_figures` folder.
+    """
+    np.random.seed(SEED)
+
+    _, data = load_data()
+    output_figure_dir = output_dir / "_figures"
     output_figure_dir.mkdir(parents=True, exist_ok=True)
 
     # Fit and plot intrinsic clearance
     lognorm_pars = plot_fit(
         data=data,
         bins=8,
-        fig_path = output_figure_dir / "cyp2c9_clearance_distribution.png"
+        fig_path=output_figure_dir / "cyp2c9_clearance_distribution.png",
     )
 
     # Plot allele activity distributions
-    allele_activity = {
-        "*1": 1.00,
-        "*2": 0.68,
-        "*3": 0.23
-    }
+    allele_activity = {"*1": 1.00, "*2": 0.68, "*3": 0.23}
     plot_activity(
         lognorm_pars,
         allele_activity,
-        fig_path = output_figure_dir / "cyp2c9_allele_activity_distribution.png"
+        fig_path=output_figure_dir / "cyp2c9_allele_activity_distribution.png",
     )
 
     # Plot genotype distributions
     visualize_genotype_distributions(
         shape=lognorm_pars["All"]["shape"],
         n_samples=100000,
-        fig_path = output_figure_dir / "cyp2c9_genotype_activity_distributions.png"
+        fig_path=output_figure_dir / "cyp2c9_genotype_activity_distributions.png",
     )
+
+
+def main() -> None:
+    """Run the analysis into the given directory."""
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument(
+        "output_dir",
+        nargs="?",
+        type=Path,
+        default=RESULTS_PATH_ANALYSES,
+        help="directory of the results (default: the CYP2C9 analyses of the model)",
+    )
+    run(parser.parse_args().output_dir)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,68 +1,74 @@
-from typing import Dict
+"""Dependency of the pharmacokinetics of glimepiride on hepatic and renal impairment."""
+
+from collections.abc import Mapping
+from typing import ClassVar, override
+
+from sbmlsim import Q
 from sbmlsim.plot import Axis, Figure
-from sbmlsim.simulation import Timecourse, TimecourseSim
+from sbmlsim.simulation import Simulation
+
+from pkdb_models.models.glimepiride import MODEL
 from pkdb_models.models.glimepiride.experiments.base_experiment import (
     GlimepirideSimulationExperiment,
 )
-from pkdb_models.models.glimepiride.helpers import run_experiments
 
 
 class HepaticRenalImpairmentExperiment(GlimepirideSimulationExperiment):
     """Tests hepatic and renal impairment effects on glimepiride."""
 
-    maps = {
+    maps: ClassVar[dict[str, Mapping[str, float]]] = {
         "hepatic": GlimepirideSimulationExperiment.cirrhosis_map,
         "renal": GlimepirideSimulationExperiment.renal_map,
     }
-    parameters = {
+    parameters: ClassVar[dict[str, str]] = {
         "hepatic": "f_cirrhosis",
         "renal": "KI__f_renal_function",
     }
-    colors = {
+    colors: ClassVar[dict[str, Mapping[str, str]]] = {
         "hepatic": GlimepirideSimulationExperiment.cirrhosis_colors,
         "renal": GlimepirideSimulationExperiment.renal_colors,
     }
 
-    impairments = list(maps.keys())
+    impairments: ClassVar[list[str]] = list(maps)
 
-    def simulations(self) -> Dict[str, TimecourseSim]:
-        Q_ = self.Q_
+    @override
+    def simulations(self) -> dict[str, Simulation]:
         tcsims = {}
 
         for impairment in self.impairments:
-            map = self.maps[impairment]
+            impairment_map = self.maps[impairment]
             parameter = self.parameters[impairment]
 
-            for group, value in map.items():
-                tcsims[f"gli_{impairment}_{group}"] = TimecourseSim(
-                    Timecourse(
-                        start=0,
-                        end=36 * 60,
-                        steps=500,
-                        changes={
-                            **self.default_changes(),
-                            f"PODOSE_gli": Q_(3, "mg"),
-                            parameter: Q_(value, "dimensionless")
-                        },
-                    )
+            for group, value in impairment_map.items():
+                tcsims[self.to_sid(f"gli_{impairment}_{group}")] = Simulation(
+                    time_unit="hr",
+                    end=36,
+                    preinit_changes={
+                        **self.default_changes(),
+                        "PODOSE_gli": Q(3, "mg"),
+                        parameter: Q(value, "dimensionless"),
+                    },
                 )
         return tcsims
 
-    def figures(self) -> Dict[str, Figure]:
-        figures = {}
+    @override
+    def figures(self) -> dict[str, Figure]:
+        figures = []
 
         for impairment in self.impairments:
-            map = self.maps[impairment]
+            impairment_map = self.maps[impairment]
             colors = self.colors[impairment]
 
             fig = Figure(
                 experiment=self,
-                sid=f"timecourse_po_{impairment}",
+                sid=self.to_sid(f"timecourse_po_{impairment}"),
                 num_rows=3,
                 num_cols=3,
-                name=f"Glimepiride - {impairment.title()} Impairment"
+                name=f"Glimepiride - {impairment.title()} Impairment",
             )
-            plots = fig.create_plots(xaxis=Axis(label=self.label_time, unit=self.unit_time), legend=True)
+            plots = fig.create_plots(
+                xaxis=Axis(label=self.label_time, unit=self.unit_time), legend=True
+            )
 
             # Species to plot in each subplot
             species = [
@@ -70,34 +76,33 @@ class HepaticRenalImpairmentExperiment(GlimepirideSimulationExperiment):
                 "[Cve_gli]",
                 "[Cve_m1]",
                 "[Cve_m2]",
-
                 # urine
                 "Aurine_m1_m2",
                 "Aurine_m1",
                 "Aurine_m2",
-
-
                 # feces
                 "Afeces_m1_m2",
                 "Afeces_m1",
                 "Afeces_m2",
-
             ]
 
             for ksid, sid in enumerate(species):
                 plots[ksid].set_yaxis(label=self.labels[sid], unit=self.units[sid])
 
-                for group, value in map.items():
+                for group in impairment_map:
                     plots[ksid].add_data(
-                        task=f"task_gli_{impairment}_{group}",
+                        task=self.to_sid(f"task_gli_{impairment}_{group}"),
                         xid="time",
                         yid=sid,
-                        label=f"{group}",
+                        label=group,
                         color=colors[group],
                     )
-            figures[fig.sid] = fig
-        return figures
+            figures.append(fig)
+        return self.figures_by_sid(*figures)
 
 
 if __name__ == "__main__":
-    run_experiments(HepaticRenalImpairmentExperiment, output_dir=HepaticRenalImpairmentExperiment.__name__)
+    MODEL.run_experiments(
+        HepaticRenalImpairmentExperiment,
+        output_dir=HepaticRenalImpairmentExperiment.__name__,
+    )

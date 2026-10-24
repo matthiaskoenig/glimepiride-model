@@ -1,0 +1,33 @@
+{
+  "sets": [
+    {
+      "sid": "PK_20261018_052121__96f1e_0",
+      "values": {
+        "ftissue_gli": 0.04445149754942393,
+        "Kp_gli": 0.6665151022956629,
+        "GU__GLIABS_k": 0.011279072369906544,
+        "LI__GLI2M1_Vmax": 0.0072143026459321104,
+        "LI__M1EX_k": 0.05388976736083254,
+        "LI__M12M2_k": 0.020946434531609607,
+        "LI__M1BIL_k": 0.004957592639566842,
+        "LI__M2BIL_k": 0.01574868978009334,
+        "KI__M1EX_f": 0.5959856091292366,
+        "KI__M2EX_f": 0.40031123589918755
+      },
+      "units": {
+        "ftissue_gli": "l/(min)",
+        "Kp_gli": "dimensionless",
+        "GU__GLIABS_k": "1/(min)",
+        "LI__GLI2M1_Vmax": "(mmol)/(min)/l",
+        "LI__M1EX_k": "1/(min)",
+        "LI__M12M2_k": "1/(min)",
+        "LI__M1BIL_k": "1/(min)",
+        "LI__M2BIL_k": "1/(min)",
+        "KI__M1EX_f": "dimensionless",
+        "KI__M2EX_f": "dimensionless"
+      },
+      "cost": 117.84275823398106,
+      "provenance": "optimization 'PK_20261018_052121__96f1e', run '2'"
+    }
+  ]
+}

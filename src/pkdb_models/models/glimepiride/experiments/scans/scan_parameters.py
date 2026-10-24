@@ -1,27 +1,68 @@
-"""Parameter scans for glimepiride (renal function and cirrhosis)."""
+"""Parameter scans of glimepiride (renal function and cirrhosis).
 
-from typing import Dict
+The renal function and the degree of cirrhosis are scanned after a single oral
+dose of 4 mg glimepiride. The matplotlib figures show the timecourses of the
+scans and the pharmacokinetic parameters of glimepiride over the scanned
+parameter.
+"""
+
+from typing import ClassVar, Literal, TypedDict, override
+
 import numpy as np
-from sbmlsim.simulation import Timecourse, TimecourseSim, ScanSim, Dimension
-from sbmlsim.plot.serialization_matplotlib import FigureMPL, plt
-from pkdb_models.models.glimepiride.experiments.base_experiment import GlimepirideSimulationExperiment
-from pkdb_models.models.glimepiride.helpers import run_experiments
-from pkdb_models.models.glimepiride.glimepiride_pk import calculate_glimepiride_pk
+import pandas as pd
+from matplotlib import colormaps
+from matplotlib import pyplot as plt
+from pkpdsim.scan import point_band, point_timecourse
+from sbmlsim import Q
+from sbmlsim.plot.serialization_matplotlib import FigureMPL
+from sbmlsim.simulation import Dimension, Scan, Simulation
+
+from pkdb_models.models.glimepiride import MODEL
+from pkdb_models.models.glimepiride.experiments.base_experiment import (
+    GlimepirideSimulationExperiment,
+)
+
+
+class ScanSpec(TypedDict):
+    """Definition of a single parameter scan."""
+
+    parameter: str
+    #: value of the reference simulation
+    default: float
+    range: np.ndarray
+    scale: Literal["linear", "log"]
+    #: name of a matplotlib colormap
+    colormap: str
+    units: str
+    label: str
 
 
 class GlimepirideParameterScan(GlimepirideSimulationExperiment):
-    """Scans the effect of renal function and cirrhosis on glimepiride pharmacokinetics."""
+    """Scans the effect of renal function and cirrhosis on glimepiride pharmacokinetics.
+
+    In a run over the draws of the fitted parameters (`run_simulation
+    pkdb_models.models.glimepiride --uncertainty`) every point of a scan is
+    simulated for every draw; the figures draw the median of the draws with
+    the band of their quantiles.
+    """
+
+    #: PK parameters of the scans by task key, set by `figures_mpl`
+    pk_dfs: dict[str, pd.DataFrame]
 
     # Number of points in each scan
     num_points = 15
 
     # Defines parameter scans for 'renal_scan' and 'hepatic_scan'
-    scan_map = {
+    scan_map: ClassVar[dict[str, ScanSpec]] = {
         "renal_scan": {
             "parameter": "KI__f_renal_function",
             "default": 1.0,
-            "range": np.sort(np.append(np.linspace(0.1, 1.0, num=num_points - 5),
-                                       [0.15, 0.25, 0.5, 0.75, 1.0])), # ESRD to normal renal function
+            "range": np.sort(
+                np.append(
+                    np.linspace(0.1, 1.0, num=num_points - 5),
+                    [0.15, 0.25, 0.5, 0.75, 1.0],
+                )
+            ),  # ESRD to normal renal function
             "scale": "linear",
             "colormap": "Greens",
             "units": "dimensionless",
@@ -30,7 +71,9 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
         "hepatic_scan": {
             "parameter": "f_cirrhosis",
             "default": 0.0,
-            "range": np.linspace(0, 0.9, num=num_points), # Normal to severe hepatic impairment
+            "range": np.linspace(
+                0, 0.9, num=num_points
+            ),  # Normal to severe hepatic impairment
             "scale": "linear",
             "colormap": "Blues",
             "units": "dimensionless",
@@ -38,34 +81,30 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
         },
     }
 
-    def simulations(self) -> Dict[str, ScanSim]:
-        """Create scan simulations for renal and hepatic scenarios."""
-        Q_ = self.Q_
-        tcscans = {}
+    @override
+    def simulations(self) -> dict[str, Scan]:
+        tcscans: dict[str, Scan] = {}
 
         # Renal scenario
         renal_data = self.scan_map["renal_scan"]
-        tcscans["scan_po_renal"] = ScanSim(
-            simulation=TimecourseSim(
-                Timecourse(
-                    start=0,
-                    end= 24 * 60,
-                    steps=5000,
-                    changes={
-                        **self.default_changes(),
-                        "PODOSE_gli": Q_(4, "mg"),
-                        "KI__f_renal_function": Q_(1.0, "dimensionless"),
-                        "f_cirrhosis": Q_(0.0, "dimensionless"),
-                    },
-                )
+        # the simulation does not set what the dimension scans, the dimension
+        # would replace it
+        tcscans["scan_po_renal"] = Scan(
+            simulation=Simulation(
+                time_unit="hr",
+                end=24,
+                preinit_changes={
+                    **self.default_changes(),
+                    "PODOSE_gli": Q(4, "mg"),
+                    "f_cirrhosis": Q(0.0, "dimensionless"),
+                },
             ),
             dimensions=[
                 Dimension(
                     "dim_scan",
-                    changes={
-                        renal_data["parameter"]: Q_(
-                            renal_data["range"],
-                            renal_data["units"]
+                    values={
+                        renal_data["parameter"]: Q(
+                            renal_data["range"], renal_data["units"]
                         )
                     },
                 )
@@ -74,27 +113,22 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
 
         # Hepatic scenario
         hepatic_data = self.scan_map["hepatic_scan"]
-        tcscans["scan_po_hepatic"] = ScanSim(
-            simulation=TimecourseSim(
-                Timecourse(
-                    start=0,
-                    end= 24 * 60,
-                    steps=5000,
-                    changes={
-                        **self.default_changes(),
-                        "PODOSE_gli": Q_(4, "mg"),
-                        "KI__f_renal_function": Q_(1.0, "dimensionless"),
-                        "f_cirrhosis": Q_(0.0, "dimensionless"),
-                    },
-                )
+        tcscans["scan_po_hepatic"] = Scan(
+            simulation=Simulation(
+                time_unit="hr",
+                end=24,
+                preinit_changes={
+                    **self.default_changes(),
+                    "PODOSE_gli": Q(4, "mg"),
+                    "KI__f_renal_function": Q(1.0, "dimensionless"),
+                },
             ),
             dimensions=[
                 Dimension(
                     "dim_scan",
-                    changes={
-                        hepatic_data["parameter"]: Q_(
-                            hepatic_data["range"],
-                            hepatic_data["units"]
+                    values={
+                        hepatic_data["parameter"]: Q(
+                            hepatic_data["range"], hepatic_data["units"]
                         )
                     },
                 )
@@ -103,8 +137,8 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
 
         return tcscans
 
-    def figures_mpl(self) -> Dict[str, FigureMPL]:
-        """Generate plots for timecourses and PK parameters."""
+    @override
+    def figures_mpl(self) -> dict[str, FigureMPL]:
         # Calculate PK parameters for each scenario
         self.pk_dfs = self.calculate_glimepiride_pk()
 
@@ -113,7 +147,7 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
             **self.figures_mpl_pharmacokinetics(),
         }
 
-    def figures_mpl_timecourses(self) -> Dict[str, FigureMPL]:
+    def figures_mpl_timecourses(self) -> dict[str, FigureMPL]:
         """Visualize timecourse data for renal and hepatic scans."""
         sids = [
             "[Cve_gli]",
@@ -124,20 +158,19 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
             "Afeces_m1",
             "Afeces_m2",
         ]
-        figures = {}
+        figures: dict[str, FigureMPL] = {}
 
         scenario_keys = {
-            "scan_po_renal":  self.scan_map["renal_scan"],
+            "scan_po_renal": self.scan_map["renal_scan"],
             "scan_po_hepatic": self.scan_map["hepatic_scan"],
         }
 
         for scenario_key, scan_data in scenario_keys.items():
-            cmap = plt.get_cmap(scan_data["colormap"])
+            cmap = colormaps[scan_data["colormap"]]
             range_values = scan_data["range"]
             rmin, rmax = range_values[0], range_values[-1]
 
-            xres = self.results[f"task_{scenario_key}"]
-            time_data = xres.dim_mean("time").magnitude
+            res = self.results[f"task_{scenario_key}"]
 
             # Subplots
             num_rows = int(np.ceil(len(sids) / 2))
@@ -156,15 +189,42 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
                     if scan_data["scale"] == "linear":
                         c = (value - rmin) / (rmax - rmin)
                     else:  # "log"
-                        c = (np.log10(value) - np.log10(rmin)) / (np.log10(rmax) - np.log10(rmin))
+                        c = (np.log10(value) - np.log10(rmin)) / (
+                            np.log10(rmax) - np.log10(rmin)
+                        )
 
                     color = cmap(c)
-                    concentration_data = xres[sid].sel({"dim_scan": idx}).values
-                    ax.plot(time_data, concentration_data, color=color)
+                    run = self.uncertainty
+                    if run is None:
+                        time, values = point_timecourse(res, sid, dim_scan=idx)
+                    else:
+                        time, lower, values, upper = point_band(
+                            res,
+                            sid,
+                            across=run.id,
+                            quantiles=run.quantiles,
+                            dim_scan=idx,
+                        )
+                    time_data = Q(time, res.units["time"]).to("hr").magnitude
+                    # the band of the draws of the reference only, the bands
+                    # of all points would cover each other
+                    if run is not None and np.isclose(value, scan_data["default"]):
+                        ax.fill_between(
+                            time_data,
+                            lower,
+                            upper,
+                            color=color,
+                            alpha=self.band_alpha,
+                            linewidth=0,
+                        )
+                    ax.plot(time_data, values, color=color)
 
                 ax.set_title(f"{sid} - {scenario_key}", fontsize=18, fontweight="bold")
-                ax.set_xlabel("Time [hr]", fontsize=16, fontweight='bold')
-                ax.set_ylabel("Concentration", fontsize=16, fontweight="bold")
+                ax.set_xlabel("Time [hr]", fontsize=16, fontweight="bold")
+                ylabel = (
+                    "Concentration [mM]" if sid.startswith("[") else "Amount [mmole]"
+                )
+                ax.set_ylabel(ylabel, fontsize=16, fontweight="bold")
                 ax.tick_params(axis="both", labelsize=8)
 
             # Remove unused subplots
@@ -172,19 +232,19 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
                 f.delaxes(axes[idx])
 
             f.tight_layout()
-            plt.subplots_adjust(hspace=0.3, wspace=0.2)
+            f.subplots_adjust(hspace=0.3, wspace=0.2)
 
             figures[f"timecourse_{scenario_key}"] = f
 
         return figures
 
-    def figures_mpl_pharmacokinetics(self) -> Dict[str, FigureMPL]:
+    def figures_mpl_pharmacokinetics(self) -> dict[str, FigureMPL]:
         """Plot PK parameters vs scanned values."""
         pk_parameters = {
-            "glimepiride": ["auc", "tmax", "thalf","cl"],
+            "glimepiride": ["auc_last", "tmax", "thalf", "cl_f"],
         }
 
-        figures = {}
+        figures: dict[str, FigureMPL] = {}
 
         scenario_keys = {
             "scan_po_renal": self.scan_map["renal_scan"],
@@ -199,7 +259,11 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
                     figsize=(6 * len(parameters), 6),
                     dpi=300,
                 )
-                f.suptitle(f"PK Parameters: {substance.capitalize()} ({scenario_key.capitalize()})", fontsize=22, fontweight='bold')
+                f.suptitle(
+                    f"PK Parameters: {substance.capitalize()} ({scenario_key.capitalize()})",
+                    fontsize=22,
+                    fontweight="bold",
+                )
 
                 axes = axes.flatten()
 
@@ -213,17 +277,24 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
                     ax = axes[col]
                     ax.axvline(x=scan_data["default"], color="grey", linestyle="--")
 
-                    param_values = df_sub[pk_param].values
+                    param_values = df_sub[pk_param].to_numpy(dtype=float)
 
                     # Get unit label
                     unit_col = f"{pk_param}_unit"
-                    unit = df_sub[unit_col].iloc[0] if unit_col in df_sub.columns and not df_sub[unit_col].empty else ""
+                    unit = (
+                        df_sub[unit_col].iloc[0]
+                        if unit_col in df_sub.columns and not df_sub[unit_col].empty
+                        else ""
+                    )
 
                     # Set color based on scenario
-                    color = "tab:green" if scenario_key == "scan_po_renal" else "tab:blue"
+                    color = (
+                        "tab:green" if scenario_key == "scan_po_renal" else "tab:blue"
+                    )
 
+                    self.fill_band(ax, df_sub["value"], df_sub, pk_param, color)
                     ax.plot(
-                        scan_data["range"],
+                        df_sub["value"],
                         param_values,
                         label=substance,
                         color=color,
@@ -231,22 +302,29 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
                     )
 
                     # Disable scientific notation on y-axis
-                    ax.ticklabel_format(style='plain', axis='y')
+                    ax.ticklabel_format(style="plain", axis="y")
 
-                    # Set y-axis limits
+                    # Set y-axis limits, above the band of the draws
+                    upper_col = f"{pk_param}_upper"
+                    if upper_col in df_sub.columns:
+                        param_values = df_sub[upper_col].to_numpy(dtype=float)
                     max_val = param_values.max() if param_values.size > 0 else 1
                     ax.set_ylim(bottom=0, top=max_val * 1.5)
 
                     # Format parameter name for title/label
-                    formatted_pk = pk_param.upper() if pk_param.lower() in ['auc', 'cl'] else pk_param.capitalize()
+                    formatted_pk = {"auc_last": "AUC", "cl_f": "CL"}.get(
+                        pk_param, pk_param.capitalize()
+                    )
 
                     # Set subplot title and labels
-                    ax.set_title(formatted_pk, fontsize=18, fontweight='bold')
-                    ax.set_ylabel(f"{formatted_pk} [{unit}]", fontsize=16, fontweight='bold')
-                    ax.set_xlabel(f"{scan_data['label']}", fontsize=16, fontweight='bold')
+                    ax.set_title(formatted_pk, fontsize=18, fontweight="bold")
+                    ax.set_ylabel(
+                        f"{formatted_pk} [{unit}]", fontsize=16, fontweight="bold"
+                    )
+                    ax.set_xlabel(scan_data["label"], fontsize=16, fontweight="bold")
 
                     # Add grid
-                    ax.grid(True, linestyle='--', alpha=0.6)
+                    ax.grid(True, linestyle="--", alpha=0.6)
 
                     if len(pk_parameters) > 1:
                         ax.legend()
@@ -254,13 +332,25 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
                 figures[f"{substance}_{scenario_key}"] = f
         return figures
 
-    def calculate_glimepiride_pk(self):
-        """Calculate PK parameters for each scenario."""
-        pk_dfs = {}
-        for sim_key, results in self.results.items():
-            pk_dfs[sim_key] = calculate_glimepiride_pk(self, results)
-        return pk_dfs
+    def calculate_glimepiride_pk(self) -> dict[str, pd.DataFrame]:
+        """Calculate the PK parameters of every scan by task key.
+
+        The scanned value is the column `value`; in a run over the draws the
+        median and the band of the draws.
+        """
+        scans = {
+            "scan_po_renal": self.scan_map["renal_scan"],
+            "scan_po_hepatic": self.scan_map["hepatic_scan"],
+        }
+        return {
+            f"task_{key}": self.pk_band(
+                self.scan_pk(self.results[f"task_{key}"], "value", spec["range"])
+            )
+            for key, spec in scans.items()
+        }
 
 
 if __name__ == "__main__":
-    run_experiments(GlimepirideParameterScan, output_dir="GlimepirideParameterScan")
+    MODEL.run_experiments(
+        GlimepirideParameterScan, output_dir="GlimepirideParameterScan"
+    )

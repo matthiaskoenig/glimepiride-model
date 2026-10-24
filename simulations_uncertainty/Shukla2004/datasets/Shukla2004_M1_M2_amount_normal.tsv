@@ -1,0 +1,8 @@
+study	group	individual	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	table	table_sd	mean_unit	value_unit	count_unit
+Shukla2004	normal		14.0	GLI8	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	M1+M2_amount_normal	0.0	hr		0.0							µmole	µmole	dimensionless
+Shukla2004	normal		14.0	GLI8	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	M1+M2_amount_normal	2.0	hr		0.1274363434255565							µmole	µmole	dimensionless
+Shukla2004	normal		14.0	GLI8	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	M1+M2_amount_normal	4.0	hr		0.7500635315327359							µmole	µmole	dimensionless
+Shukla2004	normal		14.0	GLI8	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	M1+M2_amount_normal	6.0	hr		1.7667530388829444							µmole	µmole	dimensionless
+Shukla2004	normal		14.0	GLI8	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	M1+M2_amount_normal	8.0	hr		2.6357065043117025							µmole	µmole	dimensionless
+Shukla2004	normal		14.0	GLI8	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	M1+M2_amount_normal	12.0	hr		3.245122964006889							µmole	µmole	dimensionless
+Shukla2004	normal		14.0	GLI8	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	M1+M2_amount_normal	24.0	hr		4.418371449674386				from Table 1	16.4	4.5	µmole	µmole	dimensionless

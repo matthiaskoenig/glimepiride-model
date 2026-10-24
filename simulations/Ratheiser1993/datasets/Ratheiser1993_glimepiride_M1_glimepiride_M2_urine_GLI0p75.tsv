@@ -1,0 +1,3 @@
+study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	mean_unit	value_unit	count_unit
+Ratheiser1993		group2	7	GLI0.75	cumulative amount	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI0.75	0	hr		0.0				50% of administered glimepiride dose	µmole	µmole	dimensionless
+Ratheiser1993		group2	7	GLI0.75	cumulative amount	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI0.75	48	hr		0.764345231301058				50% of administered glimepiride dose	µmole	µmole	dimensionless

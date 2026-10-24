@@ -1,40 +1,54 @@
 """Liver model for glimepiride."""
 
-import pandas as pd
-from sbmlutils.factory import create_model, FactoryResult
-from sbmlutils.converters import odefac
-from sbmlutils import cytoscape as cyviz
-import numpy as np
-from sbmlutils.converters import odefac
-from sbmlutils.cytoscape import visualize_sbml
-from sbmlutils.factory import *
-from sbmlutils.metadata import *
-from pkdb_models.models.glimepiride.models import annotations
-from pkdb_models.models.glimepiride.models import templates
-from pkdb_models.models.glimepiride import MODEL_BASE_PATH
+from sbmlutils.factory import (
+    Compartment,
+    FactoryResult,
+    Model,
+    Parameter,
+    Reaction,
+    Species,
+    create_model,
+)
+from sbmlutils.metadata import (
+    BQB,
+    SBO,
+)
+
+from pkdb_models.models.glimepiride.models import annotations, templates
+from pkdb_models.models.glimepiride.models.fits import FITS
 
 
 class U(templates.U):
-    """UnitDefinitions"""
+    """Units of the liver model."""
 
-    pass
-
-
-mid = "glimepiride_liver"
-version = 1
 
 _m = Model(
-    sid=mid,
+    sid="glimepiride_liver",
     name="Model for hepatic glimepiride metabolism.",
-    notes=f"""
+    notes="""
     Model for hepatic glimepiride metabolism.
-    Glimepiride is completely biotransformed by hepatic oxidative metabolism. The CYP2C9 enzyme transforms glimepiride 
-    to the cyclohexylhydroxymethyl derivative (M1), which is further metabolized to form the carboxy derivative (M2) 
+    Glimepiride is completely biotransformed by hepatic oxidative metabolism. The CYP2C9 enzyme transforms glimepiride
+    to the cyclohexylhydroxymethyl derivative (M1), which is further metabolized to form the carboxy derivative (M2)
     by cytosolic enzymes. [FDA label]
-    """ + templates.terms_of_use,
+
+    - CYP2C9 acts on the unbound glimepiride (`fu_gli`, >99.5 % bound to plasma proteins), with the in vitro Km of
+      the unbound drug, so that the metabolism is linear at clinical doses.
+    - M1 and M2 are exported into the plasma and excreted into the bile (`M1BIL`, `M2BIL`), from where they reach
+      the lumen of the intestine and the feces (M2 > M1 in feces [FDA1995]).
+    """
+    + templates.terms_of_use,
     creators=templates.creators,
     units=U,
     model_units=templates.model_units,
+    annotations=[
+        *annotations.model,
+        # tissue
+        (BQB.OCCURS_IN, "fma/FMA:7197"),
+        (BQB.OCCURS_IN, "bto/BTO:0000759"),
+        (BQB.OCCURS_IN, "ncit/C12392"),
+        (BQB.HAS_PROPERTY, "ncit/C79371"),  # Pharmacokinetics: Metabolism
+        (BQB.HAS_PROPERTY, "ncit/C79372"),  # Pharmacokinetics: Excretion
+    ],
 )
 
 _m.compartments = [
@@ -46,7 +60,7 @@ _m.compartments = [
         constant=True,
         sboTerm=SBO.PHYSICAL_COMPARTMENT,
         annotations=annotations.compartments["plasma"],
-        port=True
+        port=True,
     ),
     Compartment(
         "Vli",
@@ -56,7 +70,17 @@ _m.compartments = [
         constant=True,
         sboTerm=SBO.PHYSICAL_COMPARTMENT,
         annotations=annotations.compartments["li"],
-        port=True
+        port=True,
+    ),
+    Compartment(
+        "Vlumen",
+        value=1.0,
+        unit=U.liter,
+        name="intestinal lumen (inner part of intestine)",
+        constant=False,
+        sboTerm=SBO.PHYSICAL_COMPARTMENT,
+        annotations=annotations.compartments["gu_lumen"],
+        port=True,
     ),
 ]
 
@@ -70,7 +94,7 @@ _m.species = [
         hasOnlySubstanceUnits=False,  # this is a concentration
         sboTerm=SBO.SIMPLE_CHEMICAL,
         annotations=annotations.species["gli"],
-        port=True
+        port=True,
     ),
     Species(
         "gli",
@@ -81,7 +105,7 @@ _m.species = [
         hasOnlySubstanceUnits=False,  # this is a concentration
         sboTerm=SBO.SIMPLE_CHEMICAL,
         annotations=annotations.species["gli"],
-        port=True
+        port=True,
     ),
     Species(
         "m1_ext",
@@ -92,7 +116,7 @@ _m.species = [
         hasOnlySubstanceUnits=False,  # this is a concentration
         sboTerm=SBO.SIMPLE_CHEMICAL,
         annotations=annotations.species["m1"],
-        port=True
+        port=True,
     ),
     Species(
         "m1",
@@ -103,7 +127,7 @@ _m.species = [
         hasOnlySubstanceUnits=False,  # this is a concentration
         sboTerm=SBO.SIMPLE_CHEMICAL,
         annotations=annotations.species["m1"],
-        port=True
+        port=True,
     ),
     Species(
         "m2_ext",
@@ -114,7 +138,7 @@ _m.species = [
         hasOnlySubstanceUnits=False,  # this is a concentration
         sboTerm=SBO.SIMPLE_CHEMICAL,
         annotations=annotations.species["m2"],
-        port=True
+        port=True,
     ),
     Species(
         "m2",
@@ -125,7 +149,29 @@ _m.species = [
         hasOnlySubstanceUnits=False,  # this is a concentration
         sboTerm=SBO.SIMPLE_CHEMICAL,
         annotations=annotations.species["m2"],
-        port=True
+        port=True,
+    ),
+    Species(
+        "m1_lumen",
+        name="M1 (intestinal lumen)",
+        initialConcentration=0.0,
+        compartment="Vlumen",
+        substanceUnit=U.mmole,
+        hasOnlySubstanceUnits=False,  # this is a concentration
+        sboTerm=SBO.SIMPLE_CHEMICAL,
+        annotations=annotations.species["m1"],
+        port=True,
+    ),
+    Species(
+        "m2_lumen",
+        name="M2 (intestinal lumen)",
+        initialConcentration=0.0,
+        compartment="Vlumen",
+        substanceUnit=U.mmole,
+        hasOnlySubstanceUnits=False,  # this is a concentration
+        sboTerm=SBO.SIMPLE_CHEMICAL,
+        annotations=annotations.species["m2"],
+        port=True,
     ),
 ]
 
@@ -143,12 +189,14 @@ _m.reactions = [
                 100,
                 U.per_min,
                 name="rate glimepiride import",
-                sboTerm=SBO.MAXIMAL_VELOCITY,
+                sboTerm=SBO.KINETIC_CONSTANT,
+                notes="""
+                Fast exchange (not fitted): the liver is in equilibrium with
+                its plasma, the uptake does not limit the metabolism.
+                """,
             ),
         ],
-        formula=(
-            "GLIIM_k * Vli * (gli_ext - gli)"
-        ),
+        formula=("GLIIM_k * Vli * (gli_ext - gli)"),
     ),
     Reaction(
         sid="GLI2M1",
@@ -159,10 +207,23 @@ _m.reactions = [
         pars=[
             Parameter(
                 "GLI2M1_Vmax",
-                5.3620361192856574e-05,
-                U.mmole_per_min_l,
+                # fitted: the clearance of an IV dose is f_cyp2c9 *
+                # GLI2M1_Vmax * Vli * fu_gli / GLI2M1_Km_gli in the linear range
+                **FITS.parameter("LI__GLI2M1_Vmax", unit=U.mmole_per_min_l),
                 name="rate glimepiride conversion",
                 sboTerm=SBO.MAXIMAL_VELOCITY,
+            ),
+            Parameter(
+                "fu_gli",
+                0.005,
+                U.dimensionless,
+                name="fraction unbound glimepiride",
+                sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
+                notes="""
+                Glimepiride is >99.5 % bound to plasma proteins (albumin) [FDA label]. CYP2C9 metabolizes the
+                unbound glimepiride, the Km of the enzyme is the one of the unbound drug in vitro. Not fitted:
+                it is not identifiable against GLI2M1_Vmax at clinical doses.
+                """,
             ),
             Parameter(
                 "GLI2M1_Km_gli",
@@ -174,7 +235,7 @@ _m.reactions = [
                 0.18 +- 0.03 µM [Maekawa2009]
                 2.25 +- 0.80 µM [Zhang2023]
                 4.1 +- 0.4 µM [Suzuki2006]
-                """
+                """,
             ),
             Parameter(
                 "f_cyp2c9",
@@ -184,12 +245,16 @@ _m.reactions = [
                 sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
                 notes="""Scaling factor to vary CYP2C9 activity.
                 1.0: unchanged activity; < 1.0 decreased activity; >1.0 increased activity.
-                """
-            )
+                """,
+            ),
         ],
         formula=(
-            "f_cyp2c9 * GLI2M1_Vmax * Vli * gli/(gli + GLI2M1_Km_gli)"
-        )
+            "f_cyp2c9 * GLI2M1_Vmax * Vli * fu_gli * gli/(fu_gli * gli + GLI2M1_Km_gli)"
+        ),
+        annotations=[
+            (BQB.IS, "uniprot/P11712"),
+            (BQB.IS, "ec-code/1.14.14.1"),
+        ],
     ),
     Reaction(
         sid="M1EX",
@@ -200,17 +265,15 @@ _m.reactions = [
         pars=[
             Parameter(
                 "M1EX_k",
-                0.07774345977190338,
-                unit=U.per_min,
+                # fitted: the fraction of the M1 formed in the liver which
+                # reaches the plasma [Badian1994, Badian1996, Shukla2004]
+                **FITS.parameter("LI__M1EX_k", unit=U.per_min),
                 name="rate M1 export",
-                sboTerm=SBO.MAXIMAL_VELOCITY,
+                sboTerm=SBO.KINETIC_CONSTANT,
             ),
         ],
-        formula=(
-            "M1EX_k * Vli * (m1 - m1_ext)"
-        )
+        formula=("M1EX_k * Vli * (m1 - m1_ext)"),
     ),
-
     Reaction(
         sid="M12M2",
         name="M1 → M2",
@@ -220,15 +283,14 @@ _m.reactions = [
         pars=[
             Parameter(
                 "M12M2_k",
-                0.014851987496532965,
-                U.per_min,
+                # fitted: most of the M1 which is not exported is oxidized to
+                # M2, M2 > M1 in feces [FDA1995]
+                **FITS.parameter("LI__M12M2_k", unit=U.per_min),
                 name="rate m1 -> m2 conversion",
-                sboTerm=SBO.MAXIMAL_VELOCITY,
+                sboTerm=SBO.KINETIC_CONSTANT,
             ),
         ],
-        formula=(
-            "M12M2_k * Vli * m1"
-        )
+        formula=("M12M2_k * Vli * m1"),
     ),
     Reaction(
         sid="M2EX",
@@ -239,86 +301,67 @@ _m.reactions = [
         pars=[
             Parameter(
                 "M2EX_k",
-                99.99817447866164,
+                1.0,
                 unit=U.per_min,
                 name="rate M2 export",
-                sboTerm=SBO.MAXIMAL_VELOCITY,
+                sboTerm=SBO.KINETIC_CONSTANT,
+                notes="""
+                Fast exchange of M2 between the liver and its plasma (not
+                fitted): the profile likelihood of the fit has only a lower
+                limit (0.012 1/min), the liver is in equilibrium with its
+                plasma. The M2 of the liver is excreted into the bile
+                (`M2BIL`) and from the plasma by the kidneys.
+                """,
             )
         ],
-        formula=(
-            "M2EX_k * Vli * (m2 - m2_ext)"
-        )
+        formula=("M2EX_k * Vli * (m2 - m2_ext)"),
+    ),
+    Reaction(
+        sid="M1BIL",
+        name="M1 biliary excretion",
+        equation="m1 -> m1_lumen",
+        compartment="Vli",
+        sboTerm=SBO.TRANSPORT_REACTION,
+        pars=[
+            Parameter(
+                "M1BIL_k",
+                # fitted: M1 9 % of the dose in feces [FDA1995]
+                **FITS.parameter("LI__M1BIL_k", unit=U.per_min),
+                name="rate M1 biliary excretion",
+                sboTerm=SBO.KINETIC_CONSTANT,
+            )
+        ],
+        formula=("M1BIL_k * Vli * m1"),
+        notes="""Excretion of M1 into the bile, which reaches the intestinal lumen.""",
+    ),
+    Reaction(
+        sid="M2BIL",
+        name="M2 biliary excretion",
+        equation="m2 -> m2_lumen",
+        compartment="Vli",
+        sboTerm=SBO.TRANSPORT_REACTION,
+        pars=[
+            Parameter(
+                "M2BIL_k",
+                # fitted: M2 16 % of the dose in feces [FDA1995]
+                **FITS.parameter("LI__M2BIL_k", unit=U.per_min),
+                name="rate M2 biliary excretion",
+                sboTerm=SBO.KINETIC_CONSTANT,
+            )
+        ],
+        formula=("M2BIL_k * Vli * m2"),
+        notes="""Excretion of M2 into the bile, which reaches the intestinal lumen.""",
     ),
 ]
 
 model_liver = _m
 
 
-def liver_layout(dx=200, dy=200) -> pd.DataFrame:
-    """Liver layout for Cytoscape visualization."""
-
-    delta_x = 0.8 * dx
-    delta_y = 0.4 * dy
-
-    positions = [
-        ["gli_ext", 0, 0],
-        ["GLIIM", 0, 1 * delta_y],
-        ["gli", 0, 2 * delta_y],
-
-        ["m1_ext", 1 * delta_x, 0],
-        ["M1EX", 1 * delta_x, 1 * delta_y],
-        ["m1", 1 * delta_x, 2 * delta_y],
-
-        ["m2_ext", 2 * delta_x, 0],
-        ["M2EX", 2 * delta_x, 1 * delta_y],
-        ["m2", 2 * delta_x, 2 * delta_y],
-
-        ["GLI2M1", 0.5 * delta_x, 3 * delta_y],
-        ["M12M2", 1.5 * delta_x, 3 * delta_y],
-    ]
-
-    df = pd.DataFrame(positions, columns=["id", "x", "y"])
-    df.set_index("id", inplace=True)
-    return df
-
-def liver_annotations(dx=200, dy=200) -> list:
-    """Bounding boxes for 'plasma' and 'liver'."""
-
-    delta_x = 0.8 * dx
-    delta_y = 0.4 * dy
-
-    kwargs = {
-        "type": cyviz.AnnotationShapeType.ROUND_RECTANGLE,
-        "opacity": 20,
-        "border_color": "#000000",
-        "border_thickness": 2,
-    }
-    annotations = [
-
-        #plasma
-        cyviz.AnnotationShape(
-            x_pos=-0.5 *delta_x,
-            y_pos=-0.5 * delta_y,
-            width=2.8 * delta_x,
-            height=1.5 * delta_y,
-            fill_color="#FF0000",  # pale pink
-            **kwargs
-        ),
-
-        # liver
-        cyviz.AnnotationShape(
-            x_pos=-0.5 *delta_x,
-            y_pos=delta_y,
-            width=2.8 * delta_x,
-            height=2.25 * delta_y,
-            fill_color="#FFFFFF",
-            **kwargs
-        ),
-    ]
-    return annotations
-
-
 if __name__ == "__main__":
+    from sbmlode import OdeSystem
+
+    from pkdb_models.models.glimepiride import MODEL_BASE_PATH
+
     results: FactoryResult = create_model(
         model=model_liver,
         filepath=MODEL_BASE_PATH / f"{model_liver.sid}.xml",
@@ -327,16 +370,5 @@ if __name__ == "__main__":
     )
 
     # ODE equations
-    ode_factory = odefac.SBML2ODE.from_file(sbml_file=results.sbml_path)
-    ode_factory.to_markdown(md_file=results.sbml_path.parent / f"{results.sbml_path.stem}.md")
-
-    # visualization in Cytoscape
-    cyviz.visualize_sbml(results.sbml_path, delete_session=True)
-    cyviz.apply_layout(layout=liver_layout())
-    cyviz.add_annotations(annotations=liver_annotations())
-
-    # PNG output
-    # cyviz.export_image(
-    #     MODEL_BASE_PATH / "figures" / f"{model_liver.sid}.png",
-    #     fit_content=True,
-    # )
+    ode_system = OdeSystem.from_sbml(results.sbml_path)
+    ode_system.write(results.sbml_path.parent / f"{results.sbml_path.stem}.md")

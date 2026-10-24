@@ -1,0 +1,297 @@
+{
+  "experiment_id": "GlimepirideDoseScan",
+  "base_path": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride",
+  "data_path": [
+    "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/data/glimepiride",
+    "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/data/dapagliflozin"
+  ],
+  "models": {
+    "model": {
+      "sid": null,
+      "name": null,
+      "language": "SBML",
+      "language_type": "SBML",
+      "source": {
+        "source": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml",
+        "path": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml",
+        "content": null
+      },
+      "base_path": null,
+      "changes": {},
+      "selections": [
+        "Afeces_gli",
+        "Afeces_m1",
+        "Afeces_m2",
+        "Aurine_m1",
+        "Aurine_m2",
+        "PODOSE_gli",
+        "[Cve_gli]",
+        "[Cve_m1]",
+        "[Cve_m2]",
+        "time"
+      ],
+      "parameters": {}
+    }
+  },
+  "tasks": {
+    "task_dose_scan": {
+      "sid": "model__dose_scan",
+      "name": null,
+      "model": "model",
+      "simulation": "dose_scan",
+      "observables": []
+    }
+  },
+  "observables": {},
+  "simulations": {
+    "dose_scan": {
+      "type": "Scan",
+      "simulation": {
+        "type": "Simulation",
+        "time_unit": "hr",
+        "start": 0.0,
+        "end": 24,
+        "preinit_changes": {
+          "KI__f_renal_function": {
+            "value": 1.0,
+            "unit": "dimensionless"
+          },
+          "f_cirrhosis": {
+            "value": 0.0,
+            "unit": "dimensionless"
+          }
+        },
+        "changes": [],
+        "presimulation": null,
+        "times": null,
+        "steps": null,
+        "time_shift": 0.0
+      },
+      "dimensions": [
+        {
+          "id": "dim_scan",
+          "kind": "values",
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "values": {
+            "PODOSE_gli": {
+              "value": [
+                0.25,
+                0.5,
+                0.75,
+                1.0,
+                1.25,
+                1.5,
+                1.75,
+                2.0,
+                2.25,
+                2.5,
+                2.75,
+                3.0,
+                3.25,
+                3.5,
+                3.75,
+                4.0,
+                4.25,
+                4.5,
+                4.75,
+                5.0,
+                5.25,
+                5.5,
+                5.75,
+                6.0,
+                6.25,
+                6.5,
+                6.75,
+                7.0,
+                7.25,
+                7.5,
+                7.75,
+                8.0,
+                8.25,
+                8.5,
+                8.75,
+                9.0
+              ],
+              "unit": "milligram"
+            }
+          },
+          "simulations": {},
+          "models": {},
+          "at": null,
+          "design": null,
+          "coordinates": {}
+        }
+      ]
+    }
+  },
+  "data": {
+    "task_dose_scan__time": {
+      "type": "TASK",
+      "sid": "task_dose_scan__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_dose_scan__PODOSE_gli": {
+      "type": "TASK",
+      "sid": "task_dose_scan__PODOSE_gli",
+      "index": "PODOSE_gli",
+      "selection": "PODOSE_gli",
+      "unit": null,
+      "task": "task_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_dose_scan__conc__Cve_gli": {
+      "type": "TASK",
+      "sid": "task_dose_scan__conc__Cve_gli",
+      "index": "Cve_gli",
+      "selection": "[Cve_gli]",
+      "unit": null,
+      "task": "task_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_dose_scan__conc__Cve_m1": {
+      "type": "TASK",
+      "sid": "task_dose_scan__conc__Cve_m1",
+      "index": "Cve_m1",
+      "selection": "[Cve_m1]",
+      "unit": null,
+      "task": "task_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_dose_scan__conc__Cve_m2": {
+      "type": "TASK",
+      "sid": "task_dose_scan__conc__Cve_m2",
+      "index": "Cve_m2",
+      "selection": "[Cve_m2]",
+      "unit": null,
+      "task": "task_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_dose_scan__Aurine_m1": {
+      "type": "TASK",
+      "sid": "task_dose_scan__Aurine_m1",
+      "index": "Aurine_m1",
+      "selection": "Aurine_m1",
+      "unit": null,
+      "task": "task_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_dose_scan__Aurine_m2": {
+      "type": "TASK",
+      "sid": "task_dose_scan__Aurine_m2",
+      "index": "Aurine_m2",
+      "selection": "Aurine_m2",
+      "unit": null,
+      "task": "task_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_dose_scan__Afeces_gli": {
+      "type": "TASK",
+      "sid": "task_dose_scan__Afeces_gli",
+      "index": "Afeces_gli",
+      "selection": "Afeces_gli",
+      "unit": null,
+      "task": "task_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_dose_scan__Afeces_m1": {
+      "type": "TASK",
+      "sid": "task_dose_scan__Afeces_m1",
+      "index": "Afeces_m1",
+      "selection": "Afeces_m1",
+      "unit": null,
+      "task": "task_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_dose_scan__Afeces_m2": {
+      "type": "TASK",
+      "sid": "task_dose_scan__Afeces_m2",
+      "index": "Afeces_m2",
+      "selection": "Afeces_m2",
+      "unit": null,
+      "task": "task_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    }
+  },
+  "figures": {}
+}

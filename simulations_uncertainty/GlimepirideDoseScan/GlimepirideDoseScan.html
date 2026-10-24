@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlimepirideDoseScan | sbmlsim experiment</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
+  --fg: #1b1f24; --fg-soft: #5b6472; --line: #e3e6ea;
+  --accent: #3b5bdb; --training: #2f9e44; --validation: #1c7ed6; --outlier: #e8590c;
+  --excluded: #868e96;
+  --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --bg-soft: #1a1e24; --bg-card: #1a1e24;
+    --fg: #e6e9ee; --fg-soft: #9aa4b2; --line: #2a3038;
+    --accent: #748ffc; --training: #51cf66; --validation: #4dabf7; --outlier: #ff922b;
+    --excluded: #adb5bd;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.top {
+  position: sticky; top: 0; z-index: 20; background: var(--bg);
+  border-bottom: 1px solid var(--line); padding: 14px 24px 0;
+}
+.top .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.top .sub { color: var(--fg-soft); font-size: 13px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.badge {
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; font-size: 12px; color: var(--fg-soft); white-space: nowrap;
+}
+.badge b { color: var(--fg); font-weight: 600; }
+.badge.failed, .badge.failed b { color: var(--outlier); border-color: var(--outlier); }
+nav.sections { display: flex; gap: 4px; margin-top: 12px; }
+nav.sections a {
+  padding: 8px 14px; border-bottom: 2px solid transparent; color: var(--fg-soft);
+  font-size: 14px; font-weight: 550;
+}
+nav.sections a.active { color: var(--fg); border-bottom-color: var(--accent); }
+.search { display: flex; gap: 8px; align-items: center; padding: 10px 0 12px; }
+.search input {
+  flex: 1; max-width: 460px; padding: 8px 12px; font-size: 14px; color: var(--fg);
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.chip {
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--fg-soft);
+  border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { color: #fff; border-color: transparent; }
+.chip[data-kind="training"][aria-pressed="true"] { background: var(--training); }
+.chip[data-kind="validation"][aria-pressed="true"] { background: var(--validation); }
+.chip[data-kind="outlier"][aria-pressed="true"] { background: var(--outlier); }
+.chip[data-kind="excluded"][aria-pressed="true"] { background: var(--excluded); }
+#hits { color: var(--fg-soft); font-size: 12.5px; margin-left: auto; }
+
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+section { margin-bottom: 44px; scroll-margin-top: 150px; }
+section > h2 {
+  font-size: 17px; font-weight: 650; margin: 0 0 4px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 14px; font-weight: 600; color: var(--fg-soft); margin: 26px 0 10px;
+     text-transform: uppercase; letter-spacing: .04em; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px;
+}
+/* a heading which opens a card sits at the padding of the card */
+.card > h3:first-child { margin-top: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        margin-bottom: 16px; }
+/* the gap of the grid is the space between its cards */
+.grid > .card { margin-bottom: 0; }
+.card.wide { grid-column: 1 / -1; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+/* two tables in one card, e.g. the networks and their arrays */
+table + table { margin-top: 24px; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--fg-soft); font-weight: 600; white-space: nowrap; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--fg); }
+th[data-sort]::after { content: " ⇅"; opacity: .35; }
+th[data-sort].asc::after { content: " ↑"; opacity: 1; }
+th[data-sort].desc::after { content: " ↓"; opacity: 1; }
+td.num, th.num { text-align: right; padding-right: 18px; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--bg-soft); }
+tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
+
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; font-size: 13.5px;
+      margin: 0; }
+.kv dt { color: var(--fg-soft); }
+.kv dd { margin: 0; word-break: break-word; white-space: pre-line; }
+
+.tag { border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 600; color: #fff; }
+.tag.training { background: var(--training); }
+.tag.validation { background: var(--validation); }
+.tag.outlier { background: var(--outlier); }
+.tag.excluded { background: var(--excluded); }
+.warn { color: var(--outlier); }
+
+/* what a value means, on the header of a column or next to a figure */
+.hint {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; margin-left: 4px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--fg-soft);
+  font-size: 10px; font-weight: 700; line-height: 1; cursor: help;
+  position: relative; vertical-align: middle; user-select: none;
+}
+.hint:hover, .hint:focus { border-color: var(--accent); color: var(--accent); }
+.hint::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  width: max-content; max-width: 320px; padding: 8px 10px;
+  border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
+  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
+  z-index: 20; pointer-events: none;
+}
+.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+/* a tooltip of the last columns would leave the page */
+td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
+/* on a phone a wide table scrolls inside its card and not the page; the
+   tooltips of its header open downwards, into the table, not above the card */
+@media (max-width: 700px) {
+  .card { overflow-x: auto; }
+  th .hint::after { bottom: auto; top: calc(100% + 8px); }
+  /* the header of a phone is not sticky, it would cover half of the screen,
+     and its rows wrap; the gutter is 16px */
+  header.top { position: static; padding: 12px 16px 0; }
+  main { padding: 16px; }
+  footer { padding: 8px 16px 24px; }
+  section { scroll-margin-top: 16px; }
+  nav.sections { overflow-x: auto; }
+  nav.sections a { padding: 8px 10px; white-space: nowrap; }
+  .search { flex-wrap: wrap; }
+  .search input { flex-basis: 100%; max-width: none; }
+}
+
+figure { margin: 0; }
+figure img {
+  width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
+  border-radius: 8px; cursor: zoom-in;
+}
+figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
+
+.mapping { }
+.mapping header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.mapping header .name { font-weight: 650; }
+.mapping header .exp { color: var(--fg-soft); font-size: 13px; }
+.mapping .metrics { margin-left: auto; display: flex; gap: 14px; font-size: 12.5px; color: var(--fg-soft); }
+.mapping .metrics b { color: var(--fg); font-weight: 600; }
+.hidden { display: none !important; }
+.failed { color: var(--outlier); }
+.empty { color: var(--fg-soft); font-style: italic; padding: 16px 0; }
+
+pre.code {
+  margin: 0; padding: 14px 16px; overflow-x: auto; max-height: 70vh;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.5; tab-size: 4;
+}
+#lightbox {
+  position: fixed; inset: 0; background: rgba(8,10,14,.86); z-index: 50;
+  display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+#lightbox.open { display: flex; }
+#lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
+</style>
+<style>
+  /* an interactive figure is a page of its own, shown in place of the image */
+  figure iframe { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); }
+  /* a figure of one panel is not stretched to the width of the page, a figure
+     of many panels still uses it */
+  #figures figure img { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
+</style>
+</head>
+<body data-items="figures">
+
+<header class="top">
+  <div class="row">
+    <h1>GlimepirideDoseScan</h1>
+    <span class="sub">simulation experiment</span>
+    <div class="badges">
+<span class="badge">models <b>1</b></span>
+<span class="badge">datasets <b>0</b></span>
+<span class="badge">figures <b>1</b></span>
+    </div>
+  </div>
+  <nav class="sections">
+<a href="#overview">Overview</a>
+<a href="#figures">Figures</a>
+<a href="#code">Code</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search figures, models, datasets …" autocomplete="off">
+    <span id="hits"></span>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <h2>Overview</h2>
+
+  <h3>Models</h3>
+  <div class="card">
+    <table data-filter="row">
+      <thead><tr><th data-sort="text">model</th><th data-sort="text">source</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">model</td><td><a href="../../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml" title="../../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml">glimepiride_body_flat.xml</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Datasets</h3>
+  <div class="card">
+    <p class="empty">The experiment has no datasets.</p>
+  </div>
+</section>
+
+<section id="figures">
+  <h2>Figures (1)</h2>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">pk_parameters_dose</span>
+      <span class="exp">
+<a href="GlimepirideDoseScan_pk_parameters_dose.svg">svg</a>      </span>
+    </header>
+    <figure>
+      <img loading="lazy" src="GlimepirideDoseScan_pk_parameters_dose.svg" alt="pk_parameters_dose">
+    </figure>
+  </div>
+  <p class="empty hidden" data-empty>No figure matches the search.</p>
+</section>
+
+<section id="code">
+  <h2>Code</h2>
+  <div class="card">
+    <p><a href="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py" title="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py">scan_dose.py</a></p>
+    <pre class="code"><code>&#34;&#34;&#34;Dose scan of the glimepiride pharmacokinetics.
+
+The oral dose of glimepiride is scanned from 0.25 to 9 mg. The matplotlib figure
+shows the pharmacokinetic parameters of glimepiride and its metabolites M1 and
+M2 over the dose together with the data of the studies
+(`dose_dependency_data.xlsx`).
+&#34;&#34;&#34;
+
+from typing import ClassVar, TypedDict, override
+
+import numpy as np
+import pandas as pd
+from matplotlib import pyplot as plt
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
+from matplotlib.lines import Line2D
+from sbmlsim import Q
+from sbmlsim.data import Data
+from sbmlsim.plot.serialization_matplotlib import FigureMPL
+from sbmlsim.simulation import Dimension, Scan, Simulation
+
+from pkdb_models.models.glimepiride import DATA_PATH_GLIMEPIRIDE, MODEL
+from pkdb_models.models.glimepiride.experiments.base_experiment import (
+    GlimepirideSimulationExperiment,
+)
+
+
+class PlotConfig(TypedDict):
+    &#34;&#34;&#34;Configuration of the figure.&#34;&#34;&#34;
+
+    figure_size: tuple[float, float]
+    dpi: int
+    #: compounds of the rows
+    compounds: list[str]
+    #: PK parameters of the columns and their labels
+    pk_params: list[str]
+    param_labels: list[str]
+
+
+class GlimepirideDoseScan(GlimepirideSimulationExperiment):
+    &#34;&#34;&#34;Scans dose dependency in glimepiride pharmacokinetics.
+
+    In a run over the draws of the fitted parameters (`run_simulation
+    pkdb_models.models.glimepiride --uncertainty`) every dose is simulated for
+    every draw; the figure draws the median of the draws with the band of
+    their quantiles.
+    &#34;&#34;&#34;
+
+    # Configuration: every 0.25 mg
+    dose_range = np.linspace(0.25, 9.0, num=36)
+
+    # Plotting configuration
+    plot_config: ClassVar[PlotConfig] = {
+        &#34;figure_size&#34;: (16, 12),
+        &#34;dpi&#34;: 600,
+        &#34;compounds&#34;: [&#34;glimepiride&#34;, &#34;M1&#34;, &#34;M2&#34;],
+        &#34;pk_params&#34;: [&#34;cmax&#34;, &#34;tmax&#34;, &#34;auc_last&#34;, &#34;thalf&#34;],
+        &#34;param_labels&#34;: [&#34;Cmax&#34;, &#34;Tmax&#34;, &#34;AUC&#34;, &#34;Half-life&#34;],
+    }
+
+    @override
+    def simulations(self) -&gt; dict[str, Scan]:
+        return {
+            &#34;dose_scan&#34;: Scan(
+                simulation=Simulation(
+                    time_unit=&#34;hr&#34;,
+                    end=24,
+                    # the simulation does not set what the dimension scans,
+                    # the dimension would replace it
+                    preinit_changes={
+                        **self.default_changes(),
+                        &#34;KI__f_renal_function&#34;: Q(1.0, &#34;dimensionless&#34;),
+                        &#34;f_cirrhosis&#34;: Q(0.0, &#34;dimensionless&#34;),
+                    },
+                ),
+                dimensions=[
+                    Dimension(
+                        &#34;dim_scan&#34;,
+                        values={&#34;PODOSE_gli&#34;: Q(self.dose_range, &#34;mg&#34;)},
+                    )
+                ],
+            )
+        }
+
+    @override
+    def data(self) -&gt; dict[str, Data]:
+        self.add_selections_data(
+            selections=[
+                &#34;time&#34;,
+                &#34;PODOSE_gli&#34;,
+                &#34;[Cve_gli]&#34;,
+                &#34;[Cve_m1]&#34;,
+                &#34;[Cve_m2]&#34;,
+                &#34;Aurine_m1&#34;,
+                &#34;Aurine_m2&#34;,
+                &#34;Afeces_gli&#34;,
+                &#34;Afeces_m1&#34;,
+                &#34;Afeces_m2&#34;,
+            ]
+        )
+        return {}
+
+    @override
+    def figures_mpl(self) -&gt; dict[str, FigureMPL]:
+        # Calculate PK parameters
+        pk_df = self._calculate_pk_data()
+
+        # Load study data
+        df_study = self._load_study_data()
+
+        # Create figure
+        fig = self._create_dose_dependency_figure(pk_df, df_study)
+
+        return {&#34;pk_parameters_dose&#34;: fig}
+
+    def _calculate_pk_data(self) -&gt; pd.DataFrame:
+        &#34;&#34;&#34;Calculate the PK parameters of the scan, the median and band of the draws.&#34;&#34;&#34;
+        res = self.results[&#34;task_dose_scan&#34;]
+        pk_df = self.scan_pk(res, &#34;dose&#34;, self.dose_range)
+
+        # Convert units for all compounds
+        mr_values = self.Mr
+        compound_mr = {
+            &#34;glimepiride&#34;: mr_values.gli.m,
+            &#34;M1&#34;: mr_values.m1.m,
+            &#34;M2&#34;: mr_values.m2.m,
+        }
+        for compound, mr in compound_mr.items():
+            self._convert_units(pk_df, compound, mr)
+
+        return self.pk_band(pk_df)
+
+    def _convert_units(self, pk_df: pd.DataFrame, compound: str, mr: float) -&gt; None:
+        &#34;&#34;&#34;Convert units for a compound.&#34;&#34;&#34;
+        mask = pk_df[&#34;compound&#34;] == compound
+        if not mask.any():
+            return
+
+        # factor and new unit by parameter
+        conversions: dict[str, tuple[float, str]] = {
+            &#34;tmax&#34;: (1 / 60, &#34;hr&#34;),
+            &#34;thalf&#34;: (1 / 60, &#34;hr&#34;),
+            &#34;cmax&#34;: (mr * 1000, &#34;ng/ml&#34;),
+            &#34;auc_last&#34;: ((mr * 1000) / 60, &#34;ng*hr/ml&#34;),
+        }
+
+        for column, (factor, new_unit) in conversions.items():
+            if column in pk_df.columns:
+                pk_df.loc[mask, column] = pk_df.loc[mask, column] * factor
+                pk_df.loc[mask, f&#34;{column}_unit&#34;] = new_unit
+
+    def _load_study_data(self) -&gt; pd.DataFrame:
+        &#34;&#34;&#34;Load and prepare study data.&#34;&#34;&#34;
+        study_data_path = DATA_PATH_GLIMEPIRIDE / &#34;dose_dependency_data.xlsx&#34;
+        df_study = pd.read_excel(study_data_path, sheet_name=&#34;Tab1&#34;, comment=&#34;#&#34;)
+
+        # Convert numeric columns
+        numeric_columns = [
+            c for c in df_study.columns if c.endswith((&#34;_mean&#34;, &#34;_sd&#34;)) or c == &#34;Dose&#34;
+        ]
+        for col in numeric_columns:
+            if col in df_study.columns:
+                df_study[col] = pd.to_numeric(df_study[col], errors=&#34;coerce&#34;)
+
+        return df_study
+
+    def _create_dose_dependency_figure(
+        self, pk_df: pd.DataFrame, df_study: pd.DataFrame
+    ) -&gt; FigureMPL:
+        &#34;&#34;&#34;Create the dose dependency figure.&#34;&#34;&#34;
+        config = self.plot_config
+
+        # Create figure
+        fig, axes = plt.subplots(
+            nrows=len(config[&#34;compounds&#34;]),
+            ncols=len(config[&#34;pk_params&#34;]),
+            figsize=config[&#34;figure_size&#34;],
+            dpi=config[&#34;dpi&#34;],
+        )
+
+        fig.suptitle(
+            &#34;Glimepiride Pharmacokinetics - Dose Dependency&#34;,
+            fontsize=20,
+            fontweight=&#34;bold&#34;,
+        )
+
+        # Data by compound
+        df_by_compound = {c: pk_df[pk_df[&#34;compound&#34;] == c] for c in config[&#34;compounds&#34;]}
+
+        # Set column titles
+        for col, param_label in enumerate(config[&#34;param_labels&#34;]):
+            axes[0, col].set_title(param_label, fontsize=16, fontweight=&#34;bold&#34;)
+
+        # Plot each compound and parameter
+        for row, compound in enumerate(config[&#34;compounds&#34;]):
+            df_compound = df_by_compound.get(compound, pd.DataFrame())
+
+            for col, param in enumerate(config[&#34;pk_params&#34;]):
+                ax: Axes = axes[row, col]
+                # Add grid
+                ax.grid(True, alpha=0.4, color=&#34;lightgrey&#34;, linestyle=&#34;--&#34;)
+                # Plot data
+                if not df_compound.empty:
+                    self._plot_simulation_line(ax, df_compound, param)
+                self._plot_study_data(ax, df_study, compound, param)
+                self._configure_axis(ax, row, col, compound, param, df_compound)
+
+        # Add legend
+        self._add_legend(fig)
+        fig.tight_layout(rect=(0, 0.05, 1, 0.96))
+        return fig
+
+    def _configure_axis(
+        self,
+        ax: Axes,
+        row: int,
+        col: int,
+        compound: str,
+        param: str,
+        df_compound: pd.DataFrame,
+    ) -&gt; None:
+        &#34;&#34;&#34;Configure axis settings.
+
+        Args:
+            ax: axes of the subplot.
+            row: row of the subplot, the index of the compound.
+            col: column of the subplot, the index of the PK parameter.
+            compound: compound of the subplot.
+            param: PK parameter of the subplot.
+            df_compound: PK parameters of the compound.
+        &#34;&#34;&#34;
+        # Get unit
+        unit = &#34;&#34;
+        if not df_compound.empty and f&#34;{param}_unit&#34; in df_compound.columns:
+            valid_units = df_compound[f&#34;{param}_unit&#34;].dropna()
+            if not valid_units.empty:
+                unit = valid_units.iloc[0]
+
+        # Labels
+        if row == len(self.plot_config[&#34;compounds&#34;]) - 1:
+            ax.set_xlabel(&#34;Glimepiride Dose [mg]&#34;, fontsize=14, fontweight=&#34;bold&#34;)
+
+        param_label = self.plot_config[&#34;param_labels&#34;][col]
+        y_label = f&#34;{compound} {param_label}&#34;
+        if unit:
+            y_label += f&#34; [{unit}]&#34;
+        ax.set_ylabel(y_label, fontsize=14, fontweight=&#34;bold&#34;)
+
+        # Axis limits
+        ax.set_xlim(0, self.dose_range.max() * 1.05)
+        ax.set_ylim(bottom=0)
+
+        # Tick parameters
+        ax.tick_params(axis=&#34;both&#34;, which=&#34;major&#34;, labelsize=10)
+
+    def _plot_simulation_line(
+        self, ax: Axes, df_compound: pd.DataFrame, param: str
+    ) -&gt; None:
+        &#34;&#34;&#34;Plot simulation line.&#34;&#34;&#34;
+        if &#34;dose&#34; in df_compound.columns and param in df_compound.columns:
+            df_sorted = df_compound.sort_values(by=&#34;dose&#34;)
+            self.fill_band(ax, df_sorted[&#34;dose&#34;], df_sorted, param, &#34;black&#34;)
+            ax.plot(df_sorted[&#34;dose&#34;], df_sorted[param], color=&#34;black&#34;, linewidth=2)
+
+    def _plot_study_data(
+        self, ax: Axes, df_study: pd.DataFrame, compound: str, param: str
+    ) -&gt; None:
+        &#34;&#34;&#34;Plot study data points, colored by dose.&#34;&#34;&#34;
+        compound_prefixes = {&#34;glimepiride&#34;: &#34;gli&#34;, &#34;M1&#34;: &#34;m1&#34;, &#34;M2&#34;: &#34;m2&#34;}
+        if compound not in compound_prefixes:
+            return
+
+        prefix = compound_prefixes[compound]
+        # the study data names the AUC `auc`
+        study_param = &#34;auc&#34; if param == &#34;auc_last&#34; else param
+        mean_col = f&#34;{prefix}_{study_param}_mean&#34;
+        sd_col = f&#34;{prefix}_{study_param}_sd&#34;
+
+        if mean_col not in df_study.columns or &#34;Dose&#34; not in df_study.columns:
+            return
+
+        valid_study_data = df_study.dropna(subset=[mean_col, &#34;Dose&#34;])
+
+        for _, row in valid_study_data.iterrows():
+            color = self.dose_colors.get(row[&#34;Dose&#34;], &#34;gray&#34;)
+            yerr = row[sd_col] if sd_col in row and pd.notna(row[sd_col]) else None
+
+            ax.errorbar(
+                x=row[&#34;Dose&#34;],
+                y=row[mean_col],
+                yerr=yerr,
+                fmt=&#34;s&#34;,
+                markersize=8,
+                markerfacecolor=color,
+                markeredgecolor=&#34;black&#34;,
+                ecolor=&#34;black&#34;,
+                capsize=3,
+                linestyle=&#34;None&#34;,
+            )
+
+    def _add_legend(self, fig: Figure) -&gt; None:
+        &#34;&#34;&#34;Add legend to the figure.&#34;&#34;&#34;
+        legend_elements = [
+            Line2D([0], [0], color=&#34;black&#34;, lw=2, label=&#34;Simulation&#34;),
+            Line2D(
+                [0],
+                [0],
+                marker=&#34;s&#34;,
+                color=&#34;w&#34;,
+                markerfacecolor=&#34;w&#34;,
+                markeredgecolor=&#34;black&#34;,
+                markersize=8,
+                label=&#34;Study Data&#34;,
+                linestyle=&#34;None&#34;,
+            ),
+        ]
+
+        fig.legend(
+            handles=legend_elements,
+            loc=&#34;lower center&#34;,
+            ncol=2,
+            bbox_to_anchor=(0.5, 0.02),
+            frameon=True,
+            fontsize=15,
+        )
+
+
+if __name__ == &#34;__main__&#34;:
+    output_dir_name = &#34;GlimepirideDoseScan&#34;
+    MODEL.run_experiments(
+        experiment_classes=GlimepirideDoseScan,
+        output_dir=output_dir_name,
+        save_results=True,
+    )
+</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<a href="../index.html">all experiments</a> · <a href="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py" title="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py">scan_dose.py</a>
+</footer>
+
+<div id="lightbox"><img alt=""></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- search and the filter chips ------------------------------------
+  const search = document.getElementById("search");
+  const hits = document.getElementById("hits");
+  const chips = Array.from(document.querySelectorAll(".chip"));
+  const cards = Array.from(document.querySelectorAll('[data-filter="card"]'));
+  const rows = Array.from(document.querySelectorAll('table[data-filter="row"] tbody tr'));
+  const empty = document.querySelector("[data-empty]");
+  const itemLabel = document.body.dataset.items || "items";
+
+  const haystack = new Map();
+  for (const node of [...cards, ...rows]) {
+    haystack.set(node, node.textContent.toLowerCase());
+  }
+
+  function activeKinds() {
+    return new Set(chips.filter((c) => c.getAttribute("aria-pressed") === "true")
+                        .map((c) => c.dataset.kind));
+  }
+
+  function matches(node, query, kinds) {
+    const kind = node.dataset.kind;
+    if (kind && !kinds.has(kind)) return false;
+    return !query || haystack.get(node).includes(query);
+  }
+
+  function apply() {
+    const query = search.value.trim().toLowerCase();
+    const kinds = activeKinds();
+    let shownCards = 0;
+    for (const node of cards) {
+      const show = matches(node, query, kinds);
+      node.classList.toggle("hidden", !show);
+      if (show) shownCards += 1;
+    }
+    for (const node of rows) {
+      node.classList.toggle("hidden", !matches(node, query, kinds));
+    }
+    if (empty) empty.classList.toggle("hidden", shownCards > 0 || cards.length === 0);
+    const filtering = Boolean(query) || (chips.length > 0 && kinds.size < chips.length);
+    hits.textContent = filtering
+      ? shownCards + " / " + cards.length + " " + itemLabel
+      : "";
+  }
+
+  search.addEventListener("input", apply);
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      apply();
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== search) {
+      event.preventDefault();
+      search.focus();
+    } else if (event.key === "Escape") {
+      if (document.activeElement === search && search.value) { search.value = ""; apply(); }
+      closeLightbox();
+    }
+  });
+
+  // ---- sortable tables -------------------------------------------------
+  function cellValue(row, index, kind) {
+    const text = row.cells[index] ? row.cells[index].textContent.trim() : "";
+    if (kind !== "num") return text.toLowerCase();
+    // the AIC of a perfect fit is -inf, a cell without a value sorts last
+    if (text === "-inf") return Number.NEGATIVE_INFINITY;
+    const value = parseFloat(text);
+    return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
+  }
+
+  for (const table of document.querySelectorAll("table")) {
+    const headers = Array.from(table.querySelectorAll("th[data-sort]"));
+    headers.forEach((th, index) => {
+      th.addEventListener("click", () => {
+        const body = table.tBodies[0];
+        if (!body) return;
+        const kind = th.dataset.sort;
+        const descending = th.classList.contains("asc");
+        for (const other of headers) other.classList.remove("asc", "desc");
+        th.classList.add(descending ? "desc" : "asc");
+        const sorted = Array.from(body.rows).sort((a, b) => {
+          const left = cellValue(a, index, kind);
+          const right = cellValue(b, index, kind);
+          if (left < right) return descending ? 1 : -1;
+          if (left > right) return descending ? -1 : 1;
+          return 0;
+        });
+        for (const row of sorted) body.appendChild(row);
+      });
+    });
+  }
+
+  // ---- the section the page is scrolled to -----------------------------
+  // a tab (data-tab) is not a section, its page marks the tab which is shown
+  const links = Array.from(document.querySelectorAll("nav.sections a:not([data-tab])"));
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  function scrollspy() {
+    let current = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top < 200) current = index;
+    });
+    links.forEach((link, index) => link.classList.toggle("active", index === current));
+  }
+  window.addEventListener("scroll", scrollspy, { passive: true });
+  scrollspy();
+
+  // ---- click a figure to enlarge it ------------------------------------
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = lightbox.querySelector("img");
+  function closeLightbox() { lightbox.classList.remove("open"); lightboxImage.src = ""; }
+  for (const image of document.querySelectorAll("figure img")) {
+    image.addEventListener("click", () => {
+      lightboxImage.src = image.getAttribute("src");
+      lightbox.classList.add("open");
+    });
+  }
+  lightbox.addEventListener("click", closeLightbox);
+
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" level="3" version="2" comp:required="true">
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" xmlns:distrib="http://www.sbml.org/sbml/level3/version1/distrib/version1" level="3" version="2" comp:required="true" distrib:required="true">
   <notes>
     <body xmlns="http://www.w3.org/1999/xhtml">
       <p>Created with <a href="https://github.com/matthiaskoenig/sbmlutils">https://github.com/matthiaskoenig/sbmlutils</a>.
@@ -12,17 +12,17 @@
       <body xmlns="http://www.w3.org/1999/xhtml">
         <h1>Model for glimepiride absorption</h1>
         <ul>
-          <li>100% fraction absorbed</li>
-          <li>reabsorption of glimepiride metabolites into the intestinal lumen (not biliary)</li>
-          <li>40% of the dose as metabolites in feces</li>
+          <li>dissolution of the tablet and absorption of glimepiride, nearly complete (<code>F_gli_abs</code>, bioavailability
+~100 % [Badian1994]); the unabsorbed glimepiride is excreted in feces (1-2 % of the dose [FDA1995])</li>
+          <li>fecal excretion of the metabolites M1 and M2, which reach the lumen with the bile (liver model)</li>
         </ul>
         <p>The content of this model has been carefully created in a manual research effort.</p>
         <h2>Terms of use</h2>
         <p>Copyright © 2026 <a href="https://livermetabolism.com" title="Matthias König" target="_blank">Matthias König</a>.</p>
-        <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">
-          <img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+        <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+          <img alt="Creative Commons License" style="border-width:0" src="https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by-sa.png"/>
         </a>
-        <br/>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
+        <br/>This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
 <p>Redistribution and use of any part of this model, with or without modification, are permitted provided
 that the following conditions are met:</p>
         <ul>
@@ -58,46 +58,45 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
             </rdf:Bag>
           </dcterms:creator>
           <dcterms:created rdf:parseType="Resource">
-            <dcterms:W3CDTF>2026-03-16T18:41:12Z</dcterms:W3CDTF>
+            <dcterms:W3CDTF>2026-10-24T12:20:55Z</dcterms:W3CDTF>
           </dcterms:created>
           <dcterms:modified rdf:parseType="Resource">
-            <dcterms:W3CDTF>2026-03-16T18:41:12Z</dcterms:W3CDTF>
+            <dcterms:W3CDTF>2026-10-24T12:20:55Z</dcterms:W3CDTF>
           </dcterms:modified>
           <bqmodel:is>
             <rdf:Bag>
-              <rdf:li rdf:resource="https://identifiers.org/biomodels.db/MODEL2510140001"/>
+              <rdf:li rdf:resource="https://identifiers.org/biomodels.db:MODEL2510140001"/>
             </rdf:Bag>
           </bqmodel:is>
           <bqbiol:hasTaxon>
             <rdf:Bag>
-              <rdf:li rdf:resource="https://identifiers.org/taxonomy/9606"/>
-              <rdf:li rdf:resource="https://identifiers.org/snomedct/337915000"/>
+              <rdf:li rdf:resource="https://identifiers.org/taxonomy:9606"/>
+              <rdf:li rdf:resource="https://identifiers.org/snomedct:337915000"/>
             </rdf:Bag>
           </bqbiol:hasTaxon>
           <bqbiol:hasProperty>
             <rdf:Bag>
-              <rdf:li rdf:resource="https://identifiers.org/mamo/MAMO_0000046"/>
-              <rdf:li rdf:resource="https://identifiers.org/ncit/C29073"/>
-              <rdf:li rdf:resource="https://identifiers.org/ncit/C97936"/>
-              <rdf:li rdf:resource="https://identifiers.org/ncit/C15299"/>
-              <rdf:li rdf:resource="https://identifiers.org/ncit/C2985"/>
-              <rdf:li rdf:resource="https://identifiers.org/ncit/C99532"/>
-              <rdf:li rdf:resource="https://identifiers.org/ncit/C79369"/>
-              <rdf:li rdf:resource="https://identifiers.org/ncit/C79372"/>
+              <rdf:li rdf:resource="https://identifiers.org/mamo:MAMO_0000046"/>
+              <rdf:li rdf:resource="https://identifiers.org/ncit:C29073"/>
+              <rdf:li rdf:resource="https://identifiers.org/ncit:C97936"/>
+              <rdf:li rdf:resource="https://identifiers.org/ncit:C15299"/>
+              <rdf:li rdf:resource="https://identifiers.org/ncit:C2985"/>
+              <rdf:li rdf:resource="https://identifiers.org/ncit:C99532"/>
+              <rdf:li rdf:resource="https://identifiers.org/ncit:C79369"/>
+              <rdf:li rdf:resource="https://identifiers.org/ncit:C79372"/>
             </rdf:Bag>
           </bqbiol:hasProperty>
           <bqbiol:isDescribedBy>
             <rdf:Bag>
-              <rdf:li rdf:resource="https://identifiers.org/doi/10.3389/fphar.2025.1686415"/>
-              <rdf:li rdf:resource="https://identifiers.org/doi/10.5281/physiome.28379193"/>
-              <rdf:li rdf:resource="https://identifiers.org/doi/10.5281/zenodo.14628700"/>
+              <rdf:li rdf:resource="https://identifiers.org/doi:10.3389/fphar.2025.1686415"/>
+              <rdf:li rdf:resource="https://identifiers.org/doi:10.5281/physiome.28379193"/>
+              <rdf:li rdf:resource="https://identifiers.org/doi:10.5281/zenodo.14628700"/>
             </rdf:Bag>
           </bqbiol:isDescribedBy>
           <bqbiol:occursIn>
             <rdf:Bag>
-              <rdf:li rdf:resource="https://identifiers.org/FMA:45615"/>
               <rdf:li rdf:resource="https://identifiers.org/BTO:0000545"/>
-              <rdf:li rdf:resource="https://identifiers.org/ncit/C12736"/>
+              <rdf:li rdf:resource="https://identifiers.org/ncit:C12736"/>
               <rdf:li rdf:resource="https://identifiers.org/FMA:7199"/>
               <rdf:li rdf:resource="https://identifiers.org/BTO:0000648"/>
             </rdf:Bag>
@@ -193,14 +192,13 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
       </unitDefinition>
     </listOfUnitDefinitions>
     <listOfCompartments>
-      <compartment metaid="meta_Vext" sboTerm="SBO:0000290" id="Vext" name="plasma" spatialDimensions="3" size="1" units="litre" constant="true">
+      <compartment metaid="meta_Vext" sboTerm="SBO:0000290" id="Vext" name="plasma" size="1" units="litre" constant="true">
         <annotation>
           <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
             <rdf:Description rdf:about="#meta_Vext">
               <bqbiol:is>
                 <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000290"/>
-                  <rdf:li rdf:resource="https://identifiers.org/ncit/C13356"/>
+                  <rdf:li rdf:resource="https://identifiers.org/ncit:C13356"/>
                   <rdf:li rdf:resource="https://identifiers.org/BTO:0000131"/>
                 </rdf:Bag>
               </bqbiol:is>
@@ -208,13 +206,12 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
           </rdf:RDF>
         </annotation>
       </compartment>
-      <compartment metaid="meta_Vlumen" sboTerm="SBO:0000290" id="Vlumen" name="intestinal lumen (inner part of intestine)" spatialDimensions="3" size="1" units="litre" constant="false">
+      <compartment metaid="meta_Vlumen" sboTerm="SBO:0000290" id="Vlumen" name="intestinal lumen (inner part of intestine)" size="1" units="litre" constant="false">
         <annotation>
           <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
             <rdf:Description rdf:about="#meta_Vlumen">
               <bqbiol:is>
                 <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000290"/>
                   <rdf:li rdf:resource="https://identifiers.org/FMA:14586"/>
                   <rdf:li rdf:resource="https://identifiers.org/UBERON:0018543"/>
                 </rdf:Bag>
@@ -223,15 +220,14 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
           </rdf:RDF>
         </annotation>
       </compartment>
-      <compartment metaid="meta_Vfeces" sboTerm="SBO:0000290" id="Vfeces" name="feces" spatialDimensions="3" size="1" units="litre" constant="true">
+      <compartment metaid="meta_Vfeces" sboTerm="SBO:0000290" id="Vfeces" name="feces" size="1" units="litre" constant="true">
         <annotation>
           <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
             <rdf:Description rdf:about="#meta_Vfeces">
               <bqbiol:is>
                 <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000290"/>
                   <rdf:li rdf:resource="https://identifiers.org/FMA:64183"/>
-                  <rdf:li rdf:resource="https://identifiers.org/ncit/C13234"/>
+                  <rdf:li rdf:resource="https://identifiers.org/ncit:C13234"/>
                   <rdf:li rdf:resource="https://identifiers.org/BTO:0000440"/>
                 </rdf:Bag>
               </bqbiol:is>
@@ -239,15 +235,14 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
           </rdf:RDF>
         </annotation>
       </compartment>
-      <compartment metaid="meta_Vstomach" sboTerm="SBO:0000290" id="Vstomach" name="stomach" spatialDimensions="3" size="1" units="litre" constant="true">
+      <compartment metaid="meta_Vstomach" sboTerm="SBO:0000290" id="Vstomach" name="stomach" size="1" units="litre" constant="true">
         <annotation>
           <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
             <rdf:Description rdf:about="#meta_Vstomach">
               <bqbiol:is>
                 <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000290"/>
                   <rdf:li rdf:resource="https://identifiers.org/FMA:7148"/>
-                  <rdf:li rdf:resource="https://identifiers.org/ncit/C12391"/>
+                  <rdf:li rdf:resource="https://identifiers.org/ncit:C12391"/>
                   <rdf:li rdf:resource="https://identifiers.org/UBERON:0000945"/>
                   <rdf:li rdf:resource="https://identifiers.org/BTO:0001307"/>
                 </rdf:Bag>
@@ -264,12 +259,11 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
             <rdf:Description rdf:about="#meta_gli_stomach">
               <bqbiol:is>
                 <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000247"/>
                   <rdf:li rdf:resource="https://identifiers.org/CHEBI:5383"/>
-                  <rdf:li rdf:resource="https://identifiers.org/ncit/C29073"/>
-                  <rdf:li rdf:resource="https://identifiers.org/snomedct/386966003"/>
-                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound/3476"/>
-                  <rdf:li rdf:resource="https://identifiers.org/inchikey/WIGIZIANZCJQQY-UHFFFAOYSA-N"/>
+                  <rdf:li rdf:resource="https://identifiers.org/ncit:C29073"/>
+                  <rdf:li rdf:resource="https://identifiers.org/snomedct:386966003"/>
+                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound:3476"/>
+                  <rdf:li rdf:resource="https://identifiers.org/inchikey:WIGIZIANZCJQQY-UHFFFAOYSA-N"/>
                 </rdf:Bag>
               </bqbiol:is>
             </rdf:Description>
@@ -282,12 +276,11 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
             <rdf:Description rdf:about="#meta_gli_lumen">
               <bqbiol:is>
                 <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000247"/>
                   <rdf:li rdf:resource="https://identifiers.org/CHEBI:5383"/>
-                  <rdf:li rdf:resource="https://identifiers.org/ncit/C29073"/>
-                  <rdf:li rdf:resource="https://identifiers.org/snomedct/386966003"/>
-                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound/3476"/>
-                  <rdf:li rdf:resource="https://identifiers.org/inchikey/WIGIZIANZCJQQY-UHFFFAOYSA-N"/>
+                  <rdf:li rdf:resource="https://identifiers.org/ncit:C29073"/>
+                  <rdf:li rdf:resource="https://identifiers.org/snomedct:386966003"/>
+                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound:3476"/>
+                  <rdf:li rdf:resource="https://identifiers.org/inchikey:WIGIZIANZCJQQY-UHFFFAOYSA-N"/>
                 </rdf:Bag>
               </bqbiol:is>
             </rdf:Description>
@@ -300,43 +293,11 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
             <rdf:Description rdf:about="#meta_gli_ext">
               <bqbiol:is>
                 <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000247"/>
                   <rdf:li rdf:resource="https://identifiers.org/CHEBI:5383"/>
-                  <rdf:li rdf:resource="https://identifiers.org/ncit/C29073"/>
-                  <rdf:li rdf:resource="https://identifiers.org/snomedct/386966003"/>
-                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound/3476"/>
-                  <rdf:li rdf:resource="https://identifiers.org/inchikey/WIGIZIANZCJQQY-UHFFFAOYSA-N"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
-      </species>
-      <species metaid="meta_m1_ext" sboTerm="SBO:0000247" id="m1_ext" name="M1 (plasma)" compartment="Vext" initialConcentration="0" substanceUnits="mmole" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false">
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_m1_ext">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000247"/>
-                  <rdf:li rdf:resource="https://identifiers.org/CHEBI:180533"/>
-                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound/130939"/>
-                  <rdf:li rdf:resource="https://identifiers.org/inchikey/YUNQMQLWOOVHKI-UHFFFAOYSA-N"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
-      </species>
-      <species metaid="meta_m2_ext" sboTerm="SBO:0000247" id="m2_ext" name="M2 (plasma)" compartment="Vext" initialConcentration="0" substanceUnits="mmole" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false">
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_m2_ext">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000247"/>
-                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound/10075365"/>
-                  <rdf:li rdf:resource="https://identifiers.org/inchikey/MMZLACCSCMGVHL-UHFFFAOYSA-N"/>
+                  <rdf:li rdf:resource="https://identifiers.org/ncit:C29073"/>
+                  <rdf:li rdf:resource="https://identifiers.org/snomedct:386966003"/>
+                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound:3476"/>
+                  <rdf:li rdf:resource="https://identifiers.org/inchikey:WIGIZIANZCJQQY-UHFFFAOYSA-N"/>
                 </rdf:Bag>
               </bqbiol:is>
             </rdf:Description>
@@ -349,10 +310,9 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
             <rdf:Description rdf:about="#meta_m1_lumen">
               <bqbiol:is>
                 <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000247"/>
                   <rdf:li rdf:resource="https://identifiers.org/CHEBI:180533"/>
-                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound/130939"/>
-                  <rdf:li rdf:resource="https://identifiers.org/inchikey/YUNQMQLWOOVHKI-UHFFFAOYSA-N"/>
+                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound:130939"/>
+                  <rdf:li rdf:resource="https://identifiers.org/inchikey:YUNQMQLWOOVHKI-UHFFFAOYSA-N"/>
                 </rdf:Bag>
               </bqbiol:is>
             </rdf:Description>
@@ -365,9 +325,25 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
             <rdf:Description rdf:about="#meta_m2_lumen">
               <bqbiol:is>
                 <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000247"/>
-                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound/10075365"/>
-                  <rdf:li rdf:resource="https://identifiers.org/inchikey/MMZLACCSCMGVHL-UHFFFAOYSA-N"/>
+                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound:10075365"/>
+                  <rdf:li rdf:resource="https://identifiers.org/inchikey:MMZLACCSCMGVHL-UHFFFAOYSA-N"/>
+                </rdf:Bag>
+              </bqbiol:is>
+            </rdf:Description>
+          </rdf:RDF>
+        </annotation>
+      </species>
+      <species metaid="meta_gli_feces" sboTerm="SBO:0000247" id="gli_feces" name="glimepiride (feces)" compartment="Vfeces" initialConcentration="0" substanceUnits="mmole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false">
+        <annotation>
+          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
+            <rdf:Description rdf:about="#meta_gli_feces">
+              <bqbiol:is>
+                <rdf:Bag>
+                  <rdf:li rdf:resource="https://identifiers.org/CHEBI:5383"/>
+                  <rdf:li rdf:resource="https://identifiers.org/ncit:C29073"/>
+                  <rdf:li rdf:resource="https://identifiers.org/snomedct:386966003"/>
+                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound:3476"/>
+                  <rdf:li rdf:resource="https://identifiers.org/inchikey:WIGIZIANZCJQQY-UHFFFAOYSA-N"/>
                 </rdf:Bag>
               </bqbiol:is>
             </rdf:Description>
@@ -380,10 +356,9 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
             <rdf:Description rdf:about="#meta_m1_feces">
               <bqbiol:is>
                 <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000247"/>
                   <rdf:li rdf:resource="https://identifiers.org/CHEBI:180533"/>
-                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound/130939"/>
-                  <rdf:li rdf:resource="https://identifiers.org/inchikey/YUNQMQLWOOVHKI-UHFFFAOYSA-N"/>
+                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound:130939"/>
+                  <rdf:li rdf:resource="https://identifiers.org/inchikey:YUNQMQLWOOVHKI-UHFFFAOYSA-N"/>
                 </rdf:Bag>
               </bqbiol:is>
             </rdf:Description>
@@ -396,9 +371,8 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
             <rdf:Description rdf:about="#meta_m2_feces">
               <bqbiol:is>
                 <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000247"/>
-                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound/10075365"/>
-                  <rdf:li rdf:resource="https://identifiers.org/inchikey/MMZLACCSCMGVHL-UHFFFAOYSA-N"/>
+                  <rdf:li rdf:resource="https://identifiers.org/pubchem.compound:10075365"/>
+                  <rdf:li rdf:resource="https://identifiers.org/inchikey:MMZLACCSCMGVHL-UHFFFAOYSA-N"/>
                 </rdf:Bag>
               </bqbiol:is>
             </rdf:Description>
@@ -407,134 +381,77 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></bo
       </species>
     </listOfSpecies>
     <listOfParameters>
-      <parameter metaid="meta_GLIABS_k" sboTerm="SBO:0000009" id="GLIABS_k" name="rate of glimepiride absorption" value="0.015900835518328" units="per_min" constant="true">
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_GLIABS_k">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000009"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
-      </parameter>
-      <parameter metaid="meta_f_absorption" sboTerm="SBO:0000009" id="f_absorption" name="scaling factor for absorption rate" value="1" units="dimensionless" constant="true">
+      <parameter sboTerm="SBO:0000002" id="F_gli_abs" name="fraction absorbed glimepiride" value="0.985" units="dimensionless" constant="true">
         <notes>
           <body xmlns="http://www.w3.org/1999/xhtml">
-            <p>1.0: normal absorption corresponding to tablet under fasting conditions;
-food decreases the absorption rate, i.e. &lt; 1.0.</p>
+            <p>Fraction absorbed: <code>F_gli_abs</code> of the glimepiride in the intestinal lumen is absorbed,
+<code>(1 - F_gli_abs)</code> is excreted in feces. Not fitted.</p>
           </body>
         </notes>
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_f_absorption">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000009"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
       </parameter>
-      <parameter metaid="meta_MREABS_k" sboTerm="SBO:0000009" id="MREABS_k" name="rate constant for M1 and M2 reabsorption from plasma to intestine" value="0.0159201837887391" units="per_min" constant="true">
+      <parameter sboTerm="SBO:0000009" id="GLIABS_k" name="rate of glimepiride absorption" value="0.0112790723699065" units="per_min" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty distrib:name="fit PK_20261018_052121__96f1e">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>GU__GLIABS_k</code> is the result of the fit <code>PK_20261018_052121__96f1e</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>PK_20261018_052121__96f1e</code> |
+| record | <code>PK_20261018_052121__96f1e/</code> |
+| cost | 117.843 |
+| data points | 644 |
+| value | 0.0112791 1/(min) |
+| bounds | [0.001, 0.2] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | identifiable |
+| 95 % confidence interval | [0.00956637, 0.0134315] |
+| Fisher confidence interval | [0.0102249, 0.0124419] |
+| distribution of the draws | <code>lognormal(-4.484806273004261, 0.08657057900556736, 0.001, 0.2)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan distrib:name="95 % confidence interval (profile likelihood)" distrib:units="per_min" distrib:type="confidenceInterval" distrib:valueLower="0.00956636904692305" distrib:valueUpper="0.0134315196494287"/>
+            <distrib:uncertParameter distrib:name="standard error (Fisher information)" distrib:value="0.000563587119020817" distrib:units="per_min" distrib:type="standardError"/>
+            <distrib:uncertParameter distrib:name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/lognormal"> lognormal </csymbol>
+                  <apply>
+                    <minus/>
+                    <cn> 4.48480627300426 </cn>
+                  </apply>
+                  <cn> 0.0865705790055674 </cn>
+                  <cn> 0.001 </cn>
+                  <cn> 0.2 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000009" id="MEXC_k" name="rate of the fecal excretion of M1 and M2" value="0.0007" units="per_min" constant="true">
         <notes>
           <body xmlns="http://www.w3.org/1999/xhtml">
-            <p>Assumption: same rate for M1 and M2.</p>
+            <p>Transit of the metabolites from the intestinal lumen into the feces, a half-life of about
+16 hr, so that 95 % of the fecal excretion is reached by 72 hr (32.8 of 34.5 % of the dose
+in 168 hr [FDA1995]). Assumption: same rate for M1 and M2. Not fitted.</p>
           </body>
         </notes>
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_MREABS_k">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000009"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
       </parameter>
-      <parameter metaid="meta_MEXC_k" sboTerm="SBO:0000009" id="MEXC_k" name="rate feces excretion of M1 and M2" value="0.000171930078446119" units="per_min" constant="true">
-        <notes>
-          <body xmlns="http://www.w3.org/1999/xhtml">
-            <p>Assumption: same rate for M1 and M2.</p>
-          </body>
-        </notes>
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_MEXC_k">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000009"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
-      </parameter>
-      <parameter metaid="meta_PODOSE_gli" sboTerm="SBO:0000002" id="PODOSE_gli" name="oral dose glimepiride [mg]" value="0" units="mg" constant="false">
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_PODOSE_gli">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000002"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
-      </parameter>
-      <parameter metaid="meta_Ka_dis_gli" sboTerm="SBO:0000002" id="Ka_dis_gli" name="Ka_dis [1/hr] dissolution glimepiride" value="2" units="per_hr" constant="true">
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_Ka_dis_gli">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000002"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
-      </parameter>
-      <parameter metaid="meta_Mr_gli" sboTerm="SBO:0000647" id="Mr_gli" name="Molecular weight glimepiride [g/mole]" value="490.616" units="g_per_mole" constant="true">
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_Mr_gli">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000647"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
-      </parameter>
-      <parameter metaid="meta_mtot_feces" sboTerm="SBO:0000002" id="mtot_feces" name="total fecal metabolites (M1 + M2)" value="NaN" units="mmole" constant="false">
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_mtot_feces">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000002"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
-      </parameter>
+      <parameter sboTerm="SBO:0000002" id="PODOSE_gli" name="oral dose glimepiride [mg]" value="0" units="mg" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="Ka_dis_gli" name="Ka_dis [1/hr] dissolution glimepiride" value="2" units="per_hr" constant="true"/>
+      <parameter sboTerm="SBO:0000647" id="Mr_gli" name="Molecular weight glimepiride [g/mole]" value="490.616" units="g_per_mole" constant="true"/>
+      <parameter id="absorption" name="absorption glimepiride" units="mmole_per_min" constant="false"/>
     </listOfParameters>
     <listOfRules>
-      <assignmentRule name="total fecal metabolites (M1 + M2)" variable="mtot_feces">
+      <assignmentRule name="absorption glimepiride" variable="absorption">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <apply>
-            <plus/>
-            <ci> m1_feces </ci>
-            <ci> m2_feces </ci>
+            <times/>
+            <ci> GLIABS_k </ci>
+            <ci> Vlumen </ci>
+            <ci> gli_lumen </ci>
           </apply>
         </math>
       </assignmentRule>
@@ -552,23 +469,7 @@ food decreases the absorption rate, i.e. &lt; 1.0.</p>
       </rateRule>
     </listOfRules>
     <listOfReactions>
-      <reaction metaid="meta_GLIABS" sboTerm="SBO:0000655" id="GLIABS" name="absorption glimepiride" reversible="false" compartment="Vlumen">
-        <notes>
-          <body xmlns="http://www.w3.org/1999/xhtml">
-            <p>Due to 100% fraction absorbed no process for excretion of gli in feces is added.</p>
-          </body>
-        </notes>
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_GLIABS">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000655"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
+      <reaction sboTerm="SBO:0000655" id="GLIABS" name="absorption glimepiride" reversible="false" compartment="Vlumen">
         <listOfReactants>
           <speciesReference species="gli_lumen" stoichiometry="1" constant="true"/>
         </listOfReactants>
@@ -579,89 +480,34 @@ food decreases the absorption rate, i.e. &lt; 1.0.</p>
           <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
               <times/>
-              <ci> f_absorption </ci>
-              <ci> GLIABS_k </ci>
-              <ci> Vlumen </ci>
-              <ci> gli_lumen </ci>
+              <ci> F_gli_abs </ci>
+              <ci> absorption </ci>
             </apply>
           </math>
         </kineticLaw>
       </reaction>
-      <reaction metaid="meta_M1REABS" sboTerm="SBO:0000655" id="M1REABS" name="reabsorption M1" reversible="false" compartment="Vlumen">
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_M1REABS">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000655"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
+      <reaction sboTerm="SBO:0000655" id="GLIEXC" name="excretion glimepiride (feces)" reversible="false" compartment="Vlumen">
         <listOfReactants>
-          <speciesReference species="m1_ext" stoichiometry="1" constant="true"/>
+          <speciesReference species="gli_lumen" stoichiometry="1" constant="true"/>
         </listOfReactants>
         <listOfProducts>
-          <speciesReference species="m1_lumen" stoichiometry="1" constant="true"/>
+          <speciesReference species="gli_feces" stoichiometry="1" constant="true"/>
         </listOfProducts>
         <kineticLaw>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
             <apply>
               <times/>
-              <ci> MREABS_k </ci>
-              <ci> m1_ext </ci>
-              <ci> Vlumen </ci>
+              <apply>
+                <minus/>
+                <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                <ci> F_gli_abs </ci>
+              </apply>
+              <ci> absorption </ci>
             </apply>
           </math>
         </kineticLaw>
       </reaction>
-      <reaction metaid="meta_M2REABS" sboTerm="SBO:0000655" id="M2REABS" name="reabsorption M2" reversible="false" compartment="Vlumen">
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_M2REABS">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000655"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
-        <listOfReactants>
-          <speciesReference species="m2_ext" stoichiometry="1" constant="true"/>
-        </listOfReactants>
-        <listOfProducts>
-          <speciesReference species="m2_lumen" stoichiometry="1" constant="true"/>
-        </listOfProducts>
-        <kineticLaw>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <apply>
-              <times/>
-              <ci> MREABS_k </ci>
-              <ci> m2_ext </ci>
-              <ci> Vlumen </ci>
-            </apply>
-          </math>
-        </kineticLaw>
-      </reaction>
-      <reaction metaid="meta_M1EXC" sboTerm="SBO:0000655" id="M1EXC" name="excretion M1" reversible="false" compartment="Vlumen">
-        <notes>
-          <body xmlns="http://www.w3.org/1999/xhtml">
-            <p>Assumption: same rate for M1 and M2.</p>
-          </body>
-        </notes>
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_M1EXC">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000655"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
+      <reaction sboTerm="SBO:0000655" id="M1EXC" name="excretion M1 (feces)" reversible="false" compartment="Vlumen">
         <listOfReactants>
           <speciesReference species="m1_lumen" stoichiometry="1" constant="true"/>
         </listOfReactants>
@@ -673,29 +519,13 @@ food decreases the absorption rate, i.e. &lt; 1.0.</p>
             <apply>
               <times/>
               <ci> MEXC_k </ci>
-              <ci> m1_lumen </ci>
               <ci> Vlumen </ci>
+              <ci> m1_lumen </ci>
             </apply>
           </math>
         </kineticLaw>
       </reaction>
-      <reaction metaid="meta_M2EXC" sboTerm="SBO:0000655" id="M2EXC" name="excretion M2" reversible="false" compartment="Vlumen">
-        <notes>
-          <body xmlns="http://www.w3.org/1999/xhtml">
-            <p>Assumption: same rate for M1 and M2.</p>
-          </body>
-        </notes>
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_M2EXC">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000655"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
+      <reaction sboTerm="SBO:0000655" id="M2EXC" name="excretion M2 (feces)" reversible="false" compartment="Vlumen">
         <listOfReactants>
           <speciesReference species="m2_lumen" stoichiometry="1" constant="true"/>
         </listOfReactants>
@@ -707,30 +537,19 @@ food decreases the absorption rate, i.e. &lt; 1.0.</p>
             <apply>
               <times/>
               <ci> MEXC_k </ci>
-              <ci> m2_lumen </ci>
               <ci> Vlumen </ci>
+              <ci> m2_lumen </ci>
             </apply>
           </math>
         </kineticLaw>
       </reaction>
-      <reaction metaid="meta_dissolution_gli" sboTerm="SBO:0000176" id="dissolution_gli" name="dissolution glimepiride" reversible="false" compartment="Vlumen">
+      <reaction sboTerm="SBO:0000176" id="dissolution_gli" name="dissolution glimepiride" reversible="false" compartment="Vlumen">
         <notes>
           <body xmlns="http://www.w3.org/1999/xhtml">
             <p>Swallowing, dissolution of tablet, and transport into intestine.
 Overall process describing the rates of this processes.</p>
           </body>
         </notes>
-        <annotation>
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
-            <rdf:Description rdf:about="#meta_dissolution_gli">
-              <bqbiol:is>
-                <rdf:Bag>
-                  <rdf:li rdf:resource="https://identifiers.org/SBO:0000176"/>
-                </rdf:Bag>
-              </bqbiol:is>
-            </rdf:Description>
-          </rdf:RDF>
-        </annotation>
         <listOfReactants>
           <speciesReference species="gli_stomach" stoichiometry="1" constant="true"/>
         </listOfReactants>
@@ -766,10 +585,9 @@ Overall process describing the rates of this processes.</p>
       <comp:port metaid="Vstomach_port" sboTerm="SBO:0000599" comp:idRef="Vstomach" comp:id="Vstomach_port" comp:name="Port of Vstomach"/>
       <comp:port metaid="gli_lumen_port" sboTerm="SBO:0000599" comp:idRef="gli_lumen" comp:id="gli_lumen_port" comp:name="Port of gli_lumen"/>
       <comp:port metaid="gli_ext_port" sboTerm="SBO:0000599" comp:idRef="gli_ext" comp:id="gli_ext_port" comp:name="Port of gli_ext"/>
-      <comp:port metaid="m1_ext_port" sboTerm="SBO:0000599" comp:idRef="m1_ext" comp:id="m1_ext_port" comp:name="Port of m1_ext"/>
-      <comp:port metaid="m2_ext_port" sboTerm="SBO:0000599" comp:idRef="m2_ext" comp:id="m2_ext_port" comp:name="Port of m2_ext"/>
       <comp:port metaid="m1_lumen_port" sboTerm="SBO:0000599" comp:idRef="m1_lumen" comp:id="m1_lumen_port" comp:name="Port of m1_lumen"/>
       <comp:port metaid="m2_lumen_port" sboTerm="SBO:0000599" comp:idRef="m2_lumen" comp:id="m2_lumen_port" comp:name="Port of m2_lumen"/>
+      <comp:port metaid="gli_feces_port" sboTerm="SBO:0000599" comp:idRef="gli_feces" comp:id="gli_feces_port" comp:name="Port of gli_feces"/>
       <comp:port metaid="m1_feces_port" sboTerm="SBO:0000599" comp:idRef="m1_feces" comp:id="m1_feces_port" comp:name="Port of m1_feces"/>
       <comp:port metaid="m2_feces_port" sboTerm="SBO:0000599" comp:idRef="m2_feces" comp:id="m2_feces_port" comp:name="Port of m2_feces"/>
     </comp:listOfPorts>

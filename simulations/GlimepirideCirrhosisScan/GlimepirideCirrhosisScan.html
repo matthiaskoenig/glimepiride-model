@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlimepirideCirrhosisScan | sbmlsim experiment</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
+  --fg: #1b1f24; --fg-soft: #5b6472; --line: #e3e6ea;
+  --accent: #3b5bdb; --training: #2f9e44; --validation: #1c7ed6; --outlier: #e8590c;
+  --excluded: #868e96;
+  --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --bg-soft: #1a1e24; --bg-card: #1a1e24;
+    --fg: #e6e9ee; --fg-soft: #9aa4b2; --line: #2a3038;
+    --accent: #748ffc; --training: #51cf66; --validation: #4dabf7; --outlier: #ff922b;
+    --excluded: #adb5bd;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.top {
+  position: sticky; top: 0; z-index: 20; background: var(--bg);
+  border-bottom: 1px solid var(--line); padding: 14px 24px 0;
+}
+.top .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.top .sub { color: var(--fg-soft); font-size: 13px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.badge {
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; font-size: 12px; color: var(--fg-soft); white-space: nowrap;
+}
+.badge b { color: var(--fg); font-weight: 600; }
+.badge.failed, .badge.failed b { color: var(--outlier); border-color: var(--outlier); }
+nav.sections { display: flex; gap: 4px; margin-top: 12px; }
+nav.sections a {
+  padding: 8px 14px; border-bottom: 2px solid transparent; color: var(--fg-soft);
+  font-size: 14px; font-weight: 550;
+}
+nav.sections a.active { color: var(--fg); border-bottom-color: var(--accent); }
+.search { display: flex; gap: 8px; align-items: center; padding: 10px 0 12px; }
+.search input {
+  flex: 1; max-width: 460px; padding: 8px 12px; font-size: 14px; color: var(--fg);
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.chip {
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--fg-soft);
+  border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { color: #fff; border-color: transparent; }
+.chip[data-kind="training"][aria-pressed="true"] { background: var(--training); }
+.chip[data-kind="validation"][aria-pressed="true"] { background: var(--validation); }
+.chip[data-kind="outlier"][aria-pressed="true"] { background: var(--outlier); }
+.chip[data-kind="excluded"][aria-pressed="true"] { background: var(--excluded); }
+#hits { color: var(--fg-soft); font-size: 12.5px; margin-left: auto; }
+
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+section { margin-bottom: 44px; scroll-margin-top: 150px; }
+section > h2 {
+  font-size: 17px; font-weight: 650; margin: 0 0 4px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 14px; font-weight: 600; color: var(--fg-soft); margin: 26px 0 10px;
+     text-transform: uppercase; letter-spacing: .04em; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px;
+}
+/* a heading which opens a card sits at the padding of the card */
+.card > h3:first-child { margin-top: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        margin-bottom: 16px; }
+/* the gap of the grid is the space between its cards */
+.grid > .card { margin-bottom: 0; }
+.card.wide { grid-column: 1 / -1; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+/* two tables in one card, e.g. the networks and their arrays */
+table + table { margin-top: 24px; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--fg-soft); font-weight: 600; white-space: nowrap; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--fg); }
+th[data-sort]::after { content: " ⇅"; opacity: .35; }
+th[data-sort].asc::after { content: " ↑"; opacity: 1; }
+th[data-sort].desc::after { content: " ↓"; opacity: 1; }
+td.num, th.num { text-align: right; padding-right: 18px; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--bg-soft); }
+tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
+
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; font-size: 13.5px;
+      margin: 0; }
+.kv dt { color: var(--fg-soft); }
+.kv dd { margin: 0; word-break: break-word; white-space: pre-line; }
+
+.tag { border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 600; color: #fff; }
+.tag.training { background: var(--training); }
+.tag.validation { background: var(--validation); }
+.tag.outlier { background: var(--outlier); }
+.tag.excluded { background: var(--excluded); }
+.warn { color: var(--outlier); }
+
+/* what a value means, on the header of a column or next to a figure */
+.hint {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; margin-left: 4px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--fg-soft);
+  font-size: 10px; font-weight: 700; line-height: 1; cursor: help;
+  position: relative; vertical-align: middle; user-select: none;
+}
+.hint:hover, .hint:focus { border-color: var(--accent); color: var(--accent); }
+.hint::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  width: max-content; max-width: 320px; padding: 8px 10px;
+  border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
+  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
+  z-index: 20; pointer-events: none;
+}
+.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+/* a tooltip of the last columns would leave the page */
+td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
+/* on a phone a wide table scrolls inside its card and not the page; the
+   tooltips of its header open downwards, into the table, not above the card */
+@media (max-width: 700px) {
+  .card { overflow-x: auto; }
+  th .hint::after { bottom: auto; top: calc(100% + 8px); }
+  /* the header of a phone is not sticky, it would cover half of the screen,
+     and its rows wrap; the gutter is 16px */
+  header.top { position: static; padding: 12px 16px 0; }
+  main { padding: 16px; }
+  footer { padding: 8px 16px 24px; }
+  section { scroll-margin-top: 16px; }
+  nav.sections { overflow-x: auto; }
+  nav.sections a { padding: 8px 10px; white-space: nowrap; }
+  .search { flex-wrap: wrap; }
+  .search input { flex-basis: 100%; max-width: none; }
+}
+
+figure { margin: 0; }
+figure img {
+  width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
+  border-radius: 8px; cursor: zoom-in;
+}
+figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
+
+.mapping { }
+.mapping header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.mapping header .name { font-weight: 650; }
+.mapping header .exp { color: var(--fg-soft); font-size: 13px; }
+.mapping .metrics { margin-left: auto; display: flex; gap: 14px; font-size: 12.5px; color: var(--fg-soft); }
+.mapping .metrics b { color: var(--fg); font-weight: 600; }
+.hidden { display: none !important; }
+.failed { color: var(--outlier); }
+.empty { color: var(--fg-soft); font-style: italic; padding: 16px 0; }
+
+pre.code {
+  margin: 0; padding: 14px 16px; overflow-x: auto; max-height: 70vh;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.5; tab-size: 4;
+}
+#lightbox {
+  position: fixed; inset: 0; background: rgba(8,10,14,.86); z-index: 50;
+  display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+#lightbox.open { display: flex; }
+#lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
+</style>
+<style>
+  /* an interactive figure is a page of its own, shown in place of the image */
+  figure iframe { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); }
+  /* a figure of one panel is not stretched to the width of the page, a figure
+     of many panels still uses it */
+  #figures figure img { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
+</style>
+</head>
+<body data-items="figures">
+
+<header class="top">
+  <div class="row">
+    <h1>GlimepirideCirrhosisScan</h1>
+    <span class="sub">simulation experiment</span>
+    <div class="badges">
+<span class="badge">models <b>1</b></span>
+<span class="badge">datasets <b>0</b></span>
+<span class="badge">figures <b>1</b></span>
+    </div>
+  </div>
+  <nav class="sections">
+<a href="#overview">Overview</a>
+<a href="#figures">Figures</a>
+<a href="#code">Code</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search figures, models, datasets …" autocomplete="off">
+    <span id="hits"></span>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <h2>Overview</h2>
+
+  <h3>Models</h3>
+  <div class="card">
+    <table data-filter="row">
+      <thead><tr><th data-sort="text">model</th><th data-sort="text">source</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">model</td><td><a href="../../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml" title="../../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml">glimepiride_body_flat.xml</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Datasets</h3>
+  <div class="card">
+    <p class="empty">The experiment has no datasets.</p>
+  </div>
+</section>
+
+<section id="figures">
+  <h2>Figures (1)</h2>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">pk_parameters_hepatic</span>
+      <span class="exp">
+<a href="GlimepirideCirrhosisScan_pk_parameters_hepatic.svg">svg</a>      </span>
+    </header>
+    <figure>
+      <img loading="lazy" src="GlimepirideCirrhosisScan_pk_parameters_hepatic.svg" alt="pk_parameters_hepatic">
+    </figure>
+  </div>
+  <p class="empty hidden" data-empty>No figure matches the search.</p>
+</section>
+
+<section id="code">
+  <h2>Code</h2>
+  <div class="card">
+    <p><a href="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_cirrhosis.py" title="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_cirrhosis.py">scan_cirrhosis.py</a></p>
+    <pre class="code"><code>&#34;&#34;&#34;Cirrhosis scan of the glimepiride pharmacokinetics.
+
+The degree of cirrhosis is scanned from 0 to 0.99 after a single oral dose of
+1 mg glimepiride. The matplotlib figure shows the pharmacokinetic parameters of
+glimepiride and its metabolites M1 and M2 and the urinary excretion of the
+metabolites over the degree of cirrhosis together with the ranges of patients
+with cirrhosis and the data of healthy subjects.
+&#34;&#34;&#34;
+
+from collections.abc import Mapping
+from typing import ClassVar, Literal, TypedDict, override
+
+import numpy as np
+import pandas as pd
+from matplotlib import pyplot as plt
+from matplotlib.artist import Artist
+from matplotlib.axes import Axes
+from matplotlib.container import ErrorbarContainer
+from matplotlib.figure import Figure
+from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
+from sbmlsim import Q
+from sbmlsim.data import Data
+from sbmlsim.plot.serialization_matplotlib import FigureMPL
+from sbmlsim.simulation import Dimension, Scan, Simulation
+
+from pkdb_models.models.glimepiride import MODEL
+from pkdb_models.models.glimepiride.experiments.base_experiment import (
+    GlimepirideSimulationExperiment,
+)
+from pkdb_models.models.glimepiride.experiments.scans.scan_bodyweight import (
+    UnitConversion,
+)
+
+
+class ColumnParameter(TypedDict):
+    &#34;&#34;&#34;Parameter shown in a column of the figure.&#34;&#34;&#34;
+
+    #: `pk` for a PK parameter, `urinary` for the urinary excretion
+    type: Literal[&#34;pk&#34;, &#34;urinary&#34;]
+    name: str
+    ylim: tuple[float, float] | None
+
+
+class LegendHandles(TypedDict):
+    &#34;&#34;&#34;Handles of the legend of the figure, collected while plotting.&#34;&#34;&#34;
+
+    simulation: Line2D | None
+    reference: ErrorbarContainer | None
+    #: the regions of the severity of cirrhosis and their labels
+    regions: list[tuple[Rectangle, str]]
+
+
+class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
+    &#34;&#34;&#34;Scan of cirrhosis effects on glimepiride pharmacokinetics.
+
+    In a run over the draws of the fitted parameters (`run_simulation
+    pkdb_models.models.glimepiride --uncertainty`) every degree of cirrhosis is
+    simulated for every draw; the figure draws the median of the draws with the
+    band of their quantiles.
+    &#34;&#34;&#34;
+
+    # every 0.03
+    cirrhosis_range = np.linspace(0, 0.99, 34)
+
+    # Cirrhosis severity regions
+    cirrhosis_regions: ClassVar[list[tuple[float, float, str, str]]] = [
+        (0.3, 0.6, &#34;#74a9cf&#34;, &#34;Mild cirrhosis (CTP A)&#34;),
+        (0.6, 0.8, &#34;#2b8cbe&#34;, &#34;Moderate cirrhosis (CTP B)&#34;),
+        (0.8, 1.01, &#34;#045a8d&#34;, &#34;Severe cirrhosis (CTP C)&#34;),
+    ]
+
+    # PK parameters
+    pk_parameters: ClassVar[list[str]] = [&#34;cmax&#34;, &#34;tmax&#34;, &#34;auc_last&#34;, &#34;thalf&#34;]
+    pk_labels: ClassVar[Mapping[str, str]] = {
+        &#34;cmax&#34;: &#34;Cmax [ng/ml]&#34;,
+        &#34;tmax&#34;: &#34;Tmax [hr]&#34;,
+        &#34;auc_last&#34;: &#34;AUC [ng*hr/ml]&#34;,
+        &#34;thalf&#34;: &#34;Half-life [hr]&#34;,
+    }
+
+    # Unit conversions
+    unit_conversions: ClassVar[dict[str, UnitConversion]] = {
+        &#34;tmax&#34;: {&#34;factor&#34;: 1 / 60, &#34;unit&#34;: &#34;hr&#34;},
+        &#34;thalf&#34;: {&#34;factor&#34;: 1 / 60, &#34;unit&#34;: &#34;hr&#34;},
+        &#34;cmax&#34;: {&#34;factor_multiplier&#34;: 1000, &#34;unit&#34;: &#34;ng/ml&#34;},
+        &#34;auc_last&#34;: {&#34;factor_multiplier&#34;: 1000 / 60, &#34;unit&#34;: &#34;ng*hr/ml&#34;},
+    }
+
+    # Compounds
+    compounds: ClassVar[dict[str, str]] = {&#34;glimepiride&#34;: &#34;gli&#34;, &#34;M1&#34;: &#34;m1&#34;, &#34;M2&#34;: &#34;m2&#34;}
+
+    # Clinical reference data
+    clinical_data: ClassVar[dict[str, dict[str, float]]] = {
+        &#34;cmax&#34;: {&#34;min&#34;: 72, &#34;max&#34;: 187},
+        &#34;tmax&#34;: {&#34;min&#34;: 0.5, &#34;max&#34;: 4.0},
+        &#34;auc_last&#34;: {&#34;min&#34;: 213, &#34;max&#34;: 529},
+        &#34;aurine_m1&#34;: {&#34;min&#34;: 59, &#34;max&#34;: 442},
+        &#34;aurine_m2&#34;: {&#34;min&#34;: 80, &#34;max&#34;: 227},
+    }
+
+    healthy_data: ClassVar[dict[str, dict[str, float]]] = {
+        &#34;cmax&#34;: {&#34;mean&#34;: 103, &#34;sd&#34;: 34},
+        &#34;tmax&#34;: {&#34;mean&#34;: 2.3, &#34;sd&#34;: 0.5},
+        &#34;auc_last&#34;: {&#34;mean&#34;: 326, &#34;sd&#34;: 97},
+        &#34;aurine_m1&#34;: {&#34;mean&#34;: 320, &#34;sd&#34;: 40},
+        &#34;aurine_m2&#34;: {&#34;mean&#34;: 160, &#34;sd&#34;: 50},
+    }
+
+    # Plot configuration
+    figure_size = (20, 15)
+    line_width = 2.0
+    marker_size = 8
+    capsize = 7
+    capthick = 1.5
+    reference_color = &#34;black&#34;
+
+    # Reference cirrhosis data positioning
+    cirrhosis_vertical_position = 0.65
+    cirrhosis_horizontal_start = 0.3
+    cirrhosis_horizontal_end = 1.0
+
+    @override
+    def simulations(self) -&gt; dict[str, Scan]:
+        return {
+            &#34;cirrhosis_scan&#34;: Scan(
+                simulation=Simulation(
+                    time_unit=&#34;hr&#34;,
+                    end=24,
+                    # the simulation does not set what the dimension scans,
+                    # the dimension would replace it
+                    preinit_changes={
+                        **self.default_changes(),
+                        &#34;KI__f_renal_function&#34;: Q(1.0, &#34;dimensionless&#34;),
+                        &#34;PODOSE_gli&#34;: Q(1, &#34;mg&#34;),
+                    },
+                ),
+                dimensions=[
+                    Dimension(
+                        &#34;dim_scan&#34;,
+                        values={
+                            &#34;f_cirrhosis&#34;: Q(self.cirrhosis_range, &#34;dimensionless&#34;)
+                        },
+                    )
+                ],
+            )
+        }
+
+    @override
+    def data(self) -&gt; dict[str, Data]:
+        self.add_selections_data(
+            selections=[
+                &#34;time&#34;,
+                &#34;PODOSE_gli&#34;,
+                &#34;f_cirrhosis&#34;,
+                &#34;[Cve_gli]&#34;,
+                &#34;[Cve_m1]&#34;,
+                &#34;[Cve_m2]&#34;,
+                &#34;Aurine_m1&#34;,
+                &#34;Aurine_m2&#34;,
+                &#34;Afeces_gli&#34;,
+                &#34;Afeces_m1&#34;,
+                &#34;Afeces_m2&#34;,
+            ]
+        )
+        return {}
+
+    @override
+    def figures_mpl(self) -&gt; dict[str, FigureMPL]:
+        # Calculate PK parameters and urinary excretion
+        pk_df, urinary_df = self._calculate_pk_and_urinary_data()
+
+        # Create figure
+        fig = self._create_cirrhosis_figure(pk_df, urinary_df)
+
+        return {&#34;pk_parameters_hepatic&#34;: fig}
+
+    def _calculate_pk_and_urinary_data(self) -&gt; tuple[pd.DataFrame, pd.DataFrame]:
+        &#34;&#34;&#34;Calculate PK parameters and urinary excretion from simulation results.
+
+        Both are the median and the band of the draws in a run over the draws.
+        &#34;&#34;&#34;
+        res = self.results[&#34;task_cirrhosis_scan&#34;]
+        pk_df = self.scan_pk(res, &#34;cirrhosis&#34;, self.cirrhosis_range)
+        pk_df = self.pk_band(self._convert_units(pk_df))
+        return pk_df, self._calculate_urinary_excretion(pk_df)
+
+    def _convert_units(self, pk_df: pd.DataFrame) -&gt; pd.DataFrame:
+        &#34;&#34;&#34;Convert PK parameters to standard units.&#34;&#34;&#34;
+        df = pk_df.copy()
+
+        for compound, mr_attr in self.compounds.items():
+            mask = df[&#34;compound&#34;] == compound
+            if not mask.any():
+                continue
+
+            # Get molecular weight
+            mr = getattr(self.Mr, mr_attr).magnitude
+
+            # Apply conversions
+            for param, conversion in self.unit_conversions.items():
+                if param not in df.columns:
+                    continue
+
+                # Calculate conversion factor
+                if &#34;factor_multiplier&#34; in conversion:
+                    factor = mr * conversion[&#34;factor_multiplier&#34;]
+                else:
+                    factor = conversion[&#34;factor&#34;]
+
+                # Apply conversion
+                df.loc[mask, param] = df.loc[mask, param] * factor
+                df.loc[mask, f&#34;{param}_unit&#34;] = conversion[&#34;unit&#34;]
+
+        return df
+
+    def _calculate_urinary_excretion(self, pk_df: pd.DataFrame) -&gt; pd.DataFrame:
+        &#34;&#34;&#34;Get the urinary excretion of M1 and M2 at the end of the simulations [µg].
+
+        Args:
+            pk_df: PK parameters of the scan with the amounts excreted
+                (`Aurine_m1` of M1, `Aurine_m2` of M2, in mmole), and their
+                bands in a run over the draws.
+        &#34;&#34;&#34;
+        urinary: dict[str, np.ndarray] = {}
+        for compound, sid in [(&#34;M1&#34;, &#34;m1&#34;), (&#34;M2&#34;, &#34;m2&#34;)]:
+            df = pk_df[pk_df[&#34;compound&#34;] == compound].sort_values(&#34;cirrhosis&#34;)
+            urinary[&#34;cirrhosis&#34;] = df[&#34;cirrhosis&#34;].to_numpy()
+            mr = getattr(self.Mr, sid).magnitude
+            for suffix in [&#34;&#34;, &#34;_lower&#34;, &#34;_upper&#34;]:
+                column = f&#34;Aurine_{sid}{suffix}&#34;
+                if column in df.columns:
+                    urinary[f&#34;aurine_{sid}{suffix}&#34;] = (
+                        df[column].to_numpy(dtype=float) * mr * 1000
+                    )
+        return pd.DataFrame(urinary)
+
+    def _create_cirrhosis_figure(
+        self, pk_df: pd.DataFrame, urinary_df: pd.DataFrame
+    ) -&gt; FigureMPL:
+        &#34;&#34;&#34;Create main cirrhosis dependency figure.&#34;&#34;&#34;
+        fig, axes = plt.subplots(nrows=3, ncols=4, figsize=self.figure_size)
+
+        # Plot each compound
+        compounds = [&#34;glimepiride&#34;, &#34;M1&#34;, &#34;M2&#34;]
+        legend_handles: LegendHandles = {
+            &#34;simulation&#34;: None,
+            &#34;reference&#34;: None,
+            &#34;regions&#34;: [],
+        }
+
+        for row_idx, compound in enumerate(compounds):
+            self._plot_compound_row(
+                axes[row_idx], pk_df, urinary_df, compound, row_idx, legend_handles
+            )
+
+        # Add figure elements
+        self._add_figure_legend(fig, legend_handles)
+        fig.suptitle(
+            &#34;Glimepiride Pharmacokinetics - Cirrhosis&#34;, fontsize=20, fontweight=&#34;bold&#34;
+        )
+        fig.tight_layout(rect=(0, 0.05, 1, 0.95))
+
+        return fig
+
+    def _plot_compound_row(
+        self,
+        axes_row: np.ndarray,
+        pk_df: pd.DataFrame,
+        urinary_df: pd.DataFrame,
+        compound: str,
+        row_idx: int,
+        legend_handles: LegendHandles,
+    ) -&gt; None:
+        &#34;&#34;&#34;Plot all parameters for a single compound.
+
+        Args:
+            axes_row: axes of the row of the compound.
+            pk_df: PK parameters of all compounds.
+            urinary_df: urinary excretion of the metabolites.
+            compound: compound of the row.
+            row_idx: index of the row in the figure.
+            legend_handles: handles of the legend, completed while plotting.
+        &#34;&#34;&#34;
+        # Filter PK data for this compound
+        df_compound = pk_df[pk_df[&#34;compound&#34;] == compound].sort_values(&#34;cirrhosis&#34;)
+
+        # Define which parameters to plot for each column
+        col_params = self._get_column_parameters(compound, row_idx)
+
+        for col_idx, param_info in enumerate(col_params):
+            ax: Axes = axes_row[col_idx]
+
+            # Add cirrhosis regions
+            if row_idx == 0 and col_idx == 0:
+                legend_handles[&#34;regions&#34;] = self._add_cirrhosis_regions(ax)
+            else:
+                self._add_cirrhosis_regions(ax)
+
+            # Plot data
+            if param_info[&#34;type&#34;] == &#34;pk&#34;:
+                self._plot_pk_parameter(
+                    ax, df_compound, compound, param_info, legend_handles
+                )
+            else:  # urinary
+                self._plot_urinary_parameter(
+                    ax, urinary_df, compound, param_info, legend_handles
+                )
+
+            # Configure axis
+            self._configure_axis(ax, compound, param_info, row_idx)
+
+    def _get_column_parameters(
+        self, compound: str, row_idx: int
+    ) -&gt; list[ColumnParameter]:
+        &#34;&#34;&#34;Get parameter configuration for each column.&#34;&#34;&#34;
+        # Default parameters for columns 0-3
+        params: list[ColumnParameter] = [
+            {&#34;type&#34;: &#34;pk&#34;, &#34;name&#34;: &#34;cmax&#34;, &#34;ylim&#34;: (0, 200) if row_idx == 0 else None},
+            {&#34;type&#34;: &#34;pk&#34;, &#34;name&#34;: &#34;tmax&#34;, &#34;ylim&#34;: (0, 5) if row_idx == 0 else (0, 6)},
+            {&#34;type&#34;: &#34;pk&#34;, &#34;name&#34;: &#34;auc_last&#34;, &#34;ylim&#34;: None},
+            # the half-life of the 24 hr simulations rises steeply in
+            # severe cirrhosis, the axis shows the range up to it
+            {&#34;type&#34;: &#34;pk&#34;, &#34;name&#34;: &#34;thalf&#34;, &#34;ylim&#34;: (0, 150)},
+        ]
+
+        # M1 and M2 have urinary excretion in column 3
+        if compound in [&#34;M1&#34;, &#34;M2&#34;]:
+            params[3] = {
+                &#34;type&#34;: &#34;urinary&#34;,
+                &#34;name&#34;: f&#34;aurine_{compound.lower()}&#34;,
+                &#34;ylim&#34;: (0, 500) if compound == &#34;M1&#34; else (0, 250),
+            }
+
+        return params
+
+    def _plot_pk_parameter(
+        self,
+        ax: Axes,
+        df_compound: pd.DataFrame,
+        compound: str,
+        param_info: ColumnParameter,
+        legend_handles: LegendHandles,
+    ) -&gt; None:
+        &#34;&#34;&#34;Plot PK parameter data.&#34;&#34;&#34;
+        param = param_info[&#34;name&#34;]
+        if df_compound.empty or param not in df_compound.columns:
+            return
+
+        # Plot simulation line
+        self.fill_band(
+            ax, df_compound[&#34;cirrhosis&#34;], df_compound, param, self.reference_color
+        )
+        (line,) = ax.plot(
+            df_compound[&#34;cirrhosis&#34;],
+            df_compound[param],
+            color=self.reference_color,
+            linewidth=self.line_width,
+            linestyle=&#34;-&#34;,
+        )
+
+        if legend_handles[&#34;simulation&#34;] is None:
+            legend_handles[&#34;simulation&#34;] = line
+
+        # Add reference data for glimepiride
+        if compound == &#34;glimepiride&#34; and self._reference_data(param):
+            ref_handle = self._add_clinical_data_reference(ax, param)
+            if legend_handles[&#34;reference&#34;] is None and ref_handle is not None:
+                legend_handles[&#34;reference&#34;] = ref_handle
+
+    def _plot_urinary_parameter(
+        self,
+        ax: Axes,
+        urinary_df: pd.DataFrame,
+        compound: str,
+        param_info: ColumnParameter,
+        legend_handles: LegendHandles,
+    ) -&gt; None:
+        &#34;&#34;&#34;Plot urinary excretion data.&#34;&#34;&#34;
+        param = param_info[&#34;name&#34;]
+        if urinary_df.empty or param not in urinary_df.columns:
+            return
+
+        # Plot simulation line
+        self.fill_band(
+            ax, urinary_df[&#34;cirrhosis&#34;], urinary_df, param, self.reference_color
+        )
+        (line,) = ax.plot(
+            urinary_df[&#34;cirrhosis&#34;],
+            urinary_df[param],
+            color=self.reference_color,
+            linewidth=self.line_width,
+            linestyle=&#34;-&#34;,
+        )
+
+        if legend_handles[&#34;simulation&#34;] is None:
+            legend_handles[&#34;simulation&#34;] = line
+
+        # Add reference data
+        if self._reference_data(param):
+            ref_handle = self._add_clinical_data_reference(ax, param)
+            if legend_handles[&#34;reference&#34;] is None and ref_handle is not None:
+                legend_handles[&#34;reference&#34;] = ref_handle
+
+    def _reference_data(self, param: str) -&gt; bool:
+        &#34;&#34;&#34;Check if reference data should be shown for this parameter.&#34;&#34;&#34;
+        return param in self.clinical_data or param in self.healthy_data
+
+    def _add_cirrhosis_regions(self, ax: Axes) -&gt; list[tuple[Rectangle, str]]:
+        &#34;&#34;&#34;Add cirrhosis region markers.&#34;&#34;&#34;
+        patches: list[tuple[Rectangle, str]] = []
+        for start, end, color, label in self.cirrhosis_regions:
+            patch = ax.axvspan(start, end, alpha=0.4, color=color, zorder=-10)
+            patches.append((patch, label))
+        ax.set_xlim(-0.02, 1.01)
+        return patches
+
+    def _add_clinical_data_reference(
+        self, ax: Axes, param_name: str
+    ) -&gt; ErrorbarContainer | None:
+        &#34;&#34;&#34;Add clinical data reference lines/points.&#34;&#34;&#34;
+        clinical_ref = self.clinical_data.get(param_name)
+        healthy_ref = self.healthy_data.get(param_name)
+        legend_handle = None
+
+        # Add clinical range (cirrhosis patients)
+        if clinical_ref:
+            min_val, max_val = clinical_ref[&#34;min&#34;], clinical_ref[&#34;max&#34;]
+            mid_val = (min_val + max_val) / 2
+
+            # Vertical error bar
+            yerr_vertical = [[mid_val - min_val], [max_val - mid_val]]
+            ax.errorbar(
+                self.cirrhosis_vertical_position,
+                mid_val,
+                yerr=yerr_vertical,
+                fmt=&#34;none&#34;,
+                color=self.reference_color,
+                capsize=self.capsize,
+                capthick=self.capthick,
+                linewidth=self.capthick,
+                alpha=1.0,
+                zorder=5,
+            )
+
+            # Horizontal error bar
+            x_mid = (
+                self.cirrhosis_horizontal_start + self.cirrhosis_horizontal_end
+            ) / 2
+            x_err = [
+                [x_mid - self.cirrhosis_horizontal_start],
+                [self.cirrhosis_horizontal_end - x_mid],
+            ]
+            ax.errorbar(
+                x_mid,
+                mid_val,
+                xerr=x_err,
+                fmt=&#34;none&#34;,
+                color=self.reference_color,
+                capsize=self.capsize,
+                capthick=self.capthick,
+                linewidth=self.capthick,
+                alpha=1.0,
+                zorder=5,
+            )
+
+        # Add healthy reference
+        if healthy_ref:
+            mean_val, sd_val = healthy_ref[&#34;mean&#34;], healthy_ref[&#34;sd&#34;]
+            healthy_point = ax.errorbar(
+                0,
+                mean_val,
+                yerr=sd_val,
+                fmt=&#34;s&#34;,
+                color=self.reference_color,
+                capsize=self.capsize,
+                capthick=self.capthick,
+                linewidth=self.capthick,
+                alpha=1.0,
+                markersize=self.marker_size,
+                markerfacecolor=self.reference_color,
+                markeredgecolor=self.reference_color,
+                zorder=5,
+            )
+            if legend_handle is None:
+                legend_handle = healthy_point
+
+        return legend_handle
+
+    def _configure_axis(
+        self, ax: Axes, compound: str, param_info: ColumnParameter, row_idx: int
+    ) -&gt; None:
+        &#34;&#34;&#34;Configure axis labels and appearance.&#34;&#34;&#34;
+        # X-label (bottom row only)
+        if row_idx == 2:
+            ax.set_xlabel(&#34;Cirrhosis Severity&#34;, fontsize=16, fontweight=&#34;bold&#34;)
+
+        # Y-label
+        if param_info[&#34;type&#34;] == &#34;pk&#34;:
+            ylabel = f&#34;{compound.capitalize()} {self.pk_labels[param_info[&#39;name&#39;]]}&#34;
+        else:
+            ylabel = f&#34;{compound} Urinary Excretion [µg]&#34;
+        ax.set_ylabel(ylabel, fontsize=16, fontweight=&#34;bold&#34;)
+
+        # Grid
+        ax.grid(True, linestyle=&#34;--&#34;, alpha=0.7)
+
+        # Y-limits
+        ylim = param_info[&#34;ylim&#34;]
+        if ylim:
+            ax.set_ylim(*ylim)
+        else:
+            ax.set_ylim(0, None)
+
+    def _add_figure_legend(self, fig: Figure, legend_handles: LegendHandles) -&gt; None:
+        &#34;&#34;&#34;Add legend to the figure.&#34;&#34;&#34;
+        handles: list[Artist | ErrorbarContainer] = []
+        labels: list[str] = []
+
+        # Add simulation line
+        if legend_handles[&#34;simulation&#34;]:
+            handles.append(legend_handles[&#34;simulation&#34;])
+            labels.append(&#34;Simulation&#34;)
+
+        # Add reference data
+        if legend_handles[&#34;reference&#34;]:
+            handles.append(legend_handles[&#34;reference&#34;])
+            labels.append(&#34;Study Data (Range/Mean ± SD)&#34;)
+
+        # Add region patches
+        for patch, label in legend_handles[&#34;regions&#34;]:
+            handles.append(patch)
+            labels.append(label)
+
+        # Create legend; the stubs of matplotlib type the handles as artists,
+        # but the legend handles containers such as the error bars as well
+        fig.legend(
+            handles,  # ty: ignore[invalid-argument-type]
+            labels,
+            loc=&#34;lower center&#34;,
+            bbox_to_anchor=(0.5, 0.02),
+            ncol=len(handles),
+            fontsize=16,
+            frameon=True,
+        )
+
+
+if __name__ == &#34;__main__&#34;:
+    output_dir = &#34;GlimepirideCirrhosisScan&#34;
+    MODEL.run_experiments(
+        experiment_classes=GlimepirideCirrhosisScan,
+        output_dir=output_dir,
+        save_results=True,
+    )
+</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<a href="../index.html">all experiments</a> · <a href="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_cirrhosis.py" title="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_cirrhosis.py">scan_cirrhosis.py</a>
+</footer>
+
+<div id="lightbox"><img alt=""></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- search and the filter chips ------------------------------------
+  const search = document.getElementById("search");
+  const hits = document.getElementById("hits");
+  const chips = Array.from(document.querySelectorAll(".chip"));
+  const cards = Array.from(document.querySelectorAll('[data-filter="card"]'));
+  const rows = Array.from(document.querySelectorAll('table[data-filter="row"] tbody tr'));
+  const empty = document.querySelector("[data-empty]");
+  const itemLabel = document.body.dataset.items || "items";
+
+  const haystack = new Map();
+  for (const node of [...cards, ...rows]) {
+    haystack.set(node, node.textContent.toLowerCase());
+  }
+
+  function activeKinds() {
+    return new Set(chips.filter((c) => c.getAttribute("aria-pressed") === "true")
+                        .map((c) => c.dataset.kind));
+  }
+
+  function matches(node, query, kinds) {
+    const kind = node.dataset.kind;
+    if (kind && !kinds.has(kind)) return false;
+    return !query || haystack.get(node).includes(query);
+  }
+
+  function apply() {
+    const query = search.value.trim().toLowerCase();
+    const kinds = activeKinds();
+    let shownCards = 0;
+    for (const node of cards) {
+      const show = matches(node, query, kinds);
+      node.classList.toggle("hidden", !show);
+      if (show) shownCards += 1;
+    }
+    for (const node of rows) {
+      node.classList.toggle("hidden", !matches(node, query, kinds));
+    }
+    if (empty) empty.classList.toggle("hidden", shownCards > 0 || cards.length === 0);
+    const filtering = Boolean(query) || (chips.length > 0 && kinds.size < chips.length);
+    hits.textContent = filtering
+      ? shownCards + " / " + cards.length + " " + itemLabel
+      : "";
+  }
+
+  search.addEventListener("input", apply);
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      apply();
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== search) {
+      event.preventDefault();
+      search.focus();
+    } else if (event.key === "Escape") {
+      if (document.activeElement === search && search.value) { search.value = ""; apply(); }
+      closeLightbox();
+    }
+  });
+
+  // ---- sortable tables -------------------------------------------------
+  function cellValue(row, index, kind) {
+    const text = row.cells[index] ? row.cells[index].textContent.trim() : "";
+    if (kind !== "num") return text.toLowerCase();
+    // the AIC of a perfect fit is -inf, a cell without a value sorts last
+    if (text === "-inf") return Number.NEGATIVE_INFINITY;
+    const value = parseFloat(text);
+    return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
+  }
+
+  for (const table of document.querySelectorAll("table")) {
+    const headers = Array.from(table.querySelectorAll("th[data-sort]"));
+    headers.forEach((th, index) => {
+      th.addEventListener("click", () => {
+        const body = table.tBodies[0];
+        if (!body) return;
+        const kind = th.dataset.sort;
+        const descending = th.classList.contains("asc");
+        for (const other of headers) other.classList.remove("asc", "desc");
+        th.classList.add(descending ? "desc" : "asc");
+        const sorted = Array.from(body.rows).sort((a, b) => {
+          const left = cellValue(a, index, kind);
+          const right = cellValue(b, index, kind);
+          if (left < right) return descending ? 1 : -1;
+          if (left > right) return descending ? -1 : 1;
+          return 0;
+        });
+        for (const row of sorted) body.appendChild(row);
+      });
+    });
+  }
+
+  // ---- the section the page is scrolled to -----------------------------
+  // a tab (data-tab) is not a section, its page marks the tab which is shown
+  const links = Array.from(document.querySelectorAll("nav.sections a:not([data-tab])"));
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  function scrollspy() {
+    let current = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top < 200) current = index;
+    });
+    links.forEach((link, index) => link.classList.toggle("active", index === current));
+  }
+  window.addEventListener("scroll", scrollspy, { passive: true });
+  scrollspy();
+
+  // ---- click a figure to enlarge it ------------------------------------
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = lightbox.querySelector("img");
+  function closeLightbox() { lightbox.classList.remove("open"); lightboxImage.src = ""; }
+  for (const image of document.querySelectorAll("figure img")) {
+    image.addEventListener("click", () => {
+      lightboxImage.src = image.getAttribute("src");
+      lightbox.classList.add("open");
+    });
+  }
+  lightbox.addEventListener("click", closeLightbox);
+
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4155 @@
+{
+  "experiment_id": "BodyweightExperiment",
+  "base_path": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride",
+  "data_path": [
+    "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/data/glimepiride",
+    "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/data/dapagliflozin"
+  ],
+  "models": {
+    "model": {
+      "sid": null,
+      "name": null,
+      "language": "SBML",
+      "language_type": "SBML",
+      "source": {
+        "source": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml",
+        "path": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml",
+        "content": null
+      },
+      "base_path": null,
+      "changes": {},
+      "selections": [
+        "Afeces_gli",
+        "Afeces_m1",
+        "Afeces_m1_m2",
+        "Afeces_m2",
+        "Aurine_m1",
+        "Aurine_m1_m2",
+        "Aurine_m2",
+        "IVDOSE_gli",
+        "IVDOSE_m1",
+        "KI__GFR",
+        "KI__crcl",
+        "KI__f_renal_function",
+        "LI__f_cyp2c9",
+        "PODOSE_gli",
+        "[Cve_gli]",
+        "[Cve_m1]",
+        "[Cve_m1_m2]",
+        "[Cve_m2]",
+        "[LI__gli]",
+        "[LI__m1]",
+        "[LI__m2]",
+        "f_cirrhosis",
+        "time"
+      ],
+      "parameters": {}
+    }
+  },
+  "tasks": {
+    "task_gli_PO_45": {
+      "sid": "model__gli_PO_45",
+      "name": null,
+      "model": "model",
+      "simulation": "gli_PO_45",
+      "observables": []
+    },
+    "task_gli_PO_70": {
+      "sid": "model__gli_PO_70",
+      "name": null,
+      "model": "model",
+      "simulation": "gli_PO_70",
+      "observables": []
+    },
+    "task_gli_PO_95": {
+      "sid": "model__gli_PO_95",
+      "name": null,
+      "model": "model",
+      "simulation": "gli_PO_95",
+      "observables": []
+    },
+    "task_gli_PO_120": {
+      "sid": "model__gli_PO_120",
+      "name": null,
+      "model": "model",
+      "simulation": "gli_PO_120",
+      "observables": []
+    },
+    "task_gli_PO_145": {
+      "sid": "model__gli_PO_145",
+      "name": null,
+      "model": "model",
+      "simulation": "gli_PO_145",
+      "observables": []
+    },
+    "task_gli_PO_170": {
+      "sid": "model__gli_PO_170",
+      "name": null,
+      "model": "model",
+      "simulation": "gli_PO_170",
+      "observables": []
+    }
+  },
+  "observables": {},
+  "simulations": {
+    "gli_PO_45": {
+      "type": "Simulation",
+      "time_unit": "hr",
+      "start": 0.0,
+      "end": 24,
+      "preinit_changes": {
+        "PODOSE_gli": {
+          "value": 8,
+          "unit": "milligram"
+        },
+        "BW": {
+          "value": 45,
+          "unit": "kilogram"
+        }
+      },
+      "changes": [],
+      "presimulation": null,
+      "times": null,
+      "steps": null,
+      "time_shift": 0.0
+    },
+    "gli_PO_70": {
+      "type": "Simulation",
+      "time_unit": "hr",
+      "start": 0.0,
+      "end": 24,
+      "preinit_changes": {
+        "PODOSE_gli": {
+          "value": 8,
+          "unit": "milligram"
+        },
+        "BW": {
+          "value": 70,
+          "unit": "kilogram"
+        }
+      },
+      "changes": [],
+      "presimulation": null,
+      "times": null,
+      "steps": null,
+      "time_shift": 0.0
+    },
+    "gli_PO_95": {
+      "type": "Simulation",
+      "time_unit": "hr",
+      "start": 0.0,
+      "end": 24,
+      "preinit_changes": {
+        "PODOSE_gli": {
+          "value": 8,
+          "unit": "milligram"
+        },
+        "BW": {
+          "value": 95,
+          "unit": "kilogram"
+        }
+      },
+      "changes": [],
+      "presimulation": null,
+      "times": null,
+      "steps": null,
+      "time_shift": 0.0
+    },
+    "gli_PO_120": {
+      "type": "Simulation",
+      "time_unit": "hr",
+      "start": 0.0,
+      "end": 24,
+      "preinit_changes": {
+        "PODOSE_gli": {
+          "value": 8,
+          "unit": "milligram"
+        },
+        "BW": {
+          "value": 120,
+          "unit": "kilogram"
+        }
+      },
+      "changes": [],
+      "presimulation": null,
+      "times": null,
+      "steps": null,
+      "time_shift": 0.0
+    },
+    "gli_PO_145": {
+      "type": "Simulation",
+      "time_unit": "hr",
+      "start": 0.0,
+      "end": 24,
+      "preinit_changes": {
+        "PODOSE_gli": {
+          "value": 8,
+          "unit": "milligram"
+        },
+        "BW": {
+          "value": 145,
+          "unit": "kilogram"
+        }
+      },
+      "changes": [],
+      "presimulation": null,
+      "times": null,
+      "steps": null,
+      "time_shift": 0.0
+    },
+    "gli_PO_170": {
+      "type": "Simulation",
+      "time_unit": "hr",
+      "start": 0.0,
+      "end": 24,
+      "preinit_changes": {
+        "PODOSE_gli": {
+          "value": 8,
+          "unit": "milligram"
+        },
+        "BW": {
+          "value": 170,
+          "unit": "kilogram"
+        }
+      },
+      "changes": [],
+      "presimulation": null,
+      "times": null,
+      "steps": null,
+      "time_shift": 0.0
+    }
+  },
+  "data": {
+    "task_gli_PO_45__time": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__IVDOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__IVDOSE_gli",
+      "index": "IVDOSE_gli",
+      "selection": "IVDOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__PODOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__PODOSE_gli",
+      "index": "PODOSE_gli",
+      "selection": "PODOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__IVDOSE_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__IVDOSE_m1",
+      "index": "IVDOSE_m1",
+      "selection": "IVDOSE_m1",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__conc__Cve_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__conc__Cve_gli",
+      "index": "Cve_gli",
+      "selection": "[Cve_gli]",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__conc__Cve_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__conc__Cve_m1",
+      "index": "Cve_m1",
+      "selection": "[Cve_m1]",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__conc__Cve_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__conc__Cve_m2",
+      "index": "Cve_m2",
+      "selection": "[Cve_m2]",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__conc__Cve_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__conc__Cve_m1_m2",
+      "index": "Cve_m1_m2",
+      "selection": "[Cve_m1_m2]",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__Aurine_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__Aurine_m1",
+      "index": "Aurine_m1",
+      "selection": "Aurine_m1",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__Aurine_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__Aurine_m2",
+      "index": "Aurine_m2",
+      "selection": "Aurine_m2",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__Aurine_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__Aurine_m1_m2",
+      "index": "Aurine_m1_m2",
+      "selection": "Aurine_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__Afeces_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__Afeces_gli",
+      "index": "Afeces_gli",
+      "selection": "Afeces_gli",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__Afeces_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__Afeces_m1",
+      "index": "Afeces_m1",
+      "selection": "Afeces_m1",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__Afeces_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__Afeces_m2",
+      "index": "Afeces_m2",
+      "selection": "Afeces_m2",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__Afeces_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__Afeces_m1_m2",
+      "index": "Afeces_m1_m2",
+      "selection": "Afeces_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__KI__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__KI__f_renal_function",
+      "index": "KI__f_renal_function",
+      "selection": "KI__f_renal_function",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__f_cirrhosis": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__f_cirrhosis",
+      "index": "f_cirrhosis",
+      "selection": "f_cirrhosis",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__LI__f_cyp2c9": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__LI__f_cyp2c9",
+      "index": "LI__f_cyp2c9",
+      "selection": "LI__f_cyp2c9",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__conc__LI__gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__conc__LI__gli",
+      "index": "LI__gli",
+      "selection": "[LI__gli]",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__conc__LI__m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__conc__LI__m1",
+      "index": "LI__m1",
+      "selection": "[LI__m1]",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__conc__LI__m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__conc__LI__m2",
+      "index": "LI__m2",
+      "selection": "[LI__m2]",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__KI__GFR": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__KI__GFR",
+      "index": "KI__GFR",
+      "selection": "KI__GFR",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_45__KI__crcl": {
+      "type": "TASK",
+      "sid": "task_gli_PO_45__KI__crcl",
+      "index": "KI__crcl",
+      "selection": "KI__crcl",
+      "unit": null,
+      "task": "task_gli_PO_45",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__time": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__IVDOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__IVDOSE_gli",
+      "index": "IVDOSE_gli",
+      "selection": "IVDOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__PODOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__PODOSE_gli",
+      "index": "PODOSE_gli",
+      "selection": "PODOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__IVDOSE_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__IVDOSE_m1",
+      "index": "IVDOSE_m1",
+      "selection": "IVDOSE_m1",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__conc__Cve_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__conc__Cve_gli",
+      "index": "Cve_gli",
+      "selection": "[Cve_gli]",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__conc__Cve_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__conc__Cve_m1",
+      "index": "Cve_m1",
+      "selection": "[Cve_m1]",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__conc__Cve_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__conc__Cve_m2",
+      "index": "Cve_m2",
+      "selection": "[Cve_m2]",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__conc__Cve_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__conc__Cve_m1_m2",
+      "index": "Cve_m1_m2",
+      "selection": "[Cve_m1_m2]",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__Aurine_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__Aurine_m1",
+      "index": "Aurine_m1",
+      "selection": "Aurine_m1",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__Aurine_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__Aurine_m2",
+      "index": "Aurine_m2",
+      "selection": "Aurine_m2",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__Aurine_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__Aurine_m1_m2",
+      "index": "Aurine_m1_m2",
+      "selection": "Aurine_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__Afeces_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__Afeces_gli",
+      "index": "Afeces_gli",
+      "selection": "Afeces_gli",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__Afeces_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__Afeces_m1",
+      "index": "Afeces_m1",
+      "selection": "Afeces_m1",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__Afeces_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__Afeces_m2",
+      "index": "Afeces_m2",
+      "selection": "Afeces_m2",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__Afeces_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__Afeces_m1_m2",
+      "index": "Afeces_m1_m2",
+      "selection": "Afeces_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__KI__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__KI__f_renal_function",
+      "index": "KI__f_renal_function",
+      "selection": "KI__f_renal_function",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__f_cirrhosis": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__f_cirrhosis",
+      "index": "f_cirrhosis",
+      "selection": "f_cirrhosis",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__LI__f_cyp2c9": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__LI__f_cyp2c9",
+      "index": "LI__f_cyp2c9",
+      "selection": "LI__f_cyp2c9",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__conc__LI__gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__conc__LI__gli",
+      "index": "LI__gli",
+      "selection": "[LI__gli]",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__conc__LI__m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__conc__LI__m1",
+      "index": "LI__m1",
+      "selection": "[LI__m1]",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__conc__LI__m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__conc__LI__m2",
+      "index": "LI__m2",
+      "selection": "[LI__m2]",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__KI__GFR": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__KI__GFR",
+      "index": "KI__GFR",
+      "selection": "KI__GFR",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_70__KI__crcl": {
+      "type": "TASK",
+      "sid": "task_gli_PO_70__KI__crcl",
+      "index": "KI__crcl",
+      "selection": "KI__crcl",
+      "unit": null,
+      "task": "task_gli_PO_70",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__time": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__IVDOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__IVDOSE_gli",
+      "index": "IVDOSE_gli",
+      "selection": "IVDOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__PODOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__PODOSE_gli",
+      "index": "PODOSE_gli",
+      "selection": "PODOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__IVDOSE_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__IVDOSE_m1",
+      "index": "IVDOSE_m1",
+      "selection": "IVDOSE_m1",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__conc__Cve_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__conc__Cve_gli",
+      "index": "Cve_gli",
+      "selection": "[Cve_gli]",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__conc__Cve_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__conc__Cve_m1",
+      "index": "Cve_m1",
+      "selection": "[Cve_m1]",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__conc__Cve_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__conc__Cve_m2",
+      "index": "Cve_m2",
+      "selection": "[Cve_m2]",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__conc__Cve_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__conc__Cve_m1_m2",
+      "index": "Cve_m1_m2",
+      "selection": "[Cve_m1_m2]",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__Aurine_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__Aurine_m1",
+      "index": "Aurine_m1",
+      "selection": "Aurine_m1",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__Aurine_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__Aurine_m2",
+      "index": "Aurine_m2",
+      "selection": "Aurine_m2",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__Aurine_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__Aurine_m1_m2",
+      "index": "Aurine_m1_m2",
+      "selection": "Aurine_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__Afeces_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__Afeces_gli",
+      "index": "Afeces_gli",
+      "selection": "Afeces_gli",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__Afeces_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__Afeces_m1",
+      "index": "Afeces_m1",
+      "selection": "Afeces_m1",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__Afeces_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__Afeces_m2",
+      "index": "Afeces_m2",
+      "selection": "Afeces_m2",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__Afeces_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__Afeces_m1_m2",
+      "index": "Afeces_m1_m2",
+      "selection": "Afeces_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__KI__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__KI__f_renal_function",
+      "index": "KI__f_renal_function",
+      "selection": "KI__f_renal_function",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__f_cirrhosis": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__f_cirrhosis",
+      "index": "f_cirrhosis",
+      "selection": "f_cirrhosis",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__LI__f_cyp2c9": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__LI__f_cyp2c9",
+      "index": "LI__f_cyp2c9",
+      "selection": "LI__f_cyp2c9",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__conc__LI__gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__conc__LI__gli",
+      "index": "LI__gli",
+      "selection": "[LI__gli]",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__conc__LI__m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__conc__LI__m1",
+      "index": "LI__m1",
+      "selection": "[LI__m1]",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__conc__LI__m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__conc__LI__m2",
+      "index": "LI__m2",
+      "selection": "[LI__m2]",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__KI__GFR": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__KI__GFR",
+      "index": "KI__GFR",
+      "selection": "KI__GFR",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_95__KI__crcl": {
+      "type": "TASK",
+      "sid": "task_gli_PO_95__KI__crcl",
+      "index": "KI__crcl",
+      "selection": "KI__crcl",
+      "unit": null,
+      "task": "task_gli_PO_95",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__time": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__IVDOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__IVDOSE_gli",
+      "index": "IVDOSE_gli",
+      "selection": "IVDOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__PODOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__PODOSE_gli",
+      "index": "PODOSE_gli",
+      "selection": "PODOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__IVDOSE_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__IVDOSE_m1",
+      "index": "IVDOSE_m1",
+      "selection": "IVDOSE_m1",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__conc__Cve_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__conc__Cve_gli",
+      "index": "Cve_gli",
+      "selection": "[Cve_gli]",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__conc__Cve_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__conc__Cve_m1",
+      "index": "Cve_m1",
+      "selection": "[Cve_m1]",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__conc__Cve_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__conc__Cve_m2",
+      "index": "Cve_m2",
+      "selection": "[Cve_m2]",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__conc__Cve_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__conc__Cve_m1_m2",
+      "index": "Cve_m1_m2",
+      "selection": "[Cve_m1_m2]",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__Aurine_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__Aurine_m1",
+      "index": "Aurine_m1",
+      "selection": "Aurine_m1",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__Aurine_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__Aurine_m2",
+      "index": "Aurine_m2",
+      "selection": "Aurine_m2",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__Aurine_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__Aurine_m1_m2",
+      "index": "Aurine_m1_m2",
+      "selection": "Aurine_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__Afeces_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__Afeces_gli",
+      "index": "Afeces_gli",
+      "selection": "Afeces_gli",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__Afeces_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__Afeces_m1",
+      "index": "Afeces_m1",
+      "selection": "Afeces_m1",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__Afeces_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__Afeces_m2",
+      "index": "Afeces_m2",
+      "selection": "Afeces_m2",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__Afeces_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__Afeces_m1_m2",
+      "index": "Afeces_m1_m2",
+      "selection": "Afeces_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__KI__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__KI__f_renal_function",
+      "index": "KI__f_renal_function",
+      "selection": "KI__f_renal_function",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__f_cirrhosis": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__f_cirrhosis",
+      "index": "f_cirrhosis",
+      "selection": "f_cirrhosis",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__LI__f_cyp2c9": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__LI__f_cyp2c9",
+      "index": "LI__f_cyp2c9",
+      "selection": "LI__f_cyp2c9",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__conc__LI__gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__conc__LI__gli",
+      "index": "LI__gli",
+      "selection": "[LI__gli]",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__conc__LI__m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__conc__LI__m1",
+      "index": "LI__m1",
+      "selection": "[LI__m1]",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__conc__LI__m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__conc__LI__m2",
+      "index": "LI__m2",
+      "selection": "[LI__m2]",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__KI__GFR": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__KI__GFR",
+      "index": "KI__GFR",
+      "selection": "KI__GFR",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_120__KI__crcl": {
+      "type": "TASK",
+      "sid": "task_gli_PO_120__KI__crcl",
+      "index": "KI__crcl",
+      "selection": "KI__crcl",
+      "unit": null,
+      "task": "task_gli_PO_120",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__time": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__IVDOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__IVDOSE_gli",
+      "index": "IVDOSE_gli",
+      "selection": "IVDOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__PODOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__PODOSE_gli",
+      "index": "PODOSE_gli",
+      "selection": "PODOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__IVDOSE_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__IVDOSE_m1",
+      "index": "IVDOSE_m1",
+      "selection": "IVDOSE_m1",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__conc__Cve_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__conc__Cve_gli",
+      "index": "Cve_gli",
+      "selection": "[Cve_gli]",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__conc__Cve_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__conc__Cve_m1",
+      "index": "Cve_m1",
+      "selection": "[Cve_m1]",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__conc__Cve_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__conc__Cve_m2",
+      "index": "Cve_m2",
+      "selection": "[Cve_m2]",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__conc__Cve_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__conc__Cve_m1_m2",
+      "index": "Cve_m1_m2",
+      "selection": "[Cve_m1_m2]",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__Aurine_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__Aurine_m1",
+      "index": "Aurine_m1",
+      "selection": "Aurine_m1",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__Aurine_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__Aurine_m2",
+      "index": "Aurine_m2",
+      "selection": "Aurine_m2",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__Aurine_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__Aurine_m1_m2",
+      "index": "Aurine_m1_m2",
+      "selection": "Aurine_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__Afeces_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__Afeces_gli",
+      "index": "Afeces_gli",
+      "selection": "Afeces_gli",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__Afeces_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__Afeces_m1",
+      "index": "Afeces_m1",
+      "selection": "Afeces_m1",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__Afeces_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__Afeces_m2",
+      "index": "Afeces_m2",
+      "selection": "Afeces_m2",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__Afeces_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__Afeces_m1_m2",
+      "index": "Afeces_m1_m2",
+      "selection": "Afeces_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__KI__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__KI__f_renal_function",
+      "index": "KI__f_renal_function",
+      "selection": "KI__f_renal_function",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__f_cirrhosis": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__f_cirrhosis",
+      "index": "f_cirrhosis",
+      "selection": "f_cirrhosis",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__LI__f_cyp2c9": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__LI__f_cyp2c9",
+      "index": "LI__f_cyp2c9",
+      "selection": "LI__f_cyp2c9",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__conc__LI__gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__conc__LI__gli",
+      "index": "LI__gli",
+      "selection": "[LI__gli]",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__conc__LI__m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__conc__LI__m1",
+      "index": "LI__m1",
+      "selection": "[LI__m1]",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__conc__LI__m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__conc__LI__m2",
+      "index": "LI__m2",
+      "selection": "[LI__m2]",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__KI__GFR": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__KI__GFR",
+      "index": "KI__GFR",
+      "selection": "KI__GFR",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_145__KI__crcl": {
+      "type": "TASK",
+      "sid": "task_gli_PO_145__KI__crcl",
+      "index": "KI__crcl",
+      "selection": "KI__crcl",
+      "unit": null,
+      "task": "task_gli_PO_145",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__time": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__IVDOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__IVDOSE_gli",
+      "index": "IVDOSE_gli",
+      "selection": "IVDOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__PODOSE_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__PODOSE_gli",
+      "index": "PODOSE_gli",
+      "selection": "PODOSE_gli",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__IVDOSE_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__IVDOSE_m1",
+      "index": "IVDOSE_m1",
+      "selection": "IVDOSE_m1",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__conc__Cve_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__conc__Cve_gli",
+      "index": "Cve_gli",
+      "selection": "[Cve_gli]",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__conc__Cve_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__conc__Cve_m1",
+      "index": "Cve_m1",
+      "selection": "[Cve_m1]",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__conc__Cve_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__conc__Cve_m2",
+      "index": "Cve_m2",
+      "selection": "[Cve_m2]",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__conc__Cve_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__conc__Cve_m1_m2",
+      "index": "Cve_m1_m2",
+      "selection": "[Cve_m1_m2]",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__Aurine_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__Aurine_m1",
+      "index": "Aurine_m1",
+      "selection": "Aurine_m1",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__Aurine_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__Aurine_m2",
+      "index": "Aurine_m2",
+      "selection": "Aurine_m2",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__Aurine_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__Aurine_m1_m2",
+      "index": "Aurine_m1_m2",
+      "selection": "Aurine_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__Afeces_gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__Afeces_gli",
+      "index": "Afeces_gli",
+      "selection": "Afeces_gli",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__Afeces_m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__Afeces_m1",
+      "index": "Afeces_m1",
+      "selection": "Afeces_m1",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__Afeces_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__Afeces_m2",
+      "index": "Afeces_m2",
+      "selection": "Afeces_m2",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__Afeces_m1_m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__Afeces_m1_m2",
+      "index": "Afeces_m1_m2",
+      "selection": "Afeces_m1_m2",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__KI__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__KI__f_renal_function",
+      "index": "KI__f_renal_function",
+      "selection": "KI__f_renal_function",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__f_cirrhosis": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__f_cirrhosis",
+      "index": "f_cirrhosis",
+      "selection": "f_cirrhosis",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__LI__f_cyp2c9": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__LI__f_cyp2c9",
+      "index": "LI__f_cyp2c9",
+      "selection": "LI__f_cyp2c9",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__conc__LI__gli": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__conc__LI__gli",
+      "index": "LI__gli",
+      "selection": "[LI__gli]",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__conc__LI__m1": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__conc__LI__m1",
+      "index": "LI__m1",
+      "selection": "[LI__m1]",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__conc__LI__m2": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__conc__LI__m2",
+      "index": "LI__m2",
+      "selection": "[LI__m2]",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__KI__GFR": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__KI__GFR",
+      "index": "KI__GFR",
+      "selection": "KI__GFR",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_gli_PO_170__KI__crcl": {
+      "type": "TASK",
+      "sid": "task_gli_PO_170__KI__crcl",
+      "index": "KI__crcl",
+      "selection": "KI__crcl",
+      "unit": null,
+      "task": "task_gli_PO_170",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    }
+  },
+  "figures": {
+    "timecourse_po_bw": {
+      "sid": "timecourse_po_bw",
+      "name": "Glimepiride - Bodyweight",
+      "num_rows": 3,
+      "num_cols": 3,
+      "width": null,
+      "height": null,
+      "settings": {},
+      "subplots": [
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "timecourse_po_bw__plot0",
+            "name": null,
+            "xaxis": {
+              "sid": "timecourse_po_bw__plot0_xaxis",
+              "name": "Time [hr]",
+              "label": "Time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "timecourse_po_bw__plot0_yaxis",
+              "name": "Glimepiride Plasma [\u00b5M]",
+              "label": "Glimepiride Plasma",
+              "unit": "\u00b5M",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "timecourse_po_bw__plot0_curve0",
+                "name": "45 kg",
+                "x": "task_gli_PO_45__time",
+                "y": "task_gli_PO_45__conc__Cve_gli",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#f5c6d0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#f5c6d0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#f5c6d0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 0
+              },
+              {
+                "sid": "timecourse_po_bw__plot0_curve1",
+                "name": "70 kg",
+                "x": "task_gli_PO_70__time",
+                "y": "task_gli_PO_70__conc__Cve_gli",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#de93b0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#de93b0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#de93b0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 1
+              },
+              {
+                "sid": "timecourse_po_bw__plot0_curve2",
+                "name": "95 kg",
+                "x": "task_gli_PO_95__time",
+                "y": "task_gli_PO_95__conc__Cve_gli",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#c76091ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#c76091ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#c76091ff",
+                    "second_color": null
+                  }
+                },
+                "order": 2
+              },
+              {
+                "sid": "timecourse_po_bw__plot0_curve3",
+                "name": "120 kg",
+                "x": "task_gli_PO_120__time",
+                "y": "task_gli_PO_120__conc__Cve_gli",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#a93b72ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#a93b72ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#a93b72ff",
+                    "second_color": null
+                  }
+                },
+                "order": 3
+              },
+              {
+                "sid": "timecourse_po_bw__plot0_curve4",
+                "name": "145 kg",
+                "x": "task_gli_PO_145__time",
+                "y": "task_gli_PO_145__conc__Cve_gli",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#842655ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#842655ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#842655ff",
+                    "second_color": null
+                  }
+                },
+                "order": 4
+              },
+              {
+                "sid": "timecourse_po_bw__plot0_curve5",
+                "name": "170 kg",
+                "x": "task_gli_PO_170__time",
+                "y": "task_gli_PO_170__conc__Cve_gli",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#601038ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#601038ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#601038ff",
+                    "second_color": null
+                  }
+                },
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": []
+          },
+          "row": 1,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1
+        },
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "timecourse_po_bw__plot1",
+            "name": null,
+            "xaxis": {
+              "sid": "timecourse_po_bw__plot1_xaxis",
+              "name": "Time [hr]",
+              "label": "Time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "timecourse_po_bw__plot1_yaxis",
+              "name": "M1 Plasma [\u00b5M]",
+              "label": "M1 Plasma",
+              "unit": "\u00b5M",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "timecourse_po_bw__plot1_curve0",
+                "name": "45 kg",
+                "x": "task_gli_PO_45__time",
+                "y": "task_gli_PO_45__conc__Cve_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#f5c6d0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#f5c6d0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#f5c6d0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 0
+              },
+              {
+                "sid": "timecourse_po_bw__plot1_curve1",
+                "name": "70 kg",
+                "x": "task_gli_PO_70__time",
+                "y": "task_gli_PO_70__conc__Cve_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#de93b0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#de93b0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#de93b0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 1
+              },
+              {
+                "sid": "timecourse_po_bw__plot1_curve2",
+                "name": "95 kg",
+                "x": "task_gli_PO_95__time",
+                "y": "task_gli_PO_95__conc__Cve_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#c76091ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#c76091ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#c76091ff",
+                    "second_color": null
+                  }
+                },
+                "order": 2
+              },
+              {
+                "sid": "timecourse_po_bw__plot1_curve3",
+                "name": "120 kg",
+                "x": "task_gli_PO_120__time",
+                "y": "task_gli_PO_120__conc__Cve_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#a93b72ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#a93b72ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#a93b72ff",
+                    "second_color": null
+                  }
+                },
+                "order": 3
+              },
+              {
+                "sid": "timecourse_po_bw__plot1_curve4",
+                "name": "145 kg",
+                "x": "task_gli_PO_145__time",
+                "y": "task_gli_PO_145__conc__Cve_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#842655ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#842655ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#842655ff",
+                    "second_color": null
+                  }
+                },
+                "order": 4
+              },
+              {
+                "sid": "timecourse_po_bw__plot1_curve5",
+                "name": "170 kg",
+                "x": "task_gli_PO_170__time",
+                "y": "task_gli_PO_170__conc__Cve_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#601038ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#601038ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#601038ff",
+                    "second_color": null
+                  }
+                },
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": []
+          },
+          "row": 1,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1
+        },
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "timecourse_po_bw__plot2",
+            "name": null,
+            "xaxis": {
+              "sid": "timecourse_po_bw__plot2_xaxis",
+              "name": "Time [hr]",
+              "label": "Time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "timecourse_po_bw__plot2_yaxis",
+              "name": "M2 Plasma [\u00b5M]",
+              "label": "M2 Plasma",
+              "unit": "\u00b5M",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "timecourse_po_bw__plot2_curve0",
+                "name": "45 kg",
+                "x": "task_gli_PO_45__time",
+                "y": "task_gli_PO_45__conc__Cve_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#f5c6d0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#f5c6d0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#f5c6d0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 0
+              },
+              {
+                "sid": "timecourse_po_bw__plot2_curve1",
+                "name": "70 kg",
+                "x": "task_gli_PO_70__time",
+                "y": "task_gli_PO_70__conc__Cve_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#de93b0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#de93b0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#de93b0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 1
+              },
+              {
+                "sid": "timecourse_po_bw__plot2_curve2",
+                "name": "95 kg",
+                "x": "task_gli_PO_95__time",
+                "y": "task_gli_PO_95__conc__Cve_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#c76091ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#c76091ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#c76091ff",
+                    "second_color": null
+                  }
+                },
+                "order": 2
+              },
+              {
+                "sid": "timecourse_po_bw__plot2_curve3",
+                "name": "120 kg",
+                "x": "task_gli_PO_120__time",
+                "y": "task_gli_PO_120__conc__Cve_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#a93b72ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#a93b72ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#a93b72ff",
+                    "second_color": null
+                  }
+                },
+                "order": 3
+              },
+              {
+                "sid": "timecourse_po_bw__plot2_curve4",
+                "name": "145 kg",
+                "x": "task_gli_PO_145__time",
+                "y": "task_gli_PO_145__conc__Cve_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#842655ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#842655ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#842655ff",
+                    "second_color": null
+                  }
+                },
+                "order": 4
+              },
+              {
+                "sid": "timecourse_po_bw__plot2_curve5",
+                "name": "170 kg",
+                "x": "task_gli_PO_170__time",
+                "y": "task_gli_PO_170__conc__Cve_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#601038ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#601038ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#601038ff",
+                    "second_color": null
+                  }
+                },
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": []
+          },
+          "row": 1,
+          "col": 3,
+          "row_span": 1,
+          "col_span": 1
+        },
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "timecourse_po_bw__plot3",
+            "name": null,
+            "xaxis": {
+              "sid": "timecourse_po_bw__plot3_xaxis",
+              "name": "Time [hr]",
+              "label": "Time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "timecourse_po_bw__plot3_yaxis",
+              "name": "M1+M2 Urine [\u00b5mole]",
+              "label": "M1+M2 Urine",
+              "unit": "\u00b5mole",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "timecourse_po_bw__plot3_curve0",
+                "name": "45 kg",
+                "x": "task_gli_PO_45__time",
+                "y": "task_gli_PO_45__Aurine_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#f5c6d0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#f5c6d0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#f5c6d0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 0
+              },
+              {
+                "sid": "timecourse_po_bw__plot3_curve1",
+                "name": "70 kg",
+                "x": "task_gli_PO_70__time",
+                "y": "task_gli_PO_70__Aurine_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#de93b0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#de93b0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#de93b0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 1
+              },
+              {
+                "sid": "timecourse_po_bw__plot3_curve2",
+                "name": "95 kg",
+                "x": "task_gli_PO_95__time",
+                "y": "task_gli_PO_95__Aurine_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#c76091ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#c76091ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#c76091ff",
+                    "second_color": null
+                  }
+                },
+                "order": 2
+              },
+              {
+                "sid": "timecourse_po_bw__plot3_curve3",
+                "name": "120 kg",
+                "x": "task_gli_PO_120__time",
+                "y": "task_gli_PO_120__Aurine_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#a93b72ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#a93b72ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#a93b72ff",
+                    "second_color": null
+                  }
+                },
+                "order": 3
+              },
+              {
+                "sid": "timecourse_po_bw__plot3_curve4",
+                "name": "145 kg",
+                "x": "task_gli_PO_145__time",
+                "y": "task_gli_PO_145__Aurine_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#842655ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#842655ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#842655ff",
+                    "second_color": null
+                  }
+                },
+                "order": 4
+              },
+              {
+                "sid": "timecourse_po_bw__plot3_curve5",
+                "name": "170 kg",
+                "x": "task_gli_PO_170__time",
+                "y": "task_gli_PO_170__Aurine_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#601038ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#601038ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#601038ff",
+                    "second_color": null
+                  }
+                },
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": []
+          },
+          "row": 2,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1
+        },
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "timecourse_po_bw__plot4",
+            "name": null,
+            "xaxis": {
+              "sid": "timecourse_po_bw__plot4_xaxis",
+              "name": "Time [hr]",
+              "label": "Time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "timecourse_po_bw__plot4_yaxis",
+              "name": "M1 Urine [\u00b5mole]",
+              "label": "M1 Urine",
+              "unit": "\u00b5mole",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "timecourse_po_bw__plot4_curve0",
+                "name": "45 kg",
+                "x": "task_gli_PO_45__time",
+                "y": "task_gli_PO_45__Aurine_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#f5c6d0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#f5c6d0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#f5c6d0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 0
+              },
+              {
+                "sid": "timecourse_po_bw__plot4_curve1",
+                "name": "70 kg",
+                "x": "task_gli_PO_70__time",
+                "y": "task_gli_PO_70__Aurine_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#de93b0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#de93b0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#de93b0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 1
+              },
+              {
+                "sid": "timecourse_po_bw__plot4_curve2",
+                "name": "95 kg",
+                "x": "task_gli_PO_95__time",
+                "y": "task_gli_PO_95__Aurine_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#c76091ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#c76091ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#c76091ff",
+                    "second_color": null
+                  }
+                },
+                "order": 2
+              },
+              {
+                "sid": "timecourse_po_bw__plot4_curve3",
+                "name": "120 kg",
+                "x": "task_gli_PO_120__time",
+                "y": "task_gli_PO_120__Aurine_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#a93b72ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#a93b72ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#a93b72ff",
+                    "second_color": null
+                  }
+                },
+                "order": 3
+              },
+              {
+                "sid": "timecourse_po_bw__plot4_curve4",
+                "name": "145 kg",
+                "x": "task_gli_PO_145__time",
+                "y": "task_gli_PO_145__Aurine_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#842655ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#842655ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#842655ff",
+                    "second_color": null
+                  }
+                },
+                "order": 4
+              },
+              {
+                "sid": "timecourse_po_bw__plot4_curve5",
+                "name": "170 kg",
+                "x": "task_gli_PO_170__time",
+                "y": "task_gli_PO_170__Aurine_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#601038ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#601038ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#601038ff",
+                    "second_color": null
+                  }
+                },
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": []
+          },
+          "row": 2,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1
+        },
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "timecourse_po_bw__plot5",
+            "name": null,
+            "xaxis": {
+              "sid": "timecourse_po_bw__plot5_xaxis",
+              "name": "Time [hr]",
+              "label": "Time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "timecourse_po_bw__plot5_yaxis",
+              "name": "M2 Urine [\u00b5mole]",
+              "label": "M2 Urine",
+              "unit": "\u00b5mole",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "timecourse_po_bw__plot5_curve0",
+                "name": "45 kg",
+                "x": "task_gli_PO_45__time",
+                "y": "task_gli_PO_45__Aurine_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#f5c6d0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#f5c6d0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#f5c6d0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 0
+              },
+              {
+                "sid": "timecourse_po_bw__plot5_curve1",
+                "name": "70 kg",
+                "x": "task_gli_PO_70__time",
+                "y": "task_gli_PO_70__Aurine_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#de93b0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#de93b0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#de93b0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 1
+              },
+              {
+                "sid": "timecourse_po_bw__plot5_curve2",
+                "name": "95 kg",
+                "x": "task_gli_PO_95__time",
+                "y": "task_gli_PO_95__Aurine_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#c76091ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#c76091ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#c76091ff",
+                    "second_color": null
+                  }
+                },
+                "order": 2
+              },
+              {
+                "sid": "timecourse_po_bw__plot5_curve3",
+                "name": "120 kg",
+                "x": "task_gli_PO_120__time",
+                "y": "task_gli_PO_120__Aurine_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#a93b72ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#a93b72ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#a93b72ff",
+                    "second_color": null
+                  }
+                },
+                "order": 3
+              },
+              {
+                "sid": "timecourse_po_bw__plot5_curve4",
+                "name": "145 kg",
+                "x": "task_gli_PO_145__time",
+                "y": "task_gli_PO_145__Aurine_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#842655ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#842655ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#842655ff",
+                    "second_color": null
+                  }
+                },
+                "order": 4
+              },
+              {
+                "sid": "timecourse_po_bw__plot5_curve5",
+                "name": "170 kg",
+                "x": "task_gli_PO_170__time",
+                "y": "task_gli_PO_170__Aurine_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#601038ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#601038ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#601038ff",
+                    "second_color": null
+                  }
+                },
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": []
+          },
+          "row": 2,
+          "col": 3,
+          "row_span": 1,
+          "col_span": 1
+        },
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "timecourse_po_bw__plot6",
+            "name": null,
+            "xaxis": {
+              "sid": "timecourse_po_bw__plot6_xaxis",
+              "name": "Time [hr]",
+              "label": "Time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "timecourse_po_bw__plot6_yaxis",
+              "name": "M1+M2 Feces [\u00b5mole]",
+              "label": "M1+M2 Feces",
+              "unit": "\u00b5mole",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "timecourse_po_bw__plot6_curve0",
+                "name": "45 kg",
+                "x": "task_gli_PO_45__time",
+                "y": "task_gli_PO_45__Afeces_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#f5c6d0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#f5c6d0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#f5c6d0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 0
+              },
+              {
+                "sid": "timecourse_po_bw__plot6_curve1",
+                "name": "70 kg",
+                "x": "task_gli_PO_70__time",
+                "y": "task_gli_PO_70__Afeces_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#de93b0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#de93b0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#de93b0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 1
+              },
+              {
+                "sid": "timecourse_po_bw__plot6_curve2",
+                "name": "95 kg",
+                "x": "task_gli_PO_95__time",
+                "y": "task_gli_PO_95__Afeces_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#c76091ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#c76091ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#c76091ff",
+                    "second_color": null
+                  }
+                },
+                "order": 2
+              },
+              {
+                "sid": "timecourse_po_bw__plot6_curve3",
+                "name": "120 kg",
+                "x": "task_gli_PO_120__time",
+                "y": "task_gli_PO_120__Afeces_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#a93b72ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#a93b72ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#a93b72ff",
+                    "second_color": null
+                  }
+                },
+                "order": 3
+              },
+              {
+                "sid": "timecourse_po_bw__plot6_curve4",
+                "name": "145 kg",
+                "x": "task_gli_PO_145__time",
+                "y": "task_gli_PO_145__Afeces_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#842655ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#842655ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#842655ff",
+                    "second_color": null
+                  }
+                },
+                "order": 4
+              },
+              {
+                "sid": "timecourse_po_bw__plot6_curve5",
+                "name": "170 kg",
+                "x": "task_gli_PO_170__time",
+                "y": "task_gli_PO_170__Afeces_m1_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#601038ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#601038ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#601038ff",
+                    "second_color": null
+                  }
+                },
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": []
+          },
+          "row": 3,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1
+        },
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "timecourse_po_bw__plot7",
+            "name": null,
+            "xaxis": {
+              "sid": "timecourse_po_bw__plot7_xaxis",
+              "name": "Time [hr]",
+              "label": "Time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "timecourse_po_bw__plot7_yaxis",
+              "name": "M1 Feces [\u00b5mole]",
+              "label": "M1 Feces",
+              "unit": "\u00b5mole",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "timecourse_po_bw__plot7_curve0",
+                "name": "45 kg",
+                "x": "task_gli_PO_45__time",
+                "y": "task_gli_PO_45__Afeces_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#f5c6d0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#f5c6d0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#f5c6d0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 0
+              },
+              {
+                "sid": "timecourse_po_bw__plot7_curve1",
+                "name": "70 kg",
+                "x": "task_gli_PO_70__time",
+                "y": "task_gli_PO_70__Afeces_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#de93b0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#de93b0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#de93b0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 1
+              },
+              {
+                "sid": "timecourse_po_bw__plot7_curve2",
+                "name": "95 kg",
+                "x": "task_gli_PO_95__time",
+                "y": "task_gli_PO_95__Afeces_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#c76091ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#c76091ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#c76091ff",
+                    "second_color": null
+                  }
+                },
+                "order": 2
+              },
+              {
+                "sid": "timecourse_po_bw__plot7_curve3",
+                "name": "120 kg",
+                "x": "task_gli_PO_120__time",
+                "y": "task_gli_PO_120__Afeces_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#a93b72ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#a93b72ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#a93b72ff",
+                    "second_color": null
+                  }
+                },
+                "order": 3
+              },
+              {
+                "sid": "timecourse_po_bw__plot7_curve4",
+                "name": "145 kg",
+                "x": "task_gli_PO_145__time",
+                "y": "task_gli_PO_145__Afeces_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#842655ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#842655ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#842655ff",
+                    "second_color": null
+                  }
+                },
+                "order": 4
+              },
+              {
+                "sid": "timecourse_po_bw__plot7_curve5",
+                "name": "170 kg",
+                "x": "task_gli_PO_170__time",
+                "y": "task_gli_PO_170__Afeces_m1",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#601038ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#601038ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#601038ff",
+                    "second_color": null
+                  }
+                },
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": []
+          },
+          "row": 3,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1
+        },
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "timecourse_po_bw__plot8",
+            "name": null,
+            "xaxis": {
+              "sid": "timecourse_po_bw__plot8_xaxis",
+              "name": "Time [hr]",
+              "label": "Time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "timecourse_po_bw__plot8_yaxis",
+              "name": "M2 Feces [\u00b5mole]",
+              "label": "M2 Feces",
+              "unit": "\u00b5mole",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "timecourse_po_bw__plot8_curve0",
+                "name": "45 kg",
+                "x": "task_gli_PO_45__time",
+                "y": "task_gli_PO_45__Afeces_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#f5c6d0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#f5c6d0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#f5c6d0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 0
+              },
+              {
+                "sid": "timecourse_po_bw__plot8_curve1",
+                "name": "70 kg",
+                "x": "task_gli_PO_70__time",
+                "y": "task_gli_PO_70__Afeces_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#de93b0ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#de93b0ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#de93b0ff",
+                    "second_color": null
+                  }
+                },
+                "order": 1
+              },
+              {
+                "sid": "timecourse_po_bw__plot8_curve2",
+                "name": "95 kg",
+                "x": "task_gli_PO_95__time",
+                "y": "task_gli_PO_95__Afeces_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#c76091ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#c76091ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#c76091ff",
+                    "second_color": null
+                  }
+                },
+                "order": 2
+              },
+              {
+                "sid": "timecourse_po_bw__plot8_curve3",
+                "name": "120 kg",
+                "x": "task_gli_PO_120__time",
+                "y": "task_gli_PO_120__Afeces_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#a93b72ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#a93b72ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#a93b72ff",
+                    "second_color": null
+                  }
+                },
+                "order": 3
+              },
+              {
+                "sid": "timecourse_po_bw__plot8_curve4",
+                "name": "145 kg",
+                "x": "task_gli_PO_145__time",
+                "y": "task_gli_PO_145__Afeces_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#842655ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#842655ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#842655ff",
+                    "second_color": null
+                  }
+                },
+                "order": 4
+              },
+              {
+                "sid": "timecourse_po_bw__plot8_curve5",
+                "name": "170 kg",
+                "x": "task_gli_PO_170__time",
+                "y": "task_gli_PO_170__Afeces_m2",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#601038ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#601038ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#601038ff",
+                    "second_color": null
+                  }
+                },
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": []
+          },
+          "row": 3,
+          "col": 3,
+          "row_span": 1,
+          "col_span": 1
+        }
+      ]
+    }
+  }
+}

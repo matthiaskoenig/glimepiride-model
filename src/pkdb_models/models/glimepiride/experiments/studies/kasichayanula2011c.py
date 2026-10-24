@@ -1,130 +1,147 @@
-from typing import Dict
-from sbmlsim.data import DataSet, load_pkdb_dataframe
-from sbmlsim.fit import FitMapping, FitData
-from pkdb_models.models.glimepiride.experiments.base_experiment import GlimepirideSimulationExperiment
-from pkdb_models.models.glimepiride.experiments.metadata import (
-    Tissue, Route, Dosing, ApplicationForm, Health, Fasting,
-    GlimepirideMappingMetaData, Coadministration
+"""Simulation experiment of the study Kasichayanula2011c."""
+
+from typing import ClassVar, override
+
+from pkpdsim.metadata import (
+    ApplicationForm,
+    Coadministration,
+    Dosing,
+    Fasting,
+    Health,
+    PKPDMappingMetaData,
+    Route,
+    Tissue,
 )
+from sbmlsim import Q
+from sbmlsim.data import DataSet
+from sbmlsim.fit import FitData, FitMapping
 from sbmlsim.plot import Axis, Figure
-from sbmlsim.simulation import Timecourse, TimecourseSim
-from pkdb_models.models.glimepiride.helpers import run_experiments
-from pathlib import Path
-import pkdb_models.models.glimepiride as glimepiride
+from sbmlsim.simulation import Simulation
+
+from pkdb_models.models.glimepiride import MODEL
+from pkdb_models.models.glimepiride.experiments.base_experiment import (
+    GlimepirideSimulationExperiment,
+)
 
 
 class Kasichayanula2011c(GlimepirideSimulationExperiment):
-    """
-    Simulation experiment of Kasichayanula2011c.
-    food after 4h -> possible effect on pk
+    """Simulation experiment of Kasichayanula2011c (study 3).
+
+    4 mg glimepiride alone and with 20 mg dapagliflozin in 18 healthy
+    subjects (crossover), after a fast of at least 10 hr, no food until 4 hr
+    after the dose, but 240 ml 20 % glucose with the dose and 60 ml every
+    15 min for 4 hr against hypoglycaemia. The glucose delays the gastric
+    emptying: the curves have a first peak at 1-1.5 hr, a dip at 4 hr and a
+    second peak at 8 hr after the meal (tmax 8 hr), which the model does not
+    describe. Dapagliflozin is glucuronidated by UGT1A9 and does not inhibit
+    CYP2C9 (AUC ratio 1.13, Cmax 1.04): simulated without an interaction. The
+    body weight is not reported (BMI 26.7, 12 men and 6 women).
     """
 
-    colors = {
+    colors: ClassVar[dict[str, str]] = {
         "GLI4": "black",
         "DAP20, GLI4": "tab:blue",
     }
-    interventions = list(colors.keys())
+    interventions: ClassVar[list[str]] = list(colors.keys())
 
-    def datasets(self) -> Dict[str, DataSet]:
+    @override
+    def datasets(self) -> dict[str, DataSet]:
         dsets = {}
         for fig_id in ["Fig4"]:
-            df = load_pkdb_dataframe(f"{self.sid}_{fig_id}", data_path=self.data_path)
+            df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
+                label = str(label)
                 dset = DataSet.from_df(df_label, self.ureg)
                 # unit conversion
                 if label.startswith("glimepiride_"):
                     dset.unit_conversion("mean", 1 / self.Mr.gli)
-                    dsets[label] = dset
-            return dsets
+                    dsets[self.to_sid(label)] = dset
+        return dsets
 
-    def simulations(self) -> Dict[str, TimecourseSim]:
-        Q_ = self.Q_
-        tcsims = {}
-        tcsims[f"po_gli4"] = TimecourseSim(
-                [Timecourse(
-                    start=0,
-                    end=49 * 60,
-                    steps=500,
-                    changes={
-                        **self.default_changes(),
-                        "PODOSE_gli": Q_(4, "mg")
-                    },
-                )]
-            )
-        return tcsims
+    @override
+    def simulations(self) -> dict[str, Simulation]:
+        simulations = {}
+        simulations["po_gli4"] = Simulation(
+            time_unit="hr",
+            end=49,
+            preinit_changes={**self.default_changes(), "PODOSE_gli": Q(4, "mg")},
+        )
+        return simulations
 
-    def fit_mappings(self) -> Dict[str, FitMapping]:
+    @override
+    def fit_mappings(self) -> dict[str, FitMapping]:
         mappings = {}
         for intervention in self.interventions:
-            mappings[f"fm_po_{intervention}"] = FitMapping(
-                self,
-                reference=FitData(
+            mappings[self.to_sid(f"fm_kasichayanula2011c_po_{intervention}")] = (
+                FitMapping(
                     self,
-                    dataset=f"glimepiride_{intervention}_S3",
-                    xid="time",
-                    yid="mean",
-                    yid_sd="mean_sd",
-                    count="count",
-                ),
-                observable=FitData(
-                    self,
-                    task=f"task_po_gli4",
-                    xid="time",
-                    yid=f"[Cve_gli]",
-                ),
-                metadata=GlimepirideMappingMetaData(
-                    tissue=Tissue.PLASMA,
-                    route=Route.PO,
-                    application_form=ApplicationForm.TABLET,
-                    dosing=Dosing.SINGLE,
-                    health=Health.HEALTHY,
-                    fasting=Fasting.FED, # fast of at least 10 h, with a 4-h fast postdosing on PK sampling days
-                    coadministration=(
-                        Coadministration.DAPAGLIFLOZIN if "DAP" in intervention
-                        else Coadministration.NONE
+                    reference=FitData(
+                        self,
+                        dataset=self.to_sid(f"glimepiride_{intervention}_S3"),
+                        xid="time",
+                        yid="mean",
+                        yid_sd="mean_sd",
+                        count="count",
                     ),
-                    outlier=True  # very strange peaks, probably due to food
-                ),
+                    observable=FitData(
+                        self,
+                        task="task_po_gli4",
+                        xid="time",
+                        yid="[Cve_gli]",
+                    ),
+                    metadata=PKPDMappingMetaData(
+                        tissue=Tissue.PLASMA,
+                        route=Route.PO,
+                        application_form=ApplicationForm.TABLET,
+                        dosing=Dosing.SINGLE,
+                        health=Health.HEALTHY,
+                        fasting=Fasting.FED,  # fast >= 10 hr, but ~240 g glucose over 4 hr from the dose
+                        coadministration=(
+                            Coadministration.DAPAGLIFLOZIN
+                            if "DAP" in intervention
+                            else Coadministration.NONE
+                        ),
+                    ),
+                )
             )
         return mappings
 
-    def figures(self) -> Dict[str, Figure]:
+    @override
+    def figures(self) -> dict[str, Figure]:
         fig = Figure(
             experiment=self,
             sid="Fig4",
             name=f"{self.__class__.__name__}",
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.label_time, unit=self.unit_time),
+            xaxis=Axis(self.label_time, unit=self.unit_time, max=49),
             yaxis=Axis(self.label_gli_plasma, unit=self.unit_gli),
-            legend=True
+            legend=True,
         )
-
-        plots[0].xaxis.max = 25
 
         # simulation
         plots[0].add_data(
-            task=f"task_po_gli4",
+            task="task_po_gli4",
             xid="time",
-            yid=f"[Cve_gli]",
-            label=f"Sim 4mg GLI PO",
+            yid="[Cve_gli]",
+            label="Sim 4mg GLI PO",
             color="black",
         )
         for intervention in self.interventions:
             # study data
             plots[0].add_data(
-                dataset=f"glimepiride_{intervention}_S3",
+                dataset=self.to_sid(f"glimepiride_{intervention}_S3"),
                 xid="time",
                 yid="mean",
                 yid_sd="mean_sd",
                 count="count",
-                label=f"Data 4mg GLI" if intervention == "GLI4" else f"Data 4mg GLI & 20mg DAP PO",
+                label="Data 4mg GLI PO"
+                if intervention == "GLI4"
+                else "Data 4mg GLI & 20mg DAP PO",
                 color=self.colors[intervention],
             )
-        return {fig.sid: fig}
+        return self.figures_by_sid(fig)
 
 
 if __name__ == "__main__":
-    out = glimepiride.RESULTS_PATH_SIMULATION / Kasichayanula2011c.__name__
-    out.mkdir(parents=True, exist_ok=True)
-    run_experiments(Kasichayanula2011c, output_dir=out)
+    MODEL.run_experiments(Kasichayanula2011c, output_dir=Kasichayanula2011c.__name__)

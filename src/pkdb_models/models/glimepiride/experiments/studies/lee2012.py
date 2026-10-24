@@ -1,69 +1,91 @@
-from typing import Dict
-from sbmlsim.data import DataSet, load_pkdb_dataframe
-from sbmlsim.fit import FitMapping, FitData
-from sbmlsim.plot import Axis, Figure
-from sbmlsim.simulation import Timecourse, TimecourseSim
-from pkdb_models.models.glimepiride.experiments.base_experiment import GlimepirideSimulationExperiment
-from pkdb_models.models.glimepiride.experiments.metadata import (
-    Tissue, Route, Dosing, ApplicationForm, Health, Fasting,
-    GlimepirideMappingMetaData, Coadministration, Genotype
+"""Simulation experiment of the study Lee2012."""
+
+from typing import ClassVar, override
+
+from pkpdsim.metadata import (
+    ApplicationForm,
+    Dosing,
+    Fasting,
+    Genotype,
+    Health,
+    PKPDMappingMetaData,
+    Route,
+    Tissue,
 )
-from pkdb_models.models.glimepiride.helpers import run_experiments
-from pathlib import Path
-import pkdb_models.models.glimepiride as glimepiride
+from sbmlsim import Q
+from sbmlsim.data import DataSet
+from sbmlsim.fit import FitData, FitMapping
+from sbmlsim.plot import Axis, Figure
+from sbmlsim.simulation import Simulation
+
+from pkdb_models.models.glimepiride import MODEL
+from pkdb_models.models.glimepiride.experiments.base_experiment import (
+    GlimepirideSimulationExperiment,
+)
 
 
 class Lee2012(GlimepirideSimulationExperiment):
-    """Simulation experiment for Lee2012."""
-    bodyweight = 71.8  # "mean body weight was 71 +/- 8 kg (range 59–84 kg)"
-    info = {"gli": "glimepiride"}
-    interventions = ["GLI2"]
-    groups = {
+    """Simulation experiment of Lee2012.
+
+    24 healthy Korean men, single 2 mg tablet after an overnight fast (meal
+    4 hr after the dose), CYP2C9 genotyped retrospectively: the mean of the 22
+    *1/*1 subjects and the individual curves of the *1/*3 (S23) and the *3/*3
+    (S21) subject.
+    """
+
+    info: ClassVar[dict[str, str]] = {"gli": "glimepiride"}
+    interventions: ClassVar[list[str]] = ["GLI2"]
+    groups: ClassVar[dict[str, str]] = {
         "group1": "*1/*1",  # group data
-        "S23": "*1/*3",     # individual data
-        "S21": "*3/*3",     # individual data
+        "S23": "*1/*3",  # individual data
+        "S21": "*3/*3",  # individual data
+    }
+    # body weight of the groups (all 24: 71.8 kg, 59-84 kg)
+    group_bodyweights: ClassVar[dict[str, float]] = {
+        "group1": 72.0,
+        "S23": 71.0,
+        "S21": 70.0,
     }
 
-    def datasets(self) -> Dict[str, DataSet]:
+    @override
+    def datasets(self) -> dict[str, DataSet]:
         dsets = {}
         for fig_id in ["Fig2", "Fig2b"]:
-            df = load_pkdb_dataframe(f"{self.sid}_{fig_id}", data_path=self.data_path)
+            df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
+                label = str(label)
                 dset = DataSet.from_df(df_label, self.ureg)
                 if label.startswith("glimepiride_"):
                     dset.unit_conversion("mean", 1 / self.Mr.gli)
                     dset.unit_conversion("value", 1 / self.Mr.gli)
-                dsets[f"{label}"] = dset
+                dsets[self.to_sid(label)] = dset
         return dsets
 
-    def simulations(self) -> Dict[str, TimecourseSim]:
-        Q_ = self.Q_
-        tcsims = {}
+    @override
+    def simulations(self) -> dict[str, Simulation]:
+        simulations = {}
         for group, genotype in self.groups.items():
-            tcsims[f"po_gli2_{group}"] = TimecourseSim(
-                [Timecourse(
-                    start=0,
-                    end=13 * 60,
-                    steps=500,
-                    changes={
-                        **self.default_changes(),
-                        "BW": Q_(self.bodyweight, "kg"),
-                        "PODOSE_gli": Q_(2, "mg"),
-                        "LI__f_cyp2c9": Q_(self.cyp2c9_activity[genotype], "dimensionless")
-                    },
-                )]
+            simulations[f"po_gli2_{group}"] = Simulation(
+                time_unit="hr",
+                end=13,
+                preinit_changes={
+                    **self.default_changes(),
+                    "BW": Q(self.group_bodyweights[group], "kg"),
+                    "PODOSE_gli": Q(2, "mg"),
+                    "LI__f_cyp2c9": Q(self.cyp2c9_activity[genotype], "dimensionless"),
+                },
             )
-        return tcsims
+        return simulations
 
-    def fit_mappings(self) -> Dict[str, FitMapping]:
+    @override
+    def fit_mappings(self) -> dict[str, FitMapping]:
         mappings = {}
         for group, genotype in self.groups.items():
-            dataset_label = f"glimepiride_GLI2_{group}"
-            mappings[f"fm_po_gli_{group}"] = FitMapping(
+            mappings[self.to_sid(f"fm_lee2012_po_GLI2_{group}")] = FitMapping(
                 self,
                 reference=FitData(
                     self,
-                    dataset=dataset_label,
+                    dataset=self.to_sid(f"glimepiride_GLI2_{group}"),
                     xid="time",
                     yid="value" if group in {"S23", "S21"} else "mean",
                     yid_sd=None if group in {"S23", "S21"} else "mean_sd",
@@ -71,43 +93,46 @@ class Lee2012(GlimepirideSimulationExperiment):
                 ),
                 observable=FitData(
                     self,
-                    task=f"task_po_gli2_{group}",
+                    task=self.to_sid(f"task_po_gli2_{group}"),
                     xid="time",
-                    yid=f"[Cve_gli]",
+                    yid="[Cve_gli]",
                 ),
-                metadata=GlimepirideMappingMetaData(
+                metadata=PKPDMappingMetaData(
                     tissue=Tissue.PLASMA,
                     route=Route.PO,
                     application_form=ApplicationForm.TABLET,
                     dosing=Dosing.SINGLE,
                     health=Health.HEALTHY,
-                    fasting=Fasting.FED, #  overnight fast; standardized meal was provided 4 h after drug dosing
-                    genotype=Genotype(genotype),
+                    # overnight fast, standardized meal 4 hr after the dose
+                    fasting=Fasting.FASTED,
+                    genotype=Genotype(f"CYP2C9 {genotype}"),
                 ),
             )
         return mappings
 
-
-    def figures(self) -> Dict[str, Figure]:
+    @override
+    def figures(self) -> dict[str, Figure]:
         fig = Figure(
             experiment=self,
             sid="Fig2",
             num_rows=1,
             name=f"{self.__class__.__name__} (CYP2C9)",
         )
-        plot = fig.create_plots(xaxis=Axis(self.label_time, unit=self.unit_time), legend=True)[0]
+        plot = fig.create_plots(
+            xaxis=Axis(self.label_time, unit=self.unit_time), legend=True
+        )[0]
         plot.set_yaxis(self.label_gli_plasma, unit=self.unit_gli)
 
         # group data
         plot.add_data(
-            task=f"task_po_gli2_group1",
+            task="task_po_gli2_group1",
             xid="time",
-            yid=f"[Cve_gli]",
+            yid="[Cve_gli]",
             label="Sim 2mg PO (*1/*1)",
             color=self.cyp2c9_colors["*1/*1"],
         )
         plot.add_data(
-            dataset="glimepiride_GLI2_group1",
+            dataset=self.to_sid("glimepiride_GLI2_group1"),
             xid="time",
             yid="mean",
             yid_sd="mean_sd",
@@ -121,25 +146,22 @@ class Lee2012(GlimepirideSimulationExperiment):
             if group == "group1":
                 continue
             plot.add_data(
-                task=f"task_po_gli2_{group}",
+                task=self.to_sid(f"task_po_gli2_{group}"),
                 xid="time",
-                yid=f"[Cve_gli]",
+                yid="[Cve_gli]",
                 label=f"Sim 2mg PO ({genotype})",
                 color=self.cyp2c9_colors[genotype],
             )
             plot.add_data(
-                dataset=f"glimepiride_GLI2_{group}",
+                dataset=self.to_sid(f"glimepiride_GLI2_{group}"),
                 xid="time",
                 yid="value",
                 count="count",
                 label=f"Data 2mg PO ({genotype})",
                 color=self.cyp2c9_colors[genotype],
             )
-        return {fig.sid: fig}
+        return self.figures_by_sid(fig)
 
 
 if __name__ == "__main__":
-    if __name__ == "__main__":
-        out = glimepiride.RESULTS_PATH_SIMULATION / Lee2012.__name__
-        out.mkdir(parents=True, exist_ok=True)
-        run_experiments(Lee2012, output_dir=out)
+    MODEL.run_experiments(Lee2012, output_dir=Lee2012.__name__)

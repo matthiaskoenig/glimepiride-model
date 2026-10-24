@@ -1,53 +1,88 @@
-from typing import Dict
-from sbmlsim.data import DataSet, load_pkdb_dataframe
-from sbmlsim.fit import FitMapping, FitData
-from pkdb_models.models.glimepiride.experiments.base_experiment import GlimepirideSimulationExperiment
-from pkdb_models.models.glimepiride.experiments.metadata import (
-    Tissue, Route, Dosing, ApplicationForm, Health, Fasting, GlimepirideMappingMetaData, Coadministration
+"""Simulation experiment of the study Rosenkranz1996a."""
+
+from typing import ClassVar, override
+
+from pkpdsim.metadata import (
+    ApplicationForm,
+    Coadministration,
+    Dosing,
+    Fasting,
+    Health,
+    PKPDMappingMetaData,
+    Route,
+    Tissue,
 )
+from sbmlsim import Q
+from sbmlsim.data import DataSet
+from sbmlsim.fit import FitData, FitMapping
 from sbmlsim.plot import Axis, Figure
-from sbmlsim.simulation import Timecourse, TimecourseSim
-from pkdb_models.models.glimepiride.helpers import run_experiments
-import pkdb_models.models.glimepiride as glimepiride
-from pathlib import Path
+from sbmlsim.simulation import Simulation
+
+from pkdb_models.models.glimepiride import MODEL
+from pkdb_models.models.glimepiride.experiments.base_experiment import (
+    GlimepirideSimulationExperiment,
+)
+
 
 class Rosenkranz1996a(GlimepirideSimulationExperiment):
-    """Simulation experiment for Rosenkranz1996a."""
+    """Simulation experiment of Rosenkranz1996a.
 
-    group_colors = {
+    Single dose of 3 mg glimepiride (tablet, after an overnight fast,
+    breakfast 30 min after the dose) in 15 insulin treated patients with type
+    2 diabetes and diabetic nephropathy (71.4 kg), in three groups of the
+    creatinine clearance (>50, 20-50, <20 ml/min, measured 77.7, 27.4 and 9.4
+    ml/min, Table 2). The renal function of a group is its measured
+    creatinine clearance relative to the GFR of 101 ml/min of the model. The
+    urinary recovery of M1+M2 within 48 hr is reported per group (Table 2,
+    in % of the dose, glimepiride equivalents), the serum concentrations of
+    glimepiride, M1 and M2 of two patients: S2 with a normal creatinine
+    clearance (Fig1A, simulated with the renal function of group 1) and S1
+    with a creatinine clearance < 20 ml/min (Fig1B, group 3).
+
+    The doubled apparent clearance of glimepiride in renal impairment (CL/f
+    41.6, 81.1 and 91.1 ml/min), explained by the authors with a lower
+    protein binding, is not part of the model.
+    """
+
+    bodyweight: ClassVar[float] = 71.4  # [kg] mean of the single dose study
+
+    #: measured creatinine clearance of the groups [ml/min] (Table 2)
+    group_crcl: ClassVar[dict[str, float]] = {
+        "single_group1": 77.7,
+        "single_group2": 27.4,
+        "single_group3": 9.4,
+    }
+    group_labels: ClassVar[dict[str, str]] = {
+        "single_group1": "CLcr > 50 ml/min",
+        "single_group2": "CLcr 20-50 ml/min",
+        "single_group3": "CLcr < 20 ml/min",
+    }
+    group_colors: ClassVar[dict[str, str]] = {
         "single_group1": "#66c2a4",
         "single_group2": "#2ca25f",
         "single_group3": "#006d2c",
-        "single_group_normal": "#000000",
     }
-    group_renal_functions = {
-        "single_group1": "mild",
-        "single_group2": "moderate",
-        "single_group3": "severe",
-        "single_group_normal": "normal",
+    #: the patients of Fig1 and their groups
+    individuals: ClassVar[dict[str, str]] = {
+        "S2": "single_group1",  # Fig1A, normal creatinine clearance
+        "S1": "single_group3",  # Fig1B, creatinine clearance < 20 ml/min
     }
-    renal_functions = {
-        "normal": 1.0,
-        "mild": 0.5,
-        "moderate": 0.35,
-        "severe": 0.2,
-    }
-    info = {
+    individual_markers: ClassVar[dict[str, str]] = {"S2": "o", "S1": "s"}
+
+    #: observables of the serum data
+    serum: ClassVar[dict[str, str]] = {
         "gli": "glimepiride",
         "m1": "glimepiride-M1",
         "m2": "glimepiride-M2",
-        "m1_m2": "M1+M2",
-        "m1_m2_urine": "M1+M2_urine"
     }
-    interventions = [
-        "GLI3"
-    ]
 
-    def datasets(self) -> Dict[str, DataSet]:
+    @override
+    def datasets(self) -> dict[str, DataSet]:
         dsets = {}
         for fig_id in ["Fig1", "Tab2B"]:
-            df = load_pkdb_dataframe(f"{self.sid}_{fig_id}", data_path=self.data_path)
+            df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
+                label = str(label)
                 dset = DataSet.from_df(df_label, self.ureg)
                 if label.startswith("glimepiride_"):
                     dset.unit_conversion("value", 1 / self.Mr.gli)
@@ -56,45 +91,52 @@ class Rosenkranz1996a(GlimepirideSimulationExperiment):
                 elif label.startswith("glimepiride-M2"):
                     dset.unit_conversion("value", 1 / self.Mr.m2)
                 elif label.startswith("M1+M2_urine"):
-                    dset.unit_conversion("mean", 1 / self.Mr.m1_m2)
-                elif label.startswith("M1+M2"):
-                    dset.unit_conversion("value", 1 / self.Mr.m1_m2)
-                dsets[label] = dset
+                    # the recovery in % of the dose, glimepiride equivalents
+                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                dsets[self.to_sid(label)] = dset
         return dsets
 
-    def simulations(self) -> Dict[str, TimecourseSim]:
-        Q_ = self.Q_
+    @override
+    def simulations(self) -> dict[str, Simulation]:
         tcsims = {}
-        # simulation for each renal function group
-        for group, renal_function_key in self.group_renal_functions.items():
-            tcsims[f"po_gli3_{group}"] = TimecourseSim(
-                [Timecourse(
-                    start=0,
-                    end=50 * 60,
-                    steps=500,
-                    changes={
-                        **self.default_changes(),
-                        "PODOSE_gli": Q_(3, "mg"),
-                        "KI__f_renal_function": Q_(self.renal_functions[renal_function_key], "dimensionless"),
-                    },
-                )]
+        for group, crcl in self.group_crcl.items():
+            tcsims[self.to_sid(f"po_gli3_{group}")] = Simulation(
+                time_unit="hr",
+                end=50,
+                preinit_changes={
+                    **self.default_changes(),
+                    "BW": Q(self.bodyweight, "kg"),
+                    "PODOSE_gli": Q(3, "mg"),
+                    # creatinine clearance relative to the GFR of the model
+                    "KI__f_renal_function": Q(crcl / 101, "dimensionless"),
+                },
             )
         return tcsims
 
-    def fit_mappings(self) -> Dict[str, FitMapping]:
+    @staticmethod
+    def metadata(tissue: Tissue) -> PKPDMappingMetaData:
+        """Metadata of the mappings."""
+        return PKPDMappingMetaData(
+            tissue=tissue,
+            route=Route.PO,
+            application_form=ApplicationForm.TABLET,
+            dosing=Dosing.SINGLE,
+            health=Health.T2DM_RENAL_IMPAIRMENT,
+            fasting=Fasting.FED,  # breakfast 30 min after the dose
+            coadministration=Coadministration.NONE,
+        )
+
+    @override
+    def fit_mappings(self) -> dict[str, FitMapping]:
         mappings = {}
-        # Urinary recovery M1+M2
-        for group in self.group_renal_functions.keys():
-            label = f"M1+M2_urine_GLI3_{group}"
-
-            if label not in self.datasets():
-                continue
-
-            mappings[f"fm_po_gli3_m1_m2_urine_{group}"] = FitMapping(
+        # urinary recovery of M1+M2 by group
+        for group in self.group_crcl:
+            key = f"fm_rosenkranz1996a_po_GLI3_m1_m2_urine_{group}"
+            mappings[self.to_sid(key)] = FitMapping(
                 self,
                 reference=FitData(
                     self,
-                    dataset=label,
+                    dataset=self.to_sid(f"M1+M2_urine_GLI3_{group}"),
                     xid="time",
                     yid="mean",
                     yid_sd="mean_sd",
@@ -102,244 +144,97 @@ class Rosenkranz1996a(GlimepirideSimulationExperiment):
                 ),
                 observable=FitData(
                     self,
-                    task=f"task_po_gli3_{group}",
+                    task=self.to_sid(f"task_po_gli3_{group}"),
                     xid="time",
-                    yid="Aurine_m1_m2"
+                    yid="Aurine_m1_m2",
                 ),
-                metadata=GlimepirideMappingMetaData(
-                    tissue=Tissue.URINE,
-                    route=Route.PO,
-                    application_form=ApplicationForm.TABLET,
-                    dosing=Dosing.SINGLE,
-                    health=Health.T2DM_RENAL_IMPAIRMENT,
-                    fasting=Fasting.FED,
-                    coadministration=Coadministration.NONE,
-                ),
+                metadata=self.metadata(Tissue.URINE),
             )
-
-        # Plasma concentrations S1
-        for sid, metabolite_name in self.info.items():
-            if sid == "m1_m2_urine":
-                continue
-            if label not in self.datasets():
-                continue
-            mappings[f"fm_po_gli3_{sid}_plasma"] = FitMapping(
-                self,
-                reference=FitData(
+        # serum of the individuals of Fig1
+        for individual, group in self.individuals.items():
+            for sid, name in self.serum.items():
+                key = f"fm_rosenkranz1996a_po_GLI3_{sid}_{individual}"
+                mappings[self.to_sid(key)] = FitMapping(
                     self,
-                    dataset=f"{metabolite_name}_GLI3_S1",
-                    xid="time",
-                    yid="value",
-                    count="count",
-                ),
-                observable=FitData(
-                    self,
-                    task="task_po_gli3_single_group3",
-                    xid="time",
-                    yid=f"[Cve_{sid}]"
-                ),
-                metadata=GlimepirideMappingMetaData(
-                    tissue=Tissue.PLASMA,
-                    route=Route.PO,
-                    application_form=ApplicationForm.TABLET,
-                    dosing=Dosing.SINGLE,
-                    health=Health.T2DM_RENAL_IMPAIRMENT,
-                    fasting=Fasting.FED,
-                    coadministration=Coadministration.NONE,
-                ),
-            )
+                    reference=FitData(
+                        self,
+                        dataset=self.to_sid(f"{name}_GLI3_{individual}"),
+                        xid="time",
+                        yid="value",
+                        count="count",
+                    ),
+                    observable=FitData(
+                        self,
+                        task=self.to_sid(f"task_po_gli3_{group}"),
+                        xid="time",
+                        yid=f"[Cve_{sid}]",
+                    ),
+                    metadata=self.metadata(Tissue.SERUM),
+                )
         return mappings
 
-    def figure_plasma_urine(self) -> Dict[str, Figure]:
+    @override
+    def figures(self) -> dict[str, Figure]:
         fig = Figure(
             experiment=self,
             sid="Fig1_Tab2",
             num_rows=1,
             num_cols=4,
             name=f"{self.__class__.__name__} (Renal Impairment)",
+            # the panels share their simulations: one legend right of the row
+            settings={"legend_scope": "row"},
         )
         plots = fig.create_plots(
             xaxis=Axis(self.label_time, unit=self.unit_time), legend=True
         )
-
-        # Set y-axes for the plots
-        plots[0].set_yaxis(self.label_gli_plasma, self.unit_gli)
-        plots[1].set_yaxis(self.label_m1_plasma, self.unit_m1)
-        plots[2].set_yaxis(self.label_m2_plasma, self.unit_m2)
+        plots[0].set_yaxis(self.label_gli_serum, self.unit_gli, scale="log", min=5e-3)
+        plots[1].set_yaxis(self.label_m1_serum, self.unit_m1, scale="log", min=5e-3)
+        plots[2].set_yaxis(self.label_m2_serum, self.unit_m2, scale="log", min=5e-3)
         plots[3].set_yaxis(self.label_m1_m2_urine, unit=self.unit_m1_m2_urine)
+        for k, xmax in enumerate([10, 15, 50, 50]):
+            plots[k].set_xaxis(self.label_time, unit=self.unit_time, min=0, max=xmax)
 
-        # Set x-axis limits
-        for k in range(len(plots)):
-            plots[k].xaxis.min = 0
-
-        plots[0].xaxis.max = 10
-        plots[1].xaxis.max = 15
-        plots[2].xaxis.max = 15
-        plots[3].xaxis.max = 50
-
-        # For plasma plots (gli, m1, m2)
-        plasma_sids = ["gli", "m1", "m2"]
-
-        for k, sid in enumerate(plasma_sids):
-            # Add simulation normal renal function
-            plots[k].add_data(
-                task="task_po_gli3_single_group_normal",
-                xid="time",
-                yid=f"[Cve_{sid}]",
-                label=f"Sim 3mg PO (normal)",
-                color=self.group_colors["single_group_normal"]
-            )
-
-            # Add simulation and data for severe renal impairment
-            name = self.info[sid]
-            plots[k].add_data(
-                task="task_po_gli3_single_group3",
-                xid="time",
-                yid=f"[Cve_{sid}]",
-                label=f"Sim 3mg PO (severe)",
-                color="#006d2c"
-            )
-
-            if f"{name}_GLI3_S1" in self.datasets():
+        # serum of the individuals with the simulation of their group
+        for k, (sid, name) in enumerate(self.serum.items()):
+            for individual, group in self.individuals.items():
                 plots[k].add_data(
-                    dataset=f"{name}_GLI3_S1",
+                    task=self.to_sid(f"task_po_gli3_{group}"),
+                    xid="time",
+                    yid=f"[Cve_{sid}]",
+                    label=f"Sim 3mg PO ({self.group_labels[group]})",
+                    color=self.group_colors[group],
+                )
+                plots[k].add_data(
+                    dataset=self.to_sid(f"{name}_GLI3_{individual}"),
                     xid="time",
                     yid="value",
                     count="count",
-                    label=f"Data 3mg PO (severe)",
-                    color="#006d2c"
+                    label=f"Data patient {individual} ({self.group_labels[group]})",
+                    color=self.group_colors[group],
+                    marker=self.individual_markers[individual],
                 )
 
-        # Add urinary data for 4th plot
-        urinary_plot = plots[3]
+        # urinary recovery of M1+M2 by group
         for group, color in self.group_colors.items():
-            renal_label = self.group_renal_functions[group]
-            urinary_plot.add_data(
-                task=f"task_po_gli3_{group}",
+            plots[3].add_data(
+                task=self.to_sid(f"task_po_gli3_{group}"),
                 xid="time",
                 yid="Aurine_m1_m2",
-                label=f"Sim 3mg ({renal_label})",
+                label=f"Sim 3mg PO ({self.group_labels[group]})",
                 color=color,
             )
-
-            # Add data
-            dataset_name = f"M1+M2_urine_GLI3_{group}"
-            if dataset_name in self.datasets():
-                urinary_plot.add_data(
-                    dataset=dataset_name,
-                    xid="time",
-                    yid="mean",
-                    yid_sd="mean_sd",
-                    count="count",
-                    label=f"Data 3mg ({renal_label})",
-                    color=color,
-                    linestyle="",
-                )
-
-        return {fig.sid: fig}
-
-    def figure_plasma(self) -> Dict[str, Figure]:
-        fig = Figure(
-            experiment=self,
-            sid="Fig1",
-            num_rows=1,
-            num_cols=4,
-            name=f"{self.__class__.__name__} (Renal Impairment, Plasma)",
-        )
-        plots = fig.create_plots(
-            xaxis=Axis(self.label_time, unit=self.unit_time), legend=True
-        )
-
-        plots[0].set_yaxis(self.label_gli_plasma, self.unit_gli)
-        plots[1].set_yaxis(self.label_m1_plasma, self.unit_m1)
-        plots[2].set_yaxis(self.label_m2_plasma, self.unit_m2)
-        plots[3].set_yaxis(self.label_m1_m2_plasma, self.unit_m1_m2)
-
-        for k in range(len(plots)):
-            plots[k].xaxis.min = 0
-
-        plots[0].xaxis.max = 10
-        plots[1].xaxis.max = 15
-        plots[3].xaxis.max = 15
-
-        sids = [key for key in self.info.keys() if key != "m1_m2_urine"]
-
-        # simulation line for normal renal function
-        for k, sid in enumerate(sids):
-            plots[k].add_data(
-                task="task_po_gli3_single_group_normal",
+            plots[3].add_data(
+                dataset=self.to_sid(f"M1+M2_urine_GLI3_{group}"),
                 xid="time",
-                yid=f"[Cve_{sid}]",
-                label=f"Sim 3mg PO (normal)",
-                color=self.group_colors["single_group_normal"]
-            )
-
-        for k, sid in enumerate(sids):
-            name = self.info[sid]
-            plots[k].add_data(
-                task="task_po_gli3_single_group3",
-                xid="time",
-                yid=f"[Cve_{sid}]",
-                label=f"Sim 3mg PO (severe)",
-                color="#006d2c"
-                )
-            plots[k].add_data(
-                dataset=f"{name}_GLI3_S1",
-                xid="time",
-                yid="value",
+                yid="mean",
+                yid_sd="mean_sd",
                 count="count",
-                label=f"Data 3mg PO (severe)",
-                color="#006d2c"
-            )
-        return {fig.sid: fig}
-
-    def figure_urine(self) -> Dict[str, Figure]:
-        fig = Figure(
-            experiment=self,
-            sid="Tab2",
-            num_rows=1,
-            num_cols=1,
-            name=f"{self.__class__.__name__} (Renal Impairment, Urine)",
-        )
-        plots = fig.create_plots(
-            xaxis=Axis(self.label_time, unit=self.unit_time), legend=True
-        )
-        urinary_plot = plots[0]
-        urinary_plot.set_yaxis(self.label_m1_m2_urine, unit=self.unit_m1_m2_urine)
-
-        for group, color in self.group_colors.items():
-            renal_label = self.group_renal_functions[group]
-            urinary_plot.add_data(
-                task=f"task_po_gli3_{group}",
-                xid="time",
-                yid="Aurine_m1_m2",
-                label=f"Sim 3mg ({renal_label})",
+                label=f"Data group ({self.group_labels[group]})",
                 color=color,
+                linestyle="",
             )
-            # Add data points if dataset exists
-            dataset_name = f"M1+M2_urine_GLI3_{group}"
-            if dataset_name in self.datasets():
-                urinary_plot.add_data(
-                    dataset=dataset_name,
-                    xid="time",
-                    yid="mean",
-                    yid_sd="mean_sd",
-                    count="count",
-                    label=f"Data 3mg ({renal_label})",
-                    color=color,
-                    linestyle="",
-            )
-        return {fig.sid: fig}
-
-    def figures(self) -> Dict[str, Figure]:
-        return {
-            **self.figure_plasma(),
-            **self.figure_urine(),
-            **self.figure_plasma_urine()
-        }
+        return self.figures_by_sid(fig)
 
 
 if __name__ == "__main__":
-    out = glimepiride.RESULTS_PATH_SIMULATION / Rosenkranz1996a.__name__
-    out.mkdir(parents=True, exist_ok=True)
-    run_experiments(Rosenkranz1996a, output_dir=out)
+    MODEL.run_experiments(Rosenkranz1996a, output_dir=Rosenkranz1996a.__name__)

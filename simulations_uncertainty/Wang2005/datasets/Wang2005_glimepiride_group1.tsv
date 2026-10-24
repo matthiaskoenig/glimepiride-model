@@ -1,0 +1,14 @@
+study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	mean_unit	value_unit	count_unit
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	0.5	hr		0.0001523183002615186	137.579626135958	0.00012810391616835328			mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	1.0	hr		0.00031770882988772683				error bar not assignable (cap of 2 h)	mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	2.0	hr		0.0004432080075818155	275.270097154873	0.00011786235529846764			mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	3.0	hr		0.0004192869106024854	271.478071804727	0.00013405434162884618			mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	4.0	hr		0.00029233761988673015	202.875092954449	0.00012117333971191523			mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	6.0	hr		0.00014815082552384513	108.678689907168	7.336394347506238e-05			mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	8.0	hr		7.404558431145702e-05	52.8313215323674	3.363806549280415e-05			mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	10.0	hr		5.9308059467058145e-05	38.9369066353756	2.0055244288578847e-05			mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	12.0	hr		4.1928673311453354e-05	35.3339823075741	3.009095570100058e-05			mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	16.0	hr		2.5096859002891264e-05	20.8582134975065	1.7417477051184633e-05			mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	24.0	hr		1.56603138421994e-05	11.6483674004512	8.08201702440748e-06			mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	36.0	hr		8.159575467290835e-06	6.97225576615477	6.051652389433712e-06			mole/meter^3	ng/ml	dimensionless
+Wang2005		group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	48.0	hr		5.610698878680374e-06	4.29071946480093	3.1348770193762127e-06			mole/meter^3	ng/ml	dimensionless

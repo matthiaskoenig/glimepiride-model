@@ -1,0 +1,9 @@
+study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	mean_unit	value_unit	count_unit
+Rosenkranz1996a	S2		1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3_S2	1.5	hr	1.133307721859393e-05					Fig1A	ng/ml	mole/meter^3	dimensionless
+Rosenkranz1996a	S2		1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3_S2	2.0	hr	1.940069150979639e-05					Fig1A	ng/ml	mole/meter^3	dimensionless
+Rosenkranz1996a	S2		1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3_S2	2.5	hr	3.0349596619285443e-05					Fig1A	ng/ml	mole/meter^3	dimensionless
+Rosenkranz1996a	S2		1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3_S2	3.0	hr	4.302727621974645e-05					Fig1A	ng/ml	mole/meter^3	dimensionless
+Rosenkranz1996a	S2		1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3_S2	4.0	hr	4.975028812908183e-05					Fig1A	ng/ml	mole/meter^3	dimensionless
+Rosenkranz1996a	S2		1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3_S2	5.0	hr	4.725316941990012e-05					Fig1A	ng/ml	mole/meter^3	dimensionless
+Rosenkranz1996a	S2		1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3_S2	7.0	hr	2.324241260084518e-05					Fig1A	ng/ml	mole/meter^3	dimensionless
+Rosenkranz1996a	S2		1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3_S2	9.0	hr	1.3253937764118327e-05					Fig1A	ng/ml	mole/meter^3	dimensionless

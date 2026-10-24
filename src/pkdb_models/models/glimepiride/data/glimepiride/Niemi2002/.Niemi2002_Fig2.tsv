@@ -9,7 +9,7 @@ Niemi2002	NA	group1	12.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiri
 Niemi2002	NA	group1	12.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group1	4.0	hr	NA	11.1747848559975	13.1805176572495	6.948062236351825	2.005732801252	ng/ml	NA
 Niemi2002	NA	group1	12.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group1	5.0	hr	NA	9.16905205474564	11.2464202783268	7.196214618543346	2.0773682235811606	ng/ml	NA
 Niemi2002	NA	group1	12.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group1	7.0	hr	NA	4.58452930648215	5.58739242799879	3.4740197590078825	1.00286312151664	ng/ml	NA
-Niemi2002	NA	group1	12.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group1	10.0	hr	NA	1.57593338371356	2.29226137413174	2.4814329485759994	0.7163279904181801	ng/ml	NA
+Niemi2002	NA	group1	12.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group1	9.0	hr	NA	1.57593338371356	2.29226137413174	2.4814329485759994	0.7163279904181801	ng/ml	NA
 Niemi2002	NA	group1	12.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group1	12.0	hr	NA	0.573063703978274	1.21776283028582	2.2333032847198697	0.6446991263075461	ng/ml	NA
 Niemi2002	NA	group2	5.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group2	0.0	hr	NA	0.0	0.0	NA	NA	ng/ml	NA
 Niemi2002	NA	group2	5.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group2	0.5	hr	NA	6.01719184553716	7.37822552048154	3.0433638168419868	1.3610336749443803	ng/ml	NA
@@ -21,7 +21,7 @@ Niemi2002	NA	group2	5.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepirid
 Niemi2002	NA	group2	5.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group2	4.0	hr	NA	20.3438401898525	24.498566799687	9.290251127517191	4.154726609834501	ng/ml	NA
 Niemi2002	NA	group2	5.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group2	5.0	hr	NA	13.6103170747878	16.6905451407764	6.88759934175322	3.080228065988601	ng/ml	NA
 Niemi2002	NA	group2	5.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group2	7.0	hr	NA	6.23209155430634	7.52148980692145	2.883182142916833	1.2893982526151104	ng/ml	NA
-Niemi2002	NA	group2	5.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group2	10.0	hr	NA	2.72206079167011	3.36675991797767	1.4415910714584275	0.6446991263075601	ng/ml	NA
+Niemi2002	NA	group2	5.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group2	9.0	hr	NA	2.72206079167011	3.36675991797767	1.4415910714584275	0.6446991263075601	ng/ml	NA
 Niemi2002	NA	group2	5.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group2	12.0	hr	NA	0.787963412747458	1.71919767015347	2.08230310253638	0.931234257406012	ng/ml	NA
 Niemi2002	NA	group3	3.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group3	0.0	hr	NA	0.0	0.0	NA	NA	ng/ml	NA
 Niemi2002	NA	group3	3.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group3	0.5	hr	NA	9.02578776830574	13.9684810699969	8.560995924759453	4.942693301691159	ng/ml	NA
@@ -33,5 +33,5 @@ Niemi2002	NA	group3	3.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepirid
 Niemi2002	NA	group3	3.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group3	4.0	hr	NA	33.0229230072344	39.0401148527716	10.422081995359578	6.017191845537205	ng/ml	NA
 Niemi2002	NA	group3	3.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group3	5.0	hr	NA	24.7134665084562	29.5128955237075	8.312854901735513	4.799429015251299	ng/ml	NA
 Niemi2002	NA	group3	3.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group3	7.0	hr	NA	16.8338127063256	21.991405716786	8.933213138879537	5.157593010460403	ng/ml	NA
-Niemi2002	NA	group3	3.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group3	10.0	hr	NA	10.3151860209208	13.7535813612277	5.955475425919632	3.4383953403069007	ng/ml	NA
+Niemi2002	NA	group3	3.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group3	9.0	hr	NA	10.3151860209208	13.7535813612277	5.955475425919632	3.4383953403069007	ng/ml	NA
 Niemi2002	NA	group3	3.0	GLI	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI_group3	12.0	hr	NA	5.65902785032807	7.66475409336135	3.4740197590078825	2.00572624303328	ng/ml	NA

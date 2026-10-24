@@ -1,91 +1,106 @@
-from typing import Dict
-from sbmlsim.data import DataSet, load_pkdb_dataframe
-from sbmlsim.fit import FitMapping, FitData
-from sbmlutils.console import console
+"""Simulation experiment of the study Malerczyk1994."""
+
+from typing import ClassVar, override
+
+from pkpdsim.metadata import (
+    ApplicationForm,
+    Coadministration,
+    Dosing,
+    Fasting,
+    Health,
+    PKPDMappingMetaData,
+    Route,
+    Tissue,
+)
+from sbmlsim import Q
+from sbmlsim.data import DataSet
+from sbmlsim.fit import FitData, FitMapping
+from sbmlsim.plot import Axis, Figure
+from sbmlsim.simulation import Simulation
+
+from pkdb_models.models.glimepiride import MODEL
 from pkdb_models.models.glimepiride.experiments.base_experiment import (
     GlimepirideSimulationExperiment,
 )
-from pkdb_models.models.glimepiride.experiments.metadata import Tissue, Route, Dosing, ApplicationForm, Health, \
-    Fasting, GlimepirideMappingMetaData, Coadministration
-from sbmlsim.plot import Axis, Figure
-from sbmlsim.simulation import Timecourse, TimecourseSim
-from pkdb_models.models.glimepiride.helpers import run_experiments
-from pathlib import Path
-import pkdb_models.models.glimepiride as glimepiride
+
 
 class Malerczyk1994(GlimepirideSimulationExperiment):
-    """Simulation experiment of Malerczyk1994."""
+    """Simulation experiment of Malerczyk1994.
+
+    12 healthy white men, single doses of 1, 2, 4 and 8 mg (crossover) after a
+    12 hr fast, the first carbohydrate meal 2 hr after the dose. Serum
+    glimepiride to 36 hr and the urinary recovery of M1+M2 to 48 hr (Fig2, in
+    glimepiride equivalents). The means of the amounts of M1+M2 in the urine
+    at 48 hr (Fig6) are the last points of Fig2 again, computed from the
+    digitized individual points.
+    """
+
     bodyweight = 78.0  # "mean weight 78 kg (64-98)"
-    doses = [1, 2, 4, 8]
-    info = {
+    doses: ClassVar[list[int]] = [1, 2, 4, 8]
+    info: ClassVar[dict[str, str]] = {
         "gli": "glimepiride",
         "m1_m2": "M1+M2",
         "mean_m1_m2": "amount_mean_M1+M2",
     }
-    interventions = [
-        "GLI1",
-        "GLI2",
-        "GLI4",
-        "GLI8"
-    ]
+    interventions: ClassVar[list[str]] = ["GLI1", "GLI2", "GLI4", "GLI8"]
 
-    def datasets(self) -> Dict[str, DataSet]:
+    @override
+    def datasets(self) -> dict[str, DataSet]:
         dsets = {}
         for fig_id in ["Fig1", "Fig2", "Fig6"]:
-            df = load_pkdb_dataframe(f"{self.sid}_{fig_id}", data_path=self.data_path)
+            df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
+                label = str(label)
                 dset = DataSet.from_df(df_label, self.ureg)
                 # unit conversion
                 if label.startswith("glimepiride_"):
                     dset.unit_conversion("mean", 1 / self.Mr.gli)
                 if label.startswith("amount_mean_M1+M2"):
                     dset.unit_conversion("mean", 1 / self.Mr.m1_m2)
-                dsets[label] = dset
+                dsets[self.to_sid(label)] = dset
         return dsets
 
-    def simulations(self) -> Dict[str, TimecourseSim]:
-        Q_ = self.Q_
+    @override
+    def simulations(self) -> dict[str, Simulation]:
         tcsims = {}
         for dose in self.doses:
-            tcsims[f"po_gli{dose}"] = TimecourseSim(
-                [Timecourse(
-                    start=0,
-                    end=50 * 60,
-                    steps=500,
-                    changes={
-                        **self.default_changes(),
-                        "BW": Q_(self.bodyweight, "kg"),
-                        f"PODOSE_gli": Q_(dose, "mg"),
-                    },
-                )]
+            tcsims[self.to_sid(f"po_gli{dose}")] = Simulation(
+                time_unit="hr",
+                end=50,
+                preinit_changes={
+                    **self.default_changes(),
+                    "BW": Q(self.bodyweight, "kg"),
+                    "PODOSE_gli": Q(dose, "mg"),
+                },
             )
         return tcsims
 
-    def fit_mappings(self) -> Dict[str, FitMapping]:
+    @override
+    def fit_mappings(self) -> dict[str, FitMapping]:
         mappings = {}
-        for k, sid in enumerate(self.info):
-            name = self.info[sid]
+        for sid, name in self.info.items():
             for dose in self.doses:
                 if sid == "gli":
                     observable_yid = f"[Cve_{sid}]"
-                    tissue = Tissue.PLASMA
+                    tissue = Tissue.SERUM
                     dataset_label = f"{name}_GLI{dose}"
                 elif sid == "m1_m2":
                     observable_yid = f"Aurine_{sid}"
                     tissue = Tissue.URINE
                     dataset_label = f"{name}_GLI{dose}"
                 elif sid == "mean_m1_m2":
-                    observable_yid = f"Aurine_m1_m2"
+                    observable_yid = "Aurine_m1_m2"
                     tissue = Tissue.URINE
                     dataset_label = f"{name}_GLI{dose}"
                 else:
                     continue
 
-                mappings[f"fm_po_gli{dose}_{sid}"] = FitMapping(
+                key = self.to_sid(f"fm_malerczyk1994_po_GLI{dose}_{sid}")
+                mappings[key] = FitMapping(
                     self,
                     reference=FitData(
                         self,
-                        dataset=dataset_label,
+                        dataset=self.to_sid(dataset_label),
                         xid="time",
                         yid="mean",
                         yid_sd="mean_sd" if sid == "mean_m1_m2" else None,
@@ -93,23 +108,25 @@ class Malerczyk1994(GlimepirideSimulationExperiment):
                     ),
                     observable=FitData(
                         self,
-                        task=f"task_po_gli{dose}",
+                        task=self.to_sid(f"task_po_gli{dose}"),
                         xid="time",
                         yid=observable_yid,
                     ),
-                    metadata=GlimepirideMappingMetaData(
+                    metadata=PKPDMappingMetaData(
                         tissue=tissue,
                         route=Route.PO,
                         application_form=ApplicationForm.TABLET,
                         dosing=Dosing.SINGLE,
                         health=Health.HEALTHY,
-                        fasting=Fasting.FASTED, # overnight fasting period of 12 hours, and two hours after administration
+                        # 12 hr overnight fast, first meal 2 hr after the dose
+                        fasting=Fasting.FASTED,
                         coadministration=Coadministration.NONE,
                     ),
                 )
         return mappings
 
-    def figures(self) -> Dict[str, Figure]:
+    @override
+    def figures(self) -> dict[str, Figure]:
         fig = Figure(
             experiment=self,
             sid="Fig1_Fig2",
@@ -117,60 +134,59 @@ class Malerczyk1994(GlimepirideSimulationExperiment):
             num_cols=2,
             name=f"{self.__class__.__name__} (Healthy)",
         )
-        plots = fig.create_plots(xaxis=Axis(self.label_time, unit=self.unit_time), legend=True)
-        plots[0].set_yaxis(self.label_gli_plasma, unit=self.unit_gli)
+        plots = fig.create_plots(
+            xaxis=Axis(self.label_time, unit=self.unit_time), legend=True
+        )
+        plots[0].set_yaxis(self.label_gli_serum, unit=self.unit_gli)
         plots[1].set_yaxis(self.label_m1_m2_urine, unit=self.unit_m1_m2_urine)
 
-        plots[0].xaxis.max = 37
+        plots[0].set_xaxis(self.label_time, unit=self.unit_time, max=37)
 
         for dose in self.doses:
             plots[0].add_data(
-                task=f"task_po_gli{dose}",
+                task=self.to_sid(f"task_po_gli{dose}"),
                 xid="time",
-                yid=f"[Cve_gli]",
-                label=f"Sim gli {dose} mg po",
-                color=self.dose_colors[dose]
+                yid="[Cve_gli]",
+                label=f"Sim {dose}mg PO",
+                color=self.dose_colors[dose],
             )
             plots[0].add_data(
-                dataset=f"glimepiride_GLI{dose}",
+                dataset=self.to_sid(f"glimepiride_GLI{dose}"),
                 xid="time",
                 yid="mean",
                 yid_sd=None,
                 count="count",
                 label=f"Data {dose}mg PO",
-                color=self.dose_colors[dose]
-             )
+                color=self.dose_colors[dose],
+            )
 
             plots[1].add_data(
-                task=f"task_po_gli{dose}",
+                task=self.to_sid(f"task_po_gli{dose}"),
                 xid="time",
-                yid=f"Aurine_m1_m2",
+                yid="Aurine_m1_m2",
                 label=f"Sim {dose}mg PO",
-                color=self.dose_colors[dose]
+                color=self.dose_colors[dose],
             )
             plots[1].add_data(
-                dataset=f"M1+M2_GLI{dose}",
+                dataset=self.to_sid(f"M1+M2_GLI{dose}"),
                 xid="time",
                 yid="mean",
                 yid_sd=None,
                 count="count",
                 label=f"Data {dose}mg PO",
-                color=self.dose_colors[dose]
+                color=self.dose_colors[dose],
             )
             plots[1].add_data(
-                dataset=f"amount_mean_M1+M2_GLI{dose}",
+                dataset=self.to_sid(f"amount_mean_M1+M2_GLI{dose}"),
                 xid="time",
                 yid="mean",
                 yid_sd="mean_sd",
                 count="count",
                 label=None,
-                color=self.dose_colors[dose]
-             )
-        return {fig.sid: fig,}
+                color=self.dose_colors[dose],
+            )
+        return self.figures_by_sid(fig)
 
 
 if __name__ == "__main__":
-    if __name__ == "__main__":
-        out = glimepiride.RESULTS_PATH_SIMULATION / Malerczyk1994.__name__
-        out.mkdir(parents=True, exist_ok=True)
-        run_experiments(Malerczyk1994, output_dir=out)
+    MODEL.run_experiments(Malerczyk1994, output_dir=Malerczyk1994.__name__)

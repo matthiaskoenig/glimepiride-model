@@ -1,87 +1,124 @@
-"""glimepiride body model."""
+"""Glimepiride body model."""
 
-from sbmlutils.cytoscape import visualize_sbml
-from sbmlutils.factory import *
-from sbmlutils.metadata import *
-from pkdb_models.models.glimepiride.models import annotations
-from pkdb_models.models.glimepiride.models import templates
+from typing import NotRequired, TypedDict
+
+from sbmlutils.factory import (
+    PORT_SUFFIX,
+    AssignmentRule,
+    Compartment,
+    ExternalModelDefinition,
+    Model,
+    Parameter,
+    RateRule,
+    Reaction,
+    ReplacedElement,
+    Species,
+    Submodel,
+    UnitDefinition,
+    create_model,
+)
+from sbmlutils.metadata import (
+    BQB,
+    SBO,
+)
+
+from pkdb_models.models.glimepiride.models import annotations, templates
+from pkdb_models.models.glimepiride.models.fits import FITS
 
 
 # -----------------------------------------------------------------------------
 # Whole Body Metabolism
 # -----------------------------------------------------------------------------
 class U(templates.U):
-    """UnitsDefinitions."""
+    """Units of the whole-body model."""
 
     cm = UnitDefinition("cm")
-    hr = UnitDefinition("hr")
     kg = UnitDefinition("kg")
 
-    l_per_hr = UnitDefinition("l_per_hr", "l/hr")
     l_per_kg = UnitDefinition("l_per_kg", "l/kg")
-    l_per_min_kg = UnitDefinition("l_per_min_kg", "l/min/kg")
-    l_per_ml = UnitDefinition("l_per_ml", "l/ml")
 
-    m2_per_kg = UnitDefinition("m2_per_kg", "meter^2/kg")
-
-    mg_per_day = UnitDefinition("mg_per_day", "mg/day")
-    mg_per_g = UnitDefinition("mg_per_g", "mg/g")
-    mg_per_hr = UnitDefinition("mg_per_hr", "mg/hr")
-    mg_per_l = UnitDefinition("mg_per_l", "mg/l")
     mg_per_min = UnitDefinition("mg_per_min", "mg/min")
-
-    min_per_day = UnitDefinition("min_per_day", "min/day")
-    min_per_hr = UnitDefinition("min_per_hr", "min/hr")
 
     ml = UnitDefinition("ml")
     ml_per_l = UnitDefinition("ml_per_l", "ml/l")
     ml_per_s = UnitDefinition("ml_per_s", "ml/s")
     ml_per_s_kg = UnitDefinition("ml_per_s_kg", "ml/s/kg")
 
-    mmole_per_hr = UnitDefinition("mmole_per_hr", "mmole/hr")
-    mmole_per_l = UnitDefinition("mmole_per_l", "mmole/l")
-    mmole_per_min_kg = UnitDefinition("mmole_per_min_kg", "mmole/min/kg")
-    mmole_per_hr_ml = UnitDefinition("mmole_per_hr_ml", "mmole/hr/ml")
-
-    mul_per_g = UnitDefinition("mulitre_per_g", "microlitre/g")
-    mul_per_min_mg = UnitDefinition("mul_per_min_mg", "microliter/min/mg")
-
-    per_hr = UnitDefinition("per_hr", "1/hr")
-    per_min_kg = UnitDefinition("per_min_kg", "1/min/kg")
-
     s_per_min = UnitDefinition("s_per_min", "s/min")
-    mmHg = UnitDefinition("mmHg", "133.32239 N/m^2")
 
 
 _m = Model(
     "glimepiride_body",
     name="Glimepiride body model",
+    # the trailing spaces of the notes are part of the SBML notes
     notes="""
-    # Glimepiride body model
-    
+    # Physiologically based pharmacokinetic (PBPK) model glimepiride (body model)
+
+    A digital twin in the form of a whole-body physiologically based pharmacokinetic (PBPK) model of glimepiride was developed to systematically evaluate the influence of patient-specific factors on drug disposition. Based on curated data from 20 clinical studies, the model simulates the absorption, distribution, metabolism and excretion (ADME) of the drug while accounting for variability in renal and hepatic function, CYP2C9 genetic variants and bodyweight. The model is implemented in the Systems Biology Markup Language (SBML) standard and simulations are performed using scripts that utilise the libRoadRunner library to run simulations and generate results. Here, we demonstrate the computational reproducibility of the key findings from the primary publication, thereby verifying the consistency and reproducibility of the model implementation with the published results.
+
+    ## How to cite
+    To cite the model repository
+    > Elias, M., & König, M. (2025).
+    > *Physiologically based pharmacokinetic (PBPK) model of glimepiride.*   
+    > Zenodo. [https://doi.org/10.5281/zenodo.14628700](https://doi.org/10.5281/zenodo.14628700)
+
+    To cite the main publication
+    > Elias, M., & König, M. (2025).
+    > *A Digital Twin of Glimepiride for Personalized and Stratified Diabetes Treatment.*   
+    > Front. Pharmacol. 16:1686415. [doi:10.3389/fphar.2025.1686415](https://doi.org/10.3389/fphar.2025.1686415)
+
+    To cite the reproducibility publication
+    > Elias, M., & König, M. (2025).
+    > *Reproducibility of a Digital Twin of Glimepiride for Personalized and Stratified Diabetes Treatment*   
+    > Physiome. 2025 October (accepted) [doi:10.36903/physiome.28379193](https://doi.org/10.36903/physiome.28379193)
+
+    ## License
+    * Source Code: [MIT](https://opensource.org/license/MIT)
+    * Documentation: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+    * Models: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+    ## Comments
     - gli can be applied po and iv, bioavailability 100% => fraction absorbed ~100% [Badian1994]
     - gli (glimepiride), m1, m2 are circulating in plasma
-    - m1 and m2 are excreted in urine (m1+m2 ~ 54% [Badian1994]; ~50% [Malerczyk1994] m1 ~38% [Badian1994], m2 ~16% [Badian1994]); CL is affected by CLcr [Rosenkranz1996] 
+    - m1 and m2 are excreted in urine (m1+m2 ~ 54% [Badian1994]; ~50% [Malerczyk1994] m1 ~38% [Badian1994], m2 ~16% [Badian1994]); CL is affected by CLcr [Rosenkranz1996]
     - CYP2C9 has strong effect on gli pharmacokinetics => likely metabolism gli - [cyp2c9](liver) -> m1
     - m1 -> m2 conversion, after application of m1 [Badian1996]
-    """
+    """  # noqa: W291
     + templates.terms_of_use,
     units=U,
     model_units=templates.model_units,
     creators=templates.creators,
     annotations=[
-        (BQB.HAS_TAXON, "taxonomy/9606"),  # human
-        (BQB.HAS_TAXON, "VTO:0011993"),  # human
-        (BQB.HAS_TAXON, "snomedct/337915000"),  # human
-        (BQB.IS_DESCRIBED_BY, "https://doi.org/10.5281/zenodo.14628700"),
-    ]
+        *annotations.model,
+        # tissue
+        (BQB.OCCURS_IN, "BTO:0001489"),  # whole body
+        (BQB.OCCURS_IN, "FMA:256135"),  # body
+        (BQB.HAS_PROPERTY, "ncit/C79369"),  # Pharmacokinetics: Absorption
+        (BQB.HAS_PROPERTY, "ncit/C79371"),  # Pharmacokinetics: Metabolism
+        (BQB.HAS_PROPERTY, "ncit/C79372"),  # Pharmacokinetics: Excretion
+        (BQB.HAS_PROPERTY, "ncit/C79370"),  # Pharmacokinetics: Distribution
+    ],
 )
 
 _m.ports = []
 _m.deletions = []
 _m.replaced_elements = []
 
-SUBSTANCES_BODY = {
+
+class SubstanceBody(TypedDict):
+    """Definition of a substance transported in the whole-body model."""
+
+    name: str
+    unit: UnitDefinition
+    cinit: float  # initial concentration [mmole/l]
+    Mr: float  # molecular weight [g/mole]
+    IVDOSE: NotRequired[float]  # intravenous dose [mg]
+    PODOSE: NotRequired[float]  # oral dose [mg]
+    # tissue distribution (`ftissue_<sid>`, `Kp_<sid>`), fitted
+    tissue_distribution: NotRequired[bool]
+
+
+SUBSTANCES_BODY: dict[str, SubstanceBody] = {
     "gli": {
         "name": "glimepiride",
         "unit": U.mmole,
@@ -93,11 +130,11 @@ SUBSTANCES_BODY = {
         "IVDOSE": 0,  # venous plasma
         # oral absorption
         "PODOSE": 0,  # dose
-
-        'ftissue': 0.00070864179236918,  # [litre_per_min] distribution in tissues
-        # logP = 2.82; P = 10^0.07 = 660.7  (ALOGPS)
-        # logP = 3.12; P = 10^0.07 = 1318.2  (Chemaxon)
-        "Kp": 10.020596565282165,  # [-] tissue/plasma partition coefficient
+        # the tissue distribution is fitted (`ftissue_gli`, `Kp_gli`, see
+        # `fits.FITS`): the distribution phase after the peak and the slow
+        # terminal phase of the late samples (12-48 hr [Wang2005,
+        # Malerczyk1994, Helmy2013])
+        "tissue_distribution": True,
     },
     "m1": {
         "name": "M1",
@@ -108,9 +145,6 @@ SUBSTANCES_BODY = {
         "Mr": 506.62,  # [g/mole]
         # iv doses [mg]
         "IVDOSE": 0,  # venous plasma
-        # reusing gli tissue distribution
-        'ftissue': 1,  # [litre_per_min] distribution in tissues
-        "Kp": 660,  # [-] tissue/plasma partition coefficient
     },
     "m2": {
         "name": "M2",
@@ -120,11 +154,12 @@ SUBSTANCES_BODY = {
         # Molecular weight
         "Mr": 520.6,  # [g/mole],
         "IVDOSE": 0,  # venous plasma
-        # reusing gli tissue distribution
-        'ftissue': 1,  # [litre_per_min] distribution in tissues
-        "Kp": 660,  # [-] tissue/plasma partition coefficient
     },
 }
+#: the tissue distribution of the metabolites is the one of glimepiride
+#: (`ftissue_<sid>` and `Kp_<sid>` are assigned from glimepiride): separate
+#: values are not identifiable from the data
+TISSUE_SUBSTANCES: list[str] = ["gli", "m1", "m2"]
 
 # -----------------------------------------------------------------------------
 # Submodels
@@ -165,7 +200,7 @@ _m.external_model_definitions = [
         modelRef=liver_id,
     ),
     ExternalModelDefinition(
-         sid="gut", name="gut model definition", source=f"{gut_id}.xml", modelRef=gut_id
+        sid="gut", name="gut model definition", source=f"{gut_id}.xml", modelRef=gut_id
     ),
 ]
 
@@ -302,7 +337,7 @@ _m.compartments = [
 ]
 
 # create plasma and tissue compartments (for correct blood volume)
-for cid in COMPARTMENTS_BODY.keys():
+for cid in COMPARTMENTS_BODY:
     if cid not in ["ar", "ve", "po", "hv"]:
         _m.compartments.extend(
             [
@@ -379,6 +414,13 @@ _m.replaced_elements.extend(
             submodelRef=SUBMODEL_SID_DICT["li"],
             portRef=f"Vext{PORT_SUFFIX}",
         ),
+        ReplacedElement(
+            sid="Vgu_li_RE",
+            metaId="Vgu_li_RE",
+            elementRef="Vgu",
+            submodelRef=SUBMODEL_SID_DICT["li"],
+            portRef=f"Vlumen{PORT_SUFFIX}",
+        ),
         # intestine
         ReplacedElement(
             sid="Vgu_plasma_RE",
@@ -435,95 +477,89 @@ for sid, sdict in SUBSTANCES_BODY.items():
 
     # tissue species
     for cid, cname in COMPARTMENTS_BODY.items():
-        if "ftissue" in sdict:
-            if cid not in ["ve", "ar", "li", "ki", "gu", "po", "hv"]:
-                sid_ex = f"C{cid}_{sid}"
-                cid_ex = f"V{cid}_tissue"
+        if sid in TISSUE_SUBSTANCES and cid not in [
+            "ve",
+            "ar",
+            "li",
+            "ki",
+            "gu",
+            "po",
+            "hv",
+        ]:
+            sid_ex = f"C{cid}_{sid}"
+            cid_ex = f"V{cid}_tissue"
 
-                _m.species.extend(
-                    [
-                        Species(
-                            sid_ex,
-                            metaId=f"meta_{sid_ex}",
-                            initialConcentration=sdict["cinit"],
-                            compartment=cid_ex,
-                            substanceUnit=sdict["unit"],
-                            name=f"{sdict['name']} ({cname})",
-                            hasOnlySubstanceUnits=False,
-                            port=True,
-                            sboTerm=SBO.SIMPLE_CHEMICAL,
-                            annotations=annotations.species[sid],
-                        )
-                    ]
-                )
+            _m.species.extend(
+                [
+                    Species(
+                        sid_ex,
+                        metaId=f"meta_{sid_ex}",
+                        initialConcentration=sdict["cinit"],
+                        compartment=cid_ex,
+                        substanceUnit=sdict["unit"],
+                        name=f"{sdict['name']} ({cname})",
+                        hasOnlySubstanceUnits=False,
+                        port=True,
+                        sboTerm=SBO.SIMPLE_CHEMICAL,
+                        annotations=annotations.species[sid],
+                    )
+                ]
+            )
 
     # urine metabolites dummy species
     if sid in ["m1", "m2"]:
-        _m.species.extend([
-            Species(
-                f"Aurine_{sid}",
-                metaId=f"meta_Aurine_{sid}",
-                initialConcentration=0,
-                compartment="Vurine",
-                substanceUnit=sdict["unit"],
-                name=f"{sdict['name']} (urine)",
-                hasOnlySubstanceUnits=True,
-                sboTerm=SBO.SIMPLE_CHEMICAL,
-                annotations=annotations.species[sid],
-            ),
-        ])
+        _m.species.extend(
+            [
+                Species(
+                    f"Aurine_{sid}",
+                    metaId=f"meta_Aurine_{sid}",
+                    initialConcentration=0,
+                    compartment="Vurine",
+                    substanceUnit=sdict["unit"],
+                    name=f"{sdict['name']} (urine)",
+                    hasOnlySubstanceUnits=True,
+                    sboTerm=SBO.SIMPLE_CHEMICAL,
+                    annotations=annotations.species[sid],
+                ),
+            ]
+        )
 
-    # feces metabolites
+    # feces
+    _m.species.append(
+        Species(
+            f"Afeces_{sid}",
+            metaId=f"meta_Afeces_{sid}",
+            initialConcentration=0,
+            compartment="Vfeces",
+            substanceUnit=sdict["unit"],
+            name=f"{sdict['name']} (feces)",
+            hasOnlySubstanceUnits=True,
+            sboTerm=SBO.SIMPLE_CHEMICAL,
+            annotations=annotations.species[sid],
+        )
+    )
+
+    # intestinal lumen, the metabolites reach it with the bile
     if sid in ["m1", "m2"]:
         _m.species.append(
             Species(
-                f"Afeces_{sid}",
-                metaId=f"meta_Afeces_{sid}",
+                f"Clumen_{sid}",
+                metaId=f"meta_Clumen_{sid}",
                 initialConcentration=0,
-                compartment="Vfeces",
+                compartment="Vgu",
                 substanceUnit=sdict["unit"],
-                name=f"{sdict['name']} (feces)",
-                hasOnlySubstanceUnits=True,
+                name=f"{sdict['name']} (intestinal lumen)",
+                hasOnlySubstanceUnits=False,
                 sboTerm=SBO.SIMPLE_CHEMICAL,
                 annotations=annotations.species[sid],
             )
         )
-
-    if sid == "gli":
-        _m.species.append(
-            Species(
-                f"Afeces_gli",
-                metaId=f"meta_Afeces_gli",
-                initialConcentration=0,
-                compartment="Vfeces",
-                substanceUnit=U.mmole,
-                name=f"Glimepiride (feces)",
-                hasOnlySubstanceUnits=True,
-                sboTerm=SBO.SIMPLE_CHEMICAL,
-                annotations=annotations.species["gli"],
-            )
-        )
-
-# for sid in ["m1", "m2"]:
-#     _m.species.append(
-#         Species(
-#             f"Cgu_{sid}",
-#             metaId=f"meta_Cgu_{sid}",
-#             initialConcentration=0,
-#             compartment="Vgu",
-#             substanceUnit=sdict["unit"],
-#             name=f"{sdict['name']} (gut)",
-#             hasOnlySubstanceUnits=False,
-#             sboTerm=SBO.SIMPLE_CHEMICAL,
-#             annotations=annotations.species[sid],
-#         )
-#     )
 
 # replace species
 replaced_species = {
     "li": ["gli", "m1", "m2"],
     "ki": ["m1", "m2"],
-    "gu": ["gli", "m1", "m2"],
+    "gu": ["gli"],
 }
 
 # blood to external species
@@ -554,7 +590,7 @@ for skey in ["m1", "m2"]:
     )
 
 # feces species replacements
-for skey in ["m1", "m2"]:
+for skey in ["gli", "m1", "m2"]:
     _m.replaced_elements.append(
         ReplacedElement(
             sid=f"Afeces_{skey}_RE",
@@ -564,6 +600,19 @@ for skey in ["m1", "m2"]:
             portRef=f"{skey}_feces{PORT_SUFFIX}",
         )
     )
+
+# lumen species replacements: the bile of the liver and the lumen of the gut
+for skey in ["m1", "m2"]:
+    for tkey in ["li", "gu"]:
+        _m.replaced_elements.append(
+            ReplacedElement(
+                sid=f"Clumen_{skey}_{tkey}_RE",
+                metaId=f"Clumen_{skey}_{tkey}_RE",
+                elementRef=f"Clumen_{skey}",
+                submodelRef=SUBMODEL_SID_DICT[tkey],
+                portRef=f"{skey}_lumen{PORT_SUFFIX}",
+            )
+        )
 
 # -------------------------------------------------------------------------------------------------
 # Parameters
@@ -578,6 +627,20 @@ _m.parameters.extend(
             constant=True,
             name="body weight [kg]",
             sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
+        ),
+        Parameter(
+            "BW_ref",
+            75,
+            U.kg,
+            constant=True,
+            name="reference body weight [kg]",
+            sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
+            notes=(
+                "Body weight at which the exchange flows of the tissue "
+                "distribution (`ftissue_<sid>`) are given; they scale with the "
+                "body weight as the volumes, the blood flows and the renal "
+                "clearance do."
+            ),
         ),
         Parameter(
             "HEIGHT",
@@ -610,7 +673,7 @@ _m.parameters.extend(
             constant=False,
             name="body surface area [m^2]",
             sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
-            port=True
+            port=True,
         ),
         Parameter(
             "COBW",
@@ -630,7 +693,7 @@ _m.parameters.extend(
             notes="""
             1.0: normal function;
             <1.0: reduced function as reduced cardiac output;
-            """
+            """,
         ),
         Parameter(
             "CO",
@@ -758,7 +821,7 @@ _m.parameters.extend(
             sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
             notes="""
         Assumed FQgu is the sum of FQgu + FQsp + FQpa for correct portal blood flow.
-        with FQgu=0.146, FQsp=0.017, FQpa=0.017 
+        with FQgu=0.146, FQsp=0.017, FQpa=0.017
         """,
         ),
         Parameter(
@@ -793,14 +856,6 @@ _m.parameters.extend(
             name="rest of body fractional tissue blood flow",
             sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
         ),
-        # Parameter(
-        #     "conversion_min_per_day",
-        #     1440,
-        #     U.min_per_day,
-        #     constant=True,
-        #     name="Conversion factor min to hours",
-        #     sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
-        # ),
         Parameter(
             "f_cirrhosis",
             0,
@@ -821,7 +876,10 @@ _m.parameters.extend(
             name="fraction of portal venous blood shunted by the liver",
             sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
             annotations=[
-                (BQB.IS, "hp/HP:0002629"),  # Gastrointestinal arteriovenous malformation
+                (
+                    BQB.IS,
+                    "hp/HP:0002629",
+                ),  # Gastrointestinal arteriovenous malformation
             ],
         ),
         Parameter(
@@ -839,37 +897,40 @@ _m.parameters.extend(
 for sid, sdict in SUBSTANCES_BODY.items():
     if "PODOSE" in sdict:
         # Parameter for intestine model
-        _m.parameters.extend([
-            Parameter(
-                f"PODOSE_{sid}",
-                sdict["PODOSE"],
-                U.mg,
-                constant=False,
-                sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
-                name=f"oral dose {sid} [mg]",
-            ),
+        _m.parameters.extend(
+            [
+                Parameter(
+                    f"PODOSE_{sid}",
+                    sdict["PODOSE"],
+                    U.mg,
+                    constant=False,
+                    sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
+                    name=f"oral dose {sid} [mg]",
+                ),
             ]
         )
-        _m.replaced_elements.extend([
-            ReplacedElement(
-                sid=f"PODOSE_{sid}_RE",
-                metaId=f"PODOSE_{sid}_RE",
-                elementRef=f"PODOSE_{sid}",
-                submodelRef=SUBMODEL_SID_DICT["gu"],
-                portRef=f"PODOSE_{sid}{PORT_SUFFIX}",
-            ),
+        _m.replaced_elements.extend(
+            [
+                ReplacedElement(
+                    sid=f"PODOSE_{sid}_RE",
+                    metaId=f"PODOSE_{sid}_RE",
+                    elementRef=f"PODOSE_{sid}",
+                    submodelRef=SUBMODEL_SID_DICT["gu"],
+                    portRef=f"PODOSE_{sid}{PORT_SUFFIX}",
+                ),
             ]
         )
 
-_m.rules = _m.rules + [
+_m.rules = [
+    *_m.rules,
     AssignmentRule("f_shunts", "f_cirrhosis", unit=U.dimensionless),
     AssignmentRule("f_tissue_loss", "f_cirrhosis", unit=U.dimensionless),
 ]
 
-replaced_parameters = {
+replaced_parameters: dict[str, list[str]] = {
     "li": [],
     "gu": [],
-    "ki": ["BSA"],
+    "ki": [],
 }
 
 for ckey, pids in replaced_parameters.items():
@@ -901,25 +962,26 @@ for sid, sdict in SUBSTANCES_BODY.items():
     )
 
     # tissue distribution
-    if "ftissue" in sdict:
-        _m.parameters.extend([
-            Parameter(
-                f"ftissue_{sid}",
-                sdict["ftissue"],
-                U.l_per_min,
-                constant=False if sid in ["m1", "m2"] else True,
-                sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
-                name=f"tissue distribution {sid}",
-            ),
-            Parameter(
-                f"Kp_{sid}",
-                sdict["Kp"],
-                U.dimensionless,
-                constant=False if sid in ["m1", "m2"] else True,
-                sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
-                name=f"tissue/plasma partition coefficient {sid}",
-            ),
-        ])
+    if sdict.get("tissue_distribution"):
+        _m.parameters.extend(
+            [
+                Parameter(
+                    f"ftissue_{sid}",
+                    **FITS.parameter(f"ftissue_{sid}", unit=U.l_per_min),
+                    constant=True,
+                    sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
+                    name=f"tissue distribution {sid}",
+                    notes="Exchange flow at the reference body weight `BW_ref`.",
+                ),
+                Parameter(
+                    f"Kp_{sid}",
+                    **FITS.parameter(f"Kp_{sid}", unit=U.dimensionless),
+                    constant=True,
+                    sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
+                    name=f"tissue/plasma partition coefficient {sid}",
+                ),
+            ]
+        )
 
     # dosing
     if "IVDOSE" in sdict:
@@ -959,7 +1021,6 @@ for sid, sdict in SUBSTANCES_BODY.items():
                     sboTerm=SBO.QUANTITATIVE_SYSTEMS_DESCRIPTION_PARAMETER,
                     name=f"Ri [mg/min] rate of infusion {sid}",
                 ),
-
                 Parameter(
                     f"cum_dose_{sid}",
                     0,
@@ -974,7 +1035,8 @@ for sid, sdict in SUBSTANCES_BODY.items():
 # -------------------------------------------------------------------------------------------------
 # AssignmentRules
 # -------------------------------------------------------------------------------------------------
-_m.rules = _m.rules + [
+_m.rules = [
+    *_m.rules,
     # Rest body volume
     AssignmentRule(
         "FVre",
@@ -983,13 +1045,16 @@ _m.rules = _m.rules + [
     ),
     # Rest body perfusion
     AssignmentRule("FQre", "1.0 dimensionless - (FQki + FQh)", U.dimensionless),
-
     # Body surface area (Haycock1978)
     AssignmentRule(
         "BSA", "0.024265 m2 * power(BW/1 kg, 0.5378) * power(HEIGHT/1 cm, 0.3964)", U.m2
     ),
     # cardiac output (depending on heart rate and bodyweight)
-    AssignmentRule("CO", "f_cardiac_function*BW*COBW + (HR-HRrest)*COHRI / 60 s_per_min", U.ml_per_s),
+    AssignmentRule(
+        "CO",
+        "f_cardiac_function*BW*COBW + (HR-HRrest)*COHRI / 60 s_per_min",
+        U.ml_per_s,
+    ),
     # cardiac output (depending on bodyweight)
     AssignmentRule("QC", "CO/1000 ml_per_l * 60 s_per_min", U.l_per_min),
     # volumes
@@ -1036,7 +1101,6 @@ _m.rules = _m.rules + [
 # Volumes for explicit tissue models
 for cid, cname in COMPARTMENTS_BODY.items():
     if cid not in ["ve", "ar", "po", "hv"]:
-
         _m.rules.append(
             # plasma volume associated with tissue
             AssignmentRule(
@@ -1068,8 +1132,6 @@ for cid, cname in COMPARTMENTS_BODY.items():
             )
 
 for sid, sdict in SUBSTANCES_BODY.items():
-    sname = sdict["name"]
-
     # injection
     if "IVDOSE" in sdict:
         _m.rules.extend(
@@ -1098,15 +1160,15 @@ for sid, sdict in SUBSTANCES_BODY.items():
     # --------------------
     # tissue distribution
     # --------------------
-    if "ftissue" in sdict:
-        for cid in COMPARTMENTS_BODY.keys():
+    if sid in TISSUE_SUBSTANCES:
+        for cid in COMPARTMENTS_BODY:
             if cid not in ["ve", "ar", "li", "gu", "ki", "po", "hv"]:
                 _m.reactions.append(
                     Reaction(
                         sid=f"transport_{cid}_{sid}",
                         name=f"transport {sname}",
                         formula=(
-                            f"ftissue_{sid} * (C{cid}_plasma_{sid}*Kp_{sid} - C{cid}_{sid})",
+                            f"ftissue_{sid} * BW/BW_ref * (C{cid}_plasma_{sid}*Kp_{sid} - C{cid}_{sid})",
                             U.mmole_per_min,
                         ),
                         equation=f"C{cid}_plasma_{sid} <-> C{cid}_{sid}",
@@ -1251,12 +1313,11 @@ for sid, sdict in SUBSTANCES_BODY.items():
                     # shunted arterial flow
                     Reaction(
                         sid=f"Flow_arli_hv_{sid}",
-                        name=f"flow arterial shunts",
+                        name="flow arterial shunts",
                         formula=(f"f_shunts*Qha*Car_{sid}", U.mmole_per_min),
                         equation=f"Car_{sid} -> Chv_{sid}",
                         sboTerm=SBO.TRANSPORT_REACTION,
                     ),
-
                     # (unshunted) portal flow
                     Reaction(
                         sid=f"Flow_po_li_{sid}",
@@ -1271,7 +1332,7 @@ for sid, sdict in SUBSTANCES_BODY.items():
                     # portal shunts
                     Reaction(
                         sid=f"Flow_po_hv_{sid}",
-                        name=f"flow portal shunts",
+                        name="flow portal shunts",
                         formula=(f"f_shunts*Qpo*Cpo_{sid}", U.mmole_per_min),
                         equation=f"Cpo_{sid} -> Chv_{sid}",
                         sboTerm=SBO.TRANSPORT_REACTION,
@@ -1326,70 +1387,75 @@ _m.species.extend(
             name="M1 + M2 (plasma)",
             hasOnlySubstanceUnits=False,
             sboTerm=SBO.SIMPLE_CHEMICAL,
-            annotations=[],
+            annotations=annotations.species["m1_m2"],
         ),
         Species(
-            f"Aurine_m1_m2",
-            metaId=f"meta_Aurine_m1_m2",
+            "Aurine_m1_m2",
+            metaId="meta_Aurine_m1_m2",
             initialConcentration=0,
             compartment="Vurine",
             substanceUnit=U.mmole,
-            name=f"M1 + M2 (urine)",
+            name="M1 + M2 (urine)",
             hasOnlySubstanceUnits=True,
             sboTerm=SBO.SIMPLE_CHEMICAL,
             annotations=annotations.species["m1_m2"],
         ),
         Species(
-            f"Afeces_m1_m2",
-            metaId=f"meta_Afeces_m1_m2",
+            "Afeces_m1_m2",
+            metaId="meta_Afeces_m1_m2",
             initialConcentration=0,
             compartment="Vfeces",
             substanceUnit=U.mmole,
-            name=f"M1 + M2 (feces)",
+            name="M1 + M2 (feces)",
             hasOnlySubstanceUnits=True,
             sboTerm=SBO.SIMPLE_CHEMICAL,
             annotations=annotations.species["m1_m2"],
-        )
+        ),
     ]
 )
-_m.rules.extend([
-    AssignmentRule(
-        "Cve_m1_m2",
-        "Cve_m1 + Cve_m2",
-        unit=U.mmole,
-        name="Sum of M1 and M2 plasma",
-    ),
-    AssignmentRule(
-        "Aurine_m1_m2",
-        "Aurine_m1 + Aurine_m2",
-        unit=U.mmole,
-        name="Sum of M1 and M2 urine",
-    ),
-    AssignmentRule(
-        "Afeces_m1_m2",
-        "Afeces_m1 + Afeces_m2",
-        unit=U.mmole,
-        name="Sum of M1 and M2 feces",
-    ),
-])
+_m.rules.extend(
+    [
+        # the rule of a species with concentration units assigns its
+        # concentration
+        AssignmentRule(
+            "Cve_m1_m2",
+            "Cve_m1 + Cve_m2",
+            unit=U.mM,
+            name="Sum of M1 and M2 plasma",
+        ),
+        AssignmentRule(
+            "Aurine_m1_m2",
+            "Aurine_m1 + Aurine_m2",
+            unit=U.mmole,
+            name="Sum of M1 and M2 urine",
+        ),
+        AssignmentRule(
+            "Afeces_m1_m2",
+            "Afeces_m1 + Afeces_m2",
+            unit=U.mmole,
+            name="Sum of M1 and M2 feces",
+        ),
+    ]
+)
 
 # assignments for tissue distribution
 for sid in ["m1", "m2"]:
-    _m.rules.extend([
-        AssignmentRule(
-            f"ftissue_{sid}",
-            "ftissue_gli",
-            unit=U.l_per_min,
-            name=f"Tissue distribution {sid}",
-        ),
-        AssignmentRule(
-            f"Kp_{sid}",
-            "Kp_gli",
-            unit=U.dimensionless,
-            name=f"Tissue/plasma partition coefficient {sid}",
-        ),
-    ])
-
+    _m.rules.extend(
+        [
+            AssignmentRule(
+                f"ftissue_{sid}",
+                "ftissue_gli",
+                unit=U.l_per_min,
+                name=f"Tissue distribution {sid}",
+            ),
+            AssignmentRule(
+                f"Kp_{sid}",
+                "Kp_gli",
+                unit=U.dimensionless,
+                name=f"Tissue/plasma partition coefficient {sid}",
+            ),
+        ]
+    )
 
 
 model_body: Model = _m
@@ -1400,6 +1466,7 @@ if __name__ == "__main__":
 
     result = create_model(
         filepath=MODEL_BASE_PATH / f"{model_body.sid}.xml",
-        model=model_body, sbml_level=3, sbml_version=2
+        model=model_body,
+        sbml_level=3,
+        sbml_version=2,
     )
-    visualize_sbml(result.sbml_path, delete_session=False)

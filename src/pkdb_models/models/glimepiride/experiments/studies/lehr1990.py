@@ -1,27 +1,49 @@
-from typing import Dict
-from sbmlsim.data import DataSet, load_pkdb_dataframe
-from sbmlsim.fit import FitMapping, FitData
-from pkdb_models.models.glimepiride.experiments.base_experiment import GlimepirideSimulationExperiment
-from pkdb_models.models.glimepiride.experiments.metadata import (
-    Tissue, Route, Dosing, ApplicationForm, Health, Fasting, GlimepirideMappingMetaData, Coadministration
+"""Simulation experiment of the study Lehr1990."""
+
+from typing import ClassVar, override
+
+from pkpdsim.metadata import (
+    ApplicationForm,
+    Coadministration,
+    Dosing,
+    Fasting,
+    Health,
+    PKPDMappingMetaData,
+    Route,
+    Tissue,
 )
+from sbmlsim import Q
+from sbmlsim.data import DataSet
+from sbmlsim.fit import FitData, FitMapping
 from sbmlsim.plot import Axis, Figure
-from sbmlsim.simulation import Timecourse, TimecourseSim
-from pkdb_models.models.glimepiride.helpers import run_experiments
-import pkdb_models.models.glimepiride as glimepiride
-from pathlib import Path
+from sbmlsim.simulation import Simulation
+
+from pkdb_models.models.glimepiride import MODEL
+from pkdb_models.models.glimepiride.experiments.base_experiment import (
+    GlimepirideSimulationExperiment,
+)
+
 
 class Lehr1990(GlimepirideSimulationExperiment):
-    """Simulation experiment for Lehr1990."""
-    info = {
+    """Simulation experiment of Lehr1990.
+
+    An HPLC method with its application to one subject (the study of Gries
+    and Koschinsky): single oral dose of 3 mg glimepiride, serum glimepiride,
+    M1 and M2 to 8 hr. The M1+M2 series is the sum of the M1 and M2 points
+    (at the times of M2), the same measurements again. The urinary recovery
+    of the text (37.9 % of the dose as M1+M2 within 24 hr) is not curated.
+    """
+
+    info: ClassVar[dict[str, str]] = {
         "gli": "glimepiride",
         "m1": "glimepiride-M1",
         "m2": "glimepiride-M2",
-        "m1_m2": "M1+M2"
+        "m1_m2": "M1+M2",
     }
-    interventions = ["GLI3"]
+    interventions: ClassVar[list[str]] = ["GLI3"]
 
-    def datasets(self) -> Dict[str, DataSet]:
+    @override
+    def datasets(self) -> dict[str, DataSet]:
         dsets = {}
         # Map label prefixes to Mr
         conversion_map = {
@@ -30,103 +52,102 @@ class Lehr1990(GlimepirideSimulationExperiment):
             "glimepiride-M2": self.Mr.m2,
         }
         for fig_id in ["Fig4"]:
-            df = load_pkdb_dataframe(f"{self.sid}_{fig_id}", data_path=self.data_path)
+            df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
+                label = str(label)
                 dset = DataSet.from_df(df_label, self.ureg)
                 for prefix, mr in conversion_map.items():
                     if label.startswith(prefix):
                         dset.unit_conversion("mean", 1 / mr)
                         break
-                dsets[label] = dset
+                dsets[self.to_sid(label)] = dset
         return dsets
 
-    def simulations(self) -> Dict[str, TimecourseSim]:
-        Q_ = self.Q_
-        tcsims = {}
-        tcsims[f"po_gli3"] = TimecourseSim(
-            [Timecourse(
-                start=0,
-                end=15 * 60,
-                steps=500,
-                changes={
-                    **self.default_changes(),
-                    "PODOSE_gli": Q_(3, "mg"),
-                },
-            )
-        ])
-        return tcsims
+    @override
+    def simulations(self) -> dict[str, Simulation]:
+        simulations = {}
+        simulations["po_gli3"] = Simulation(
+            time_unit="hr",
+            end=15,
+            preinit_changes={
+                **self.default_changes(),
+                "PODOSE_gli": Q(3, "mg"),
+            },
+        )
+        return simulations
 
-    def fit_mappings(self) -> Dict[str, FitMapping]:
+    @override
+    def fit_mappings(self) -> dict[str, FitMapping]:
         mappings = {}
-        for sid in self.info:
-            name = self.info[sid]
+        for sid, name in self.info.items():
             for intervention in self.interventions:
-                mappings[f"fm_po_gli3_{sid}_{intervention}"] = FitMapping(
-                    self,
-                    reference=FitData(
+                mappings[self.to_sid(f"fm_lehr1990_po_{intervention}_{sid}")] = (
+                    FitMapping(
                         self,
-                        dataset=f"{name}_{intervention}",
-                        xid="time",
-                        yid="mean",
-                        count="count",
-                    ),
-                    observable=FitData(
-                        self,
-                        task=f"task_po_gli3",
-                        xid="time",
-                        yid=f"[Cve_{sid}]",
-                    ),
-                    metadata=GlimepirideMappingMetaData(
-                        tissue=Tissue.PLASMA,
-                        route=Route.PO,
-                        application_form=ApplicationForm.TABLET,
-                        dosing=Dosing.SINGLE,
-                        health=Health.HEALTHY,
-                        fasting=Fasting.NR,
-                        coadministration=Coadministration.NONE,
-                    ),
+                        reference=FitData(
+                            self,
+                            dataset=self.to_sid(f"{name}_{intervention}"),
+                            xid="time",
+                            yid="mean",
+                            count="count",
+                        ),
+                        observable=FitData(
+                            self,
+                            task="task_po_gli3",
+                            xid="time",
+                            yid=f"[Cve_{sid}]",
+                        ),
+                        metadata=PKPDMappingMetaData(
+                            tissue=Tissue.SERUM,
+                            route=Route.PO,
+                            application_form=ApplicationForm.TABLET,
+                            dosing=Dosing.SINGLE,
+                            health=Health.HEALTHY,
+                            fasting=Fasting.NR,
+                            coadministration=Coadministration.NONE,
+                        ),
+                    )
                 )
         return mappings
 
-    def figures(self) -> Dict[str, Figure]:
+    @override
+    def figures(self) -> dict[str, Figure]:
         fig = Figure(
             experiment=self,
-            sid=f"Fig4",
+            sid="Fig4",
             num_rows=1,
             num_cols=4,
             name=f"{self.__class__.__name__} (Healthy)",
         )
-        plots = fig.create_plots(xaxis=Axis(self.label_time, unit=self.unit_time), legend=True)
-        plots[0].set_yaxis(self.label_gli_plasma, unit=self.unit_gli)
-        plots[1].set_yaxis(self.label_m1_plasma, unit=self.unit_m1)
-        plots[2].set_yaxis(self.label_m2_plasma, unit=self.unit_m2)
-        plots[3].set_yaxis(self.label_m1_m2_plasma, unit=self.unit_m1_m2)
+        plots = fig.create_plots(
+            xaxis=Axis(self.label_time, unit=self.unit_time), legend=True
+        )
+        plots[0].set_yaxis(self.label_gli_serum, unit=self.unit_gli)
+        plots[1].set_yaxis(self.label_m1_serum, unit=self.unit_m1)
+        plots[2].set_yaxis(self.label_m2_serum, unit=self.unit_m2)
+        plots[3].set_yaxis(self.label_m1_m2_serum, unit=self.unit_m1_m2)
 
         for intervention in self.interventions:
-            for k, sid in enumerate(self.info):
-                name = self.info[sid]
+            for k, (sid, name) in enumerate(self.info.items()):
                 # Simulation data
                 plots[k].add_data(
-                    task=f"task_po_gli3",
+                    task="task_po_gli3",
                     xid="time",
                     yid=f"[Cve_{sid}]",
-                    label=f"Sim 3mg PO",
-                    color="black"
+                    label="Sim 3mg PO",
+                    color="black",
                 )
                 # Experimental data
                 plots[k].add_data(
-                    dataset=f"{name}_{intervention}",
+                    dataset=self.to_sid(f"{name}_{intervention}"),
                     xid="time",
                     yid="mean",
                     count="count",
-                    label=f"Data 3mg PO",
-                    color="black"
+                    label="Data 3mg PO",
+                    color="black",
                 )
-        return {fig.sid: fig}
+        return self.figures_by_sid(fig)
 
 
 if __name__ == "__main__":
-    if __name__ == "__main__":
-        out = glimepiride.RESULTS_PATH_SIMULATION / Lehr1990.__name__
-        out.mkdir(parents=True, exist_ok=True)
-        run_experiments(Lehr1990, output_dir=out)
+    MODEL.run_experiments(Lehr1990, output_dir=Lehr1990.__name__)

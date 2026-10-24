@@ -1,148 +1,162 @@
-from typing import Dict
-from sbmlsim.data import DataSet, load_pkdb_dataframe
-from sbmlsim.fit import FitMapping, FitData
-from sbmlutils.console import console
-from pkdb_models.models.glimepiride.experiments.base_experiment import GlimepirideSimulationExperiment
-from pkdb_models.models.glimepiride.experiments.metadata import Tissue, Route, Dosing, ApplicationForm, Health, \
-    Fasting, GlimepirideMappingMetaData, Coadministration, Genotype
+"""Simulation experiment of the study Matsuki2007."""
+
+from typing import ClassVar, override
+
+from pkpdsim.metadata import (
+    ApplicationForm,
+    Coadministration,
+    Dosing,
+    Fasting,
+    Genotype,
+    Health,
+    PKPDMappingMetaData,
+    Route,
+    Tissue,
+)
+from sbmlsim import Q
+from sbmlsim.data import DataSet
+from sbmlsim.fit import FitData, FitMapping
 from sbmlsim.plot import Axis, Figure
-from sbmlsim.simulation import Timecourse, TimecourseSim
-from pkdb_models.models.glimepiride.helpers import run_experiments
-from pathlib import Path
-import pkdb_models.models.glimepiride as glimepiride
+from sbmlsim.simulation import Simulation
+
+from pkdb_models.models.glimepiride import MODEL
+from pkdb_models.models.glimepiride.experiments.base_experiment import (
+    GlimepirideSimulationExperiment,
+)
+
 
 class Matsuki2007(GlimepirideSimulationExperiment):
-    """Simulation experiment of Matsuki2007."""
+    """Simulation experiment of Matsuki2007.
 
-    info = {
-        "gli": "glimepiride"
+    8 Japanese patients with type 2 diabetes (6 men, 2 women, 63.5 years,
+    BMI 22.9), crossover of 4 weeks each: 2 mg once daily before breakfast
+    (8:00) or 1 mg twice daily before breakfast and dinner (8:00 and 18:00).
+    Serum glimepiride over 24 hr on the last day (14 samples at 8:00, 8:30,
+    9, 10, 11, 12, 14, 16, 18, 18:30, 19, 20, 22 and 8:00). The regimens are
+    simulated for 7 days, the time is relative to the morning dose of day 7.
+    """
+
+    # not reported: BMI 22.9 kg/m^2 at a height of about 1.61 m (6 men,
+    # 2 women of 63 years, Japanese) is about 60 kg
+    bodyweight = 60.0
+    info: ClassVar[dict[str, str]] = {"gli": "glimepiride"}
+
+    # dose [mg] and the times of the doses [hr] of a day
+    regimens: ClassVar[dict[str, tuple[float, list[float]]]] = {
+        "GLI2": (2.0, [0.0]),  # 2 mg once daily at 8:00
+        "GLI1": (1.0, [0.0, 10.0]),  # 1 mg twice daily at 8:00 and 18:00
     }
+    days = 7
 
-    interventions = [
-        "GLI2",
-        "GLI1"
-    ]
-
-    def datasets(self) -> Dict[str, DataSet]:
+    @override
+    def datasets(self) -> dict[str, DataSet]:
         dsets = {}
         for fig_id in ["Fig1"]:
-            df = load_pkdb_dataframe(f"{self.sid}_{fig_id}", data_path=self.data_path)
+            df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
-                if label in ["glimepiride_GLI2", "glimepiride_GLI1"]:
+                label = str(label)
+                if label.startswith("glimepiride_"):
                     dset = DataSet.from_df(df_label, self.ureg)
                     dset.unit_conversion("mean", 1 / self.Mr.gli)
-                    dsets[label] = dset
+                    dsets[self.to_sid(label)] = dset
         return dsets
 
-
-    def simulations(self) -> Dict[str, TimecourseSim]:
-        Q_ = self.Q_
+    @override
+    def simulations(self) -> dict[str, Simulation]:
         tcsims = {}
-        # Single dose simulation
-        tcsims[f"po_gli2"] = TimecourseSim(
-            [Timecourse(
-                start=0,
-                end=25 * 60,
-                steps=500,
-                changes={
+        shift = (self.days - 1) * 24
+        for intervention, (dose, times) in self.regimens.items():
+            # the first dose at time 0 before the shift, then every day
+            dose_times = [day * 24 + t for day in range(self.days) for t in times][1:]
+            tcsims[self.to_sid(f"po_{intervention}")] = Simulation(
+                time_unit="hr",
+                end=shift + 25,
+                preinit_changes={
                     **self.default_changes(),
-                    "PODOSE_gli": Q_(2, "mg"),
+                    "BW": Q(self.bodyweight, "kg"),
+                    "PODOSE_gli": Q(dose, "mg"),
                 },
-            )]
-        )
-        # Multiple-dose simulation
-        tc0 = Timecourse(
-            start=0,
-            end=12 * 60,
-            steps=500,
-            changes={
-                **self.default_changes(),
-                "PODOSE_gli": Q_(1, "mg"),
-            },
-        )
-        tc1 = Timecourse(
-            start=0,
-            end=12 * 60,
-            steps=500,
-            changes={
-                "PODOSE_gli": Q_(1, "mg"),
-            },
-        )
-        tcsims["po_gli1"] = TimecourseSim([tc0] + [tc1])
+                changes=[self.add_doses(dose_times, {"PODOSE_gli": Q(dose, "mg")})],
+                time_shift=-shift,
+            )
         return tcsims
 
-
-    def fit_mappings(self) -> Dict[str, FitMapping]:
+    @override
+    def fit_mappings(self) -> dict[str, FitMapping]:
         mappings = {}
-        for sid in self.info:
-            name = self.info[sid]
-            for intervention in self.interventions:
-                mappings[f"fm_po_{intervention.lower()}_{sid}"] = FitMapping(
+        for sid, name in self.info.items():
+            for intervention in self.regimens:
+                key = self.to_sid(f"fm_matsuki2007_po_{intervention}_{sid}")
+                mappings[key] = FitMapping(
                     self,
                     reference=FitData(
                         self,
-                        dataset=f"{name}_{intervention}",
+                        dataset=self.to_sid(f"{name}_{intervention}"),
                         xid="time",
                         yid="mean",
+                        yid_sd="mean_sd",
                         count="count",
                     ),
                     observable=FitData(
                         self,
-                        task=f"task_po_{intervention.lower()}",
+                        task=self.to_sid(f"task_po_{intervention}"),
                         xid="time",
                         yid=f"[Cve_{sid}]",
                     ),
-                    metadata=GlimepirideMappingMetaData(
-                        tissue=Tissue.PLASMA,
+                    metadata=PKPDMappingMetaData(
+                        tissue=Tissue.SERUM,
                         route=Route.PO,
                         application_form=ApplicationForm.TABLET,
-                        dosing=Dosing.MULTIPLE if intervention == "GLI1" else Dosing.SINGLE,
-                        health=Health.HEALTHY,
-                        fasting=Fasting.FED, # 2 mg of glimepiride before breakfast or twice-daily with 1 mg before breakfast and dinner
+                        dosing=Dosing.MULTIPLE,
+                        health=Health.T2DM,
+                        # the doses before breakfast (and dinner)
+                        fasting=Fasting.FED,
                         coadministration=Coadministration.NONE,
                         genotype=Genotype.NR,
                     ),
                 )
         return mappings
 
-
-    def figures(self) -> Dict[str, Figure]:
+    @override
+    def figures(self) -> dict[str, Figure]:
         fig = Figure(
             experiment=self,
             sid="Fig1",
             num_rows=1,
-            name=f"{self.__class__.__name__} (Healthy)",
+            name=f"{self.__class__.__name__} (T2DM)",
         )
-        plots = fig.create_plots(xaxis=Axis(self.label_time, unit=self.unit_time), legend=True)
-        plots[0].set_yaxis(self.label_gli_plasma, unit=self.unit_gli)
-        plots[0].xaxis.max = 24
+        plots = fig.create_plots(
+            xaxis=Axis(self.label_time, unit=self.unit_time), legend=True
+        )
+        plots[0].set_yaxis(self.label_gli_serum, unit=self.unit_gli)
+        plots[0].set_xaxis(self.label_time, unit=self.unit_time, min=-2, max=25)
 
-        for sid in self.info:
-            name = self.info[sid]
-            for intervention in self.interventions:
+        for sid, name in self.info.items():
+            for intervention in self.regimens:
                 # Simulation
                 plots[0].add_data(
-                    task=f"task_po_{intervention.lower()}",
+                    task=self.to_sid(f"task_po_{intervention}"),
                     xid="time",
                     yid=f"[Cve_{sid}]",
-                    label=f"Sim 2mg (single) PO" if intervention == "GLI2" else f"Sim 1mg (multiple) PO",
+                    label="Sim 2mg QD PO"
+                    if intervention == "GLI2"
+                    else "Sim 1mg BID PO",
                     color="black" if intervention == "GLI2" else "tab:blue",
                 )
                 # Data
                 plots[0].add_data(
-                    dataset=f"{name}_{intervention}",
+                    dataset=self.to_sid(f"{name}_{intervention}"),
                     xid="time",
                     yid="mean",
                     yid_sd="mean_sd",
                     count="count",
-                    label=f"Data 2mg (single) PO" if intervention == "GLI2" else f"Data 1mg (multiple) PO",
+                    label="Data 2mg QD PO"
+                    if intervention == "GLI2"
+                    else "Data 1mg BID PO",
                     color="black" if intervention == "GLI2" else "tab:blue",
                 )
-        return {fig.sid: fig}
+        return self.figures_by_sid(fig)
 
 
 if __name__ == "__main__":
-    if __name__ == "__main__":
-        out = glimepiride.RESULTS_PATH_SIMULATION / Matsuki2007.__name__
-        out.mkdir(parents=True, exist_ok=True)
-        run_experiments(Matsuki2007, output_dir=out)
+    MODEL.run_experiments(Matsuki2007, output_dir=Matsuki2007.__name__)
