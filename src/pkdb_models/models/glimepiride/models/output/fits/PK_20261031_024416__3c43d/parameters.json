@@ -1,0 +1,33 @@
+{
+  "sets": [
+    {
+      "sid": "PK_20261031_024416__3c43d_0",
+      "values": {
+        "ftissue_gli": 6.005656765343495,
+        "Kp_gli": 0.5877065381450769,
+        "ka_gli": 1.280734559758487,
+        "LI__GLI2M1_Vmax": 0.004201732513665567,
+        "LI__kps_gli_m1": 0.05828382018981087,
+        "LI__M12M2_k": 0.02449494083627941,
+        "LI__M1BIL_k": 0.005625679333671634,
+        "LI__M2BIL_k": 0.031335566777787836,
+        "fu_ref_gli_m1": 0.4141000060438733,
+        "fu_ref_gli_m2": 0.3193665960246566
+      },
+      "units": {
+        "ftissue_gli": "l/min",
+        "Kp_gli": "dimensionless",
+        "ka_gli": "1/hr",
+        "LI__GLI2M1_Vmax": "mmol/min/l",
+        "LI__kps_gli_m1": "1/min",
+        "LI__M12M2_k": "1/min",
+        "LI__M1BIL_k": "1/min",
+        "LI__M2BIL_k": "1/min",
+        "fu_ref_gli_m1": "dimensionless",
+        "fu_ref_gli_m2": "dimensionless"
+      },
+      "cost": 131.0023395202701,
+      "provenance": "optimization 'PK_20261031_024416__3c43d', run '1'"
+    }
+  ]
+}

@@ -4,25 +4,23 @@ The activity of an allele is lognormal with the shape of the intrinsic
 clearances of Yang2012 (`analyze_cyp2c9_activity`), the activity of a genotype
 the mean of its two alleles, and the activities of a population are sampled
 with the frequencies of the genotypes by ethnicity (`cyp2c9_data.xlsx`). The
-analysis writes its tables and figures into the output directory:
+analysis writes its tables and figures, charts of sbmlsim drawn by the
+renderer of sbmlsim-core, into the output directory:
 
     python -m pkdb_models.models.glimepiride.experiments.cyp2c9.population_sampling [output_dir]
 
 `stacked_hist_ethnicities_individual` and `create_genotype_legend_svg` create
-the single histograms and the legend of the world map of the populations.
+the single histograms and the legend of the world map of the populations; the
+run of the analysis does not call them.
 """
 
 import argparse
 from collections.abc import Callable
 from pathlib import Path
 
-import matplotlib.patches as mpatches
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
-from matplotlib.figure import Figure
-from matplotlib.lines import Line2D
+from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot
 from sbmlutils.console import console
 from scipy import stats
 from scipy.stats import gaussian_kde
@@ -36,6 +34,14 @@ from pkdb_models.models.glimepiride.experiments.base_experiment import (
 )
 from pkdb_models.models.glimepiride.experiments.cyp2c9.analyze_cyp2c9_activity import (
     get_lognorm_pars,
+)
+from pkdb_models.models.glimepiride.experiments.cyp2c9.charts import (
+    desaturate,
+    horizontal_box,
+    kde_curve,
+    legend_entry,
+    legend_patch,
+    stacked_histogram,
 )
 
 #: seed of the random samples of the analysis
@@ -59,6 +65,27 @@ populations: list[str] = [
 ]
 genotypes_of_interest = ["*1/*1", "*1/*2", "*1/*3", "*3/*3"]
 
+#: the groups of the stacked histograms from the bottom, the key genotypes and
+#: the other genotypes on top (the hue order of seaborn, which stacks its last
+#: hue at the bottom)
+stack_order = ["*1/*1", "*1/*2", "*1/*3", "*3/*3", "other"]
+
+#: the bins of the histograms of the activities
+activity_bins = np.linspace(0, 4, 31)
+
+#: the colors of the populations of the box plots
+population_colors = [
+    "#d73027",
+    "#f46d43",
+    "#fdae61",
+    "#fee090",
+    "#ffffbf",
+    "#e0f3f8",
+    "#abd9e9",
+    "#74add1",
+    "#4575b4",
+]
+
 
 def calculate_kde_mode(
     data: np.ndarray, grid_min: float = 0, grid_max: float = 4, num_points: int = 200
@@ -73,28 +100,46 @@ def calculate_kde_mode(
     return x_grid[mode_idx], kde, x_grid, y_grid
 
 
-def setup_ethnicity_plots(
-    sharey: bool = True, sharex: bool = True
-) -> tuple[Figure, np.ndarray]:
-    """Setup figure and axes for ethnicity plots."""
-    plt.style.use("seaborn-v0_8-whitegrid")
-    fig, axes = plt.subplots(3, 3, figsize=(16, 12), sharey=sharey, sharex=sharex)
-    axes = axes.flatten()
+def population_top(pop_df: pd.DataFrame) -> float:
+    """Get the largest value of the stacked histogram and the KDE of a population."""
+    activity = pop_df["activity"].to_numpy(dtype=float)
+    counts, _ = np.histogram(activity, bins=activity_bins)
+    _, density = kde_curve(activity)
+    stack = counts / (len(activity) * np.diff(activity_bins))
+    return max(float(stack.max()), float(density.max()))
 
-    for k, ax in enumerate(axes.flat):
-        ax.grid(True, linestyle="--", alpha=0.5, color="lightgrey")
-        row, col = k // 3, k % 3
 
-        if row >= 2:
-            ax.set_xlabel("Activity", fontsize=16, fontweight="bold")
+def population_histogram(
+    plot: ChartPlot,
+    pop_df: pd.DataFrame,
+    color_dict: dict[str, str],
+    fill_opacity: float,
+) -> None:
+    """Draw the stacked histogram of the activities of a population and its KDE.
 
-        if col == 0:
-            ax.set_ylabel("Density", fontsize=16, fontweight="bold")
+    The histogram of the key genotypes and the other genotypes stacked by
+    `stack_order` (the stacked density histogram of seaborn, 30 bins from 0 to
+    4) and the kernel density estimate of all activities as a black line.
 
-        ax.set_xlim(0, 3.0)
-        ax.tick_params(labelbottom=(row == 2))
-
-    return fig, axes
+    Args:
+        plot: the plot.
+        pop_df: the activities (`activity`) and the genotypes
+            (`genotype_interest`) of the samples.
+        color_dict: the colors of the groups of the stack.
+        fill_opacity: the opacity of the bars.
+    """
+    groups = [
+        (
+            pop_df.loc[pop_df["genotype_interest"] == group, "activity"].to_numpy(),
+            color_dict[group],
+        )
+        for group in stack_order
+    ]
+    stacked_histogram(
+        plot, groups, activity_bins, total=len(pop_df), fill_opacity=fill_opacity
+    )
+    grid, density = kde_curve(pop_df["activity"].to_numpy(dtype=float))
+    plot.curve(grid, density, color="black", width=2)
 
 
 def filter_diplotypes(
@@ -343,15 +388,15 @@ def stacked_hist_ethnicites(
     color_dict = cyp2c9_colors.copy()
     color_dict["other"] = "darkgrey"
 
-    fig, axes = setup_ethnicity_plots()
-
     console.rule("[bold blue]ETHNICITY ACTIVITY STATISTICS[/bold blue]", style="blue")
     console.print(
         f"{'Ethnicity':<30} {'Mode':<10} {'Mean':<10} {'Median':<10} {'SD':<10}"
     )
     console.rule(style="blue")
 
-    for k, ethnicity in enumerate(populations):
+    # the samples of the populations and the modes of their KDEs
+    samples: dict[str, tuple[pd.DataFrame, float | None]] = {}
+    for ethnicity in populations:
         pop_df = collect_population_samples(
             df_dipl_f, shape, sample_diplotype_func, total_samples, ethnicity
         )
@@ -374,61 +419,85 @@ def stacked_hist_ethnicites(
                 f"{ethnicity:<30} {mode_val:.3f}     {mean_val:.3f}     "
                 f"{median_val:.3f}     {sd_val:.3f}"
             )
+        samples[ethnicity] = (pop_df, mode_val)
+
+    # the panels share their axes, with the ticks at the outer panels only
+    top = 1.05 * max([population_top(pop_df) for pop_df, _ in samples.values()] + [0.0])
+    chart = Chart(
+        16 * 72.0,
+        12 * 72.0,
+        title="CYP2C9 Key Genotypes - Activity Distribution by Ethnicity",
+        rows=3,
+        columns=3,
+        hspace=0.25,
+        wspace=0.12,
+        fonts={
+            "title": 22,
+            "plot_title": 14,
+            "label": 16,
+            "label_weight": "bold",
+            "tick": 11,
+            "legend": 12,
+        },
+        # the legend of the figure below the panels, in one row
+        legend_position="bottom",
+        legend_columns=6,
+    )
+    for k, ethnicity in enumerate(populations):
+        row, column = k // 3, k % 3
+        plot = chart.plot(
+            row,
+            column,
+            title=ethnicity,
+            x=ChartAxis(
+                label="Activity",
+                min=0,
+                max=3.0,
+                grid=True,
+                label_visible=row == 2,
+                ticks_visible=row == 2,
+            ),
+            y=ChartAxis(
+                label="Density",
+                min=0,
+                max=top if top > 0 else None,
+                grid=True,
+                label_visible=column == 0,
+                ticks_visible=column == 0,
+            ),
+            # the entries of the legend of the figure below the panels
+            legend=(row, column) == (1, 2),
+        )
+        if (row, column) == (1, 2):
+            for group, label in [
+                ("*1/*1", "*1/*1"),
+                ("*1/*2", "*1/*2"),
+                ("*1/*3", "*1/*3"),
+                ("*3/*3", "*3/*3"),
+                ("other", "Other genotypes"),
+            ]:
+                legend_patch(
+                    plot, label, color="black", fill=color_dict[group], fill_opacity=1.0
+                )
+            legend_entry(plot, "KDE mode", line="dashed", color="black", width=1.5)
+        if ethnicity not in samples:
+            continue
+        pop_df, mode_val = samples[ethnicity]
 
         # Plot histogram and KDE
-        sns.histplot(
-            data=pop_df,
-            x="activity",
-            hue="genotype_interest",
-            multiple="stack",
-            hue_order=["other", "*3/*3", "*1/*3", "*1/*2", "*1/*1"],
-            palette=color_dict,
-            alpha=0.7,
-            bins=30,
-            binrange=(0, 4),
-            stat="density",
-            legend=False,
-            ax=axes[k],
-        )
-
-        sns.kdeplot(data=pop_df, x="activity", color="black", linewidth=2, ax=axes[k])
+        population_histogram(plot, pop_df, color_dict, fill_opacity=0.7)
 
         if mode_val is not None:
-            axes[k].axvline(mode_val, color="black", linestyle="--", label="KDE mode")
+            plot.rule(
+                mode_val,
+                orientation="vertical",
+                color="black",
+                line="dashed",
+                width=1.5,
+            )
 
-        axes[k].set_title(ethnicity, fontsize=14, fontweight="bold")
-
-    # Add legend
-    legend_elements = [
-        mpatches.Patch(facecolor=color_dict["*1/*1"], edgecolor="black", label="*1/*1"),
-        mpatches.Patch(facecolor=color_dict["*1/*2"], edgecolor="black", label="*1/*2"),
-        mpatches.Patch(facecolor=color_dict["*1/*3"], edgecolor="black", label="*1/*3"),
-        mpatches.Patch(facecolor=color_dict["*3/*3"], edgecolor="black", label="*3/*3"),
-        mpatches.Patch(
-            facecolor=color_dict["other"], edgecolor="black", label="Other genotypes"
-        ),
-        Line2D([0], [0], color="black", linestyle="--", label="KDE mode"),
-    ]
-
-    fig.legend(
-        handles=legend_elements,
-        loc="lower center",
-        ncol=len(legend_elements),
-        bbox_to_anchor=(0.5, 0.02),
-        frameon=True,
-        fontsize=12,
-    )
-
-    fig.suptitle(
-        "CYP2C9 Key Genotypes - Activity Distribution by Ethnicity",
-        fontsize=22,
-        fontweight="bold",
-    )
-
-    plt.tight_layout(rect=(0, 0.08, 1, 0.95))
     if fig_path is not None:
-        fig.savefig(fig_path, dpi=300, bbox_inches="tight")
-    plt.close()
+        chart.save(fig_path)
 
 
 def boxplots_ethnicities(
@@ -438,9 +507,11 @@ def boxplots_ethnicities(
     total_samples: int,
     fig_path: Path | None = None,
 ) -> None:
-    """Create boxplots of CYP2C9 activity by ethnicity."""
-    plt.style.use("seaborn-v0_8-whitegrid")
+    """Create boxplots of CYP2C9 activity by ethnicity.
 
+    The horizontal box plots of seaborn without outliers, the first population
+    at the top, the boxes at an opacity of 0.8.
+    """
     # Collect samples
     boxplot_data = []
     for ethnicity in populations:
@@ -473,49 +544,46 @@ def boxplots_ethnicities(
         )
 
     # Create boxplot
-    plt.figure(figsize=(10, 6))
-    palette = [
-        "#d73027",
-        "#f46d43",
-        "#fdae61",
-        "#fee090",
-        "#ffffbf",
-        "#e0f3f8",
-        "#abd9e9",
-        "#74add1",
-        "#4575b4",
-    ]
-    ax = sns.boxplot(
-        x="activity",
-        y="ethnicity",
-        hue="ethnicity",
-        data=df_box,
-        showfliers=False,
-        palette=palette,
-        legend=False,
-        # the orientation of matplotlib >= 3.10; `vert=None` replaces the
-        # `vert` which seaborn 0.13.2 passes to `Axes.bxp` (deprecated)
-        vert=None,
-        orientation="horizontal",
+    chart = Chart(
+        10 * 72.0,
+        6 * 72.0,
+        title="CYP2C9 Activity by Ethnicity",
+        fonts={
+            "title": 22,
+            "label": 16,
+            "label_weight": "bold",
+            "tick": 11,
+            "tick_y": 16,
+        },
     )
+    plot = chart.plot(
+        x=ChartAxis(label="Activity", grid=True),
+        y=ChartAxis(
+            label="",
+            label_visible=False,
+            scale="category",
+            categories=populations,
+            # the first population at the top
+            reverse=True,
+            min=-0.5,
+            max=len(populations) - 0.5,
+            grid=True,
+            tick_marks_visible=False,
+        ),
+        legend=False,
+    )
+    for k, (ethnicity, color) in enumerate(
+        zip(populations, population_colors, strict=True)
+    ):
+        values = df_box.loc[df_box["ethnicity"] == ethnicity, "activity"].to_numpy()
+        if values.size:
+            # the palette desaturated as seaborn draws it
+            horizontal_box(
+                plot, k, values, color=desaturate(color, 0.75), opacity=0.8, width=1.25
+            )
 
-    for patch in ax.patches:
-        if isinstance(patch, mpatches.PathPatch):
-            patch.set_alpha(0.8)
-
-    ax.grid(True, linestyle="--", alpha=0.5, color="lightgrey")
-    ax.set_title("CYP2C9 Activity by Ethnicity", fontsize=22, fontweight="bold")
-    ax.set_xlabel("Activity", fontsize=16, fontweight="bold")
-    ax.set_ylabel("", fontsize=16, fontweight="bold")
-    ax.tick_params(axis="y", labelsize=16)
-
-    for ytick in ax.get_yticklabels():
-        ytick.set_fontweight("bold")
-
-    plt.tight_layout()
     if fig_path is not None:
-        plt.savefig(fig_path, dpi=300, bbox_inches="tight")
-    plt.close()
+        chart.save(fig_path)
 
 
 def stacked_hist_ethnicities_individual(
@@ -534,18 +602,10 @@ def stacked_hist_ethnicities_individual(
         output_dir.mkdir(parents=True, exist_ok=True)
 
     for ethnicity in populations:
-        plt.style.use("seaborn-v0_8-whitegrid")
-        fig, ax = plt.subplots(figsize=(8, 6))
-
-        # Set transparent background
-        fig.patch.set_alpha(0.0)
-        ax.patch.set_alpha(0.0)
-
         pop_df = collect_population_samples(
             df_dipl_f, shape, sample_diplotype_func, total_samples, ethnicity
         )
         if pop_df.empty:
-            plt.close(fig)
             continue
 
         pop_df["genotype_interest"] = pop_df["genotype"].apply(
@@ -555,98 +615,84 @@ def stacked_hist_ethnicities_individual(
         x_data = pop_df["activity"].dropna().values
         mean_val = np.mean(x_data)  # Calculate mean instead of mode
 
-        sns.histplot(
-            data=pop_df,
-            x="activity",
-            hue="genotype_interest",
-            multiple="stack",
-            hue_order=["other", "*3/*3", "*1/*3", "*1/*2", "*1/*1"],
-            palette=color_dict,
-            alpha=1.0,  # Changed from 0.7 to 1.0
-            bins=30,
-            binrange=(0, 4),
-            stat="density",
-            legend=False,
-            ax=ax,
+        # the axes without lines, grid and labels
+        top = 1.05 * population_top(pop_df)
+        chart = Chart(
+            8 * 72.0,
+            6 * 72.0,
+            fonts={"tick": 25},
         )
-
-        sns.kdeplot(data=pop_df, x="activity", color="black", linewidth=2, ax=ax)
+        plot = chart.plot(
+            x=ChartAxis(label_visible=False, min=0, max=2.5, line_visible=False),
+            y=ChartAxis(label_visible=False, min=0, max=top, line_visible=False),
+            legend=False,
+        )
+        population_histogram(plot, pop_df, color_dict, fill_opacity=1.0)
 
         # Draw mean line
-        ax.axvline(mean_val, color="black", linestyle="--", linewidth=2, label=None)
-
-        # Add mean annotation at the top of the plot
-        y_max = ax.get_ylim()[1]
-        ax.text(
-            mean_val,
-            y_max * 0.9,
-            f"Mean: {mean_val:.2f}",
-            horizontalalignment="left",
-            verticalalignment="top",
-            fontsize=30,
-            fontweight="bold",
+        plot.rule(
+            mean_val, orientation="vertical", color="black", line="dashed", width=2
         )
 
-        ax.set_ylabel("", fontsize=20, fontweight="bold")
-        ax.set_xlabel("", fontsize=20, fontweight="bold")
-
-        # Remove grid
-        ax.grid(False)
-        ax.tick_params(axis="both", which="major", labelsize=25)
-        ax.set_xlim(0, 2.5)
-
-        for spine in ax.spines.values():
-            spine.set_visible(False)
-
-        plt.tight_layout()
+        # Add mean annotation at the top of the plot, the text below the height
+        plot.text(
+            mean_val,
+            top * 0.84,
+            f"Mean: {mean_val:.2f}",
+            size=30,
+            weight="bold",
+            color="black",
+        )
 
         if output_dir is not None:
             fig_path = (
                 output_dir
                 / f"ethnicity_activity_{ethnicity.replace('/', '_').replace(' ', '_')}.svg"
             )
-            fig.savefig(fig_path, format="svg", bbox_inches="tight", transparent=True)
-
-        plt.close(fig)
+            chart.save(fig_path)
 
 
 def create_genotype_legend_svg(output_path: Path | None = None) -> None:
-    """Create a standalone SVG legend for CYP2C9 genotypes."""
+    """Create a standalone SVG legend for CYP2C9 genotypes.
+
+    A chart of a plot without axes, which shows the legend of the genotypes in
+    its center under the title.
+    """
     # Set up colors
     color_dict = cyp2c9_colors.copy()
     color_dict["other"] = "darkgrey"
 
-    # Create figure with transparent background
-    fig = plt.figure(figsize=(2.5, 3))
-    fig.patch.set_alpha(0.0)
-
-    # Create legend elements
-    legend_elements = [
-        mpatches.Patch(facecolor=color_dict["*1/*1"], edgecolor="black", label="*1/*1"),
-        mpatches.Patch(facecolor=color_dict["*1/*2"], edgecolor="black", label="*1/*2"),
-        mpatches.Patch(facecolor=color_dict["*1/*3"], edgecolor="black", label="*1/*3"),
-        mpatches.Patch(facecolor=color_dict["*3/*3"], edgecolor="black", label="*3/*3"),
-        mpatches.Patch(facecolor=color_dict["other"], edgecolor="black", label="Other"),
-    ]
-
-    # Add title
-    plt.figtext(0.5, 0.95, "Genotypes", ha="center", fontsize=14, fontweight="bold")
-
-    # Create the legend
-    fig.legend(handles=legend_elements, loc="center", frameon=False, fontsize=12)
+    chart = Chart(
+        2.5 * 72.0,
+        3 * 72.0,
+        title="Genotypes",
+        fonts={"title": 14, "legend": 12},
+    )
+    hidden = ChartAxis(
+        label_visible=False, ticks_visible=False, line_visible=False, min=0, max=1
+    )
+    plot = chart.plot(x=hidden, y=hidden, legend_loc="center")
+    for group, label in [
+        ("*1/*1", "*1/*1"),
+        ("*1/*2", "*1/*2"),
+        ("*1/*3", "*1/*3"),
+        ("*3/*3", "*3/*3"),
+        ("other", "Other"),
+    ]:
+        legend_patch(
+            plot, label, color="black", fill=color_dict[group], fill_opacity=1.0
+        )
 
     # Save the figure
     if output_path is not None:
-        plt.savefig(output_path, format="svg", bbox_inches="tight", transparent=True)
-
-    plt.close(fig)
+        chart.save(output_path)
 
 
 def run(output_dir: Path) -> None:
     """Run the sampling of the CYP2C9 activities of the populations.
 
-    The analysis sets the seed of the random numbers and the matplotlib style
-    globally, `run_cyp2c9_analyses` runs it in a process of its own.
+    The analysis sets the seed of the random numbers globally,
+    `run_cyp2c9_analyses` runs it in a process of its own.
 
     Args:
         output_dir: directory of the results, the tables are written into it,
@@ -679,7 +725,7 @@ def run(output_dir: Path) -> None:
         sample_diplotype_func=sample_diplotype,
         total_samples=100000,
         genotypes_of_interest=genotypes_of_interest,
-        fig_path=output_figure_dir / "ethnicity_activity_distribution.png",
+        fig_path=output_figure_dir / "ethnicity_activity_distribution.svg",
     )
 
     boxplots_ethnicities(
@@ -687,7 +733,7 @@ def run(output_dir: Path) -> None:
         shape=shape_all,
         sample_diplotype_func=sample_diplotype,
         total_samples=100000,
-        fig_path=output_figure_dir / "ethnicity_activity_boxplots.png",
+        fig_path=output_figure_dir / "ethnicity_activity_boxplots.svg",
     )
 
 

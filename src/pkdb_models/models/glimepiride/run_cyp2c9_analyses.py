@@ -13,7 +13,8 @@ modules of `experiments/cyp2c9`, they write their figures and tables into the
   from the genotype frequencies.
 
 Every analysis runs in a process of its own: they set the seed of the random
-numbers and the style of matplotlib globally. `run_simulation
+numbers globally. The figures are charts of sbmlsim, drawn as SVG by the
+renderer of sbmlsim-core. `run_simulation
 pkdb_models.models.glimepiride --action analyze_cyp2c9` runs them,
 `run_simulation pkdb_models.models.glimepiride --action list_cyp2c9` lists
 them: the actions and the option `--analyses` which this module adds to the run

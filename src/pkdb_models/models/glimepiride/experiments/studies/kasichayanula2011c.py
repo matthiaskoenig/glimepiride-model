@@ -33,14 +33,16 @@ class Kasichayanula2011c(GlimepirideSimulationExperiment):
     15 min for 4 hr against hypoglycaemia. The glucose delays the gastric
     emptying: the curves have a first peak at 1-1.5 hr, a dip at 4 hr and a
     second peak at 8 hr after the meal (tmax 8 hr), which the model does not
-    describe. Dapagliflozin is glucuronidated by UGT1A9 and does not inhibit
+    describe: it simulates the glucose load as the fed state (`FED`, a slower
+    gastric emptying). Dapagliflozin is glucuronidated by UGT1A9 and does not inhibit
     CYP2C9 (AUC ratio 1.13, Cmax 1.04): simulated without an interaction. The
-    body weight is not reported (BMI 26.7, 12 men and 6 women).
+    body weight is not reported (BMI 26.7, 12 men and 6 women). Most
+    subjects are men: the male build of the model (`sex`).
     """
 
     colors: ClassVar[dict[str, str]] = {
         "GLI4": "black",
-        "DAP20, GLI4": "tab:blue",
+        "DAP20_GLI4": "tab:blue",
     }
     interventions: ClassVar[list[str]] = list(colors.keys())
 
@@ -54,7 +56,7 @@ class Kasichayanula2011c(GlimepirideSimulationExperiment):
                 dset = DataSet.from_df(df_label, self.ureg)
                 # unit conversion
                 if label.startswith("glimepiride_"):
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
                     dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -64,7 +66,12 @@ class Kasichayanula2011c(GlimepirideSimulationExperiment):
         simulations["po_gli4"] = Simulation(
             time_unit="hr",
             end=49,
-            preinit_changes={**self.default_changes(), "PODOSE_gli": Q(4, "mg")},
+            preinit_changes={
+                **self.default_changes(),
+                "PODOSE_gli": Q(4, "mg"),
+                # the glucose load with the dose and over 4 hr
+                "FED": Q(1, "dimensionless"),
+            },
         )
         return simulations
 
@@ -87,7 +94,7 @@ class Kasichayanula2011c(GlimepirideSimulationExperiment):
                         self,
                         task="task_po_gli4",
                         xid="time",
-                        yid="[Cve_gli]",
+                        yid="Carm_gli",
                     ),
                     metadata=PKPDMappingMetaData(
                         tissue=Tissue.PLASMA,
@@ -123,7 +130,7 @@ class Kasichayanula2011c(GlimepirideSimulationExperiment):
         plots[0].add_data(
             task="task_po_gli4",
             xid="time",
-            yid="[Cve_gli]",
+            yid="Carm_gli",
             label="Sim 4mg GLI PO",
             color="black",
         )

@@ -41,10 +41,10 @@ class Choi2014(GlimepirideSimulationExperiment):
         "gli": "glimepiride",
         "m1": "glimepiride-M1",
     }
-    #: intervention of the data: key of the mapping
+    #: interventions of the data label: key of the mapping
     interventions: ClassVar[dict[str, str]] = {
         "GLI4": "po_gli4",
-        "GLI4, GEM50": "po_gli4_gem50",
+        "GLI4_GEM50": "po_gli4_gem50",
     }
 
     @override
@@ -57,9 +57,9 @@ class Choi2014(GlimepirideSimulationExperiment):
                 dset = DataSet.from_df(df_label, self.ureg)
                 # unit conversion
                 if label.startswith("glimepiride_"):
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
                 elif label.startswith("glimepiride-M1"):
-                    dset.unit_conversion("mean", 1 / self.Mr.m1)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli_m1"])
                 dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -96,7 +96,7 @@ class Choi2014(GlimepirideSimulationExperiment):
                         self,
                         task="task_po_gli4",
                         xid="time",
-                        yid=f"[Cve_{sid}]",
+                        yid=self.plasma_id(sid),
                     ),
                     metadata=PKPDMappingMetaData(
                         tissue=Tissue.PLASMA,
@@ -133,7 +133,7 @@ class Choi2014(GlimepirideSimulationExperiment):
             plots[k].add_data(
                 task="task_po_gli4",
                 xid="time",
-                yid=f"[Cve_{sid}]",
+                yid=self.plasma_id(sid),
                 label="Sim 4mg GLI PO",
                 color="black",
             )

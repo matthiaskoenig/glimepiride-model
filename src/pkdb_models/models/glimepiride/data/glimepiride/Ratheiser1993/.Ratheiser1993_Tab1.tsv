@@ -1,21 +1,22 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-Ratheiser1993	all	51	GLI1.25	thalf	glimepiride	serum	HPLC	NA	NA	2.7	NA	NA	NA	NA	NA	NA	hr	NA
-Ratheiser1993	all	51	GLI1.5	thalf	glimepiride	serum	HPLC	NA	NA	2.7	NA	NA	NA	NA	NA	NA	hr	NA
-Ratheiser1993	all	51	GLI1.25	thalf	glimepiride-M1	serum	HPLC	NA	NA	NA	NA	3.0	3.5	NA	NA	NA	hr	NA
-Ratheiser1993	all	51	GLI1.5	thalf	glimepiride-M1	serum	HPLC	NA	NA	NA	NA	3.0	3.5	NA	NA	NA	hr	NA
-Ratheiser1993	all	51	GLI1.25	thalf	glimepiride-M2	serum	HPLC	NA	NA	NA	NA	4.1	5.6	NA	NA	NA	hr	NA
-Ratheiser1993	all	51	GLI1.5	thalf	glimepiride-M2	serum	HPLC	NA	NA	NA	NA	4.1	5.6	NA	NA	NA	hr	NA
-Ratheiser1993	all	51	GLI1.25	tmax	glimepiride-M1	serum	HPLC	NA	NA	NA	NA	1.5	2.0	NA	NA	NA	hr	NA
-Ratheiser1993	all	51	GLI1.25	tmax	glimepiride-M1	serum	HPLC	NA	NA	NA	NA	2.1	2.7	NA	NA	NA	hr	NA
-Ratheiser1993	all	GLI0.25	GLI1.25	recovery	glimepiride-M1	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
-Ratheiser1993	all	GLI0.5	GLI1.25	recovery	glimepiride-M1	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
-Ratheiser1993	all	GLI0.75	GLI1.25	recovery	glimepiride-M1	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
-Ratheiser1993	all	GLI1	GLI1.25	recovery	glimepiride-M1	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
-Ratheiser1993	all	GLI1.25	GLI1.25	recovery	glimepiride-M1	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
-Ratheiser1993	all	GLI1.5	GLI1.25	recovery	glimepiride-M1	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
-Ratheiser1993	all	GLI0.25	GLI1.25	recovery	glimepiride-M2	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
-Ratheiser1993	all	GLI0.5	GLI1.25	recovery	glimepiride-M2	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
-Ratheiser1993	all	GLI0.75	GLI1.25	recovery	glimepiride-M2	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
-Ratheiser1993	all	GLI1	GLI1.25	recovery	glimepiride-M2	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
-Ratheiser1993	all	GLI1.25	GLI1.25	recovery	glimepiride-M2	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
-Ratheiser1993	all	GLI1.5	GLI1.25	recovery	glimepiride-M2	urine	HPLC	48.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	50% of administered glimepiride dose
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Ratheiser1993	group2	NA	42	GLI1.5	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI1_5_group2	NA	NA	NA	2.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Ratheiser1993	group2	NA	42	GLI1.5	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI1_5_group2	NA	NA	NA	NA	NA	NA	NA	NA	3.0	3.5	NA	NA	NA	hr	NA
+Ratheiser1993	group2	NA	42	GLI1.5	thalf	sample mean	NA	glimepiride-M2	serum	HPLC	thalf_glimepiride_M2_serum_GLI1_5_group2	NA	NA	NA	NA	NA	NA	NA	NA	4.1	5.6	NA	NA	NA	hr	NA
+Ratheiser1993	group2	NA	42	GLI1.25	recovery	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	recovery_glimepiride_M1_glimepiride_M2_urine_GLI1_25_group2	48.0	hr	NA	50.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ratheiser1993	group2	NA	42	GLI1.25	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI1_25_group2	NA	NA	NA	2.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Ratheiser1993	group2	NA	42	GLI1.25	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI1_25_group2	NA	NA	NA	NA	NA	NA	NA	NA	3.0	3.5	NA	NA	NA	hr	NA
+Ratheiser1993	group2	NA	42	GLI1.25	thalf	sample mean	NA	glimepiride-M2	serum	HPLC	thalf_glimepiride_M2_serum_GLI1_25_group2	NA	NA	NA	NA	NA	NA	NA	NA	4.1	5.6	NA	NA	NA	hr	NA
+Ratheiser1993	group2	NA	42	GLI1.25	tmax	sample mean	NA	glimepiride-M1	serum	HPLC	tmax_glimepiride_M1_serum_GLI1_25_group2	NA	NA	NA	NA	NA	NA	NA	NA	1.5	2.0	NA	NA	NA	hr	NA
+Ratheiser1993	group2	NA	42	GLI1.25	tmax	sample mean	NA	glimepiride-M2	serum	HPLC	tmax_glimepiride_M2_serum_GLI1_25_group2	NA	NA	NA	NA	NA	NA	NA	NA	2.1	2.7	NA	NA	NA	hr	NA
+Ratheiser1993	group2	NA	7	GLI0.5	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI0.5	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA
+Ratheiser1993	group2	NA	7	GLI0.5	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI0.5	48.0	hr	NA	0.509563487534039	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA
+Ratheiser1993	group2	NA	7	GLI0.25	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI0.25	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA
+Ratheiser1993	group2	NA	7	GLI0.25	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI0.25	48.0	hr	NA	0.254781743767019	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA
+Ratheiser1993	group2	NA	7	GLI0.75	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI0.75	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA
+Ratheiser1993	group2	NA	7	GLI0.75	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI0.75	48.0	hr	NA	0.764345231301058	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA
+Ratheiser1993	group2	NA	7	GLI1	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI1	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA
+Ratheiser1993	group2	NA	7	GLI1	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI1	48.0	hr	NA	1.01912697506808	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA
+Ratheiser1993	group2	NA	6	GLI1.5	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI1.5	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA
+Ratheiser1993	group2	NA	6	GLI1.5	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI1.5	48.0	hr	NA	1.52869046260212	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA
+Ratheiser1993	group2	NA	7	GLI1.25	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI1.25	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA
+Ratheiser1993	group2	NA	7	GLI1.25	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	glimepiride-M1+glimepiride-M2_urine_GLI1.25	48.0	hr	NA	1.2739087188351	NA	NA	NA	NA	NA	NA	NA	NA	NA	µmole	NA

@@ -1,13 +1,13 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	value	mean	median	min	max	sd	se	cv	unit	comments
-Kim2017	NA	all	16.0	ROS20	cmax	rosuvastatin	plasma	HPLC MS/MS	NA	NA	30.9	NA	NA	NA	NA	22.6	NA	NA	ng/ml	NA
-Kim2017	NA	all	16.0	ROS20	auc_end	rosuvastatin	plasma	HPLC MS/MS	48.0	hr	233.3	NA	NA	NA	NA	104.6	NA	NA	ng*hr/ml	NA
-Kim2017	NA	all	16.0	GLI4, ROS20	cmax	rosuvastatin	plasma	HPLC MS/MS	NA	NA	29.5	NA	NA	NA	NA	13.5	NA	NA	ng/ml	NA
-Kim2017	NA	all	16.0	GLI4, ROS20	auc_end	rosuvastatin	plasma	HPLC MS/MS	48.0	hr	205.7	NA	NA	NA	NA	75.7	NA	NA	ng*hr/ml	NA
-Kim2017	NA	SLCOIBI_TT_ROS	13.0	ROS20	cmax	rosuvastatin	plasma	HPLC MS/MS	NA	NA	31.2	NA	NA	NA	NA	24.4	NA	NA	ng/ml	NA
-Kim2017	NA	SLCOIBI_TT_ROS	13.0	ROS20	auc_end	rosuvastatin	plasma	HPLC MS/MS	48.0	hr	234.4	NA	NA	NA	NA	110.1	NA	NA	ng*hr/ml	NA
-Kim2017	NA	SLCOIBI_TT_ROS	13.0	GLI4, ROS20	cmax	rosuvastatin	plasma	HPLC MS/MS	NA	NA	28.9	NA	NA	NA	NA	14.4	NA	NA	ng/ml	NA
-Kim2017	NA	SLCOIBI_TT_ROS	13.0	GLI4, ROS20	auc_end	rosuvastatin	plasma	HPLC MS/MS	48.0	hr	204.5	NA	NA	NA	NA	81.1	NA	NA	ng*hr/ml	NA
-Kim2017	NA	SLCOIBI_TC_ROS	3.0	ROS20	cmax	rosuvastatin	plasma	HPLC MS/MS	NA	NA	29.7	NA	NA	NA	NA	15.9	NA	NA	ng/ml	NA
-Kim2017	NA	SLCOIBI_TC_ROS	3.0	ROS20	auc_end	rosuvastatin	plasma	HPLC MS/MS	48.0	hr	227.9	NA	NA	NA	NA	96.2	NA	NA	ng*hr/ml	NA
-Kim2017	NA	SLCOIBI_TC_ROS	3.0	GLI4, ROS20	cmax	rosuvastatin	plasma	HPLC MS/MS	NA	NA	31.8	NA	NA	NA	NA	10.9	NA	NA	ng/ml	NA
-Kim2017	NA	SLCOIBI_TC_ROS	3.0	GLI4, ROS20	auc_end	rosuvastatin	plasma	HPLC MS/MS	48.0	hr	210.9	NA	NA	NA	NA	58.3	NA	NA	ng*hr/ml	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Kim2017	all	NA	16	GLI4,ROS20	auc_end	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	auc_end_rosuvastatin_plasma_GLI4_ROS20_all_Tab5	24.0	hr	NA	205.7	NA	75.7	18.925	0.36801166747690817	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	all	NA	16	GLI4,ROS20	cmax	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	cmax_rosuvastatin_plasma_GLI4_ROS20_all_Tab5	NA	NA	NA	29.5	NA	13.5	3.375	0.4576271186440678	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	16	ROS20	auc_end	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	auc_end_rosuvastatin_plasma_ROS20_all_Tab5	24.0	hr	NA	233.3	NA	104.6	26.15	0.44834976425203593	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	all	NA	16	ROS20	cmax	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	cmax_rosuvastatin_plasma_ROS20_all_Tab5	NA	NA	NA	30.9	NA	22.6	5.65	0.7313915857605179	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	SLCO1B1_TC_ROS	NA	3	GLI4,ROS20	auc_end	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	auc_end_rosuvastatin_plasma_GLI4_ROS20_SLCO1B1_TC_ROS	24.0	hr	NA	210.9	NA	58.3	33.659520693755184	0.276434329065908	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	SLCO1B1_TC_ROS	NA	3	GLI4,ROS20	cmax	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	cmax_rosuvastatin_plasma_GLI4_ROS20_SLCO1B1_TC_ROS	NA	NA	NA	31.8	NA	10.9	6.293117934166921	0.34276729559748426	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	SLCO1B1_TC_ROS	NA	3	ROS20	auc_end	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	auc_end_rosuvastatin_plasma_ROS20_SLCO1B1_TC_ROS	24.0	hr	NA	227.9	NA	96.2	55.541095896042	0.4221149627029399	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	SLCO1B1_TC_ROS	NA	3	ROS20	cmax	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	cmax_rosuvastatin_plasma_ROS20_SLCO1B1_TC_ROS	NA	NA	NA	29.7	NA	15.9	9.179869280115051	0.5353535353535354	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	SLCO1B1_TT_ROS	NA	13	GLI4,ROS20	auc_end	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	auc_end_rosuvastatin_plasma_GLI4_ROS20_SLCO1B1_TT_ROS	24.0	hr	NA	204.5	NA	81.1	22.49309295693304	0.3965770171149144	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	SLCO1B1_TT_ROS	NA	13	GLI4,ROS20	cmax	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	cmax_rosuvastatin_plasma_GLI4_ROS20_SLCO1B1_TT_ROS	NA	NA	NA	28.9	NA	14.4	3.99384141282165	0.49826989619377166	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	SLCO1B1_TT_ROS	NA	13	ROS20	auc_end	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	auc_end_rosuvastatin_plasma_ROS20_SLCO1B1_TT_ROS	24.0	hr	NA	234.4	NA	110.1	30.536245802198863	0.46970989761092147	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	SLCO1B1_TT_ROS	NA	13	ROS20	cmax	sample mean	NA	rosuvastatin	plasma	HPLC MS/MS	cmax_rosuvastatin_plasma_ROS20_SLCO1B1_TT_ROS	NA	NA	NA	31.2	NA	24.4	6.7673423939477955	0.782051282051282	NA	NA	NA	NA	NA	ng/ml	NA

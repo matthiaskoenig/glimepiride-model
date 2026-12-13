@@ -1,17 +1,17 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	mean_unit	value_unit	count_unit
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	0.3333	hr		3.4151739649736294e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	0.5	hr		2.8722673475224428e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	0.6667	hr		3.0960387753612966e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	0.8333	hr		3.474814523377107e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	1.0	hr		3.723975507698492e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	1.25	hr		3.945204766209881e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	1.5	hr		4.505194890723954e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	1.75	hr		4.228095002878646e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	2.0	hr		4.1078375055581104e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	2.5	hr		3.855177778357269e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	3.0	hr		3.375983972874817e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	4.0	hr		2.8888913150271803e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	5.0	hr		2.4720772068514268e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	6.0	hr		2.2670862627293234e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	8.0	hr		2.3742043381428286e-05					mole/meter^3	ng/ml	dimensionless
-FDA1995		all	12.0	GLI1iv	concentration	glimepiride-M1	plasma	LC MS/MS	glimepiride-M1_GLI1iv	9.0	hr		2.7905744222639452e-05					mole/meter^3	ng/ml	dimensionless
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	0.3333333333333333	hr		ng/ml	3.4151739649736294e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	0.5	hr		ng/ml	2.8722673475224428e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	0.6666666666666666	hr		ng/ml	3.0960387753612966e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	0.8333333333333334	hr		ng/ml	3.474814523377107e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	1.0	hr		ng/ml	3.723975507698492e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	1.25	hr		ng/ml	3.945204766209881e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	1.5	hr		ng/ml	4.505194890723954e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	1.75	hr		ng/ml	4.228095002878646e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	2.0	hr		ng/ml	4.1078375055581104e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	2.5	hr		ng/ml	3.855177778357269e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	3.0	hr		ng/ml	3.375983972874817e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	4.0	hr		ng/ml	2.8888913150271803e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	5.0	hr		ng/ml	2.4720772068514268e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	6.0	hr		ng/ml	2.2670862627293234e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	8.0	hr		ng/ml	2.3742043381428286e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	concentration	sample mean		glimepiride-M1	serum	LC MS/MS	glimepiride-M1_GLI1iv	9.0	hr		ng/ml	2.7905744222639452e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		

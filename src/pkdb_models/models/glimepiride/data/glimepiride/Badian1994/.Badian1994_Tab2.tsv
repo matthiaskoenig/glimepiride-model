@@ -1,5 +1,13 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-Badian1994	all	12.0	GLI1po	cumulative amount	glimepiride-M1	urine	HPLC	48.0	hr	0.38	NA	NA	NA	0.1	NA	NA	mg	NA
-Badian1994	all	12.0	GLI1iv	cumulative amount	glimepiride-M1	urine	HPLC	48.0	hr	0.37	NA	NA	NA	0.06	NA	NA	mg	NA
-Badian1994	all	12.0	GLI1po	cumulative amount	glimepiride-M2	urine	HPLC	48.0	hr	0.14	NA	NA	NA	0.06	NA	NA	mg	NA
-Badian1994	all	12.0	GLI1iv	cumulative amount	glimepiride-M2	urine	HPLC	48.0	hr	0.17	NA	NA	NA	0.05	NA	NA	mg	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Badian1994	all	NA	12	GLI1iv	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLI1iv_all	48.0	hr	NA	0.37	NA	0.06	0.017320508075688773	0.16216216216216217	NA	NA	NA	NA	NA	mg	NA
+Badian1994	all	NA	12	GLI1iv	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLI1iv_all	48.0	hr	NA	0.17	NA	0.05	0.014433756729740645	0.29411764705882354	NA	NA	NA	NA	NA	mg	NA
+Badian1994	all	NA	12	GLI1po	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLI1po_all	48.0	hr	NA	0.38	NA	0.1	0.02886751345948129	0.2631578947368421	NA	NA	NA	NA	NA	mg	NA
+Badian1994	all	NA	12	GLI1po	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLI1po_all	48.0	hr	NA	0.14	NA	0.06	0.017320508075688773	0.4285714285714285	NA	NA	NA	NA	NA	mg	NA
+Badian1994	all	NA	12	GLI1iv	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	glimepiride_urine-M1_GLI1iv	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1994	all	NA	12	GLI1iv	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	glimepiride_urine-M1_GLI1iv	48.0	hr	NA	0.37	NA	0.06	0.017320508075688773	0.16216216216216217	NA	NA	NA	NA	NA	mg	NA
+Badian1994	all	NA	12	GLI1po	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	glimepiride_urine-M1_GLI1po	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1994	all	NA	12	GLI1po	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	glimepiride_urine-M1_GLI1po	48.0	hr	NA	0.38	NA	0.1	0.02886751345948129	0.2631578947368421	NA	NA	NA	NA	NA	mg	NA
+Badian1994	all	NA	12	GLI1iv	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	glimepiride_urine-M2_GLI1iv	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1994	all	NA	12	GLI1iv	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	glimepiride_urine-M2_GLI1iv	48.0	hr	NA	0.17	NA	0.05	0.014433756729740645	0.29411764705882354	NA	NA	NA	NA	NA	mg	NA
+Badian1994	all	NA	12	GLI1po	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	glimepiride_urine-M2_GLI1po	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1994	all	NA	12	GLI1po	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	glimepiride_urine-M2_GLI1po	48.0	hr	NA	0.14	NA	0.06	0.017320508075688773	0.4285714285714285	NA	NA	NA	NA	NA	mg	NA

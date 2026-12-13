@@ -1,0 +1,20 @@
+{
+  "study": "Lehr1990",
+  "collected": "2024-10-18",
+  "dating": "git",
+  "dating_commit": "c1a212236a52a5556d66c1bcf04eb1e81f7cd813",
+  "updated": "2026-10-25",
+  "released": "2024-12-06",
+  "pkdb_id": "PKDB00949",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Lehr1990_Fig4.tsv": "1331bf7265f0ebee43d0a6c53c604a283a086c7c35126b673ddead1e82a8224a",
+    ".Lehr1990_TabGroups.tsv": "5fd735a590f0997f0343e42df48784a52e414465efbbd0f0e89cd6a3d397cd09",
+    ".Lehr1990_TabIndividuals.tsv": "89d46aff71484c4483062078dfd0d149e2da90656610523f1d43366b205b1f62",
+    ".Lehr1990_TabInterventions.tsv": "17809feefc312737db4804dfdb8f57e8cbf421167c5a3c4f78715c5fcabf3ab8",
+    ".Lehr1990_TabText1.tsv": "0eb613fb0021582a6b4277830ff05f65935eccac1d439ec3c8e3d97978e8ef76"
+  },
+  "versions": {}
+}

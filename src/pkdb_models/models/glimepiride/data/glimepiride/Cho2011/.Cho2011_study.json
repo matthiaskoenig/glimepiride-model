@@ -1,0 +1,20 @@
+{
+  "study": "Cho2011",
+  "collected": "2025-07-17",
+  "dating": "git",
+  "dating_commit": "8469c2b5497083a21a2b4e84e2965b056d8d532c",
+  "updated": "2026-10-25",
+  "released": "2024-12-06",
+  "pkdb_id": "PKDB00945",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Cho2011_Tab1.tsv": "a0c0981b196e314c25f3d9cb8b3b9bc018dddad434b28040da6dccaae61547d0",
+    ".Cho2011_Tab2.tsv": "b164de71bb49ec1758df1875c7af00bed8253d1f152de409628d72d4e34032cd",
+    ".Cho2011_TabGroups.tsv": "036a464a3916ae4b749db1e07a9142114c184e7abd2ee1bbefe8da42281ee5c9",
+    ".Cho2011_TabIndividuals.tsv": "2311ffbbd0ec290b3407cc9e2a0d53e4cc565d44d78fae95fcefe280ba614c1d",
+    ".Cho2011_TabInterventions.tsv": "a01b7cd4b113c9ee11d48f854f178e3b8a7feb32cfc6fdab11dbb45247f42e0f"
+  },
+  "versions": {}
+}

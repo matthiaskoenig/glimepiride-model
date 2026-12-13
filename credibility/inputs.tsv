@@ -1,0 +1,254 @@
+fit	experiment	mapping	target	kind	measurement	unit	simulated	source	reported	low	high	reported_by	status	ratio
+PK	Ahmed2016	fm_ahmed2016_po_gli1	BW	covariate	weight	kg	75.0	simulation	75.0			group all	equivalent	1.0
+PK	Ahmed2016	fm_ahmed2016_po_gli1	HEIGHT	covariate	height	cm	176.0	model	176.0			group all	equivalent	1.0
+PK	Ahmed2016	fm_ahmed2016_po_gli1	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI3	equivalent	1.0
+PK	Badian1994	fm_badian1994_po_gli	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_po_gli	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1994	fm_badian1994_po_gli	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1po	equivalent	1.0
+PK	Badian1994	fm_badian1994_po_m1	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_po_m1	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1994	fm_badian1994_po_m1	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1po	equivalent	1.0
+PK	Badian1994	fm_badian1994_po_urine_m1	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_po_urine_m1	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1994	fm_badian1994_po_urine_m1	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1po	equivalent	1.0
+PK	Badian1994	fm_badian1994_po_urine_m2	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_po_urine_m2	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1994	fm_badian1994_po_urine_m2	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1po	equivalent	1.0
+PK	Badian1994	fm_badian1994_po_urine_m1_m2	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_po_urine_m1_m2	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1994	fm_badian1994_po_urine_m1_m2	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1po	equivalent	1.0
+PK	Badian1994	fm_badian1994_iv_gli	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_iv_gli	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1994	fm_badian1994_iv_m1	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_iv_m1	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1994	fm_badian1994_iv_urine_m1	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_iv_urine_m1	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1994	fm_badian1994_iv_urine_m2	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_iv_urine_m2	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1994	fm_badian1994_iv_urine_m1_m2	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_iv_urine_m1_m2	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1994	fm_badian1994_po_m2	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_po_m2	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1994	fm_badian1994_po_m2	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1po	equivalent	1.0
+PK	Badian1994	fm_badian1994_iv_m2	BW	covariate	weight	kg	78.0	simulation	78.0	72.0	88.0	group all	equivalent	1.0
+PK	Badian1994	fm_badian1994_iv_m2	HEIGHT	covariate	height	cm	176.0	model	184.0	172.0	199.0	group all	equivalent	0.9565217391304348
+PK	Badian1996	fm_badian1996_iv_m1_m1	BW	covariate	weight	kg	75.0	simulation	75.0	69.0	85.0	group all	equivalent	1.0
+PK	Badian1996	fm_badian1996_iv_m1_m1	HEIGHT	covariate	height	cm	176.0	model	180.0	173.0	186.0	group all	equivalent	0.9777777777777777
+PK	Badian1996	fm_badian1996_iv_m1_m2	BW	covariate	weight	kg	75.0	simulation	75.0	69.0	85.0	group all	equivalent	1.0
+PK	Badian1996	fm_badian1996_iv_m1_m2	HEIGHT	covariate	height	cm	176.0	model	180.0	173.0	186.0	group all	equivalent	0.9777777777777777
+PK	Badian1996	fm_badian1996_iv_m1_urine_m1	BW	covariate	weight	kg	75.0	simulation	75.0	69.0	85.0	group all	equivalent	1.0
+PK	Badian1996	fm_badian1996_iv_m1_urine_m1	HEIGHT	covariate	height	cm	176.0	model	180.0	173.0	186.0	group all	equivalent	0.9777777777777777
+PK	Badian1996	fm_badian1996_iv_m1_urine_m2	BW	covariate	weight	kg	75.0	simulation	75.0	69.0	85.0	group all	equivalent	1.0
+PK	Badian1996	fm_badian1996_iv_m1_urine_m2	HEIGHT	covariate	height	cm	176.0	model	180.0	173.0	186.0	group all	equivalent	0.9777777777777777
+PK	Choi2014	fm_choi2014_po_gli4_gli	BW	covariate	weight	kg	70.8	simulation	70.84	55.18000000000001	86.5	group all	equivalent	0.9994353472614341
+PK	Choi2014	fm_choi2014_po_gli4_gli	HEIGHT	covariate	height	cm	176.0	model	174.22	164.84	183.6	group all	equivalent	1.0102169670531511
+PK	Choi2014	fm_choi2014_po_gli4_gli	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Choi2014	fm_choi2014_po_gli4_m1	BW	covariate	weight	kg	70.8	simulation	70.84	55.18000000000001	86.5	group all	equivalent	0.9994353472614341
+PK	Choi2014	fm_choi2014_po_gli4_m1	HEIGHT	covariate	height	cm	176.0	model	174.22	164.84	183.6	group all	equivalent	1.0102169670531511
+PK	Choi2014	fm_choi2014_po_gli4_m1	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Choi2014	fm_choi2014_po_gli4_gem50_gli	BW	covariate	weight	kg	70.8	simulation	70.84	55.18000000000001	86.5	group all	equivalent	0.9994353472614341
+PK	Choi2014	fm_choi2014_po_gli4_gem50_gli	HEIGHT	covariate	height	cm	176.0	model	174.22	164.84	183.6	group all	equivalent	1.0102169670531511
+PK	Choi2014	fm_choi2014_po_gli4_gem50_gli	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Choi2014	fm_choi2014_po_gli4_gem50_m1	BW	covariate	weight	kg	70.8	simulation	70.84	55.18000000000001	86.5	group all	equivalent	0.9994353472614341
+PK	Choi2014	fm_choi2014_po_gli4_gem50_m1	HEIGHT	covariate	height	cm	176.0	model	174.22	164.84	183.6	group all	equivalent	1.0102169670531511
+PK	Choi2014	fm_choi2014_po_gli4_gem50_m1	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	FDA1995	fm_fda1995_capsule_feces_gli	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	FDA1995	fm_fda1995_capsule_feces_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	FDA1995	fm_fda1995_capsule_feces_gli	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1po	equivalent	1.0
+PK	FDA1995	fm_fda1995_capsule_feces_m1	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	FDA1995	fm_fda1995_capsule_feces_m1	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	FDA1995	fm_fda1995_capsule_feces_m1	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1po	equivalent	1.0
+PK	FDA1995	fm_fda1995_capsule_feces_m2	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	FDA1995	fm_fda1995_capsule_feces_m2	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	FDA1995	fm_fda1995_capsule_feces_m2	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1po	equivalent	1.0
+PK	Helmy2013	fm_helmy2013_po_gli1	BW	covariate	weight	kg	72.75	simulation	72.75	60.0	80.0	group all	equivalent	1.0
+PK	Helmy2013	fm_helmy2013_po_gli1	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Helmy2013	fm_helmy2013_po_gli1	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1	equivalent	1.0
+PK	Helmy2013	fm_helmy2013_po_gli2	BW	covariate	weight	kg	72.75	simulation	72.75	60.0	80.0	group all	equivalent	1.0
+PK	Helmy2013	fm_helmy2013_po_gli2	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Helmy2013	fm_helmy2013_po_gli2	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2	equivalent	1.0
+PK	Helmy2013	fm_helmy2013_po_gli3	BW	covariate	weight	kg	72.75	simulation	72.75	60.0	80.0	group all	equivalent	1.0
+PK	Helmy2013	fm_helmy2013_po_gli3	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Helmy2013	fm_helmy2013_po_gli3	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Helmy2013	fm_helmy2013_po_gli4	BW	covariate	weight	kg	72.75	simulation	72.75	60.0	80.0	group all	equivalent	1.0
+PK	Helmy2013	fm_helmy2013_po_gli4	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Helmy2013	fm_helmy2013_po_gli4	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Helmy2013	fm_helmy2013_po_gli6	BW	covariate	weight	kg	72.75	simulation	72.75	60.0	80.0	group all	equivalent	1.0
+PK	Helmy2013	fm_helmy2013_po_gli6	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Helmy2013	fm_helmy2013_po_gli6	PODOSE_gli	dose	dosing	mg	6.0	simulation	6.0			intervention GLI6	equivalent	1.0
+PK	Kasichayanula2011c	fm_kasichayanula2011c_po_GLI4	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Kasichayanula2011c	fm_kasichayanula2011c_po_GLI4	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Kasichayanula2011c	fm_kasichayanula2011c_po_GLI4	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Kasichayanula2011c	fm_kasichayanula2011c_po_DAP20_GLI4	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Kasichayanula2011c	fm_kasichayanula2011c_po_DAP20_GLI4	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Kasichayanula2011c	fm_kasichayanula2011c_po_DAP20_GLI4	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Kim2017	fm_kim2017_po_GLI4_gli	BW	covariate	weight	kg	68.8	simulation	68.8	56.6	85.0	group all	equivalent	1.0
+PK	Kim2017	fm_kim2017_po_GLI4_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Kim2017	fm_kim2017_po_GLI4_gli	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Kim2017	fm_kim2017_po_GLI4_ROS20_gli	BW	covariate	weight	kg	68.8	simulation	68.8	56.6	85.0	group all	equivalent	1.0
+PK	Kim2017	fm_kim2017_po_GLI4_ROS20_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Kim2017	fm_kim2017_po_GLI4_ROS20_gli	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Lee2012	fm_lee2012_po_GLI2_group1	BW	covariate	weight	kg	72.0	simulation	72.0			group group1	equivalent	1.0
+PK	Lee2012	fm_lee2012_po_GLI2_group1	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Lee2012	fm_lee2012_po_GLI2_group1	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2	equivalent	1.0
+PK	Lee2012	fm_lee2012_po_GLI2_S23	BW	covariate	weight	kg	71.0	simulation	71.0			individual S23	equivalent	1.0
+PK	Lee2012	fm_lee2012_po_GLI2_S23	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Lee2012	fm_lee2012_po_GLI2_S23	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2	equivalent	1.0
+PK	Lee2012	fm_lee2012_po_GLI2_S21	BW	covariate	weight	kg	70.0	simulation	70.0			individual S21	equivalent	1.0
+PK	Lee2012	fm_lee2012_po_GLI2_S21	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Lee2012	fm_lee2012_po_GLI2_S21	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2	equivalent	1.0
+PK	Lehr1990	fm_lehr1990_po_GLI3_gli	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Lehr1990	fm_lehr1990_po_GLI3_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Lehr1990	fm_lehr1990_po_GLI3_gli	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Lehr1990	fm_lehr1990_po_GLI3_m1	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Lehr1990	fm_lehr1990_po_GLI3_m1	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Lehr1990	fm_lehr1990_po_GLI3_m1	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Lehr1990	fm_lehr1990_po_GLI3_m2	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Lehr1990	fm_lehr1990_po_GLI3_m2	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Lehr1990	fm_lehr1990_po_GLI3_m2	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Liu2010	fm_liu2010_po_GLI2test_gli	BW	covariate	weight	kg	64.0	simulation	64.0	52.0	82.0	group all	equivalent	1.0
+PK	Liu2010	fm_liu2010_po_GLI2test_gli	HEIGHT	covariate	height	cm	176.0	model	172.3	164.0	185.0	group all	equivalent	1.0214741729541497
+PK	Liu2010	fm_liu2010_po_GLI2test_gli	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2test	equivalent	1.0
+PK	Liu2010	fm_liu2010_po_GLI2ref_gli	BW	covariate	weight	kg	64.0	simulation	64.0	52.0	82.0	group all	equivalent	1.0
+PK	Liu2010	fm_liu2010_po_GLI2ref_gli	HEIGHT	covariate	height	cm	176.0	model	172.3	164.0	185.0	group all	equivalent	1.0214741729541497
+PK	Liu2010	fm_liu2010_po_GLI2ref_gli	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2ref	equivalent	1.0
+PK	Liu2010	fm_liu2010_po_GLI2test_m1	BW	covariate	weight	kg	64.0	simulation	64.0	52.0	82.0	group all	equivalent	1.0
+PK	Liu2010	fm_liu2010_po_GLI2test_m1	HEIGHT	covariate	height	cm	176.0	model	172.3	164.0	185.0	group all	equivalent	1.0214741729541497
+PK	Liu2010	fm_liu2010_po_GLI2test_m1	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2test	equivalent	1.0
+PK	Liu2010	fm_liu2010_po_GLI2ref_m1	BW	covariate	weight	kg	64.0	simulation	64.0	52.0	82.0	group all	equivalent	1.0
+PK	Liu2010	fm_liu2010_po_GLI2ref_m1	HEIGHT	covariate	height	cm	176.0	model	172.3	164.0	185.0	group all	equivalent	1.0214741729541497
+PK	Liu2010	fm_liu2010_po_GLI2ref_m1	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2ref	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI1_gli	BW	covariate	weight	kg	78.0	simulation	78.0	64.0	98.0	group all	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI1_gli	HEIGHT	covariate	height	cm	176.0	model	178.0	173.0	189.0	group all	equivalent	0.9887640449438202
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI1_gli	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI2_gli	BW	covariate	weight	kg	78.0	simulation	78.0	64.0	98.0	group all	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI2_gli	HEIGHT	covariate	height	cm	176.0	model	178.0	173.0	189.0	group all	equivalent	0.9887640449438202
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI2_gli	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI4_gli	BW	covariate	weight	kg	78.0	simulation	78.0	64.0	98.0	group all	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI4_gli	HEIGHT	covariate	height	cm	176.0	model	178.0	173.0	189.0	group all	equivalent	0.9887640449438202
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI4_gli	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI8_gli	BW	covariate	weight	kg	78.0	simulation	78.0	64.0	98.0	group all	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI8_gli	HEIGHT	covariate	height	cm	176.0	model	178.0	173.0	189.0	group all	equivalent	0.9887640449438202
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI8_gli	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI1_m1_m2	BW	covariate	weight	kg	78.0	simulation	78.0	64.0	98.0	group all	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI1_m1_m2	HEIGHT	covariate	height	cm	176.0	model	178.0	173.0	189.0	group all	equivalent	0.9887640449438202
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI1_m1_m2	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI2_m1_m2	BW	covariate	weight	kg	78.0	simulation	78.0	64.0	98.0	group all	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI2_m1_m2	HEIGHT	covariate	height	cm	176.0	model	178.0	173.0	189.0	group all	equivalent	0.9887640449438202
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI2_m1_m2	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI4_m1_m2	BW	covariate	weight	kg	78.0	simulation	78.0	64.0	98.0	group all	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI4_m1_m2	HEIGHT	covariate	height	cm	176.0	model	178.0	173.0	189.0	group all	equivalent	0.9887640449438202
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI4_m1_m2	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI8_m1_m2	BW	covariate	weight	kg	78.0	simulation	78.0	64.0	98.0	group all	equivalent	1.0
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI8_m1_m2	HEIGHT	covariate	height	cm	176.0	model	178.0	173.0	189.0	group all	equivalent	0.9887640449438202
+PK	Malerczyk1994	fm_malerczyk1994_po_GLI8_m1_m2	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Matsuki2007	fm_matsuki2007_po_GLI2_gli	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Matsuki2007	fm_matsuki2007_po_GLI2_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Matsuki2007	fm_matsuki2007_po_GLI2_gli	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2	equivalent	1.0
+PK	Matsuki2007	fm_matsuki2007_po_GLI1_gli	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Matsuki2007	fm_matsuki2007_po_GLI1_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Matsuki2007	fm_matsuki2007_po_GLI1_gli	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1	equivalent	1.0
+PK	Niemi2002	fm_niemi2002_po_GLI0p5_group1	BW	covariate	weight	kg	62.0	simulation	62.0	48.0	78.0	group all	equivalent	1.0
+PK	Niemi2002	fm_niemi2002_po_GLI0p5_group1	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Niemi2002	fm_niemi2002_po_GLI0p5_group1	PODOSE_gli	dose	dosing	mg	0.5	simulation	0.5			intervention GLI	equivalent	1.0
+PK	Niemi2002	fm_niemi2002_po_GLI0p5_group2	BW	covariate	weight	kg	62.0	simulation	62.0	48.0	78.0	group all	equivalent	1.0
+PK	Niemi2002	fm_niemi2002_po_GLI0p5_group2	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Niemi2002	fm_niemi2002_po_GLI0p5_group2	PODOSE_gli	dose	dosing	mg	0.5	simulation	0.5			intervention GLI	equivalent	1.0
+PK	Niemi2002	fm_niemi2002_po_GLI0p5_group3	BW	covariate	weight	kg	62.0	simulation	62.0	48.0	78.0	group all	equivalent	1.0
+PK	Niemi2002	fm_niemi2002_po_GLI0p5_group3	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Niemi2002	fm_niemi2002_po_GLI0p5_group3	PODOSE_gli	dose	dosing	mg	0.5	simulation	0.5			intervention GLI	equivalent	1.0
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI0p25_gli	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI0p25_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI0p5_gli	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI0p5_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI0p75_gli	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI0p75_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI1_gli	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI1_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI1p25_gli	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI1p25_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI1p5_gli	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI1p5_gli	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI1p25_m1_m2_urine	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Ratheiser1993	fm_ratheiser1993_iv_GLI1p25_m1_m2_urine	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group1	BW	covariate	weight	kg	71.4	simulation	71.4	56.0	90.3	group single	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group1	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group1	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group2	BW	covariate	weight	kg	71.4	simulation	71.4	56.0	90.3	group single	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group2	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group2	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group3	BW	covariate	weight	kg	71.4	simulation	71.4	56.0	90.3	group single	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group3	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group3	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_gli_S2	BW	covariate	weight	kg	71.4	simulation	71.4	56.0	90.3	group single	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_gli_S2	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_gli_S2	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_S2	BW	covariate	weight	kg	71.4	simulation	71.4	56.0	90.3	group single	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_S2	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_S2	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m2_S2	BW	covariate	weight	kg	71.4	simulation	71.4	56.0	90.3	group single	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m2_S2	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m2_S2	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_gli_S1	BW	covariate	weight	kg	71.4	simulation	71.4	56.0	90.3	group single	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_gli_S1	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_gli_S1	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_S1	BW	covariate	weight	kg	71.4	simulation	71.4	56.0	90.3	group single	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_S1	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m1_S1	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m2_S1	BW	covariate	weight	kg	71.4	simulation	71.4	56.0	90.3	group single	equivalent	1.0
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m2_S1	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Rosenkranz1996a	fm_rosenkranz1996a_po_GLI3_m2_S1	PODOSE_gli	dose	dosing	mg	3.0	simulation	3.0			intervention GLI3	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_gli_normal	BW	covariate	weight	kg	72.2	simulation	72.2	54.0	90.0	group normal	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_gli_normal	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shukla2004	fm_shukla2004_gli_normal	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m1_normal	BW	covariate	weight	kg	72.2	simulation	72.2	54.0	90.0	group normal	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m1_normal	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shukla2004	fm_shukla2004_m1_normal	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m2_normal	BW	covariate	weight	kg	72.2	simulation	72.2	54.0	90.0	group normal	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m2_normal	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shukla2004	fm_shukla2004_m2_normal	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m1_urine_normal	BW	covariate	weight	kg	72.2	simulation	72.2	54.0	90.0	group normal	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m1_urine_normal	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shukla2004	fm_shukla2004_m1_urine_normal	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m2_urine_normal	BW	covariate	weight	kg	72.2	simulation	72.2	54.0	90.0	group normal	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m2_urine_normal	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shukla2004	fm_shukla2004_m2_urine_normal	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_gli_obese	BW	covariate	weight	kg	130.0	simulation	130.0	114.0	168.0	group obese	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_gli_obese	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shukla2004	fm_shukla2004_gli_obese	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m1_obese	BW	covariate	weight	kg	130.0	simulation	130.0	114.0	168.0	group obese	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m1_obese	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shukla2004	fm_shukla2004_m1_obese	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m2_obese	BW	covariate	weight	kg	130.0	simulation	130.0	114.0	168.0	group obese	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m2_obese	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shukla2004	fm_shukla2004_m2_obese	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m1_urine_obese	BW	covariate	weight	kg	130.0	simulation	130.0	114.0	168.0	group obese	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m1_urine_obese	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shukla2004	fm_shukla2004_m1_urine_obese	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m2_urine_obese	BW	covariate	weight	kg	130.0	simulation	130.0	114.0	168.0	group obese	equivalent	1.0
+PK	Shukla2004	fm_shukla2004_m2_urine_obese	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shukla2004	fm_shukla2004_m2_urine_obese	PODOSE_gli	dose	dosing	mg	8.0	simulation	8.0			intervention GLI8	equivalent	1.0
+PK	Suzuki2006	fm_suzuki2006_po_GLI1_group1	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Suzuki2006	fm_suzuki2006_po_GLI1_group1	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Suzuki2006	fm_suzuki2006_po_GLI1_group1	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1	equivalent	1.0
+PK	Suzuki2006	fm_suzuki2006_po_GLI1_S1	BW	covariate	weight	kg	60.0	model					not_reported	
+PK	Suzuki2006	fm_suzuki2006_po_GLI1_S1	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Suzuki2006	fm_suzuki2006_po_GLI1_S1	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1	equivalent	1.0
+PK	Suzuki2006	fm_suzuki2006_po_GLI1_S2	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Suzuki2006	fm_suzuki2006_po_GLI1_S2	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Suzuki2006	fm_suzuki2006_po_GLI1_S2	PODOSE_gli	dose	dosing	mg	1.0	simulation	1.0			intervention GLI1	equivalent	1.0
+PK	Wang2005	fm_wang2005_po_GLI4_group1	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Wang2005	fm_wang2005_po_GLI4_group1	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Wang2005	fm_wang2005_po_GLI4_group1	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Wang2005	fm_wang2005_po_GLI4_group2	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Wang2005	fm_wang2005_po_GLI4_group2	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Wang2005	fm_wang2005_po_GLI4_group2	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Wang2005	fm_wang2005_po_GLI4_group3	BW	covariate	weight	kg	73.0	model					not_reported	
+PK	Wang2005	fm_wang2005_po_GLI4_group3	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Wang2005	fm_wang2005_po_GLI4_group3	PODOSE_gli	dose	dosing	mg	4.0	simulation	4.0			intervention GLI4	equivalent	1.0
+PK	Yoo2011	fm_yoo2011_po_GLI2_group1	BW	covariate	weight	kg	67.6	simulation	67.6	44.0	106.3	group all	equivalent	1.0
+PK	Yoo2011	fm_yoo2011_po_GLI2_group1	HEIGHT	covariate	height	cm	176.0	model	173.2	159.9	188.1	group all	equivalent	1.0161662817551964
+PK	Yoo2011	fm_yoo2011_po_GLI2_group1	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2	equivalent	1.0
+PK	Yoo2011	fm_yoo2011_po_GLI2_group2	BW	covariate	weight	kg	67.6	simulation	67.6	44.0	106.3	group all	equivalent	1.0
+PK	Yoo2011	fm_yoo2011_po_GLI2_group2	HEIGHT	covariate	height	cm	176.0	model	173.2	159.9	188.1	group all	equivalent	1.0161662817551964
+PK	Yoo2011	fm_yoo2011_po_GLI2_group2	PODOSE_gli	dose	dosing	mg	2.0	simulation	2.0			intervention GLI2	equivalent	1.0

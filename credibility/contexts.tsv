@@ -1,0 +1,7 @@
+id	title	level	influence	consequence	risk	verdict	n_decisive	n_evaluable	minimum_points	uncovered_quantities	verified	within_2fold	within_2fold_limit	GMFE	GMFE_limit	within_1.5fold	within_1.5fold_limit
+describe	Describe the data of the fit	C1	low	low	low	not_supported	644	608	5	Carm_gli_m1,Carm_gli_m2,Aurine_gli_m1,Aurine_gli_m2,Aurine_gli_m1_m2,Afeces_gli,Afeces_gli_m1,Afeces_gli_m2	True	67.10526315789474	>= 70				
+dose	Repeated oral doses	C2	medium	low	low	not_supported	43	41	5		True	39.02439024390244	>= 70				
+renal	Renal impairment	C3	medium	medium	medium	not_supported	54	51	10		True	54.90196078431373	>= 80	2.2494323742387374	<= 1.5		
+obesity	Obesity	C3	medium	low	low	not_supported	68	63	5		True	65.07936507936508	>= 70				
+interaction	Coadministration without an interaction	C3	medium	medium	medium	not_supported	43	41	10		True	48.78048780487805	>= 80	2.40570507263225	<= 1.5		
+genotypes	CYP2C9 genotypes without data	C4	high	medium	high	insufficient_evidence	0	0	20	Carm_gli	True		>= 90		<= 1.3		>= 70

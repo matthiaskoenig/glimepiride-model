@@ -1,9 +1,9 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Choi2014	NA	all	23.0	GLI4, GEM50	concentration	gemigliptin	plasma	LC MS/MS	gemigliptin_ss	96.0	hr	NA	15.82	NA	4.19	NA	ng/ml	NA
-Choi2014	NA	all	23.0	GLI4, GEM50	concentration	gemigliptin	plasma	LC MS/MS	gemigliptin_ss	120.0	hr	NA	12.4	NA	3.38	NA	ng/ml	NA
-Choi2014	NA	all	23.0	GLI4, GEM50	concentration	gemigliptin	plasma	LC MS/MS	gemigliptin_ss	144.0	hr	NA	11.95	NA	2.61	NA	ng/ml	NA
-Choi2014	NA	all	23.0	GLI4, GEM50	concentration	gemigliptin	plasma	LC MS/MS	gemigliptin_ss	168.0	hr	NA	14.64	NA	3.07	NA	ng/ml	NA
-Choi2014	NA	all	23.0	GLI4, GEM50	concentration	LC15-0636	plasma	LC MS/MS	LC15-0636_ss	96.0	hr	NA	5.4	NA	1.32	NA	ng/ml	NA
-Choi2014	NA	all	23.0	GLI4, GEM50	concentration	LC15-0636	plasma	LC MS/MS	LC15-0636_ss	120.0	hr	NA	2.64	NA	0.35	NA	ng/ml	NA
-Choi2014	NA	all	23.0	GLI4, GEM50	concentration	LC15-0636	plasma	LC MS/MS	LC15-0636_ss	144.0	hr	NA	2.81	NA	0.39	NA	ng/ml	NA
-Choi2014	NA	all	23.0	GLI4, GEM50	concentration	LC15-0636	plasma	LC MS/MS	LC15-0636_ss	168.0	hr	NA	5.6	NA	0.78	NA	ng/ml	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Choi2014	all	NA	23	GEM50,GLI4	concentration	sample mean	NA	gemigliptin	plasma	LC MS/MS	gemigliptin_ss	96.0	hr	NA	15.82	NA	4.19	0.8736753948991434	0.26485461441213654	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50,GLI4	concentration	sample mean	NA	gemigliptin	plasma	LC MS/MS	gemigliptin_ss	120.0	hr	NA	12.4	NA	3.38	0.7047787195129127	0.2725806451612903	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50,GLI4	concentration	sample mean	NA	gemigliptin	plasma	LC MS/MS	gemigliptin_ss	144.0	hr	NA	11.95	NA	2.61	0.5442226206889652	0.21841004184100418	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50,GLI4	concentration	sample mean	NA	gemigliptin	plasma	LC MS/MS	gemigliptin_ss	168.0	hr	NA	14.64	NA	3.07	0.6401392511552195	0.20969945355191255	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50,GLI4	concentration	sample mean	NA	LC15-0636	plasma	LC MS/MS	LC15-0636_ss	96.0	hr	NA	5.4	NA	1.32	0.2752390265553387	0.24444444444444444	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50,GLI4	concentration	sample mean	NA	LC15-0636	plasma	LC MS/MS	LC15-0636_ss	120.0	hr	NA	2.64	NA	0.35	0.07298004491997617	0.13257575757575757	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50,GLI4	concentration	sample mean	NA	LC15-0636	plasma	LC MS/MS	LC15-0636_ss	144.0	hr	NA	2.81	NA	0.39	0.08132062148225917	0.1387900355871886	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50,GLI4	concentration	sample mean	NA	LC15-0636	plasma	LC MS/MS	LC15-0636_ss	168.0	hr	NA	5.6	NA	0.78	0.16264124296451835	0.1392857142857143	NA	NA	NA	NA	NA	ng/ml	NA

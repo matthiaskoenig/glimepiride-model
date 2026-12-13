@@ -1,0 +1,24 @@
+{
+  "study": "Badian1994",
+  "collected": "2024-10-18",
+  "dating": "git",
+  "dating_commit": "c1a212236a52a5556d66c1bcf04eb1e81f7cd813",
+  "updated": "2026-10-25",
+  "released": "2024-10-11",
+  "pkdb_id": "PKDB00907",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Badian1994_Fig1.tsv": "8907164e6f3dab66d931356d1ea1e6ee2ed57c81fb61f0d52e65774f7e355c01",
+    ".Badian1994_Fig2.tsv": "98412ea7f7a3a92e0331b6245593a9344b9c833df6536138c0ba94a97170e2bd",
+    ".Badian1994_Tab1.tsv": "655a02f5e47bc6615d80750ac98d2965477e640520f8fb0d135f868c50d41603",
+    ".Badian1994_Tab2.tsv": "9417e69ed5e07c31ced6e3bdc7cad63f103e79cfe6d1eb133a1abad3303cbb02",
+    ".Badian1994_Tab3.tsv": "81cdc9d578dfeb0f843d665d5872d1c8099add6346a7c7d017ebc1584529ebde",
+    ".Badian1994_TabGroups.tsv": "9efd7fe59fae5ac825b343709e865e7d22755b4a28e4b2401dff45617bad4f96",
+    ".Badian1994_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Badian1994_TabInterventions.tsv": "1b2c6eb1ab33660d7dcbdab6563bc69af1f7886e3cd6ae7de1e5cb5010be00a3",
+    ".Badian1994_Text.tsv": "a2ceda72782f19fbe8e24e0dfccb484c99ba0502ee7a532e981714b41ed4e6f8"
+  },
+  "versions": {}
+}

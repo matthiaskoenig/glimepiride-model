@@ -1,13 +1,9 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Ratheiser1993	NA	group2	7.0	GLI0.25	concentration	glimepiride	serum	HPLC	glimepiride_GLI0.25	0.5	hr	NA	54.0	NA	7.0	2.6457513110645903	ng/ml	n = 6 - 12; mean and SD from the text (3.2)
-Ratheiser1993	NA	group2	7.0	GLI0.25	concentration	glimepiride	serum	HPLC	glimepiride_GLI0.25	3.0	hr	NA	17.0	NA	6.0	2.2677868380553634	ng/ml	n = 6 - 12; mean and SD from the text (3.2)
-Ratheiser1993	NA	group2	7.0	GLI0.5	concentration	glimepiride	serum	HPLC	glimepiride_GLI0.5	0.5	hr	NA	92.2727295071626	102.727271403163	27.66011792792275	10.4545418960004	ng/ml	n = 6 - 12; SD from the SEM of the figure
-Ratheiser1993	NA	group2	7.0	GLI0.5	concentration	glimepiride	serum	HPLC	glimepiride_GLI0.5	3.0	hr	NA	18.1818245265109	22.7272616930245	12.026096342665076	4.5454371665136	ng/ml	n = 6 - 12; SD from the SEM of the figure
-Ratheiser1993	NA	group2	7.0	GLI0.75	concentration	glimepiride	serum	HPLC	glimepiride_GLI0.75	0.5	hr	NA	143.636357622698	163.181819368	51.712431037995565	19.545461745302	ng/ml	n = 6 - 12; SD from the SEM of the figure
-Ratheiser1993	NA	group2	7.0	GLI0.75	concentration	glimepiride	serum	HPLC	glimepiride_GLI0.75	3.0	hr	NA	54.9999990896745	70.0000084963711	39.68629455374872	15.0000094066966	ng/ml	n = 6 - 12; SD from the SEM of the figure
-Ratheiser1993	NA	group2	7.0	GLI1	concentration	glimepiride	serum	HPLC	glimepiride_GLI1	0.5	hr	NA	149.090906497861	159.090907711628	26.45751632197154	10.000001213767	ng/ml	n = 6 - 12; SD from the SEM of the figure
-Ratheiser1993	NA	group2	7.0	GLI1	concentration	glimepiride	serum	HPLC	glimepiride_GLI1	3.0	hr	NA	34.9999966621399	41.8181827560929	18.03922479715851	6.818186093953	ng/ml	n = 6 - 12; SD from the SEM of the figure
-Ratheiser1993	NA	group2	7.0	GLI1.25	concentration	glimepiride	serum	HPLC	glimepiride_GLI1.25	0.5	hr	NA	195.454541592559	203.636357319257	21.647049685800148	8.18181572669801	ng/ml	n = 6 - 12; SD from the SEM of the figure
-Ratheiser1993	NA	group2	7.0	GLI1.25	concentration	glimepiride	serum	HPLC	glimepiride_GLI1.25	3.0	hr	NA	57.2727176729313	66.3636223501411	24.052272968491046	9.0909046772098	ng/ml	n = 6 - 12; SD from the SEM of the figure
-Ratheiser1993	NA	group2	6.0	GLI1.5	concentration	glimepiride	serum	HPLC	glimepiride_GLI1.5	0.5	hr	NA	247.0	NA	54.0	22.045407685048605	ng/ml	n = 6 - 12; mean and SD from the text (3.2)
-Ratheiser1993	NA	group2	6.0	GLI1.5	concentration	glimepiride	serum	HPLC	glimepiride_GLI1.5	3.0	hr	NA	72.0	NA	36.0	14.696938456699069	ng/ml	n = 6 - 12; mean and SD from the text (3.2)
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Ratheiser1993	group2	NA	7	GLI0.5	concentration	sample mean	NA	glimepiride	serum	HPLC	glimepiride_GLI0.5	0.5	hr	NA	92.2727295071626	NA	27.66011792792275	10.4545418960004	0.2997648175756593	NA	NA	NA	NA	NA	ng/ml	NA
+Ratheiser1993	group2	NA	7	GLI0.5	concentration	sample mean	NA	glimepiride	serum	HPLC	glimepiride_GLI0.5	3.0	hr	NA	18.1818245265109	NA	12.026096342665076	4.5454371665136	0.6614350680334549	NA	NA	NA	NA	NA	ng/ml	NA
+Ratheiser1993	group2	NA	7	GLI0.75	concentration	sample mean	NA	glimepiride	serum	HPLC	glimepiride_GLI0.75	0.5	hr	NA	143.636357622698	NA	51.712431037995565	19.545461745302	0.3600232691351939	NA	NA	NA	NA	NA	ng/ml	NA
+Ratheiser1993	group2	NA	7	GLI0.75	concentration	sample mean	NA	glimepiride	serum	HPLC	glimepiride_GLI0.75	3.0	hr	NA	54.9999990896745	NA	39.68629455374872	15.0000094066966	0.7215690038292979	NA	NA	NA	NA	NA	ng/ml	NA
+Ratheiser1993	group2	NA	7	GLI1	concentration	sample mean	NA	glimepiride	serum	HPLC	glimepiride_GLI1	0.5	hr	NA	149.090906497861	NA	26.45751632197154	10.000001213767	0.17745895402648937	NA	NA	NA	NA	NA	ng/ml	NA
+Ratheiser1993	group2	NA	7	GLI1	concentration	sample mean	NA	glimepiride	serum	HPLC	glimepiride_GLI1	3.0	hr	NA	34.9999966621399	NA	18.03922479715851	6.818186093953	0.5154064719289488	NA	NA	NA	NA	NA	ng/ml	NA
+Ratheiser1993	group2	NA	7	GLI1.25	concentration	sample mean	NA	glimepiride	serum	HPLC	glimepiride_GLI1.25	0.5	hr	NA	195.454541592559	NA	21.647049685800148	8.18181572669801	0.1107523494180309	NA	NA	NA	NA	NA	ng/ml	NA
+Ratheiser1993	group2	NA	7	GLI1.25	concentration	sample mean	NA	glimepiride	serum	HPLC	glimepiride_GLI1.25	3.0	hr	NA	57.2727176729313	NA	24.052272968491046	9.0909046772098	0.41996039206393077	NA	NA	NA	NA	NA	ng/ml	NA

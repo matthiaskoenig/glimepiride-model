@@ -2,8 +2,8 @@
 
 The intrinsic clearances of CYP2C9 of Yang2012 are fitted with a lognormal
 distribution, whose shape describes the variability of the activity of every
-allele and genotype. The analysis writes its figures into `_figures` of the
-output directory:
+allele and genotype. The analysis writes its figures, charts of sbmlsim drawn
+by the renderer of sbmlsim-core, into `_figures` of the output directory:
 
     python -m pkdb_models.models.glimepiride.experiments.cyp2c9.analyze_cyp2c9_activity [output_dir]
 """
@@ -11,9 +11,9 @@ output directory:
 import argparse
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sbmlsim.plot.chart import Chart, ChartAxis
 from sbmlutils.console import console
 from scipy import stats
 
@@ -24,6 +24,7 @@ from pkdb_models.models.glimepiride import (
 from pkdb_models.models.glimepiride.experiments.base_experiment import (
     GlimepirideSimulationExperiment,
 )
+from pkdb_models.models.glimepiride.experiments.cyp2c9.charts import step_histogram
 
 #: seed of the random samples of the analysis
 SEED = 1234
@@ -98,14 +99,6 @@ def plot_fit(
     """Fit and plot lognormal distribution for 'All' data."""
     lognormal_pars = fit_lognorm(data)
 
-    fig, ax = plt.subplots(
-        1, 1, figsize=(10, 7), sharey=True, sharex=True, layout="constrained"
-    )
-
-    # Set grid style
-    plt.style.use("seaborn-v0_8-whitegrid")
-    ax.grid(True, linestyle="-", alpha=0.6, color="lightgrey")
-
     # "All" data only
     ethnicity = "All"
     d = data[ethnicity]
@@ -156,44 +149,34 @@ def plot_fit(
     bin_edges = np.linspace(0, x_max, bins + 1)
     x_vals = np.linspace(0, x_max, 500)
 
+    chart = Chart(
+        10 * 72.0,
+        7 * 72.0,
+        title="Intrinsic Clearance Distribution",
+        fonts={
+            "title": 22,
+            "label": 16,
+            "label_weight": "bold",
+            "tick": 12,
+            "legend": 14,
+            "legend_weight": "bold",
+        },
+    )
+    plot = chart.plot(
+        x=ChartAxis(label="Intrinsic Clearance [mL/min]", min=0, max=x_max, grid=True),
+        y=ChartAxis(label="Probability Density", grid=True),
+    )
+
     # Plot histogram
-    ax.hist(
-        d,
-        bins=bin_edges.tolist(),
-        color="black",
-        density=True,
-        label="Combined Data",
-        histtype="step",
-        linewidth=1.5,
+    step_histogram(
+        plot, d, bins=bin_edges, color="black", width=1.5, label="Combined Data"
     )
 
     # Plot fitted PDF
     pdf_vals = stats.lognorm.pdf(x_vals, shape, loc, scale)
-    ax.plot(
-        x_vals,
-        pdf_vals,
-        color="black",
-        linestyle="solid",
-        linewidth=3,
-        label="Lognormal Fit",
-    )
+    plot.curve(x_vals, pdf_vals, color="black", width=3, label="Lognormal Fit")
 
-    # Set labels and styling
-    ax.set_title("Intrinsic Clearance Distribution", fontsize=22, fontweight="bold")
-    ax.set_xlabel("Intrinsic Clearance [mL/min]", fontsize=16, fontweight="bold")
-    ax.set_ylabel("Probability Density", fontsize=16, fontweight="bold")
-    ax.set_xlim(0, x_max)
-
-    # Add legend
-    legend = ax.legend(fontsize=14, frameon=True, framealpha=0.9, edgecolor="black")
-    for text in legend.get_texts():
-        text.set_fontweight("bold")
-
-    # Set tick parameters
-    ax.tick_params(axis="both", labelsize=12)
-
-    fig.savefig(fig_path, dpi=300, bbox_inches="tight")
-    plt.close()
+    chart.save(fig_path)
 
     return lognormal_pars
 
@@ -204,11 +187,23 @@ def plot_activity(
     fig_path: Path,
 ) -> None:
     """Plot activity distributions for alleles using lognormal model."""
-    fig, ax = plt.subplots(1, 1, figsize=(10, 7), sharey=True)
-
-    # Set style
-    plt.style.use("seaborn-v0_8-whitegrid")
-    ax.grid(True, linestyle="--", alpha=0.5, color="lightgrey")
+    chart = Chart(
+        10 * 72.0,
+        7 * 72.0,
+        title="CYP2C9 Allele Activity Distribution",
+        fonts={
+            "title": 22,
+            "label": 16,
+            "label_weight": "bold",
+            "tick": 12,
+            "legend": 12,
+        },
+    )
+    plot = chart.plot(
+        x=ChartAxis(label="Relative Enzymatic Activity", min=0, max=2.5, grid=True),
+        y=ChartAxis(label="Probability Density", grid=True),
+        legend_loc="upper right",
+    )
 
     x_vals = np.linspace(0, 2.5, 1000)
     color_map = {"*1": "black", "*2": "#bc66ff", "*3": "#440c6f"}
@@ -234,24 +229,23 @@ def plot_activity(
 
         # Plot fitted PDF
         pdf_vals = stats.lognorm.pdf(x_vals, s=shape, loc=0, scale=scale_new)
-        ax.plot(
+        plot.curve(
             x_vals,
             pdf_vals,
             color=color,
-            linewidth=3,
+            width=3,
             label=f"{label_map[allele]} - Lognorm Fit",
         )
 
         # Generate and plot samples
         samples = stats.lognorm.rvs(s=shape, loc=0, scale=scale_new, size=10000)
-        ax.hist(
+        step_histogram(
+            plot,
             samples,
-            bins=np.linspace(0, 4, num=20).tolist(),
+            bins=np.linspace(0, 4, num=20),
             color=color,
-            density=True,
+            width=1.5,
             label=f"{label_map[allele]} - Samples",
-            histtype="step",
-            linewidth=1.5,
         )
 
         # Calculate statistics
@@ -269,15 +263,15 @@ def plot_activity(
         allele_stats["Mode"].append(f"{mode:.2f}")
 
         # Add mean line and annotation
-        ax.axvline(mean, color=color, linestyle="dotted", linewidth=2)
+        plot.rule(mean, orientation="vertical", color=color, line="dotted", width=2)
         y_pos = stats.lognorm.pdf(mean, s=shape, loc=0, scale=scale_new) * 0.7
-        ax.annotate(
+        plot.text(
+            mean + 0.05,
+            y_pos + 0.7,
             f"Mean: {mean:.2f}",
-            xy=(mean, y_pos),
-            xytext=(mean + 0.05, y_pos + 0.7),
-            fontsize=13,
+            size=13,
+            weight="bold",
             color=color,
-            fontweight="bold",
         )
 
     # Print allele statistics table
@@ -286,37 +280,13 @@ def plot_activity(
     console.print(pd.DataFrame(allele_stats).to_string(index=False))
     console.print("\n")
 
-    # Set labels and styling
-    ax.set_title("CYP2C9 Allele Activity Distribution", fontsize=22, fontweight="bold")
-    ax.set_xlabel("Relative Enzymatic Activity", fontsize=16, fontweight="bold")
-    ax.set_ylabel("Probability Density", fontsize=16, fontweight="bold")
-    ax.set_xlim(0, 2.5)
-    ax.tick_params(axis="both", labelsize=12)
-
-    # Add legend
-    handles, labels = ax.get_legend_handles_labels()
-    by_label = dict(zip(labels, handles, strict=True))
-    ax.legend(
-        by_label.values(),
-        by_label.keys(),
-        fontsize=12,
-        frameon=True,
-        framealpha=0.9,
-        edgecolor="black",
-        loc="upper right",
-    )
-
-    plt.tight_layout()
-    fig.savefig(fig_path, dpi=300, bbox_inches="tight")
-    plt.close()
+    chart.save(fig_path)
 
 
 def visualize_genotype_distributions(
     shape: float, n_samples: int, fig_path: Path | None = None
 ) -> None:
     """Visualize activity distributions for genotypes of interest."""
-    plt.style.use("seaborn-v0_8-whitegrid")
-
     # Define genotypes and color mapping
     genotypes_of_interest = ["*1/*1", "*1/*2", "*1/*3", "*3/*3"]
     cyp2c9_colors = GlimepirideSimulationExperiment.cyp2c9_colors
@@ -346,7 +316,22 @@ def visualize_genotype_distributions(
         s2 = sample_allele(allele2, shape, n=n)
         return (s1 + s2) / 2
 
-    fig, ax = plt.subplots(1, 1, figsize=(10, 6))
+    chart = Chart(
+        10 * 72.0,
+        6 * 72.0,
+        title="Genotype Activity Distributions",
+        fonts={
+            "title": 20,
+            "label": 16,
+            "label_weight": "bold",
+            "tick": 12,
+            "legend": 12,
+        },
+    )
+    plot = chart.plot(
+        x=ChartAxis(label="Activity", min=0, max=2.3, grid=True),
+        y=ChartAxis(label="Probability Density", grid=True),
+    )
 
     # Plot distributions for each genotype
     for genotype in genotypes_of_interest:
@@ -374,41 +359,42 @@ def visualize_genotype_distributions(
         genotype_stats["Mode"].append(f"{mode_val:.2f}")
 
         # Plot histogram
-        ax.hist(
+        step_histogram(
+            plot,
             samples,
             bins=30,
-            density=True,
-            alpha=1.0,
             color=cyp2c9_colors[genotype],
+            width=2.0,
             label=f"{genotype} - Samples",
-            histtype="step",
-            linewidth=2.0,
         )
 
         # Plot lognormal fit
         x_vals = np.linspace(0, 3, 500)
         y_vals = stats.lognorm.pdf(x_vals, shape_fit, loc=loc_fit, scale=scale_fit)
-        ax.plot(
+        plot.curve(
             x_vals,
             y_vals,
             color=cyp2c9_colors[genotype],
-            linewidth=3,
+            width=3,
             label=f"{genotype} - Lognorm Fit",
         )
 
         # Add mean line and annotation
         y_at_mean = stats.lognorm.pdf(mean_val, shape_fit, loc=loc_fit, scale=scale_fit)
-        ax.axvline(
-            x=mean_val, color=cyp2c9_colors[genotype], linestyle="--", linewidth=1.5
+        plot.rule(
+            mean_val,
+            orientation="vertical",
+            color=cyp2c9_colors[genotype],
+            line="dashed",
+            width=1.5,
         )
-        ax.text(
+        plot.text(
             mean_val + 0.02,
             y_at_mean + 1.0,
             f"Mean: {mean_val:.2f}",
+            size=11,
+            weight="bold",
             color=cyp2c9_colors[genotype],
-            fontweight="bold",
-            fontsize=11,
-            verticalalignment="center",
         )
 
     # Print genotype statistics table
@@ -417,25 +403,15 @@ def visualize_genotype_distributions(
     console.print(pd.DataFrame(genotype_stats).to_string(index=False))
     console.print("\n")
 
-    # Set labels and styling
-    ax.set_title("Genotype Activity Distributions", fontsize=20, fontweight="bold")
-    ax.set_xlabel("Activity", fontsize=16, fontweight="bold")
-    ax.set_ylabel("Probability Density", fontsize=16, fontweight="bold")
-    ax.grid(True, linestyle="--", alpha=0.5, color="lightgrey")
-    ax.legend(fontsize=12)
-    ax.set_xlim(0, 2.3)
-
-    plt.tight_layout()
     if fig_path is not None:
-        fig.savefig(fig_path, dpi=300, bbox_inches="tight")
-    plt.close()
+        chart.save(fig_path)
 
 
 def run(output_dir: Path) -> None:
     """Run the analysis of the CYP2C9 activities.
 
-    The analysis sets the seed of the random numbers and the matplotlib style
-    globally, `run_cyp2c9_analyses` runs it in a process of its own.
+    The analysis sets the seed of the random numbers globally,
+    `run_cyp2c9_analyses` runs it in a process of its own.
 
     Args:
         output_dir: directory of the results, the figures are written into its
@@ -451,7 +427,7 @@ def run(output_dir: Path) -> None:
     lognorm_pars = plot_fit(
         data=data,
         bins=8,
-        fig_path=output_figure_dir / "cyp2c9_clearance_distribution.png",
+        fig_path=output_figure_dir / "cyp2c9_clearance_distribution.svg",
     )
 
     # Plot allele activity distributions
@@ -459,14 +435,14 @@ def run(output_dir: Path) -> None:
     plot_activity(
         lognorm_pars,
         allele_activity,
-        fig_path=output_figure_dir / "cyp2c9_allele_activity_distribution.png",
+        fig_path=output_figure_dir / "cyp2c9_allele_activity_distribution.svg",
     )
 
     # Plot genotype distributions
     visualize_genotype_distributions(
         shape=lognorm_pars["All"]["shape"],
         n_samples=100000,
-        fig_path=output_figure_dir / "cyp2c9_genotype_activity_distributions.png",
+        fig_path=output_figure_dir / "cyp2c9_genotype_activity_distributions.svg",
     )
 
 

@@ -30,8 +30,9 @@ class Lehr1990(GlimepirideSimulationExperiment):
     An HPLC method with its application to one subject (the study of Gries
     and Koschinsky): single oral dose of 3 mg glimepiride, serum glimepiride,
     M1 and M2 to 8 hr. The M1+M2 series is the sum of the M1 and M2 points
-    (at the times of M2), the same measurements again. The urinary recovery
-    of the text (37.9 % of the dose as M1+M2 within 24 hr) is not curated.
+    (at the times of M2), the same measurements again. The data are of one
+    subject (`value`). The urinary recovery of the text (37.9 % of the dose
+    as M1+M2 within 24 hr, TabText1) is not mapped.
     """
 
     info: ClassVar[dict[str, str]] = {
@@ -47,9 +48,9 @@ class Lehr1990(GlimepirideSimulationExperiment):
         dsets = {}
         # Map label prefixes to Mr
         conversion_map = {
-            "glimepiride_": self.Mr.gli,
-            "glimepiride-M1": self.Mr.m1,
-            "glimepiride-M2": self.Mr.m2,
+            "glimepiride_": self.Mr["gli"],
+            "glimepiride-M1": self.Mr["gli_m1"],
+            "glimepiride-M2": self.Mr["gli_m2"],
         }
         for fig_id in ["Fig4"]:
             df = self.load_dataframe(fig_id)
@@ -58,7 +59,7 @@ class Lehr1990(GlimepirideSimulationExperiment):
                 dset = DataSet.from_df(df_label, self.ureg)
                 for prefix, mr in conversion_map.items():
                     if label.startswith(prefix):
-                        dset.unit_conversion("mean", 1 / mr)
+                        dset.unit_conversion("value", 1 / mr)
                         break
                 dsets[self.to_sid(label)] = dset
         return dsets
@@ -88,14 +89,14 @@ class Lehr1990(GlimepirideSimulationExperiment):
                             self,
                             dataset=self.to_sid(f"{name}_{intervention}"),
                             xid="time",
-                            yid="mean",
+                            yid="value",
                             count="count",
                         ),
                         observable=FitData(
                             self,
                             task="task_po_gli3",
                             xid="time",
-                            yid=f"[Cve_{sid}]",
+                            yid=self.plasma_id(sid),
                         ),
                         metadata=PKPDMappingMetaData(
                             tissue=Tissue.SERUM,
@@ -133,7 +134,7 @@ class Lehr1990(GlimepirideSimulationExperiment):
                 plots[k].add_data(
                     task="task_po_gli3",
                     xid="time",
-                    yid=f"[Cve_{sid}]",
+                    yid=self.plasma_id(sid),
                     label="Sim 3mg PO",
                     color="black",
                 )
@@ -141,7 +142,7 @@ class Lehr1990(GlimepirideSimulationExperiment):
                 plots[k].add_data(
                     dataset=self.to_sid(f"{name}_{intervention}"),
                     xid="time",
-                    yid="mean",
+                    yid="value",
                     count="count",
                     label="Data 3mg PO",
                     color="black",

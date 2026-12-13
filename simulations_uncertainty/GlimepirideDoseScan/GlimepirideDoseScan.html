@@ -130,10 +130,33 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -154,10 +177,13 @@ td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; t
 }
 
 figure { margin: 0; }
-figure img {
+figure img, figure svg {
   width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
   border-radius: 8px; cursor: zoom-in;
 }
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
 figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
 
 .mapping { }
@@ -181,15 +207,13 @@ pre.code {
   display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
 }
 #lightbox.open { display: flex; }
-#lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
 footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
 </style>
 <style>
-  /* an interactive figure is a page of its own, shown in place of the image */
-  figure iframe { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); }
   /* a figure of one panel is not stretched to the width of the page, a figure
      of many panels still uses it */
-  #figures figure img { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  #figures figure img, #figures figure svg { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
   .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
 </style>
 </head>
@@ -208,8 +232,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
   <nav class="sections">
 <a href="#overview">Overview</a>
 <a href="#figures">Figures</a>
-<a href="#code">Code</a>
-  </nav>
+<a href="#code">Code</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search figures, models, datasets …" autocomplete="off">
     <span id="hits"></span>
@@ -226,7 +249,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <table data-filter="row">
       <thead><tr><th data-sort="text">model</th><th data-sort="text">source</th></tr></thead>
       <tbody>
-      <tr><td class="mono">model</td><td><a href="../../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml" title="../../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml">glimepiride_body_flat.xml</a></td></tr>
+      <tr><td class="mono">model</td><td><a href="../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml" title="../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml">glimepiride_body_flat.xml</a></td></tr>
       </tbody>
     </table>
   </div>
@@ -243,23 +266,21 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <header>
       <span class="name mono">pk_parameters_dose</span>
       <span class="exp">
-<a href="GlimepirideDoseScan_pk_parameters_dose.svg">svg</a>      </span>
+<a href="GlimepirideDoseScan_pk_parameters_dose.svg">svg</a><a href="GlimepirideDoseScan_pk_parameters_dose.json">spec</a>      </span>
     </header>
-    <figure>
-      <img loading="lazy" src="GlimepirideDoseScan_pk_parameters_dose.svg" alt="pk_parameters_dose">
-    </figure>
-  </div>
+<figure data-figure="pk_parameters_dose" data-figure-spec-src="GlimepirideDoseScan_pk_parameters_dose.spec.js">
+  <img loading="lazy" src="GlimepirideDoseScan_pk_parameters_dose.svg" alt="pk_parameters_dose" width="1152" height="864">
+</figure>  </div>
   <p class="empty hidden" data-empty>No figure matches the search.</p>
 </section>
 
 <section id="code">
   <h2>Code</h2>
   <div class="card">
-    <p><a href="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py" title="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py">scan_dose.py</a></p>
+    <p><a href="../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py" title="../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py">scan_dose.py</a></p>
     <pre class="code"><code>&#34;&#34;&#34;Dose scan of the glimepiride pharmacokinetics.
 
-The oral dose of glimepiride is scanned from 0.25 to 9 mg. The matplotlib figure
-shows the pharmacokinetic parameters of glimepiride and its metabolites M1 and
+The oral dose of glimepiride is scanned from 0.25 to 9 mg. The figure shows the pharmacokinetic parameters of glimepiride and its metabolites M1 and
 M2 over the dose together with the data of the studies
 (`dose_dependency_data.xlsx`).
 &#34;&#34;&#34;
@@ -268,13 +289,9 @@ from typing import ClassVar, TypedDict, override
 
 import numpy as np
 import pandas as pd
-from matplotlib import pyplot as plt
-from matplotlib.axes import Axes
-from matplotlib.figure import Figure
-from matplotlib.lines import Line2D
 from sbmlsim import Q
 from sbmlsim.data import Data
-from sbmlsim.plot.serialization_matplotlib import FigureMPL
+from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot
 from sbmlsim.simulation import Dimension, Scan, Simulation
 
 from pkdb_models.models.glimepiride import DATA_PATH_GLIMEPIRIDE, MODEL
@@ -286,8 +303,8 @@ from pkdb_models.models.glimepiride.experiments.base_experiment import (
 class PlotConfig(TypedDict):
     &#34;&#34;&#34;Configuration of the figure.&#34;&#34;&#34;
 
+    #: width and height in inches
     figure_size: tuple[float, float]
-    dpi: int
     #: compounds of the rows
     compounds: list[str]
     #: PK parameters of the columns and their labels
@@ -310,7 +327,6 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
     # Plotting configuration
     plot_config: ClassVar[PlotConfig] = {
         &#34;figure_size&#34;: (16, 12),
-        &#34;dpi&#34;: 600,
         &#34;compounds&#34;: [&#34;glimepiride&#34;, &#34;M1&#34;, &#34;M2&#34;],
         &#34;pk_params&#34;: [&#34;cmax&#34;, &#34;tmax&#34;, &#34;auc_last&#34;, &#34;thalf&#34;],
         &#34;param_labels&#34;: [&#34;Cmax&#34;, &#34;Tmax&#34;, &#34;AUC&#34;, &#34;Half-life&#34;],
@@ -327,8 +343,8 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
                     # the dimension would replace it
                     preinit_changes={
                         **self.default_changes(),
-                        &#34;KI__f_renal_function&#34;: Q(1.0, &#34;dimensionless&#34;),
-                        &#34;f_cirrhosis&#34;: Q(0.0, &#34;dimensionless&#34;),
+                        &#34;f_renal_function&#34;: Q(1.0, &#34;dimensionless&#34;),
+                        &#34;CP_severity&#34;: Q(0.0, &#34;dimensionless&#34;),
                     },
                 ),
                 dimensions=[
@@ -346,20 +362,20 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
             selections=[
                 &#34;time&#34;,
                 &#34;PODOSE_gli&#34;,
-                &#34;[Cve_gli]&#34;,
-                &#34;[Cve_m1]&#34;,
-                &#34;[Cve_m2]&#34;,
-                &#34;Aurine_m1&#34;,
-                &#34;Aurine_m2&#34;,
+                &#34;Carm_gli&#34;,
+                &#34;Carm_gli_m1&#34;,
+                &#34;Carm_gli_m2&#34;,
+                &#34;Aurine_gli_m1&#34;,
+                &#34;Aurine_gli_m2&#34;,
                 &#34;Afeces_gli&#34;,
-                &#34;Afeces_m1&#34;,
-                &#34;Afeces_m2&#34;,
+                &#34;Afeces_gli_m1&#34;,
+                &#34;Afeces_gli_m2&#34;,
             ]
         )
         return {}
 
     @override
-    def figures_mpl(self) -&gt; dict[str, FigureMPL]:
+    def charts(self) -&gt; dict[str, Chart]:
         # Calculate PK parameters
         pk_df = self._calculate_pk_data()
 
@@ -377,11 +393,10 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
         pk_df = self.scan_pk(res, &#34;dose&#34;, self.dose_range)
 
         # Convert units for all compounds
-        mr_values = self.Mr
         compound_mr = {
-            &#34;glimepiride&#34;: mr_values.gli.m,
-            &#34;M1&#34;: mr_values.m1.m,
-            &#34;M2&#34;: mr_values.m2.m,
+            &#34;glimepiride&#34;: self.Mr[&#34;gli&#34;].m,
+            &#34;M1&#34;: self.Mr[&#34;gli_m1&#34;].m,
+            &#34;M2&#34;: self.Mr[&#34;gli_m2&#34;].m,
         }
         for compound, mr in compound_mr.items():
             self._convert_units(pk_df, compound, mr)
@@ -424,64 +439,75 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
 
     def _create_dose_dependency_figure(
         self, pk_df: pd.DataFrame, df_study: pd.DataFrame
-    ) -&gt; FigureMPL:
-        &#34;&#34;&#34;Create the dose dependency figure.&#34;&#34;&#34;
+    ) -&gt; Chart:
+        &#34;&#34;&#34;Create the dose dependency figure.
+
+        The legend of the simulation and the study data is below the panels,
+        in two columns, as matplotlib&#39;s legend of the figure.
+        &#34;&#34;&#34;
         config = self.plot_config
-
-        # Create figure
-        fig, axes = plt.subplots(
-            nrows=len(config[&#34;compounds&#34;]),
-            ncols=len(config[&#34;pk_params&#34;]),
-            figsize=config[&#34;figure_size&#34;],
-            dpi=config[&#34;dpi&#34;],
-        )
-
-        fig.suptitle(
-            &#34;Glimepiride Pharmacokinetics - Dose Dependency&#34;,
-            fontsize=20,
-            fontweight=&#34;bold&#34;,
+        width, height = config[&#34;figure_size&#34;]
+        chart = Chart(
+            width * 72.0,
+            height * 72.0,
+            title=&#34;Glimepiride Pharmacokinetics - Dose Dependency&#34;,
+            rows=len(config[&#34;compounds&#34;]),
+            columns=len(config[&#34;pk_params&#34;]),
+            # the fonts of the matplotlib figure
+            fonts={
+                &#34;title&#34;: 20,
+                &#34;title_weight&#34;: &#34;bold&#34;,
+                &#34;plot_title&#34;: 16,
+                &#34;label&#34;: 14,
+                &#34;label_weight&#34;: &#34;bold&#34;,
+                &#34;tick&#34;: 10,
+                &#34;legend&#34;: 15,
+            },
+            # the legend of the figure below the panels
+            legend_position=&#34;bottom&#34;,
+            legend_columns=2,
         )
 
         # Data by compound
         df_by_compound = {c: pk_df[pk_df[&#34;compound&#34;] == c] for c in config[&#34;compounds&#34;]}
-
-        # Set column titles
-        for col, param_label in enumerate(config[&#34;param_labels&#34;]):
-            axes[0, col].set_title(param_label, fontsize=16, fontweight=&#34;bold&#34;)
 
         # Plot each compound and parameter
         for row, compound in enumerate(config[&#34;compounds&#34;]):
             df_compound = df_by_compound.get(compound, pd.DataFrame())
 
             for col, param in enumerate(config[&#34;pk_params&#34;]):
-                ax: Axes = axes[row, col]
-                # Add grid
-                ax.grid(True, alpha=0.4, color=&#34;lightgrey&#34;, linestyle=&#34;--&#34;)
+                plot = chart.plot(
+                    row,
+                    col,
+                    # column titles
+                    title=config[&#34;param_labels&#34;][col] if row == 0 else None,
+                    x=self._x_axis(row),
+                    y=self._y_axis(col, compound, param, df_compound),
+                    legend=row == 0 and col == 0,
+                )
                 # Plot data
                 if not df_compound.empty:
-                    self._plot_simulation_line(ax, df_compound, param)
-                self._plot_study_data(ax, df_study, compound, param)
-                self._configure_axis(ax, row, col, compound, param, df_compound)
+                    self._plot_simulation_line(plot, df_compound, param)
+                self._plot_study_data(plot, df_study, compound, param)
 
-        # Add legend
-        self._add_legend(fig)
-        fig.tight_layout(rect=(0, 0.05, 1, 0.96))
-        return fig
+        return chart
 
-    def _configure_axis(
-        self,
-        ax: Axes,
-        row: int,
-        col: int,
-        compound: str,
-        param: str,
-        df_compound: pd.DataFrame,
-    ) -&gt; None:
-        &#34;&#34;&#34;Configure axis settings.
+    def _x_axis(self, row: int) -&gt; ChartAxis:
+        &#34;&#34;&#34;Get the dose axis of a panel, labeled in the last row.&#34;&#34;&#34;
+        return ChartAxis(
+            label=&#34;Glimepiride Dose [mg]&#34;,
+            min=0.0,
+            max=float(self.dose_range.max()) * 1.05,
+            grid=True,
+            label_visible=row == len(self.plot_config[&#34;compounds&#34;]) - 1,
+        )
+
+    def _y_axis(
+        self, col: int, compound: str, param: str, df_compound: pd.DataFrame
+    ) -&gt; ChartAxis:
+        &#34;&#34;&#34;Get the axis of the PK parameter of a panel.
 
         Args:
-            ax: axes of the subplot.
-            row: row of the subplot, the index of the compound.
             col: column of the subplot, the index of the PK parameter.
             compound: compound of the subplot.
             param: PK parameter of the subplot.
@@ -494,36 +520,35 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
             if not valid_units.empty:
                 unit = valid_units.iloc[0]
 
-        # Labels
-        if row == len(self.plot_config[&#34;compounds&#34;]) - 1:
-            ax.set_xlabel(&#34;Glimepiride Dose [mg]&#34;, fontsize=14, fontweight=&#34;bold&#34;)
-
         param_label = self.plot_config[&#34;param_labels&#34;][col]
         y_label = f&#34;{compound} {param_label}&#34;
         if unit:
             y_label += f&#34; [{unit}]&#34;
-        ax.set_ylabel(y_label, fontsize=14, fontweight=&#34;bold&#34;)
-
-        # Axis limits
-        ax.set_xlim(0, self.dose_range.max() * 1.05)
-        ax.set_ylim(bottom=0)
-
-        # Tick parameters
-        ax.tick_params(axis=&#34;both&#34;, which=&#34;major&#34;, labelsize=10)
+        return ChartAxis(label=y_label, min=0.0, grid=True)
 
     def _plot_simulation_line(
-        self, ax: Axes, df_compound: pd.DataFrame, param: str
+        self, plot: ChartPlot, df_compound: pd.DataFrame, param: str
     ) -&gt; None:
         &#34;&#34;&#34;Plot simulation line.&#34;&#34;&#34;
         if &#34;dose&#34; in df_compound.columns and param in df_compound.columns:
             df_sorted = df_compound.sort_values(by=&#34;dose&#34;)
-            self.fill_band(ax, df_sorted[&#34;dose&#34;], df_sorted, param, &#34;black&#34;)
-            ax.plot(df_sorted[&#34;dose&#34;], df_sorted[param], color=&#34;black&#34;, linewidth=2)
+            self.fill_band(plot, df_sorted[&#34;dose&#34;], df_sorted, param, &#34;black&#34;)
+            plot.curve(
+                df_sorted[&#34;dose&#34;].to_numpy(dtype=float),
+                df_sorted[param].to_numpy(dtype=float),
+                color=&#34;black&#34;,
+                width=2.0,
+                label=&#34;Simulation&#34;,
+                legend=&#34;Simulation&#34;,
+            )
 
     def _plot_study_data(
-        self, ax: Axes, df_study: pd.DataFrame, compound: str, param: str
+        self, plot: ChartPlot, df_study: pd.DataFrame, compound: str, param: str
     ) -&gt; None:
-        &#34;&#34;&#34;Plot study data points, colored by dose.&#34;&#34;&#34;
+        &#34;&#34;&#34;Plot study data points, colored by dose.
+
+        The legend shows the study data as an open square.
+        &#34;&#34;&#34;
         compound_prefixes = {&#34;glimepiride&#34;: &#34;gli&#34;, &#34;M1&#34;: &#34;m1&#34;, &#34;M2&#34;: &#34;m2&#34;}
         if compound not in compound_prefixes:
             return
@@ -543,43 +568,31 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
             color = self.dose_colors.get(row[&#34;Dose&#34;], &#34;gray&#34;)
             yerr = row[sd_col] if sd_col in row and pd.notna(row[sd_col]) else None
 
-            ax.errorbar(
-                x=row[&#34;Dose&#34;],
-                y=row[mean_col],
-                yerr=yerr,
-                fmt=&#34;s&#34;,
-                markersize=8,
-                markerfacecolor=color,
-                markeredgecolor=&#34;black&#34;,
-                ecolor=&#34;black&#34;,
-                capsize=3,
-                linestyle=&#34;None&#34;,
+            plot.curve(
+                [row[&#34;Dose&#34;]],
+                [row[mean_col]],
+                yerr=None if yerr is None else [yerr],
+                error_cap=3.0,
+                error_width=1.5,
+                line=&#34;none&#34;,
+                marker=&#34;square&#34;,
+                size=8.0,
+                color=&#34;black&#34;,
+                marker_fill=color,
+                marker_edge=&#34;black&#34;,
             )
-
-    def _add_legend(self, fig: Figure) -&gt; None:
-        &#34;&#34;&#34;Add legend to the figure.&#34;&#34;&#34;
-        legend_elements = [
-            Line2D([0], [0], color=&#34;black&#34;, lw=2, label=&#34;Simulation&#34;),
-            Line2D(
-                [0],
-                [0],
-                marker=&#34;s&#34;,
-                color=&#34;w&#34;,
-                markerfacecolor=&#34;w&#34;,
-                markeredgecolor=&#34;black&#34;,
-                markersize=8,
-                label=&#34;Study Data&#34;,
-                linestyle=&#34;None&#34;,
-            ),
-        ]
-
-        fig.legend(
-            handles=legend_elements,
-            loc=&#34;lower center&#34;,
-            ncol=2,
-            bbox_to_anchor=(0.5, 0.02),
-            frameon=True,
-            fontsize=15,
+        # the entry of the study data
+        plot.curve(
+            [np.nan],
+            [np.nan],
+            line=&#34;none&#34;,
+            marker=&#34;square&#34;,
+            size=8.0,
+            color=&#34;black&#34;,
+            marker_fill=&#34;white&#34;,
+            marker_edge=&#34;black&#34;,
+            label=&#34;Study Data&#34;,
+            legend=&#34;Study Data&#34;,
         )
 
 
@@ -597,11 +610,10 @@ if __name__ == &#34;__main__&#34;:
 </main>
 
 <footer>
-<a href="../index.html">all experiments</a> · <a href="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py" title="../../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py">scan_dose.py</a>
-</footer>
+<a href="../index.html">all experiments</a> · <a href="../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py" title="../../../src/pkdb_models/models/glimepiride/experiments/scans/scan_dose.py">scan_dose.py</a></footer>
 
-<div id="lightbox"><img alt=""></div>
-
+<div id="lightbox"></div>
+<script src="../figures.js" defer></script>
 <script>
 (function () {
   "use strict";
@@ -715,14 +727,31 @@ if __name__ == &#34;__main__&#34;:
 
   // ---- click a figure to enlarge it ------------------------------------
   const lightbox = document.getElementById("lightbox");
-  const lightboxImage = lightbox.querySelector("img");
-  function closeLightbox() { lightbox.classList.remove("open"); lightboxImage.src = ""; }
-  for (const image of document.querySelectorAll("figure img")) {
-    image.addEventListener("click", () => {
-      lightboxImage.src = image.getAttribute("src");
-      lightbox.classList.add("open");
-    });
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
   }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
   lightbox.addEventListener("click", closeLightbox);
 
   apply();

@@ -3,21 +3,30 @@
 The outputs are the pharmacokinetic parameters of glimepiride and its
 metabolites M1 and M2 in plasma after a single oral dose of 4 mg glimepiride
 (the non-compartmental analysis of `pkpdutils`) and the amount of M1 and M2
-excreted into the urine. The parameters are the parameters of the model with
-bounds of +-15 % around their value. The analyses are run as a script, the
-local analysis by default:
+excreted into the urine. The parameters are a list (`PARAMETER_IDS`): the
+covariates and the impairments of the individual, the fitted parameters, the
+activity of CYP2C9, the literature values of the chemistry and the reference
+physiology of the library, with bounds of +-15 % around their value (a
+severity, 0 in the healthy individual, from 0 to 15 % of its scale). A model
+of the library has hundreds of parameters, most of them initial assignments
+of the covariates, which an analysis of all constant parameters would vary as
+well. The values which initial assignments read (the covariates, `Kp_gli`,
+`ftissue_gli` and the fractions unbound, to which the distribution of the
+metabolites is tied) change before the simulation, as every scan of
+sbmlsim does. The analyses are run with run_sensitivity, the local analysis by
+default:
 
-    python -m pkdb_models.models.glimepiride.sensitivity.sensitivity_analysis
-    python -m pkdb_models.models.glimepiride.sensitivity.sensitivity_analysis local sampling
+    run_sensitivity pkdb_models.models.glimepiride
+    run_sensitivity pkdb_models.models.glimepiride local sampling
 
-The analyses run on `pkpdsim.sensitivity.SensitivityRunner`, which writes the
-table of the parameters into `results/sensitivity` of the model and the tables
-and figures of an analysis into `results/sensitivity/<analysis>`.
-An analysis does not vary a parameter which one of its groups sets
-(`pkpdsim.sensitivity.free_parameters`): `sampling`, over the groups, leaves out
-`KI__f_renal_function`, `f_cirrhosis` and `LI__f_cyp2c9`. The environment
-variable `PKPDSIM_SENSITIVITY_N` replaces the numbers of samples of the global
-analyses for a quick run, see `pkpdsim.sensitivity.sample_size`.
+The analyses run on `sbmlsim.sensitivity.runner.SensitivityRunner`, which writes the
+table of the parameters into `results/sensitivity` of the model and the tables and
+figures of an analysis into `results/sensitivity/<analysis>`. An analysis does not vary
+a parameter which one of its groups sets
+(`sbmlsim.sensitivity.parameters.free_parameters`): `sampling`, over the groups, leaves
+out `f_renal_function`, `CP_severity` and `LI__f_cyp2c9`. The environment variable
+`SBMLSIM_SENSITIVITY_N` replaces the numbers of samples of the global analyses for a
+quick run, see `sbmlsim.sensitivity.runner.sample_size`.
 
 The model without glimepiride is stationary, so the simulation of a group
 starts with the dose. The dose is followed for `END_HR` hours, long enough for
@@ -28,23 +37,19 @@ the slow terminal phase of glimepiride and its metabolites (half-lives of 30 to
 from collections.abc import Callable, Mapping
 
 import numpy as np
-from pkpdsim.sensitivity import (
+from pkpdsim.sensitivity import NonzeroLocalAnalysis, library_parameters, pk_observables
+from pkpdutils import NCAOptions
+from sbmlsim import Q
+from sbmlsim.sensitivity.parameters import SensitivityParameter
+from sbmlsim.sensitivity.runner import (
     FastAnalysis,
-    LocalAnalysis,
-    ParameterType,
     SamplingAnalysis,
     SensitivityGroup,
     SensitivityOutput,
-    SensitivityParameter,
     SensitivityRunner,
     SobolAnalysis,
-    parameters_from_sbml,
-    set_bounds,
-    set_relative_bounds,
 )
-from pkpdutils import NCAOptions
-from sbmlsim import Q
-from sbmlsim.simulation import PK, Custom, Formula, Simulation
+from sbmlsim.simulation import Custom, Simulation
 
 from pkdb_models.models.glimepiride import MODEL, MODEL_PATH
 from pkdb_models.models.glimepiride.experiments.base_experiment import (
@@ -86,6 +91,13 @@ PK_OUTPUTS_METABOLITE: dict[str, str] = {
 #: (`PODOSE_gli` in mg), so they are divided by the molecular weight (its value
 #: at the start, a value per simulation like the parameter of the analysis)
 PK_PER_DOSE_MASS: frozenset[str] = frozenset({"vz_f", "cl_f"})
+#: the outputs of the non-compartmental analysis by analyte, in plasma of the
+#: arm vein after the oral dose of glimepiride
+PK_OUTPUTS: dict[str, dict[str, str]] = {
+    "gli": PK_OUTPUTS_GLI,
+    "m1": PK_OUTPUTS_METABOLITE,
+    "m2": PK_OUTPUTS_METABOLITE,
+}
 
 
 def at_end(time: np.ndarray, values: dict[str, np.ndarray]) -> float:
@@ -99,7 +111,7 @@ def at_end(time: np.ndarray, values: dict[str, np.ndarray]) -> float:
 EXCRETION: dict[
     str, tuple[Callable[[np.ndarray, dict[str, np.ndarray]], float], str, str]
 ] = {
-    "aurine_m1_m2": (at_end, "Aurine_m1_m2", "mmole"),
+    "aurine_m1_m2": (at_end, "Aurine_gli_m1_m2", "mmole"),
 }
 
 #: the names of the analytes
@@ -131,37 +143,23 @@ OUTPUTS: list[SensitivityOutput] = [
 ]
 
 
-def _pk_observables(sid: str, outputs: Mapping[str, str]) -> list:
-    """Get the non-compartmental analysis of a substance in plasma and its outputs."""
-    pk_id = f"pk_{sid}"
-    return [
-        PK(
-            pk_id,
-            f"[Cve_{sid}]",
-            dose="PODOSE_gli",
-            route="oral",
-            options=NCAOptions(lloq=LLOQ),
-            parameters=list(outputs),
-        ),
-        *(
-            Formula(
-                f"{sid}_{key}",
-                f"{pk_id}.{key} / at(Mr_gli, 0)"
-                if key in PK_PER_DOSE_MASS
-                else f"{pk_id}.{key}",
-                unit=unit,
-            )
-            for key, unit in outputs.items()
-        ),
-    ]
-
-
 #: the observables of a simulation, the outputs with their units; the ids of
 #: the analyses (`pk_gli`, ...) are no species of the model
 OBSERVABLES = [
-    *_pk_observables("gli", PK_OUTPUTS_GLI),
-    *_pk_observables("m1", PK_OUTPUTS_METABOLITE),
-    *_pk_observables("m2", PK_OUTPUTS_METABOLITE),
+    *(
+        observable
+        for sid, outputs in PK_OUTPUTS.items()
+        for observable in pk_observables(
+            sid,
+            GlimepirideSimulationExperiment.plasma_id(sid),
+            outputs,
+            dose="PODOSE_gli",
+            route="oral",
+            options=NCAOptions(lloq=LLOQ),
+            per_dose_mass=PK_PER_DOSE_MASS,
+            mr="Mr_gli",
+        )
+    ),
     *(
         Custom(key, function, unit, symbols=[selection])
         for key, (function, selection, unit) in EXCRETION.items()
@@ -203,11 +201,7 @@ SENSITIVITY_GROUPS: list[SensitivityGroup] = [
             uid,
             name,
             sensitivity_simulation(
-                {
-                    "KI__f_renal_function": GlimepirideSimulationExperiment.renal_map[
-                        name
-                    ]
-                }
+                {"f_renal_function": GlimepirideSimulationExperiment.renal_map[name]}
             ),
             GlimepirideSimulationExperiment.renal_colors[name],
         )
@@ -222,7 +216,7 @@ SENSITIVITY_GROUPS: list[SensitivityGroup] = [
             uid,
             name,
             sensitivity_simulation(
-                {"f_cirrhosis": GlimepirideSimulationExperiment.cirrhosis_map[name]}
+                {"CP_severity": GlimepirideSimulationExperiment.cirrhosis_map[name]}
             ),
             GlimepirideSimulationExperiment.cirrhosis_colors[name],
         )
@@ -250,93 +244,74 @@ SENSITIVITY_GROUPS: list[SensitivityGroup] = [
 ]
 
 
+#: the parameters of the analyses: the covariates and the impairments of the
+#: individual, the fitted parameters, the activity of CYP2C9, the literature
+#: values of the chemistry (the fraction unbound of glimepiride, the Km of
+#: CYP2C9) and the reference physiology of the library
+PARAMETER_IDS: tuple[str, ...] = (
+    "BW",
+    "HEIGHT",
+    "f_renal_function",
+    "CP_severity",
+    "HF_severity",
+    "f_cardiac_function",
+    *(fp.pid for fp in parameters_pk),
+    "LI__f_cyp2c9",
+    "fu_ref_gli",
+    "LI__GLI2M1_Km",
+    "HCT_ref",
+    "CO_ref",
+    "GFR_ref",
+)
+
+#: the source of the classes of the renal function (the stages of chronic
+#: kidney disease by the GFR), in the form of the sources of the library
+STEVENS2024 = (
+    "Stevens PE, Ahmed SB, Carrero JJ, et al. (KDIGO CKD Work Group). KDIGO "
+    "2024 Clinical Practice Guideline for the Evaluation and Management of "
+    "Chronic Kidney Disease. Kidney Int 105(4S), S117-S314, 2024. "
+    "doi:10.1016/j.kint.2023.10.018"
+)
+
+#: the factors of the organ functions and of the activity of a protein, 1 in
+#: the healthy individual
+SCALING_IDS: tuple[str, ...] = (
+    "f_cardiac_function",
+    "f_renal_function",
+    "LI__f_cyp2c9",
+)
+
+
 def sensitivity_parameters() -> list[SensitivityParameter]:
-    """Get the parameters of the analyses with their bounds and references."""
-    parameters = parameters_from_sbml(
+    """Get the parameters of the analyses with their bounds and references.
+
+    The parameters of `PARAMETER_IDS` (`pkpdsim.sensitivity.library_parameters`):
+    the fitted parameters, the scaling factors (`SCALING_IDS`) and the
+    severities with their bounds, the references of their notes and the
+    guideline of the classes of the renal function, whose notes give no source.
+    """
+    return library_parameters(
         MODEL_PATH,
-        exclude_ids={
-            # molecular weights
-            "Mr_gli",
-            "Mr_m1",
-            "Mr_m2",
-            "GU__Mr_gli",
-            # reference values
-            "BW_ref",
-            # unchangeable values
-            "FQlu",
-            "FVhv",
-            "FVpo",
-            # dosing parameters
-            "PODOSE_gli",
-            "IVDOSE_gli",
-            "IVDOSE_m1",
-            "ti_gli",
-            "ti_m1",
-            "ti_m2",
-            # the fast equilibria of the liver
-            "LI__GLIIM_k",
-            "LI__M2EX_k",
-        },
-        exclude_na=True,
-        exclude_zero=True,
+        PARAMETER_IDS,
+        fit_ids=[fp.pid for fp in parameters_pk],
+        scaling_ids=SCALING_IDS,
+        references={"f_renal_function": STEVENS2024},
+        relative=BOUNDS_FRACTION,
     )
 
-    # the fitted parameters, their bounds are set relative to the value below
-    set_bounds(
-        parameters,
-        [(fp.pid, np.nan, np.nan, ParameterType.FIT) for fp in parameters_pk],
-    )
-    # the scaling factors of the organ functions and of the CYP2C9 activity
-    set_bounds(
-        parameters,
-        [
-            (uid, 1 - BOUNDS_FRACTION, 1 + BOUNDS_FRACTION, ParameterType.SCALING)
-            for uid in ["KI__f_renal_function", "LI__f_cyp2c9"]
-        ],
-    )
 
-    # the references of the values from the literature
-    references = {
-        "BW": r"\cite{Ogden2004, Jones2013, Thompson2009, Brown1997}",
-        "FQgu": r"\cite{Jones2013, Thompson2009, Brown1997}",
-        "FQh": r"\cite{Jones2013, Wynne1989, Thompson2009, Brown1997}",
-        "FQki": r"\cite{Jones2013, Thompson2009, Brown1997}",
-        "FVar": r"\cite{Jones2013, Thompson2009, Brown1997}",
-        "FVgu": r"\cite{Jones2013, Thompson2009, Brown1997}",
-        "FVki": r"\cite{Jones2013, Thompson2009, Brown1997}",
-        "FVli": r"\cite{Jones2013, Wynne1989, Thompson2009, Brown1997}",
-        "FVlu": r"\cite{Jones2013, Thompson2009, Brown1997}",
-        "FVve": r"\cite{Jones2013, Thompson2009, Brown1997}",
-        "COBW": r"\cite{Cattermole2017, Patel2021, Collis2001}",
-        "KI__f_renal_function": r"\cite{Stevens2024}",
-    }
-    by_uid = {p.uid: p for p in parameters}
-    for uid, reference in references.items():
-        p = by_uid[uid]
-        p.reference = reference
-        if p.type == ParameterType.NA:
-            p.type = ParameterType.DATA
-
-    # every parameter without bounds varies around its value
-    set_relative_bounds(parameters, BOUNDS_FRACTION)
-    return parameters
-
-
-#: the analyses of the script, with their groups and numbers of samples
+#: the analyses of the model, with their groups and numbers of samples
 SENSITIVITY = SensitivityRunner(
-    model=MODEL,
+    project=MODEL,
+    out=MODEL.results_dir / "sensitivity",
     parameters=sensitivity_parameters,
     outputs=OUTPUTS,
     observables=OBSERVABLES,
     analyses={
-        "local": LocalAnalysis(groups=SENSITIVITY_GROUPS[:1], delta=0.01),
+        "local": NonzeroLocalAnalysis(groups=SENSITIVITY_GROUPS[:1], delta=0.01),
         "sampling": SamplingAnalysis(groups=SENSITIVITY_GROUPS, n=1000),
         "fast": FastAnalysis(groups=SENSITIVITY_GROUPS[:1], n=1000),
         "sobol": SobolAnalysis(groups=SENSITIVITY_GROUPS[:1], n=4096),
     },
     default=("local",),
 )
-
-
-if __name__ == "__main__":
-    SENSITIVITY.main()

@@ -12,6 +12,7 @@ from pkpdsim.metadata import (
     Route,
     Tissue,
 )
+from pkpdsim.pbpk import Sex
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
@@ -27,13 +28,16 @@ from pkdb_models.models.glimepiride.experiments.base_experiment import (
 class Niemi2002(GlimepirideSimulationExperiment):
     """Simulation experiment of Niemi2002.
 
-    20 healthy Finnish volunteers (6 men, 14 women), single dose of 0.5 mg
+    20 healthy Finnish volunteers (6 men, 14 women, simulated on the female
+    build of the model, `sex`), single dose of 0.5 mg
     glimepiride after an overnight fast, breakfast 15 min after the dose,
     plasma to 12 hr by CYP2C9 genotype: *1/*1 (12), *1/*2 (5) and a group of
     two *1/*3 and one *2/*3 subject (3), simulated with the mean activity of
     its three diplotypes.
     """
 
+    #: most subjects are women: the female build of the model
+    sex: ClassVar[Sex] = Sex.FEMALE
     # the glimepiride study: 62 kg (48-78 kg); 68 kg is the glyburide study
     bodyweight = 62.0
 
@@ -61,7 +65,7 @@ class Niemi2002(GlimepirideSimulationExperiment):
                 label = str(label)
                 dset = DataSet.from_df(df_label, self.ureg)
                 if label.startswith("glimepiride_"):
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
                 dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -92,6 +96,8 @@ class Niemi2002(GlimepirideSimulationExperiment):
                     "BW": Q(self.bodyweight, "kg"),
                     "PODOSE_gli": Q(0.5, "mg"),
                     "LI__f_cyp2c9": Q(f_cyp2c9[group], "dimensionless"),
+                    # breakfast 15 min after the dose
+                    "FED": Q(1, "dimensionless"),
                 },
             )
         return tcsims
@@ -114,7 +120,7 @@ class Niemi2002(GlimepirideSimulationExperiment):
                     self,
                     task=self.to_sid(f"task_po_gli_{group}"),
                     xid="time",
-                    yid="[Cve_gli]",
+                    yid="Carm_gli",
                 ),
                 metadata=PKPDMappingMetaData(
                     tissue=Tissue.PLASMA,
@@ -146,7 +152,7 @@ class Niemi2002(GlimepirideSimulationExperiment):
             plot.add_data(
                 task=self.to_sid(f"task_po_gli_{group}"),
                 xid="time",
-                yid="[Cve_gli]",
+                yid="Carm_gli",
                 label=f"Sim 0.5mg PO ({self.group_labels[group]})",
                 color=self.cyp2c9_colors[genotype],
             )

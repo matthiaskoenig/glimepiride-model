@@ -130,10 +130,33 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -154,10 +177,13 @@ td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; t
 }
 
 figure { margin: 0; }
-figure img {
+figure img, figure svg {
   width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
   border-radius: 8px; cursor: zoom-in;
 }
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
 figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
 
 .mapping { }
@@ -181,15 +207,13 @@ pre.code {
   display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
 }
 #lightbox.open { display: flex; }
-#lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
 footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
 </style>
 <style>
-  /* an interactive figure is a page of its own, shown in place of the image */
-  figure iframe { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); }
   /* a figure of one panel is not stretched to the width of the page, a figure
      of many panels still uses it */
-  #figures figure img { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  #figures figure img, #figures figure svg { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
   .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
 </style>
 </head>
@@ -208,8 +232,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
   <nav class="sections">
 <a href="#overview">Overview</a>
 <a href="#figures">Figures</a>
-<a href="#code">Code</a>
-  </nav>
+<a href="#code">Code</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search figures, models, datasets …" autocomplete="off">
     <span id="hits"></span>
@@ -226,7 +249,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <table data-filter="row">
       <thead><tr><th data-sort="text">model</th><th data-sort="text">source</th></tr></thead>
       <tbody>
-      <tr><td class="mono">model</td><td><a href="../../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml" title="../../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml">glimepiride_body_flat.xml</a></td></tr>
+      <tr><td class="mono">model</td><td><a href="../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml" title="../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml">glimepiride_body_flat.xml</a></td></tr>
       </tbody>
     </table>
   </div>
@@ -243,29 +266,27 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <header>
       <span class="name mono">timecourse_po_hepatic</span>
       <span class="exp">
-<a href="HepaticRenalImpairmentExperiment_timecourse_po_hepatic.svg">svg</a>      </span>
+<a href="HepaticRenalImpairmentExperiment_timecourse_po_hepatic.svg">svg</a><a href="HepaticRenalImpairmentExperiment_timecourse_po_hepatic.json">spec</a>      </span>
     </header>
-    <figure>
-      <img loading="lazy" src="HepaticRenalImpairmentExperiment_timecourse_po_hepatic.svg" alt="timecourse_po_hepatic">
-    </figure>
-  </div>
+<figure data-figure="timecourse_po_hepatic" data-figure-spec-src="HepaticRenalImpairmentExperiment_timecourse_po_hepatic.spec.js">
+  <img loading="lazy" src="HepaticRenalImpairmentExperiment_timecourse_po_hepatic.svg" alt="timecourse_po_hepatic" width="1512" height="1080">
+<figcaption>Glimepiride Plasma [μM], M1 Plasma [μM], M2 Plasma [μM], M1+M2 Urine [μmol], M1 Urine [μmol] and 4 other quantities over Time [h] in 9 panels. Lines are the simulations of the model (Control, Mild cirrhosis, Moderate cirrhosis and Severe cirrhosis).</figcaption></figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">timecourse_po_renal</span>
       <span class="exp">
-<a href="HepaticRenalImpairmentExperiment_timecourse_po_renal.svg">svg</a>      </span>
+<a href="HepaticRenalImpairmentExperiment_timecourse_po_renal.svg">svg</a><a href="HepaticRenalImpairmentExperiment_timecourse_po_renal.json">spec</a>      </span>
     </header>
-    <figure>
-      <img loading="lazy" src="HepaticRenalImpairmentExperiment_timecourse_po_renal.svg" alt="timecourse_po_renal">
-    </figure>
-  </div>
+<figure data-figure="timecourse_po_renal" data-figure-spec-src="HepaticRenalImpairmentExperiment_timecourse_po_renal.spec.js">
+  <img loading="lazy" src="HepaticRenalImpairmentExperiment_timecourse_po_renal.svg" alt="timecourse_po_renal" width="1512" height="1080">
+<figcaption>Glimepiride Plasma [μM], M1 Plasma [μM], M2 Plasma [μM], M1+M2 Urine [μmol], M1 Urine [μmol] and 4 other quantities over Time [h] in 9 panels. Lines are the simulations of the model (Normal renal function, Mild renal impairment, Moderate renal impairment, Severe renal impairment and End stage renal disease).</figcaption></figure>  </div>
   <p class="empty hidden" data-empty>No figure matches the search.</p>
 </section>
 
 <section id="code">
   <h2>Code</h2>
   <div class="card">
-    <p><a href="../../../../src/pkdb_models/models/glimepiride/experiments/misc/hepatic_renal_impairment.py" title="../../../../src/pkdb_models/models/glimepiride/experiments/misc/hepatic_renal_impairment.py">hepatic_renal_impairment.py</a></p>
+    <p><a href="../../../src/pkdb_models/models/glimepiride/experiments/misc/hepatic_renal_impairment.py" title="../../../src/pkdb_models/models/glimepiride/experiments/misc/hepatic_renal_impairment.py">hepatic_renal_impairment.py</a></p>
     <pre class="code"><code>&#34;&#34;&#34;Dependency of the pharmacokinetics of glimepiride on hepatic and renal impairment.&#34;&#34;&#34;
 
 from collections.abc import Mapping
@@ -289,8 +310,8 @@ class HepaticRenalImpairmentExperiment(GlimepirideSimulationExperiment):
         &#34;renal&#34;: GlimepirideSimulationExperiment.renal_map,
     }
     parameters: ClassVar[dict[str, str]] = {
-        &#34;hepatic&#34;: &#34;f_cirrhosis&#34;,
-        &#34;renal&#34;: &#34;KI__f_renal_function&#34;,
+        &#34;hepatic&#34;: &#34;CP_severity&#34;,
+        &#34;renal&#34;: &#34;f_renal_function&#34;,
     }
     colors: ClassVar[dict[str, Mapping[str, str]]] = {
         &#34;hepatic&#34;: GlimepirideSimulationExperiment.cirrhosis_colors,
@@ -341,17 +362,17 @@ class HepaticRenalImpairmentExperiment(GlimepirideSimulationExperiment):
             # Species to plot in each subplot
             species = [
                 # plasma
-                &#34;[Cve_gli]&#34;,
-                &#34;[Cve_m1]&#34;,
-                &#34;[Cve_m2]&#34;,
+                &#34;Carm_gli&#34;,
+                &#34;Carm_gli_m1&#34;,
+                &#34;Carm_gli_m2&#34;,
                 # urine
-                &#34;Aurine_m1_m2&#34;,
-                &#34;Aurine_m1&#34;,
-                &#34;Aurine_m2&#34;,
+                &#34;Aurine_gli_m1_m2&#34;,
+                &#34;Aurine_gli_m1&#34;,
+                &#34;Aurine_gli_m2&#34;,
                 # feces
-                &#34;Afeces_m1_m2&#34;,
-                &#34;Afeces_m1&#34;,
-                &#34;Afeces_m2&#34;,
+                &#34;Afeces_gli_m1_m2&#34;,
+                &#34;Afeces_gli_m1&#34;,
+                &#34;Afeces_gli_m2&#34;,
             ]
 
             for ksid, sid in enumerate(species):
@@ -381,11 +402,10 @@ if __name__ == &#34;__main__&#34;:
 </main>
 
 <footer>
-<a href="../index.html">all experiments</a> · <a href="../../../../src/pkdb_models/models/glimepiride/experiments/misc/hepatic_renal_impairment.py" title="../../../../src/pkdb_models/models/glimepiride/experiments/misc/hepatic_renal_impairment.py">hepatic_renal_impairment.py</a>
-</footer>
+<a href="../index.html">all experiments</a> · <a href="../../../src/pkdb_models/models/glimepiride/experiments/misc/hepatic_renal_impairment.py" title="../../../src/pkdb_models/models/glimepiride/experiments/misc/hepatic_renal_impairment.py">hepatic_renal_impairment.py</a></footer>
 
-<div id="lightbox"><img alt=""></div>
-
+<div id="lightbox"></div>
+<script src="../figures.js" defer></script>
 <script>
 (function () {
   "use strict";
@@ -499,14 +519,31 @@ if __name__ == &#34;__main__&#34;:
 
   // ---- click a figure to enlarge it ------------------------------------
   const lightbox = document.getElementById("lightbox");
-  const lightboxImage = lightbox.querySelector("img");
-  function closeLightbox() { lightbox.classList.remove("open"); lightboxImage.src = ""; }
-  for (const image of document.querySelectorAll("figure img")) {
-    image.addEventListener("click", () => {
-      lightboxImage.src = image.getAttribute("src");
-      lightbox.classList.add("open");
-    });
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
   }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
   lightbox.addEventListener("click", closeLightbox);
 
   apply();

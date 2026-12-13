@@ -1,0 +1,22 @@
+{
+  "study": "Niemi2002",
+  "collected": "2024-11-26",
+  "dating": "git",
+  "dating_commit": "da94ac640096f51b72b05f0669930b712ee3c2a6",
+  "updated": "2026-10-25",
+  "released": "2024-12-06",
+  "pkdb_id": "PKDB00952",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Niemi2002_Fig2.tsv": "b8dea484f83534ee7b311477b8b91b40eb22b96be7adbaa9326aa5525d66d707",
+    ".Niemi2002_Fig3.tsv": "659706059631c96266cf137ec94645ee49a1ff724486407454eeebac918ffbe9",
+    ".Niemi2002_Tab1.tsv": "598b4bae94682ecd0384859f9a62f78a5504934332c13700ebddb29eefa70f6c",
+    ".Niemi2002_Tab2.tsv": "cd3724265a805848dbc44985de65a2efc743241abcf54568be5d3311ca03ad45",
+    ".Niemi2002_TabGroups.tsv": "4e496bc86700c6561af38850d283a334c221498fc0b8c116ae99441b1cbbb8c0",
+    ".Niemi2002_TabIndividuals.tsv": "7c391d2fd74712c3ec82791f1d74fb52d2a7e6432af6358e8ef0073ecc229b25",
+    ".Niemi2002_TabInterventions.tsv": "ec57194441fbbae59e5334f0b685fdc60fec9ccf7bc608f92dd7a66feadd1c20"
+  },
+  "versions": {}
+}

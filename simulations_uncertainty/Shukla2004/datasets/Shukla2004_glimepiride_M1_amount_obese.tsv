@@ -1,8 +1,8 @@
-study	group	individual	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	table	table_sd	mean_unit	value_unit	count_unit
-Shukla2004	obese		14.0	GLI8	cumulative amount	glimepiride-M1	urine	LC MS/MS	glimepiride-M1_amount_obese	0.0	hr		0.0							mole	µg	dimensionless
-Shukla2004	obese		14.0	GLI8	cumulative amount	glimepiride-M1	urine	LC MS/MS	glimepiride-M1_amount_obese	2.0	hr		1.0564353314232225e-07							mole	µg	dimensionless
-Shukla2004	obese		14.0	GLI8	cumulative amount	glimepiride-M1	urine	LC MS/MS	glimepiride-M1_amount_obese	4.0	hr		7.117038022219611e-07							mole	µg	dimensionless
-Shukla2004	obese		14.0	GLI8	cumulative amount	glimepiride-M1	urine	LC MS/MS	glimepiride-M1_amount_obese	6.0	hr		1.4567687201730764e-06							mole	µg	dimensionless
-Shukla2004	obese		14.0	GLI8	cumulative amount	glimepiride-M1	urine	LC MS/MS	glimepiride-M1_amount_obese	8.0	hr		2.107310476891575e-06							mole	µg	dimensionless
-Shukla2004	obese		14.0	GLI8	cumulative amount	glimepiride-M1	urine	LC MS/MS	glimepiride-M1_amount_obese	12.0	hr		2.674449444287197e-06							mole	µg	dimensionless
-Shukla2004	obese		14.0	GLI8	cumulative amount	glimepiride-M1	urine	LC MS/MS	glimepiride-M1_amount_obese	24.0	hr		3.347676759701551e-06		1.1369468240495837e-06		from Table 1	21.2	7.2	mole	µg	dimensionless
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+Shukla2004	obese		14	dimensionless	GLI8	cumulative amount	sample mean		glimepiride-M1	urine	HPLC	glimepiride-M1_amount_obese	0.0	hr		µg	0.0			mole		µg					µg		dimensionless		
+Shukla2004	obese		14	dimensionless	GLI8	cumulative amount	sample mean		glimepiride-M1	urine	HPLC	glimepiride-M1_amount_obese	2.0	hr		µg	1.0564353314232225e-07			mole		µg					µg		dimensionless		
+Shukla2004	obese		14	dimensionless	GLI8	cumulative amount	sample mean		glimepiride-M1	urine	HPLC	glimepiride-M1_amount_obese	4.0	hr		µg	7.117038022219611e-07			mole		µg					µg		dimensionless		
+Shukla2004	obese		14	dimensionless	GLI8	cumulative amount	sample mean		glimepiride-M1	urine	HPLC	glimepiride-M1_amount_obese	6.0	hr		µg	1.4567687201730764e-06			mole		µg					µg		dimensionless		
+Shukla2004	obese		14	dimensionless	GLI8	cumulative amount	sample mean		glimepiride-M1	urine	HPLC	glimepiride-M1_amount_obese	8.0	hr		µg	2.107310476891575e-06			mole		µg					µg		dimensionless		
+Shukla2004	obese		14	dimensionless	GLI8	cumulative amount	sample mean		glimepiride-M1	urine	HPLC	glimepiride-M1_amount_obese	12.0	hr		µg	2.674449444287197e-06			mole		µg					µg		dimensionless		
+Shukla2004	obese		14	dimensionless	GLI8	cumulative amount	sample mean		glimepiride-M1	urine	HPLC	glimepiride-M1_amount_obese	24.0	hr		µg	3.347676759701551e-06	1.1369468240495837e-06	3.0386182018387837e-07	mole		µg	0.33962264150943405				µg		dimensionless		

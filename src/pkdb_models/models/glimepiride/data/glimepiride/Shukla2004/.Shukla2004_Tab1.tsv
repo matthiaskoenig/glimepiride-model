@@ -1,31 +1,31 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-Shukla2004	normal	14.0	GLI8	cmax	glimepiride	plasma	LC MS/MS	NA	NA	547.0	NA	NA	NA	218.0	NA	NA	ng/ml	NA
-Shukla2004	normal	14.0	GLI8	tmax	glimepiride	plasma	LC MS/MS	NA	NA	2.89	NA	NA	NA	0.9	NA	NA	hr	NA
-Shukla2004	normal	14.0	GLI8	auc_end	glimepiride	plasma	LC MS/MS	24.0	hr	3205.0	NA	NA	NA	1033.0	NA	NA	ng*hr/ml	NA
-Shukla2004	normal	14.0	GLI8	auc_inf	glimepiride	plasma	LC MS/MS	NA	NA	4004.0	NA	NA	NA	1319.0	NA	NA	ng*hr/ml	NA
-Shukla2004	normal	14.0	GLI8	thalf	glimepiride	plasma	LC MS/MS	NA	NA	12.6	8.82	2.8	54.85	12.8	NA	NA	hr	NA
-Shukla2004	obese	14.0	GLI8	cmax	glimepiride	plasma	LC MS/MS	NA	NA	410.0	NA	NA	NA	124.0	NA	NA	ng/ml	NA
-Shukla2004	obese	14.0	GLI8	tmax	glimepiride	plasma	LC MS/MS	NA	NA	2.9	NA	NA	NA	0.89	NA	NA	hr	NA
-Shukla2004	obese	14.0	GLI8	auc_end	glimepiride	plasma	LC MS/MS	24.0	hr	2818.0	NA	NA	NA	1112.0	NA	NA	ng*hr/ml	NA
-Shukla2004	obese	14.0	GLI8	auc_inf	glimepiride	plasma	LC MS/MS	NA	NA	3281.0	NA	NA	NA	1362.0	NA	NA	ng*hr/ml	NA
-Shukla2004	obese	14.0	GLI8	thalf	glimepiride	plasma	LC MS/MS	NA	NA	8.89	8.18	2.5	16.58	3.91	NA	NA	hr	NA
-Shukla2004	normal	14.0	GLI8	cmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	180.0	NA	NA	NA	63.0	NA	NA	ng/ml	NA
-Shukla2004	normal	14.0	GLI8	tmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	4.5	NA	NA	NA	0.78	NA	NA	hr	NA
-Shukla2004	normal	14.0	GLI8	auc_end	glimepiride-M1	plasma	LC MS/MS	24.0	hr	1514.0	NA	NA	NA	573.0	NA	NA	ng*hr/ml	NA
-Shukla2004	normal	14.0	GLI8	auc_inf	glimepiride-M1	plasma	LC MS/MS	NA	NA	1887.0	NA	NA	NA	754.0	NA	NA	ng*hr/ml	NA
-Shukla2004	normal	14.0	GLI8	thalf	glimepiride-M1	plasma	LC MS/MS	NA	NA	9.76	NA	NA	NA	3.24	NA	NA	hr	NA
-Shukla2004	obese	14.0	GLI8	cmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	135.0	NA	NA	NA	52.0	NA	NA	ng/ml	NA
-Shukla2004	obese	14.0	GLI8	tmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	4.33	NA	NA	NA	0.82	NA	NA	hr	NA
-Shukla2004	obese	14.0	GLI8	auc_end	glimepiride-M1	plasma	LC MS/MS	24.0	hr	1253.0	NA	NA	NA	344.0	NA	NA	ng*hr/ml	NA
-Shukla2004	obese	14.0	GLI8	auc_inf	glimepiride-M1	plasma	LC MS/MS	NA	NA	1686.0	NA	NA	NA	476.0	NA	NA	ng*hr/ml	NA
-Shukla2004	obese	14.0	GLI8	thalf	glimepiride-M1	plasma	LC MS/MS	NA	NA	11.6	NA	NA	NA	5.2	NA	NA	hr	NA
-Shukla2004	normal	14.0	GLI8	cmax	glimepiride-M2	plasma	LC MS/MS	NA	NA	50.3	NA	NA	NA	15.7	NA	NA	ng/ml	NA
-Shukla2004	normal	14.0	GLI8	tmax	glimepiride-M2	plasma	LC MS/MS	NA	NA	5.0	NA	NA	NA	1.14	NA	NA	hr	NA
-Shukla2004	normal	14.0	GLI8	auc_end	glimepiride-M2	plasma	LC MS/MS	24.0	hr	454.0	NA	NA	NA	130.0	NA	NA	ng*hr/ml	NA
-Shukla2004	normal	14.0	GLI8	auc_inf	glimepiride-M2	plasma	LC MS/MS	NA	NA	549.0	NA	NA	NA	212.0	NA	NA	ng*hr/ml	NA
-Shukla2004	normal	14.0	GLI8	thalf	glimepiride-M2	plasma	LC MS/MS	NA	NA	7.09	NA	NA	NA	3.89	NA	NA	hr	NA
-Shukla2004	obese	14.0	GLI8	cmax	glimepiride-M2	plasma	LC MS/MS	NA	NA	36.5	NA	NA	NA	14.7	NA	NA	ng/ml	NA
-Shukla2004	obese	14.0	GLI8	tmax	glimepiride-M2	plasma	LC MS/MS	NA	NA	5.36	NA	NA	NA	1.45	NA	NA	hr	NA
-Shukla2004	obese	14.0	GLI8	auc_end	glimepiride-M2	plasma	LC MS/MS	24.0	hr	316.0	NA	NA	NA	119.0	NA	NA	ng*hr/ml	NA
-Shukla2004	obese	14.0	GLI8	auc_inf	glimepiride-M2	plasma	LC MS/MS	NA	NA	383.0	NA	NA	NA	211.0	NA	NA	ng*hr/ml	NA
-Shukla2004	obese	14.0	GLI8	thalf	glimepiride-M2	plasma	LC MS/MS	NA	NA	7.09	NA	NA	NA	4.87	NA	NA	hr	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Shukla2004	normal	NA	14	GLI8	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_normal	24.0	hr	NA	3205.0	NA	1033.0	276.0808628955344	0.3223088923556942	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	normal	NA	14	GLI8	auc_end	sample mean	NA	glimepiride-M1	serum	HPLC	auc_end_glimepiride_M1_serum_GLI8_normal	24.0	hr	NA	1514.0	NA	573.0	153.14069161581918	0.37846763540290623	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	normal	NA	14	GLI8	auc_end	sample mean	NA	glimepiride-M2	serum	HPLC	auc_end_glimepiride_M2_serum_GLI8_normal	24.0	hr	NA	454.0	NA	130.0	34.743961448615174	0.28634361233480177	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	normal	NA	14	GLI8	auc_inf	sample mean	NA	glimepiride	serum	HPLC	auc_inf_glimepiride_serum_GLI8_normal	NA	NA	NA	4004.0	NA	1319.0	352.5175780824878	0.3294205794205794	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	normal	NA	14	GLI8	auc_inf	sample mean	NA	glimepiride-M1	serum	HPLC	auc_inf_glimepiride_M1_serum_GLI8_normal	NA	NA	NA	1887.0	NA	754.0	201.514976401968	0.3995760466348702	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	normal	NA	14	GLI8	auc_inf	sample mean	NA	glimepiride-M2	serum	HPLC	auc_inf_glimepiride_M2_serum_GLI8_normal	NA	NA	NA	549.0	NA	212.0	56.65938328543397	0.3861566484517304	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	normal	NA	14	GLI8	cmax	sample mean	NA	glimepiride	serum	HPLC	cmax_glimepiride_serum_GLI8_normal	NA	NA	NA	547.0	NA	218.0	58.262950736908515	0.39853747714808047	NA	NA	NA	NA	NA	ng/ml	NA
+Shukla2004	normal	NA	14	GLI8	cmax	sample mean	NA	glimepiride-M1	serum	HPLC	cmax_glimepiride_M1_serum_GLI8_normal	NA	NA	NA	180.0	NA	63.0	16.837458240482736	0.35	NA	NA	NA	NA	NA	ng/ml	NA
+Shukla2004	normal	NA	14	GLI8	cmax	sample mean	NA	glimepiride-M2	serum	HPLC	cmax_glimepiride_M2_serum_GLI8_normal	NA	NA	NA	50.3	NA	15.7	4.196001498025063	0.3121272365805169	NA	NA	NA	NA	NA	ng/ml	NA
+Shukla2004	normal	NA	14	GLI8	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI8_normal	NA	NA	NA	12.6	8.82	12.8	3.420943896479032	1.015873015873016	2.8	54.85	NA	NA	NA	hr	When 2 outliers are excluded, mean ± SD is 8.46 ± 2.87 hours (Table 1 footnote c).
+Shukla2004	normal	NA	14	GLI8	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI8_normal	NA	NA	NA	9.76	NA	3.24	0.8659264237962551	0.33196721311475413	NA	NA	NA	NA	NA	hr	NA
+Shukla2004	normal	NA	14	GLI8	thalf	sample mean	NA	glimepiride-M2	serum	HPLC	thalf_glimepiride_M2_serum_GLI8_normal	NA	NA	NA	7.09	NA	3.89	1.0396462310393308	0.5486600846262342	NA	NA	NA	NA	NA	hr	NA
+Shukla2004	normal	NA	14	GLI8	tmax	sample mean	NA	glimepiride	serum	HPLC	tmax_glimepiride_serum_GLI8_normal	NA	NA	NA	2.89	NA	0.9	0.24053511772118197	0.31141868512110726	NA	NA	NA	NA	NA	hr	NA
+Shukla2004	normal	NA	14	GLI8	tmax	sample mean	NA	glimepiride-M1	serum	HPLC	tmax_glimepiride_M1_serum_GLI8_normal	NA	NA	NA	4.5	NA	0.78	0.20846376869169103	0.17333333333333334	NA	NA	NA	NA	NA	hr	NA
+Shukla2004	normal	NA	14	GLI8	tmax	sample mean	NA	glimepiride-M2	serum	HPLC	tmax_glimepiride_M2_serum_GLI8_normal	NA	NA	NA	5.0	NA	1.14	0.3046778157801638	0.22799999999999998	NA	NA	NA	NA	NA	hr	NA
+Shukla2004	obese	NA	14	GLI8	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_obese	24.0	hr	NA	2818.0	NA	1112.0	297.1945010066159	0.39460610361958837	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	obese	NA	14	GLI8	auc_end	sample mean	NA	glimepiride-M1	serum	HPLC	auc_end_glimepiride_M1_serum_GLI8_obese	24.0	hr	NA	1253.0	NA	344.0	91.93786721787399	0.2745411013567438	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	obese	NA	14	GLI8	auc_end	sample mean	NA	glimepiride-M2	serum	HPLC	auc_end_glimepiride_M2_serum_GLI8_obese	24.0	hr	NA	316.0	NA	119.0	31.804087787578503	0.37658227848101267	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	obese	NA	14	GLI8	auc_inf	sample mean	NA	glimepiride	serum	HPLC	auc_inf_glimepiride_serum_GLI8_obese	NA	NA	NA	3281.0	NA	1362.0	364.00981148472204	0.41511734227369707	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	obese	NA	14	GLI8	auc_inf	sample mean	NA	glimepiride-M1	serum	HPLC	auc_inf_glimepiride_M1_serum_GLI8_obese	NA	NA	NA	1686.0	NA	476.0	127.21635115031401	0.2823250296559905	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	obese	NA	14	GLI8	auc_inf	sample mean	NA	glimepiride-M2	serum	HPLC	auc_inf_glimepiride_M2_serum_GLI8_obese	NA	NA	NA	383.0	NA	211.0	56.392122043521546	0.5509138381201044	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Shukla2004	obese	NA	14	GLI8	cmax	sample mean	NA	glimepiride	serum	HPLC	cmax_glimepiride_serum_GLI8_obese	NA	NA	NA	410.0	NA	124.0	33.14039399714063	0.3024390243902439	NA	NA	NA	NA	NA	ng/ml	NA
+Shukla2004	obese	NA	14	GLI8	cmax	sample mean	NA	glimepiride-M1	serum	HPLC	cmax_glimepiride_M1_serum_GLI8_obese	NA	NA	NA	135.0	NA	52.0	13.897584579446068	0.3851851851851852	NA	NA	NA	NA	NA	ng/ml	NA
+Shukla2004	obese	NA	14	GLI8	cmax	sample mean	NA	glimepiride-M2	serum	HPLC	cmax_glimepiride_M2_serum_GLI8_obese	NA	NA	NA	36.5	NA	14.7	3.928740256112638	0.4027397260273972	NA	NA	NA	NA	NA	ng/ml	NA
+Shukla2004	obese	NA	14	GLI8	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI8_obese	NA	NA	NA	8.89	8.18	3.91	1.0449914558775795	0.4398200224971878	2.59	16.58	NA	NA	NA	hr	NA
+Shukla2004	obese	NA	14	GLI8	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI8_obese	NA	NA	NA	11.6	NA	5.2	1.389758457944607	0.4482758620689655	NA	NA	NA	NA	NA	hr	NA
+Shukla2004	obese	NA	14	GLI8	thalf	sample mean	NA	glimepiride-M2	serum	HPLC	thalf_glimepiride_M2_serum_GLI8_obese	NA	NA	NA	6.37	NA	4.87	1.3015622481135067	0.7645211930926217	NA	NA	NA	NA	NA	hr	NA
+Shukla2004	obese	NA	14	GLI8	tmax	sample mean	NA	glimepiride	serum	HPLC	tmax_glimepiride_serum_GLI8_obese	NA	NA	NA	2.9	NA	0.89	0.23786250530205771	0.30689655172413793	NA	NA	NA	NA	NA	hr	NA
+Shukla2004	obese	NA	14	GLI8	tmax	sample mean	NA	glimepiride-M1	serum	HPLC	tmax_glimepiride_M1_serum_GLI8_obese	NA	NA	NA	4.33	NA	0.82	0.219154218368188	0.18937644341801385	NA	NA	NA	NA	NA	hr	NA
+Shukla2004	obese	NA	14	GLI8	tmax	sample mean	NA	glimepiride-M2	serum	HPLC	tmax_glimepiride_M2_serum_GLI8_obese	NA	NA	NA	5.36	NA	1.45	0.3875288007730153	0.27052238805970147	NA	NA	NA	NA	NA	hr	NA

@@ -1,0 +1,24 @@
+{
+  "study": "Matsuki2007",
+  "collected": "2024-11-26",
+  "dating": "git",
+  "dating_commit": "c30c64cb54f8f7ecf0ca826aba4b940605012068",
+  "updated": "2026-10-25",
+  "released": "2024-12-06",
+  "pkdb_id": "PKDB00951",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Matsuki2007_Fig1.tsv": "fc18615f547943ee58f0f7d103fa4d674189bc9b84c651c55d406700b998f022",
+    ".Matsuki2007_Fig2.tsv": "9f1132425c606e1a3dfc4eac2cf2c57b5754764316dbd260a2ead4f712a7ab56",
+    ".Matsuki2007_Fig3A.tsv": "c6a2c7889206610ba796c10746910c374ad778149b5fddcdd8fbecb6d8e3b939",
+    ".Matsuki2007_Fig3B.tsv": "a5a1df6faafbb531a87bb6d97a527f8f062b1fc6de1337c7c7523cd22976f5ea",
+    ".Matsuki2007_Tab2.tsv": "f6c7bed112749c446bc68f71e0ce3782f3c99d3d56a16a68b2373a3c8e83f1b6",
+    ".Matsuki2007_Tab3.tsv": "43c38e5e9b1cee4e8499f1b010598ab9ea763dd44d2b60f0dbfe199aa7681356",
+    ".Matsuki2007_TabGroups.tsv": "0165b09d4f406b846dfd5600ae88a7444a9e2a87708fe5341ce84ab0d280aac4",
+    ".Matsuki2007_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Matsuki2007_TabInterventions.tsv": "4454c561ad39f938c2d311f7b81154871043b4ae25235a5654aa144d8af333d1"
+  },
+  "versions": {}
+}

@@ -1,0 +1,28 @@
+{
+  "study": "Badian1996",
+  "collected": "2024-10-18",
+  "dating": "git",
+  "dating_commit": "c1a212236a52a5556d66c1bcf04eb1e81f7cd813",
+  "updated": "2026-10-25",
+  "released": "2024-10-11",
+  "pkdb_id": "PKDB00908",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Badian1996_Fig2.tsv": "9cf332ab5906e39f621dda375bca12a3843f3bafa80108dcba21a8e28fc9b6ee",
+    ".Badian1996_Fig3.tsv": "46b5564a3ec7efd1c137fcaba4cdda252c92cbf88afe7a81351dbb9163a67c41",
+    ".Badian1996_Fig4.tsv": "da7a46eab4f61ff0347a995d13ac2d870b9a672e169acb4a63f2cb0de257dfc2",
+    ".Badian1996_Fig5.tsv": "3b95f75146c06eb09de7d1b331cc2aacd16eb55da9ada7728993b89d5fc9f479",
+    ".Badian1996_Fig6.tsv": "0257591a0bcc2ee3fd4ea198c7aee8017bc8d9f7d8b7249b473355453f9352f7",
+    ".Badian1996_Fig7.tsv": "12aab1cd88d08f93e928251bd9a04dac55620b71a9393266701b20401ed7b39e",
+    ".Badian1996_Tab1.tsv": "9353868e6a4ef34273a7c39d81ae6d470be93eaca758fe0f8dcef93951bcc53f",
+    ".Badian1996_Tab2.tsv": "1d3507678d693967b7272ad2bbb16e3fcfecc1bc48feea08b810fdd6143e0bb6",
+    ".Badian1996_Tab3.tsv": "56bb080e48799016166b98ae3122594e31962a1a37d9c8bfce8f1d9ffa07c843",
+    ".Badian1996_Tab4.tsv": "01b1b50348fd0ee97b0e32708c93e4cd5cf475dd68d3a216b74121913a6f86c4",
+    ".Badian1996_TabGroups.tsv": "55c7dbac0ad70994b1d8ceb63a5bcf2f9c39f83ed9aa9033b045cfe311eedf4b",
+    ".Badian1996_TabIndividuals.tsv": "a64231befa51dae6ead54993dba53c4edf0c0cd00a67096756bb79d76f2a3d6a",
+    ".Badian1996_TabInterventions.tsv": "79b1055afefb9340e6489e93659b1e1df74c4186e6acb6caa17b970b35bc3d16"
+  },
+  "versions": {}
+}

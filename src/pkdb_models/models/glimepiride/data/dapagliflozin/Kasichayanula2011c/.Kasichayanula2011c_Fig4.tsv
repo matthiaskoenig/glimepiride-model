@@ -1,113 +1,113 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	0.5	hr	NA	670.3878896991	203.984297891456	466.403591807644	95.204234510838	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	1.0	hr	NA	1154.80468045465	721.674399848026	433.130280606624	88.4123483028938	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	1.5	hr	NA	1461.29693959054	812.068820667733	649.228118922807	132.523134835653	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	2.0	hr	NA	1483.52092691225	968.825990593812	514.694936318438	105.061663931205	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	3.0	hr	NA	1484.58760224002	1850.62994679136	366.04234455134	74.7180807002344	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	5.0	hr	NA	1045.10122997372	713.326455714837	331.774774258883	67.7232422051115	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	8.0	hr	NA	758.095196867679	1002.15859941482	244.063402547141	49.819233427332	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	12.0	hr	NA	496.617485620183	666.184963642738	169.567478022555	34.6128165104884	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	16.0	hr	NA	334.996664042793	449.419922655212	114.423258612419	23.3565498589123	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	24.0	hr	NA	181.832642289648	254.930934170845	73.098291881197	14.9211263481636	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	32.0	hr	NA	128.569013938077	71.4416794491056	57.1273344889714	11.6610683219399	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	40.0	hr	NA	77.32981255952	29.3286634687008	48.0011490908192	9.79819352831398	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	48.0	hr	NA	52.3182323195915	16.6380148692422	35.6802174503493	7.283193888742	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	60.0	hr	NA	27.2529613053412	3.05428372663887	24.1986775787023	4.93953437649572	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	0.5	hr	NA	570.336110987395	269.643490808737	300.692620178658	61.3786240715184	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	1.0	hr	NA	1154.80468045465	721.804088750653	433.000591703997	88.385875666499	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	1.5	hr	NA	1299.33474748723	873.99797790248	425.33676958475	86.8215045271981	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	2.0	hr	NA	1358.24138548802	900.339341126871	457.902044361149	93.4688634051735	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	3.0	hr	NA	1359.3401068457	984.002220778128	375.337886067572	76.6155251667032	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	5.0	hr	NA	1045.10122997372	723.91480286007	321.18642711365	65.5619048946719	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	8.0	hr	NA	725.412267548844	487.904980935699	237.507286613145	48.4809718662636	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	12.0	hr	NA	482.239492804032	354.250390863459	127.989101940573	26.125666032622	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	16.0	hr	NA	320.554319152344	212.457649573936	108.096669578408	22.0651402801111	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	24.0	hr	NA	181.824474122811	124.114159823778	57.710314299033	11.7800685773562	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	32.0	hr	NA	134.355562924626	73.5750215201045	60.7805414045215	12.406776060932	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	40.0	hr	NA	92.2364022850586	36.5583443234642	55.6780579615944	11.3652359895844	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	48.0	hr	NA	67.1623758954754	117.368478832435	50.2061029369596	10.2482778474332	ng/ml	NA
-Kasichayanula2011c	NA	S1	24.0	DAP50, PIO45	concentration	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50, PIO45_S1	60.0	hr	NA	45.574276682343	4.67584091102634	40.8984357713167	8.34835824314306	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	0.0	hr	NA	7.07674774827921	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	0.5	hr	NA	315.028782158613	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	2.0	hr	NA	1037.01437138084	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	3.0	hr	NA	1036.82698692426	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	4.0	hr	NA	1036.56158357044	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	6.0	hr	NA	647.061679064792	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	8.0	hr	NA	441.199396415926	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	12.0	hr	NA	230.737667790654	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	16.0	hr	NA	105.704651911692	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	24.0	hr	NA	41.7656041302067	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	36.0	hr	NA	16.0092678316159	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	48.0	hr	NA	11.7244898029751	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	MET1000	concentration	metformin	plasma	LC MS/MS	metformin_MET1000_S2	72.0	hr	NA	7.07376437929608	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	0.0	hr	NA	3.54427414782385	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	0.5	hr	NA	280.051925906054	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	1.0	hr	NA	676.995690135623	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	1.5	hr	NA	935.653835818946	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	2.0	hr	NA	977.789322044833	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	3.0	hr	NA	977.568473632337	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	4.0	hr	NA	977.362393452153	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	6.0	hr	NA	656.652280268768	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	8.0	hr	NA	496.317582441778	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	12.0	hr	NA	255.772279094154	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	16.0	hr	NA	120.672588255763	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	24.0	hr	NA	47.6789579380789	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	36.0	hr	NA	17.7465111076073	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	48.0	hr	NA	11.8982675271991	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S2	18.0	DAP20, MET1000	concentration	metformin	plasma	LC MS/MS	metformin_DAP20, MET1000_S2	72.0	hr	NA	6.66957291040506	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	0.5	hr	NA	32.72373492823673	188.977233798127	18.245382759662007	4.30047795823371	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	1.0	hr	NA	66.95196150314855	434.802216378505	28.265985171978997	6.662356597341584	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	1.5	hr	NA	70.87442895364521	403.153683639668	19.09665944216593	4.5011257965218805	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	2.0	hr	NA	65.4651750609104	483.620839017227	37.663337671481344	8.877333823207739	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	3.0	hr	NA	37.954528408704334	276.192012938883	29.79532134931226	7.022824591243672	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	4.0	hr	NA	24.652671599403615	125.674278125468	12.882188326339556	3.0363609073589606	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	6.0	hr	NA	67.03248776391531	645.724280109063	61.063444148208404	14.392791813268056	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	8.0	hr	NA	128.15368532795108	1399.05390750138	100.60407536427755	23.71260796836105	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	12.0	hr	NA	53.4833412274212	436.325904335301	41.98475190587795	9.895900926360376	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	16.0	hr	NA	18.19177658555286	91.7772234117629	11.460031866101026	2.7011554150446537	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	24.0	hr	NA	5.918429206356859	21.4905178757682	4.06282602014709	0.9576172765423867	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	36.0	hr	NA	3.2136153727714363	8.69273517708803	1.848911445119954	0.4357926068859129	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	48.0	hr	NA	2.656666783162365	8.59430033340664	2.36280358460902	0.5569181457629735	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	0.5	hr	NA	38.366027433773574	244.477112451062	23.461041128521188	5.529820425224608	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	1.0	hr	NA	84.99370197541323	644.69020743015	42.94834803913477	10.123022713077386	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	1.5	hr	NA	100.79641350643556	834.19349465519	54.424451404427145	12.827966216809386	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	2.0	hr	NA	92.05166108439028	739.109594139345	49.70113358730066	11.71466953074626	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	3.0	hr	NA	61.86280851725154	455.319634371617	36.70549544323073	8.651568244906791	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	4.0	hr	NA	38.39663642069367	268.032264160566	27.846411442285273	6.563462120850196	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	6.0	hr	NA	93.19174477301216	835.37702966901	62.19425877347719	14.659327376532216	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	8.0	hr	NA	117.01927835529698	943.601255220844	53.232392368064254	12.546995207413753	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	12.0	hr	NA	56.609534467096736	442.979115990244	39.94828264839663	9.41590051914605	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	16.0	hr	NA	18.19198684594491	106.788475910038	15.027528436096205	3.542022420545767	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	24.0	hr	NA	6.555628760454478	21.4905178757682	3.4256264660494713	0.8074279013185632	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	36.0	hr	NA	3.9428448289740174	10.9103996617126	2.060323134698522	0.48562281999361656	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, GLI4	concentration	glimepiride	plasma	LC MS/MS	glimepiride_DAP20, GLI4_S3	48.0	hr	NA	3.1147346385956793	8.59416789139673	1.9046777148523462	0.4489368427156638	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	0.0	hr	NA	552.892857142858	NA	NA	NA	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	0.5	hr	NA	6364.0	8035.91071428571	1671.91071428571	394.073134536623	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	1.0	hr	NA	7451.55357142857	8295.625	844.07142857143	198.949543649558	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	1.5	hr	NA	7922.28571428571	8457.94642857142	535.66071428571	126.256441162218	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	2.0	hr	NA	8173.88392857142	8555.33928571428	381.455357142861	89.909889918551	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	3.0	hr	NA	8068.375	8441.71428571428	373.339285714281	87.9969135373033	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	4.0	hr	NA	7954.75	8246.92857142857	292.178571428571	68.8671497248468	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	6.0	hr	NA	7711.26785714285	8100.83928571428	389.57142857143	91.8228662997964	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	8.0	hr	NA	7435.32142857142	7889.82142857142	454.5	107.126677349762	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	12.0	hr	NA	6607.48214285714	7061.98214285714	454.5	107.126677349762	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	16.0	hr	NA	5958.19642857142	6412.69642857142	454.5	107.126677349762	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	24.0	hr	NA	5065.42857142857	5471.23214285714	405.803571428571	95.6488190622873	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	36.0	hr	NA	3831.78571428571	4205.125	373.33928571429	87.9969135373054	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	48.0	hr	NA	2906.55357142857	3296.125	389.57142857143	91.8228662997963	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	72.0	hr	NA	1372.61607142857	1900.16071428571	527.54464285714	124.343464780973	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	0.0	hr	NA	536.660714285715	1137.25	600.589285714285	141.560252212185	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	0.5	hr	NA	4529.76785714285	5081.66071428571	551.892857142861	130.082393924712	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	1.0	hr	NA	6364.0	7224.30357142857	860.30357142857	202.775496412049	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	1.5	hr	NA	7224.30357142857	7678.80357142857	454.5	107.126677349762	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	2.0	hr	NA	7646.33928571428	8068.375	422.03571428572	99.4747718247803	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	3.0	hr	NA	7824.89285714285	8003.44642857142	178.553571428571	42.0854803874063	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	4.0	hr	NA	7906.05357142857	8214.46428571428	308.410714285711	72.6931024873377	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	6.0	hr	NA	7841.125	8084.60714285714	243.48214285714	57.3892914373719	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	8.0	hr	NA	7565.17857142857	7906.05357142857	340.875	80.3450080123215	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	12.0	hr	NA	6818.5	7078.21428571428	259.71428571428	61.2152441998626	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	16.0	hr	NA	6161.09821428571	6412.69642857142	251.59821428571	59.3022678186173	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	24.0	hr	NA	5276.44642857142	5471.23214285714	194.78571428572	45.9114331498994	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	36.0	hr	NA	3994.10714285714	4302.51785714285	308.41071428571	72.6931024873374	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	48.0	hr	NA	3109.45535714285	3442.21428571428	332.75892857143	78.432031631076	ng/ml	NA
-Kasichayanula2011c	NA	S3	18.0	DAP20, SIT100	concentration	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20, SIT100_S3	72.0	hr	NA	1543.05357142857	1948.85714285714	405.80357142857	95.6488190622871	ng/ml	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	0.5	hr	NA	38.48	NA	23.6	5.562573345334175	0.6133056133056134	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	1.0	hr	NA	85.23	NA	43.07000000000001	10.15169635523487	0.5053384958348001	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	1.5	hr	NA	101.1	NA	54.5	12.845773191555615	0.5390702274975272	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	2.0	hr	NA	92.39	NA	49.80999999999999	11.740329590300643	0.5391276112133346	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	3.0	hr	NA	62.08	NA	36.769999999999996	8.666772114743118	0.5923002577319587	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	4.0	hr	NA	38.55	NA	27.870000000000005	6.569021997223028	0.72295719844358	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	6.0	hr	NA	93.44	NA	62.46000000000001	14.721963184303922	0.6684503424657535	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	8.0	hr	NA	117.5	NA	53.400000000000006	12.586500705120548	0.45446808510638304	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	12.0	hr	NA	56.84	NA	39.989999999999995	9.425733393216678	0.7035538353272343	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	16.0	hr	NA	18.27	NA	15.09	3.5567471093683345	0.825944170771757	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	24.0	hr	NA	6.573	NA	3.4369999999999994	0.8101086689793878	0.5228966986155483	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	36.0	hr	NA	3.954	NA	2.065	0.48672516771674024	0.5222559433485078	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_DAP20_GLI4_S3	48.0	hr	NA	3.127	NA	1.9089999999999998	0.44995561509503973	0.6104892868564119	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	0.5	hr	NA	32.81	NA	18.36	4.327493500861671	0.5595854922279793	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	1.0	hr	NA	67.17	NA	28.39999999999999	6.693944195232649	0.42280780110168215	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	1.5	hr	NA	71.06	NA	19.28	4.544339580425546	0.27132001125809174	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	2.0	hr	NA	65.67	NA	37.730000000000004	8.893046284722814	0.5745393634840872	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	3.0	hr	NA	38.12	NA	29.81000000000001	7.0262843823903305	0.7820041972717736	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	4.0	hr	NA	24.76	NA	12.929999999999996	3.0476302269140194	0.5222132471728592	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	6.0	hr	NA	67.29	NA	61.209999999999994	14.427335358809524	0.9096448209243571	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	8.0	hr	NA	128.5	NA	101.0	23.8059282999471	0.7859922178988327	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	12.0	hr	NA	53.63	NA	42.12	9.927779207859128	0.7853813164273726	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	16.0	hr	NA	18.24	NA	11.520000000000003	2.7152900397563435	0.6315789473684212	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	24.0	hr	NA	5.94	NA	4.069999999999999	0.9593081998097495	0.685185185185185	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	36.0	hr	NA	3.223	NA	1.8609999999999998	0.43864190659605495	0.5774123487434067	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	GLI4	concentration	sample mean	NA	glimepiride	plasma	LC MS/MS	glimepiride_GLI4_S3	48.0	hr	NA	2.666	NA	2.3699999999999997	0.5586143571373725	0.888972243060765	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	0.0	hr	NA	3.54427414782385	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	0.5	hr	NA	280.051925906054	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	1.0	hr	NA	676.995690135623	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	1.5	hr	NA	935.653835818946	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	2.0	hr	NA	977.789322044833	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	3.0	hr	NA	977.568473632337	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	4.0	hr	NA	977.362393452153	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	6.0	hr	NA	656.652280268768	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	8.0	hr	NA	496.317582441778	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	12.0	hr	NA	255.772279094154	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	16.0	hr	NA	120.672588255763	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	24.0	hr	NA	47.6789579380789	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	36.0	hr	NA	17.7465111076073	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	48.0	hr	NA	11.8982675271991	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	DAP20,MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_DAP20_MET1000_S2	72.0	hr	NA	6.66957291040506	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	0.0	hr	NA	7.07674774827921	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	0.5	hr	NA	315.028782158613	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	2.0	hr	NA	1037.01437138084	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	3.0	hr	NA	1036.82698692426	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	4.0	hr	NA	1036.56158357044	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	6.0	hr	NA	647.061679064792	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	8.0	hr	NA	441.199396415926	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	12.0	hr	NA	230.737667790654	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	16.0	hr	NA	105.704651911692	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	24.0	hr	NA	41.7656041302067	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	36.0	hr	NA	16.0092678316159	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	48.0	hr	NA	11.7244898029751	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S2	NA	18	MET1000	concentration	sample mean	NA	metformin	plasma	LC MS/MS	metformin_MET1000_S2	72.0	hr	NA	7.07376437929608	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	0.5	hr	NA	570.336110987395	NA	300.69262017865805	61.3786240715184	0.527220027604571	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	1.0	hr	NA	1154.80468045465	NA	433.000591703997	88.385875666499	0.3749556951341099	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	1.5	hr	NA	1299.33474748723	NA	425.3367695847501	86.8215045271981	0.3273496459686808	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	2.0	hr	NA	1358.24138548802	NA	457.9020443611489	93.4688634051735	0.33712862032739743	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	3.0	hr	NA	1359.3401068457	NA	375.33788606757184	76.6155251667032	0.2761177163664581	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	5.0	hr	NA	1045.10122997372	NA	321.18642711364987	65.5619048946719	0.3073256617655367	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	8.0	hr	NA	725.412267548844	NA	237.50728661314508	48.4809718662636	0.3274100773284111	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	12.0	hr	NA	482.239492804032	NA	127.989101940573	26.125666032622	0.26540568296546385	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	16.0	hr	NA	320.554319152344	NA	108.09666957840801	22.0651402801111	0.3372179475361705	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	24.0	hr	NA	181.824474122811	NA	57.710314299033016	11.7800685773562	0.3173957443157697	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	32.0	hr	NA	134.355562924626	NA	60.780541404521514	12.406776060932	0.4523857448211477	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	40.0	hr	NA	92.2364022850586	NA	55.678057961594405	11.3652359895844	0.6036451615872891	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	48.0	hr	NA	67.1623758954754	NA	50.206102936959596	10.2482778474332	0.7475331577771339	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	DAP50,PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_DAP50_PIO45_S1	60.0	hr	NA	45.574276682343	NA	40.898435771316656	8.34835824314306	0.8974017526681247	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	0.5	hr	NA	670.3878896991	NA	466.40359180764403	95.204234510838	0.6957219827121083	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	1.0	hr	NA	1154.80468045465	NA	433.13028060662396	88.4123483028938	0.3750679988897337	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	1.5	hr	NA	1461.29693959054	NA	649.228118922807	132.523134835653	0.4442821313953636	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	2.0	hr	NA	1483.52092691225	NA	514.694936318438	105.061663931205	0.34694147347803617	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	3.0	hr	NA	1484.58760224002	NA	366.04234455133997	74.7180807002344	0.24656163368132467	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	5.0	hr	NA	1045.10122997372	NA	331.77477425888287	67.7232422051115	0.3174570699407039	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	8.0	hr	NA	758.095196867679	NA	244.06340254714098	49.819233427332	0.3219429480038518	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	12.0	hr	NA	496.617485620183	NA	169.567478022555	34.6128165104884	0.3414448402089522	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	16.0	hr	NA	334.996664042793	NA	114.42325861241903	23.3565498589123	0.3415653673428892	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	24.0	hr	NA	181.832642289648	NA	73.09829188119701	14.9211263481636	0.40200863255760216	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	32.0	hr	NA	128.569013938077	NA	57.1273344889714	11.6610683219399	0.4443320574620396	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	40.0	hr	NA	77.32981255952	NA	48.0011490908192	9.79819352831398	0.6207327743601239	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	48.0	hr	NA	52.3182323195915	NA	35.6802174503493	7.283193888742	0.6819843841892993	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S1	NA	24	PIO45	concentration	sample mean	NA	pioglitazone	plasma	LC MS/MS	pioglitazone_PIO45_S1	60.0	hr	NA	27.2529613053412	NA	24.19867757870233	4.93953437649572	0.8879283725383534	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	0.0	hr	NA	1.448	NA	0.7469999999999999	0.17606958851545032	0.5158839779005524	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	0.5	hr	NA	22.86	NA	10.600000000000001	2.4984439601924686	0.4636920384951882	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	1.0	hr	NA	81.14	NA	65.76	15.499780643609125	0.8104510722208529	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	1.5	hr	NA	146.9	NA	54.29999999999998	12.798632739476508	0.36963921034717484	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	2.0	hr	NA	196.8	NA	66.80000000000001	15.744910994420461	0.33943089430894313	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	3.0	hr	NA	222.7	NA	29.0	6.83536555146996	0.13022002694207455	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	4.0	hr	NA	235.4	NA	55.79999999999998	13.152186130069781	0.23704333050127435	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	6.0	hr	NA	225.2	NA	41.30000000000001	9.734503354334807	0.18339253996447608	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	8.0	hr	NA	186.2	NA	49.20000000000002	11.596551211459385	0.26423200859291096	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	12.0	hr	NA	111.1	NA	21.900000000000006	5.161879502661798	0.19711971197119718	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	16.0	hr	NA	70.5	NA	13.39	3.1560532666959573	0.1899290780141844	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	24.0	hr	NA	38.29	NA	5.539999999999999	1.3057905225911577	0.14468529642204228	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	36.0	hr	NA	15.79	NA	3.740000000000002	0.8815264538792298	0.23685877137428765	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	48.0	hr	NA	8.561	NA	2.228999999999999	0.5253803384216047	0.26036677958182447	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	DAP20,SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_DAP20_SIT100_S3	72.0	hr	NA	2.902	NA	0.9419999999999997	0.22203152929257589	0.32460372157133	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	0.0	hr	NA	1.466	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	0.5	hr	NA	81.14	NA	176.16000000000003	41.52131019127408	2.171062361350752	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	1.0	hr	NA	171.9	NA	135.99999999999997	32.05550741379015	0.791157649796393	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	1.5	hr	NA	238.1	NA	106.50000000000003	25.102290732122444	0.44729105417891657	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	2.0	hr	NA	283.3	NA	85.09999999999997	20.058262359658393	0.30038828097423215	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	3.0	hr	NA	263.6	NA	77.19999999999999	18.19621450253382	0.29286798179059176	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	4.0	hr	NA	243.4	NA	54.400000000000006	12.822202965516064	0.22350041084634348	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	6.0	hr	NA	205.7	NA	63.80000000000001	15.037804213233915	0.3101604278074867	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	8.0	hr	NA	170.0	NA	62.80000000000001	14.802101952838399	0.36941176470588244	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	12.0	hr	NA	96.01	NA	35.489999999999995	8.365073221436857	0.3696489948963649	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	16.0	hr	NA	61.26	NA	22.630000000000003	5.333942152750525	0.36940907606921325	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	24.0	hr	NA	33.09	NA	10.739999999999995	2.531442276647839	0.3245693563009971	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	36.0	hr	NA	14.11	NA	4.16	0.980521403245346	0.29482636428065206	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	48.0	hr	NA	7.452	NA	2.292	0.5402295808265223	0.3075684380032206	NA	NA	NA	NA	NA	ng/ml	NA
+Kasichayanula2011c	S3	NA	18	SIT100	concentration	sample mean	NA	sitagliptin	plasma	LC MS/MS	sitagliptin_SIT100_S3	72.0	hr	NA	2.583	NA	1.1349999999999998	0.26752206554891045	0.43941153697251245	NA	NA	NA	NA	NA	ng/ml	NA

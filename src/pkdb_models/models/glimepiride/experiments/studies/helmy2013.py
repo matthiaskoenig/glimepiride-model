@@ -44,7 +44,7 @@ class Helmy2013(GlimepirideSimulationExperiment):
         df = self.load_dataframe("Fig1")
         for label, df_label in df.groupby("label"):
             dset = DataSet.from_df(df_label, self.ureg)
-            dset.unit_conversion("mean", 1 / self.Mr.gli)
+            dset.unit_conversion("mean", 1 / self.Mr["gli"])
             dsets[str(label)] = dset
         return dsets
 
@@ -80,7 +80,7 @@ class Helmy2013(GlimepirideSimulationExperiment):
                     self,
                     task=f"task_po_gli{dose}",
                     xid="time",
-                    yid="[Cve_gli]",
+                    yid="Carm_gli",
                 ),
                 metadata=PKPDMappingMetaData(
                     tissue=Tissue.PLASMA,
@@ -111,7 +111,7 @@ class Helmy2013(GlimepirideSimulationExperiment):
             plots[0].add_data(
                 task=f"task_po_gli{dose}",
                 xid="time",
-                yid="[Cve_gli]",
+                yid="Carm_gli",
                 label=f"Sim {dose}mg PO",
                 color=self.dose_colors[dose],
             )

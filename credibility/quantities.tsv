@@ -1,0 +1,25 @@
+context	quantity	description	ratio	coverage	n_points
+describe	Carm_gli	the plasma concentration of glimepiride	False	covered	142
+describe	Carm_gli_m1	the plasma concentration of hydroxy-glimepiride (M1)	False	uncovered	0
+describe	Carm_gli_m2	the plasma concentration of carboxy-glimepiride (M2)	False	uncovered	0
+describe	Aurine_gli_m1	the cumulative amount of M1 in urine	False	uncovered	0
+describe	Aurine_gli_m2	the cumulative amount of M2 in urine	False	uncovered	0
+describe	Aurine_gli_m1_m2	the cumulative amount of M1 and M2 in urine	False	uncovered	0
+describe	Afeces_gli	the cumulative amount of glimepiride in feces	False	uncovered	0
+describe	Afeces_gli_m1	the cumulative amount of M1 in feces	False	uncovered	0
+describe	Afeces_gli_m2	the cumulative amount of M2 in feces	False	uncovered	0
+dose	Carm_gli	the plasma concentration of glimepiride	False	covered	41
+renal	Carm_gli	the plasma concentration of glimepiride	False	covered	10
+renal	Carm_gli_m1	the plasma concentration of hydroxy-glimepiride (M1)	False	covered	18
+renal	Carm_gli_m2	the plasma concentration of carboxy-glimepiride (M2)	False	covered	20
+renal	Aurine_gli_m1_m2	the cumulative amount of M1 and M2 in urine	False	covered	3
+renal	m1_m2_auc_ratio	the AUC of M1 and M2 in renal impairment over the AUC with a normal renal function	True		0
+obesity	Carm_gli	the plasma concentration of glimepiride	False	covered	17
+obesity	Carm_gli_m1	the plasma concentration of hydroxy-glimepiride (M1)	False	covered	17
+obesity	Carm_gli_m2	the plasma concentration of carboxy-glimepiride (M2)	False	covered	17
+obesity	Aurine_gli_m1	the cumulative amount of M1 in urine	False	covered	6
+obesity	Aurine_gli_m2	the cumulative amount of M2 in urine	False	covered	6
+interaction	Carm_gli	the plasma concentration of glimepiride	False	covered	28
+interaction	Carm_gli_m1	the plasma concentration of hydroxy-glimepiride (M1)	False	covered	13
+interaction	gli_auc_ratio	the AUC of glimepiride with the coadministered drug over the AUC without it	True		0
+genotypes	Carm_gli	the plasma concentration of glimepiride	False	uncovered	0

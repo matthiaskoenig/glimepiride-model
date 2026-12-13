@@ -1,0 +1,3180 @@
+{
+ "contract": "figurereadouts/1",
+ "model": "glimepiride_body",
+ "keys": {
+  "lu": {
+   "label": "lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_gli]",
+     "label": "glimepiride, lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cis_gli]",
+     "label": "glimepiride, lung interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cic_gli]",
+     "label": "glimepiride, lung cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_is_gli",
+     "label": "glimepiride, lung interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_ic_gli",
+     "label": "glimepiride, lung cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), lung tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), lung tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), lung tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), lung tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lu/sub:gli": {
+   "label": "glimepiride, lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_gli]",
+     "label": "glimepiride, lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cis_gli]",
+     "label": "glimepiride, lung interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cic_gli]",
+     "label": "glimepiride, lung cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_is_gli",
+     "label": "glimepiride, lung interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_ic_gli",
+     "label": "glimepiride, lung cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lu/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), lung tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), lung tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lu/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), lung tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), lung tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he": {
+   "label": "heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_gli]",
+     "label": "glimepiride, heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cis_gli]",
+     "label": "glimepiride, heart interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cic_gli]",
+     "label": "glimepiride, heart cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_is_gli",
+     "label": "glimepiride, heart interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_ic_gli",
+     "label": "glimepiride, heart cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), heart tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), heart tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), heart tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), heart tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he/sub:gli": {
+   "label": "glimepiride, heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_gli]",
+     "label": "glimepiride, heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cis_gli]",
+     "label": "glimepiride, heart interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cic_gli]",
+     "label": "glimepiride, heart cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_is_gli",
+     "label": "glimepiride, heart interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_ic_gli",
+     "label": "glimepiride, heart cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), heart tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), heart tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), heart tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), heart tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br": {
+   "label": "brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_gli]",
+     "label": "glimepiride, brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cis_gli]",
+     "label": "glimepiride, brain interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cic_gli]",
+     "label": "glimepiride, brain cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_is_gli",
+     "label": "glimepiride, brain interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_ic_gli",
+     "label": "glimepiride, brain cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), brain tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), brain tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), brain tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), brain tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br/sub:gli": {
+   "label": "glimepiride, brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_gli]",
+     "label": "glimepiride, brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cis_gli]",
+     "label": "glimepiride, brain interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cic_gli]",
+     "label": "glimepiride, brain cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_is_gli",
+     "label": "glimepiride, brain interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_ic_gli",
+     "label": "glimepiride, brain cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), brain tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), brain tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), brain tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), brain tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li": {
+   "label": "liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_gli]",
+     "label": "glimepiride, liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_gli]",
+     "label": "glimepiride, liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_gli]",
+     "label": "glimepiride, liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_gli",
+     "label": "glimepiride, liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_gli",
+     "label": "glimepiride, liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_gli_m1",
+     "label": "hydroxy-glimepiride (M1), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_gli_m1",
+     "label": "hydroxy-glimepiride (M1), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_gli_m2]",
+     "label": "carboxy-glimepiride (M2), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_gli_m2]",
+     "label": "carboxy-glimepiride (M2), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_gli_m2",
+     "label": "carboxy-glimepiride (M2), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_gli_m2",
+     "label": "carboxy-glimepiride (M2), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/sub:gli": {
+   "label": "glimepiride, liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_gli]",
+     "label": "glimepiride, liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_gli]",
+     "label": "glimepiride, liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_gli]",
+     "label": "glimepiride, liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_gli",
+     "label": "glimepiride, liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_gli",
+     "label": "glimepiride, liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_gli_m1",
+     "label": "hydroxy-glimepiride (M1), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_gli_m1",
+     "label": "hydroxy-glimepiride (M1), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_gli_m2]",
+     "label": "carboxy-glimepiride (M2), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_gli_m2]",
+     "label": "carboxy-glimepiride (M2), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_gli_m2",
+     "label": "carboxy-glimepiride (M2), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_gli_m2",
+     "label": "carboxy-glimepiride (M2), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/txt:MET: GLI2M1: gli -> gli_m1 by CYP2C9 (Michaelis-Menten)": {
+   "label": "GLI2M1, liver",
+   "readouts": [
+    {
+     "id": "LI__GLI2M1",
+     "label": "GLI2M1, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "li/txt:MET: M12M2: gli_m1 -> gli_m2 (first order)": {
+   "label": "M12M2, liver",
+   "readouts": [
+    {
+     "id": "LI__M12M2",
+     "label": "M12M2, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "li/txt:TRA: M1BIL: gli_m1 cell -> bile (first order)": {
+   "label": "M1BIL, liver",
+   "readouts": [
+    {
+     "id": "LI__M1BIL",
+     "label": "M1BIL, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "li/txt:TRA: M2BIL: gli_m2 cell -> bile (first order)": {
+   "label": "M2BIL, liver",
+   "readouts": [
+    {
+     "id": "LI__M2BIL",
+     "label": "M2BIL, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "ki": {
+   "label": "kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_gli]",
+     "label": "glimepiride, kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cis_gli]",
+     "label": "glimepiride, kidney interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cic_gli]",
+     "label": "glimepiride, kidney cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_is_gli",
+     "label": "glimepiride, kidney interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_ic_gli",
+     "label": "glimepiride, kidney cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), kidney tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), kidney tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), kidney tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), kidney tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/sub:gli": {
+   "label": "glimepiride, kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_gli]",
+     "label": "glimepiride, kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cis_gli]",
+     "label": "glimepiride, kidney interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cic_gli]",
+     "label": "glimepiride, kidney cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_is_gli",
+     "label": "glimepiride, kidney interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_ic_gli",
+     "label": "glimepiride, kidney cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), kidney tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), kidney tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), kidney tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), kidney tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/txt:URI: filtered into the urine: gli_m1, gli_m2": {
+   "label": "kidney",
+   "readouts": []
+  },
+  "st": {
+   "label": "stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_gli]",
+     "label": "glimepiride, stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cis_gli]",
+     "label": "glimepiride, stomach interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cic_gli]",
+     "label": "glimepiride, stomach cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_is_gli",
+     "label": "glimepiride, stomach interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_ic_gli",
+     "label": "glimepiride, stomach cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), stomach tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), stomach tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), stomach tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), stomach tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "st/sub:gli": {
+   "label": "glimepiride, stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_gli]",
+     "label": "glimepiride, stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cis_gli]",
+     "label": "glimepiride, stomach interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cic_gli]",
+     "label": "glimepiride, stomach cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_is_gli",
+     "label": "glimepiride, stomach interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_ic_gli",
+     "label": "glimepiride, stomach cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "st/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), stomach tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), stomach tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "st/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), stomach tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), stomach tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si": {
+   "label": "small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_gli]",
+     "label": "glimepiride, small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cis_gli]",
+     "label": "glimepiride, small intestine interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cic_gli]",
+     "label": "glimepiride, small intestine cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GU__Cu_is_gli",
+     "label": "glimepiride, small intestine interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GU__Cu_ic_gli",
+     "label": "glimepiride, small intestine cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), small intestine tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GU__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), small intestine tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), small intestine tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GU__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), small intestine tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si/sub:gli": {
+   "label": "glimepiride, small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_gli]",
+     "label": "glimepiride, small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cis_gli]",
+     "label": "glimepiride, small intestine interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cic_gli]",
+     "label": "glimepiride, small intestine cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GU__Cu_is_gli",
+     "label": "glimepiride, small intestine interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GU__Cu_ic_gli",
+     "label": "glimepiride, small intestine cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), small intestine tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GU__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), small intestine tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), small intestine tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GU__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), small intestine tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "la": {
+   "label": "large intestine",
+   "readouts": []
+  },
+  "la/sub:gli": {
+   "label": "glimepiride, large intestine",
+   "readouts": []
+  },
+  "la/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), large intestine",
+   "readouts": []
+  },
+  "la/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), large intestine",
+   "readouts": []
+  },
+  "sp": {
+   "label": "spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_gli]",
+     "label": "glimepiride, spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cis_gli]",
+     "label": "glimepiride, spleen interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cic_gli]",
+     "label": "glimepiride, spleen cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_is_gli",
+     "label": "glimepiride, spleen interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_ic_gli",
+     "label": "glimepiride, spleen cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), spleen tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), spleen tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), spleen tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), spleen tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sp/sub:gli": {
+   "label": "glimepiride, spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_gli]",
+     "label": "glimepiride, spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cis_gli]",
+     "label": "glimepiride, spleen interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cic_gli]",
+     "label": "glimepiride, spleen cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_is_gli",
+     "label": "glimepiride, spleen interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_ic_gli",
+     "label": "glimepiride, spleen cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sp/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), spleen tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), spleen tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sp/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), spleen tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), spleen tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa": {
+   "label": "pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_gli]",
+     "label": "glimepiride, pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cis_gli]",
+     "label": "glimepiride, pancreas interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cic_gli]",
+     "label": "glimepiride, pancreas cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_is_gli",
+     "label": "glimepiride, pancreas interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_ic_gli",
+     "label": "glimepiride, pancreas cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), pancreas tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), pancreas tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), pancreas tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), pancreas tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa/sub:gli": {
+   "label": "glimepiride, pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_gli]",
+     "label": "glimepiride, pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cis_gli]",
+     "label": "glimepiride, pancreas interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cic_gli]",
+     "label": "glimepiride, pancreas cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_is_gli",
+     "label": "glimepiride, pancreas interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_ic_gli",
+     "label": "glimepiride, pancreas cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), pancreas tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), pancreas tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), pancreas tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), pancreas tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu": {
+   "label": "muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_gli]",
+     "label": "glimepiride, muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cis_gli]",
+     "label": "glimepiride, muscle interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cic_gli]",
+     "label": "glimepiride, muscle cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_is_gli",
+     "label": "glimepiride, muscle interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_ic_gli",
+     "label": "glimepiride, muscle cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), muscle tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), muscle tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), muscle tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), muscle tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu/sub:gli": {
+   "label": "glimepiride, muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_gli]",
+     "label": "glimepiride, muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cis_gli]",
+     "label": "glimepiride, muscle interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cic_gli]",
+     "label": "glimepiride, muscle cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_is_gli",
+     "label": "glimepiride, muscle interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_ic_gli",
+     "label": "glimepiride, muscle cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), muscle tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), muscle tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), muscle tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), muscle tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk": {
+   "label": "skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_gli]",
+     "label": "glimepiride, skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cis_gli]",
+     "label": "glimepiride, skin interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cic_gli]",
+     "label": "glimepiride, skin cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_is_gli",
+     "label": "glimepiride, skin interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_ic_gli",
+     "label": "glimepiride, skin cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), skin tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), skin tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), skin tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), skin tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk/sub:gli": {
+   "label": "glimepiride, skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_gli]",
+     "label": "glimepiride, skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cis_gli]",
+     "label": "glimepiride, skin interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cic_gli]",
+     "label": "glimepiride, skin cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_is_gli",
+     "label": "glimepiride, skin interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_ic_gli",
+     "label": "glimepiride, skin cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), skin tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), skin tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), skin tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), skin tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad": {
+   "label": "adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_gli]",
+     "label": "glimepiride, adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cis_gli]",
+     "label": "glimepiride, adipose tissue interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cic_gli]",
+     "label": "glimepiride, adipose tissue cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_is_gli",
+     "label": "glimepiride, adipose tissue interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_ic_gli",
+     "label": "glimepiride, adipose tissue cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), adipose tissue tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), adipose tissue tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), adipose tissue tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), adipose tissue tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad/sub:gli": {
+   "label": "glimepiride, adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_gli]",
+     "label": "glimepiride, adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cis_gli]",
+     "label": "glimepiride, adipose tissue interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cic_gli]",
+     "label": "glimepiride, adipose tissue cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_is_gli",
+     "label": "glimepiride, adipose tissue interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_ic_gli",
+     "label": "glimepiride, adipose tissue cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), adipose tissue tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), adipose tissue tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), adipose tissue tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), adipose tissue tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo": {
+   "label": "bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_gli]",
+     "label": "glimepiride, bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cis_gli]",
+     "label": "glimepiride, bone interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cic_gli]",
+     "label": "glimepiride, bone cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_is_gli",
+     "label": "glimepiride, bone interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_ic_gli",
+     "label": "glimepiride, bone cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), bone tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), bone tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), bone tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), bone tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo/sub:gli": {
+   "label": "glimepiride, bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_gli]",
+     "label": "glimepiride, bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cis_gli]",
+     "label": "glimepiride, bone interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cic_gli]",
+     "label": "glimepiride, bone cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_is_gli",
+     "label": "glimepiride, bone interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_ic_gli",
+     "label": "glimepiride, bone cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), bone tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), bone tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), bone tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), bone tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go": {
+   "label": "gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_gli]",
+     "label": "glimepiride, gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cis_gli]",
+     "label": "glimepiride, gonads interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cic_gli]",
+     "label": "glimepiride, gonads cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_is_gli",
+     "label": "glimepiride, gonads interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_ic_gli",
+     "label": "glimepiride, gonads cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), gonads tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), gonads tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), gonads tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), gonads tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go/sub:gli": {
+   "label": "glimepiride, gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_gli]",
+     "label": "glimepiride, gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cis_gli]",
+     "label": "glimepiride, gonads interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cic_gli]",
+     "label": "glimepiride, gonads cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_is_gli",
+     "label": "glimepiride, gonads interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_ic_gli",
+     "label": "glimepiride, gonads cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cti_gli_m1]",
+     "label": "hydroxy-glimepiride (M1), gonads tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_ti_gli_m1",
+     "label": "hydroxy-glimepiride (M1), gonads tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_gli_m2]",
+     "label": "carboxy-glimepiride (M2), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cti_gli_m2]",
+     "label": "carboxy-glimepiride (M2), gonads tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_ti_gli_m2",
+     "label": "carboxy-glimepiride (M2), gonads tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood": {
+   "label": "blood sample",
+   "readouts": [
+    {
+     "id": "Carm_gli",
+     "label": "glimepiride, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli",
+     "label": "glimepiride, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli",
+     "label": "glimepiride, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_gli_m1",
+     "label": "hydroxy-glimepiride (M1), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli_m1",
+     "label": "hydroxy-glimepiride (M1), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli_m1",
+     "label": "hydroxy-glimepiride (M1), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_gli_m2",
+     "label": "carboxy-glimepiride (M2), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli_m2",
+     "label": "carboxy-glimepiride (M2), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli_m2",
+     "label": "carboxy-glimepiride (M2), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/sub:gli": {
+   "label": "glimepiride, blood sample",
+   "readouts": [
+    {
+     "id": "Carm_gli",
+     "label": "glimepiride, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli",
+     "label": "glimepiride, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli",
+     "label": "glimepiride, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), blood sample",
+   "readouts": [
+    {
+     "id": "Carm_gli_m1",
+     "label": "hydroxy-glimepiride (M1), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli_m1",
+     "label": "hydroxy-glimepiride (M1), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli_m1",
+     "label": "hydroxy-glimepiride (M1), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), blood sample",
+   "readouts": [
+    {
+     "id": "Carm_gli_m2",
+     "label": "carboxy-glimepiride (M2), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli_m2",
+     "label": "carboxy-glimepiride (M2), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli_m2",
+     "label": "carboxy-glimepiride (M2), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/txt:OBS: arm vein: the observer Carm of every substance": {
+   "label": "blood sample",
+   "readouts": [
+    {
+     "id": "Carm_gli",
+     "label": "glimepiride, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli",
+     "label": "glimepiride, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli",
+     "label": "glimepiride, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_gli_m1",
+     "label": "hydroxy-glimepiride (M1), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli_m1",
+     "label": "hydroxy-glimepiride (M1), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli_m1",
+     "label": "hydroxy-glimepiride (M1), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_gli_m2",
+     "label": "carboxy-glimepiride (M2), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli_m2",
+     "label": "carboxy-glimepiride (M2), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli_m2",
+     "label": "carboxy-glimepiride (M2), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sample": {
+   "label": "blood sample",
+   "readouts": [
+    {
+     "id": "Carm_gli",
+     "label": "glimepiride, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli",
+     "label": "glimepiride, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli",
+     "label": "glimepiride, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_gli_m1",
+     "label": "hydroxy-glimepiride (M1), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli_m1",
+     "label": "hydroxy-glimepiride (M1), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli_m1",
+     "label": "hydroxy-glimepiride (M1), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_gli_m2",
+     "label": "carboxy-glimepiride (M2), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli_m2",
+     "label": "carboxy-glimepiride (M2), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli_m2",
+     "label": "carboxy-glimepiride (M2), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sub:gli": {
+   "label": "glimepiride",
+   "readouts": [
+    {
+     "id": "Carm_gli",
+     "label": "glimepiride, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli",
+     "label": "glimepiride, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli",
+     "label": "glimepiride, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1)",
+   "readouts": [
+    {
+     "id": "Carm_gli_m1",
+     "label": "hydroxy-glimepiride (M1), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli_m1",
+     "label": "hydroxy-glimepiride (M1), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli_m1",
+     "label": "hydroxy-glimepiride (M1), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2)",
+   "readouts": [
+    {
+     "id": "Carm_gli_m2",
+     "label": "carboxy-glimepiride (M2), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_gli_m2",
+     "label": "carboxy-glimepiride (M2), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_gli_m2",
+     "label": "carboxy-glimepiride (M2), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lumen": {
+   "label": "intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_gli",
+     "label": "glimepiride, stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_gli",
+     "label": "glimepiride, duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_gli",
+     "label": "glimepiride, upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_gli",
+     "label": "glimepiride, lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_gli",
+     "label": "glimepiride, upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_gli",
+     "label": "glimepiride, lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_gli",
+     "label": "glimepiride, caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_gli",
+     "label": "glimepiride, ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_gli",
+     "label": "glimepiride, transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_gli",
+     "label": "glimepiride, descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_gli",
+     "label": "glimepiride, sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_gli",
+     "label": "glimepiride, rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_st_gli_m1",
+     "label": "hydroxy-glimepiride (M1), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_gli_m1",
+     "label": "hydroxy-glimepiride (M1), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_gli_m1",
+     "label": "hydroxy-glimepiride (M1), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_gli_m1",
+     "label": "hydroxy-glimepiride (M1), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_gli_m1",
+     "label": "hydroxy-glimepiride (M1), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_gli_m1",
+     "label": "hydroxy-glimepiride (M1), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_gli_m1",
+     "label": "hydroxy-glimepiride (M1), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_gli_m1",
+     "label": "hydroxy-glimepiride (M1), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_gli_m1",
+     "label": "hydroxy-glimepiride (M1), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_gli_m1",
+     "label": "hydroxy-glimepiride (M1), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_gli_m1",
+     "label": "hydroxy-glimepiride (M1), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_gli_m1",
+     "label": "hydroxy-glimepiride (M1), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_st_gli_m2",
+     "label": "carboxy-glimepiride (M2), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_gli_m2",
+     "label": "carboxy-glimepiride (M2), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_gli_m2",
+     "label": "carboxy-glimepiride (M2), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_gli_m2",
+     "label": "carboxy-glimepiride (M2), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_gli_m2",
+     "label": "carboxy-glimepiride (M2), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_gli_m2",
+     "label": "carboxy-glimepiride (M2), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_gli_m2",
+     "label": "carboxy-glimepiride (M2), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_gli_m2",
+     "label": "carboxy-glimepiride (M2), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_gli_m2",
+     "label": "carboxy-glimepiride (M2), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_gli_m2",
+     "label": "carboxy-glimepiride (M2), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_gli_m2",
+     "label": "carboxy-glimepiride (M2), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_gli_m2",
+     "label": "carboxy-glimepiride (M2), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/sub:gli": {
+   "label": "glimepiride, intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_gli",
+     "label": "glimepiride, stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_gli",
+     "label": "glimepiride, duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_gli",
+     "label": "glimepiride, upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_gli",
+     "label": "glimepiride, lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_gli",
+     "label": "glimepiride, upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_gli",
+     "label": "glimepiride, lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_gli",
+     "label": "glimepiride, caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_gli",
+     "label": "glimepiride, ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_gli",
+     "label": "glimepiride, transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_gli",
+     "label": "glimepiride, descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_gli",
+     "label": "glimepiride, sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_gli",
+     "label": "glimepiride, rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_gli_m1",
+     "label": "hydroxy-glimepiride (M1), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_gli_m1",
+     "label": "hydroxy-glimepiride (M1), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_gli_m1",
+     "label": "hydroxy-glimepiride (M1), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_gli_m1",
+     "label": "hydroxy-glimepiride (M1), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_gli_m1",
+     "label": "hydroxy-glimepiride (M1), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_gli_m1",
+     "label": "hydroxy-glimepiride (M1), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_gli_m1",
+     "label": "hydroxy-glimepiride (M1), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_gli_m1",
+     "label": "hydroxy-glimepiride (M1), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_gli_m1",
+     "label": "hydroxy-glimepiride (M1), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_gli_m1",
+     "label": "hydroxy-glimepiride (M1), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_gli_m1",
+     "label": "hydroxy-glimepiride (M1), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_gli_m1",
+     "label": "hydroxy-glimepiride (M1), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_gli_m2",
+     "label": "carboxy-glimepiride (M2), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_gli_m2",
+     "label": "carboxy-glimepiride (M2), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_gli_m2",
+     "label": "carboxy-glimepiride (M2), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_gli_m2",
+     "label": "carboxy-glimepiride (M2), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_gli_m2",
+     "label": "carboxy-glimepiride (M2), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_gli_m2",
+     "label": "carboxy-glimepiride (M2), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_gli_m2",
+     "label": "carboxy-glimepiride (M2), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_gli_m2",
+     "label": "carboxy-glimepiride (M2), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_gli_m2",
+     "label": "carboxy-glimepiride (M2), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_gli_m2",
+     "label": "carboxy-glimepiride (M2), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_gli_m2",
+     "label": "carboxy-glimepiride (M2), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_gli_m2",
+     "label": "carboxy-glimepiride (M2), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/txt:ORL: tablet gli (first order dissolution)": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "lumen/txt:ABS: into the intestinal wall: gli": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "lumen/txt:BIL: bile into du: gli_m1, gli_m2": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "lumen/txt:FEC: from the last segment: gli, gli_m1, gli_m2": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "urine": {
+   "label": "urine",
+   "readouts": [
+    {
+     "id": "Aurine_gli_m1",
+     "label": "hydroxy-glimepiride (M1), urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_gli_m1",
+     "label": "hydroxy-glimepiride (M1), urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    },
+    {
+     "id": "Aurine_gli_m2",
+     "label": "carboxy-glimepiride (M2), urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_gli_m2",
+     "label": "carboxy-glimepiride (M2), urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "urine/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), urine",
+   "readouts": [
+    {
+     "id": "Aurine_gli_m1",
+     "label": "hydroxy-glimepiride (M1), urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_gli_m1",
+     "label": "hydroxy-glimepiride (M1), urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "urine/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), urine",
+   "readouts": [
+    {
+     "id": "Aurine_gli_m2",
+     "label": "carboxy-glimepiride (M2), urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_gli_m2",
+     "label": "carboxy-glimepiride (M2), urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "feces": {
+   "label": "feces",
+   "readouts": [
+    {
+     "id": "Afeces_gli",
+     "label": "glimepiride, feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Afeces_gli_m1",
+     "label": "hydroxy-glimepiride (M1), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Afeces_gli_m2",
+     "label": "carboxy-glimepiride (M2), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "feces/sub:gli": {
+   "label": "glimepiride, feces",
+   "readouts": [
+    {
+     "id": "Afeces_gli",
+     "label": "glimepiride, feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "feces/sub:gli_m1": {
+   "label": "hydroxy-glimepiride (M1), feces",
+   "readouts": [
+    {
+     "id": "Afeces_gli_m1",
+     "label": "hydroxy-glimepiride (M1), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "feces/sub:gli_m2": {
+   "label": "carboxy-glimepiride (M2), feces",
+   "readouts": [
+    {
+     "id": "Afeces_gli_m2",
+     "label": "carboxy-glimepiride (M2), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "iv": {
+   "label": "intravenous dose",
+   "readouts": []
+  },
+  "route:iv": {
+   "label": "intravenous dose",
+   "readouts": []
+  },
+  "iv/txt:IV: gli into the venous blood": {
+   "label": "intravenous dose",
+   "readouts": []
+  },
+  "iv/txt:IV: gli_m1 into the venous blood": {
+   "label": "intravenous dose",
+   "readouts": []
+  },
+  "route:oral": {
+   "label": "oral dose",
+   "readouts": []
+  },
+  "bladder": {
+   "label": "bladder",
+   "readouts": []
+  },
+  "gallbladder": {
+   "label": "gallbladder",
+   "readouts": []
+  },
+  "uterus": {
+   "label": "uterus",
+   "readouts": []
+  }
+ }
+}

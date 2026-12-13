@@ -1,37 +1,37 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-Choi2014	all	23.0	GLI4, GEM50	cmax	gemigliptin	plasma	LC MS/MS	NA	NA	81.37	NA	NA	NA	18.66	NA	22.93	ng/ml	cmax steady state
-Choi2014	all	23.0	GLI4, GEM50	auc_end	gemigliptin	plasma	LC MS/MS	24.0	hr	799.26	NA	NA	NA	133.9	NA	16.75	ng/ml*hr	AUC end steady state
-Choi2014	all	23.0	GLI4, GEM50	tmax	gemigliptin	plasma	LC MS/MS	NA	NA	NA	3.0	0.5	3.0	NA	NA	53.27	hr	NA
-Choi2014	all	23.0	GLI4, GEM50	thalf	gemigliptin	plasma	LC MS/MS	NA	NA	10.45	NA	NA	NA	0.09	NA	0.83	hr	NA
-Choi2014	all	23.0	GEM50	cmax	gemigliptin	plasma	LC MS/MS	NA	NA	80.17	NA	NA	NA	15.67	NA	19.55	ng/ml	cmax steady state
-Choi2014	all	23.0	GEM50	auc_end	gemigliptin	plasma	LC MS/MS	24.0	hr	797.93	NA	NA	NA	122.08	NA	15.3	ng/ml*hr	AUC end steady state
-Choi2014	all	23.0	GEM50	tmax	gemigliptin	plasma	LC MS/MS	NA	NA	NA	1.52	0.5	6.0	NA	NA	73.4	hr	NA
-Choi2014	all	23.0	GEM50	thalf	gemigliptin	plasma	LC MS/MS	NA	NA	8.77	NA	NA	NA	0.79	NA	9.05	hr	NA
-Choi2014	all	23.0	GLI4, GEM50	cmax	LC15-0636	plasma	LC MS/MS	NA	NA	17.83	NA	NA	NA	3.99	NA	23.37	ng/ml	cmax steady state
-Choi2014	all	23.0	GLI4, GEM50	auc_end	LC15-0636	plasma	LC MS/MS	24.0	hr	247.55	NA	NA	NA	36.35	NA	14.68	ng/ml*hr	AUC end steady state
-Choi2014	all	23.0	GLI4, GEM50	tmax	LC15-0636	plasma	LC MS/MS	NA	NA	NA	4.0	1.0	5.0	NA	NA	48.02	hr	NA
-Choi2014	all	23.0	GLI4, GEM50	thalf	LC15-0636	plasma	LC MS/MS	NA	NA	9.16	NA	NA	NA	0.12	NA	1.34	hr	NA
-Choi2014	all	23.0	GLI4, GEM50	auc_ratio	LC15-0636/gemigliptin	plasma	LC MS/MS	NA	NA	0.3	NA	NA	NA	0.05	NA	17.8	ng/ml*hr	NA
-Choi2014	all	23.0	GEM50	cmax	LC15-0636	plasma	LC MS/MS	NA	NA	17.71	NA	NA	NA	4.45	NA	25.12	ng/ml	cmax steady state
-Choi2014	all	23.0	GEM50	auc_end	LC15-0636	plasma	LC MS/MS	24.0	hr	233.32	NA	NA	NA	34.24	NA	14.67	ng/ml*hr	AUC end steady state
-Choi2014	all	23.0	GEM50	tmax	LC15-0636	plasma	LC MS/MS	NA	NA	NA	5.0	1.0	12.0	NA	NA	62.87	hr	NA
-Choi2014	all	23.0	GEM50	thalf	LC15-0636	plasma	LC MS/MS	NA	NA	5.69	NA	NA	NA	0.36	NA	6.37	hr	NA
-Choi2014	all	23.0	GEM50	auc_ratio	LC15-0636/gemigliptin	plasma	LC MS/MS	NA	NA	0.31	NA	NA	NA	0.05	NA	15.76	ng/ml*hr	NA
-Choi2014	all	23.0	GLI4, GEM50	cmax	glimepiride	plasma	LC MS/MS	NA	NA	231.32	NA	NA	NA	71.58	NA	30.94	ng/ml	cmax steady state
-Choi2014	all	23.0	GLI4, GEM50	auc_end	glimepiride	plasma	LC MS/MS	24.0	hr	1086.49	NA	NA	NA	323.76	NA	29.8	ng/ml*hr	AUC end steady state
-Choi2014	all	23.0	GLI4, GEM50	tmax	glimepiride	plasma	LC MS/MS	NA	NA	NA	3.0	2.0	5.0	NA	NA	23.66	hr	NA
-Choi2014	all	23.0	GLI4, GEM50	thalf	glimepiride	plasma	LC MS/MS	NA	NA	NA	6.54	NA	NA	2.3	NA	35.21	hr	NA
-Choi2014	all	23.0	GLI4	cmax	glimepiride	plasma	LC MS/MS	NA	NA	227.05	NA	NA	NA	72.64	NA	31.99	ng/ml	cmax steady state
-Choi2014	all	23.0	GLI4	auc_end	glimepiride	plasma	LC MS/MS	24.0	hr	1104.95	NA	NA	NA	365.0	NA	33.03	ng/ml*hr	AUC end steady state
-Choi2014	all	23.0	GLI4	tmax	glimepiride	plasma	LC MS/MS	NA	NA	NA	4.0	2.0	5.0	NA	NA	26.23	hr	NA
-Choi2014	all	23.0	GLI4	thalf	glimepiride	plasma	LC MS/MS	NA	NA	6.37	NA	NA	NA	2.9	NA	45.42	hr	NA
-Choi2014	all	23.0	GLI4, GEM50	cmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	29.58	NA	NA	NA	8.23	NA	27.52	ng/ml	cmax steady state
-Choi2014	all	23.0	GLI4, GEM50	auc_end	glimepiride-M1	plasma	LC MS/MS	24.0	hr	191.85	NA	NA	NA	46.85	NA	24.42	ng/ml*hr	AUC end steady state
-Choi2014	all	23.0	GLI4, GEM50	tmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	NA	4.0	3.0	6.0	NA	NA	21.52	hr	NA
-Choi2014	all	23.0	GLI4, GEM50	thalf	glimepiride-M1	plasma	LC MS/MS	NA	NA	5.87	NA	NA	NA	2.19	NA	37.24	hr	NA
-Choi2014	all	23.0	GLI4, GEM50	auc_ratio	glimepiride-M1/glimepiride	plasma	LC MS/MS	NA	NA	0.18	NA	NA	NA	0.03	NA	16.01	ng/ml*hr	NA
-Choi2014	all	23.0	GLI4	cmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	28.26	NA	NA	NA	8.4	NA	29.74	ng/ml	cmax steady state
-Choi2014	all	23.0	GLI4	auc_end	glimepiride-M1	plasma	LC MS/MS	24.0	hr	189.88	NA	NA	NA	52.77	NA	27.79	ng/ml*hr	AUC end steady state
-Choi2014	all	23.0	GLI4	tmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	NA	4.0	3.0	6.0	NA	NA	25.57	hr	NA
-Choi2014	all	23.0	GLI4	thalf	glimepiride-M1	plasma	LC MS/MS	NA	NA	6.42	NA	NA	NA	2.18	NA	33.93	hr	NA
-Choi2014	all	23.0	GLI4	auc_ratio	glimepiride-M1/glimepiride	plasma	LC MS/MS	NA	NA	0.18	NA	NA	NA	0.03	NA	19.51	ng/ml*hr	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Choi2014	all	NA	23	GEM50	auc_end	sample mean	NA	gemigliptin	plasma	LC MS/MS	auc_end_gemigliptin_plasma_GEM50_all	24.0	hr	NA	797.93	NA	122.08	25.45543966808769	0.153	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GEM50	auc_end	sample mean	NA	LC15-0636	plasma	LC MS/MS	auc_end_LC15_0636_plasma_GEM50_all	24.0	hr	NA	233.32	NA	34.24	7.139533537314241	0.1467	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GEM50	auc_ratio	sample mean	NA	LC15-0636/gemigliptin	plasma	LC MS/MS	auc_ratio_LC15_0636_gemigliptin_plasma_GEM50_all	NA	NA	NA	0.31	NA	0.05	0.01042572070285374	0.1576	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GEM50	cmax	sample mean	NA	gemigliptin	plasma	LC MS/MS	cmax_gemigliptin_plasma_GEM50_all	NA	NA	NA	80.17	NA	15.67	3.2674208682743617	0.1955	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50	cmax	sample mean	NA	LC15-0636	plasma	LC MS/MS	cmax_LC15_0636_plasma_GEM50_all	NA	NA	NA	17.71	NA	4.45	0.9278891425539828	0.25120000000000003	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50	thalf	sample mean	NA	gemigliptin	plasma	LC MS/MS	thalf_gemigliptin_plasma_GEM50_all	NA	NA	NA	8.77	NA	0.79	0.16472638710508908	0.09050000000000001	NA	NA	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GEM50	thalf	sample mean	NA	LC15-0636	plasma	LC MS/MS	thalf_LC15_0636_plasma_GEM50_all	NA	NA	NA	5.69	NA	0.36	0.07506518906054692	0.0637	NA	NA	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GEM50	tmax	sample mean	NA	gemigliptin	plasma	LC MS/MS	tmax_gemigliptin_plasma_GEM50_all	NA	NA	NA	NA	1.52	NA	NA	0.7340000000000001	0.5	6.0	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GEM50	tmax	sample mean	NA	LC15-0636	plasma	LC MS/MS	tmax_LC15_0636_plasma_GEM50_all	NA	NA	NA	NA	5.0	NA	NA	0.6286999999999999	1.0	12.0	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	auc_end	sample mean	NA	gemigliptin	plasma	LC MS/MS	auc_end_gemigliptin_plasma_GEM50_GLI4_all	24.0	hr	NA	799.26	NA	133.9	27.920080042242315	0.1675	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	auc_end	sample mean	NA	glimepiride	plasma	LC MS/MS	auc_end_glimepiride_plasma_GEM50_GLI4_all	24.0	hr	NA	1086.49	NA	323.76	67.50862669511852	0.298	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	auc_end	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	auc_end_glimepiride_M1_plasma_GEM50_GLI4_all	24.0	hr	NA	191.85	NA	46.85	9.768900298573953	0.24420000000000003	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	auc_end	sample mean	NA	LC15-0636	plasma	LC MS/MS	auc_end_LC15_0636_plasma_GEM50_GLI4_all	24.0	hr	NA	247.55	NA	36.35	7.579498950974669	0.14679999999999999	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	auc_ratio	sample mean	NA	glimepiride-M1/glimepiride	plasma	LC MS/MS	auc_ratio_glimepiride_M1_glimepiride_plasma_GEM50_GLI4_all	NA	NA	NA	0.18	NA	0.03	0.006255432421712243	0.16010000000000002	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	auc_ratio	sample mean	NA	LC15-0636/gemigliptin	plasma	LC MS/MS	auc_ratio_LC15_0636_gemigliptin_plasma_GEM50_GLI4_all	NA	NA	NA	0.3	NA	0.05	0.01042572070285374	0.17800000000000002	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	cmax	sample mean	NA	gemigliptin	plasma	LC MS/MS	cmax_gemigliptin_plasma_GEM50_GLI4_all	NA	NA	NA	81.37	NA	18.66	3.8908789663050154	0.2293	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50,GLI4	cmax	sample mean	NA	glimepiride	plasma	LC MS/MS	cmax_glimepiride_plasma_GEM50_GLI4_all	NA	NA	NA	231.32	NA	71.58	14.925461758205412	0.3094	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50,GLI4	cmax	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	cmax_glimepiride_M1_plasma_GEM50_GLI4_all	NA	NA	NA	29.58	NA	8.23	1.7160736276897255	0.2782	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50,GLI4	cmax	sample mean	NA	LC15-0636	plasma	LC MS/MS	cmax_LC15_0636_plasma_GEM50_GLI4_all	NA	NA	NA	17.83	NA	3.99	0.8319725120877284	0.23370000000000002	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GEM50,GLI4	thalf	sample mean	NA	gemigliptin	plasma	LC MS/MS	thalf_gemigliptin_plasma_GEM50_GLI4_all	NA	NA	NA	10.45	NA	0.09	0.01876629726513673	0.0083	NA	NA	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	thalf	sample mean	NA	glimepiride	plasma	LC MS/MS	thalf_glimepiride_plasma_GEM50_GLI4_all	NA	NA	NA	6.54	NA	2.3	0.47958315233127197	0.3521	NA	NA	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	thalf	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	thalf_glimepiride_M1_plasma_GEM50_GLI4_all	NA	NA	NA	5.87	NA	2.19	0.45664656678499377	0.3724	NA	NA	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	thalf	sample mean	NA	LC15-0636	plasma	LC MS/MS	thalf_LC15_0636_plasma_GEM50_GLI4_all	NA	NA	NA	9.16	NA	0.12	0.025021729686848973	0.0134	NA	NA	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	tmax	sample mean	NA	gemigliptin	plasma	LC MS/MS	tmax_gemigliptin_plasma_GEM50_GLI4_all	NA	NA	NA	NA	3.0	NA	NA	0.5327000000000001	0.5	5.0	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	tmax	sample mean	NA	glimepiride	plasma	LC MS/MS	tmax_glimepiride_plasma_GEM50_GLI4_all	NA	NA	NA	NA	3.0	NA	NA	0.2366	2.0	5.0	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	tmax	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	tmax_glimepiride_M1_plasma_GEM50_GLI4_all	NA	NA	NA	NA	4.0	NA	NA	0.2152	3.0	6.0	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GEM50,GLI4	tmax	sample mean	NA	LC15-0636	plasma	LC MS/MS	tmax_LC15_0636_plasma_GEM50_GLI4_all	NA	NA	NA	NA	4.0	NA	NA	0.4802	1.0	5.0	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GLI4	auc_end	sample mean	NA	glimepiride	plasma	LC MS/MS	auc_end_glimepiride_plasma_GLI4_all	24.0	hr	NA	1104.95	NA	365.0	76.1077611308323	0.33030000000000004	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GLI4	auc_end	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	auc_end_glimepiride_M1_plasma_GLI4_all	24.0	hr	NA	189.88	NA	52.77	11.003305629791837	0.2779	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GLI4	auc_ratio	sample mean	NA	glimepiride-M1/glimepiride	plasma	LC MS/MS	auc_ratio_glimepiride_M1_glimepiride_plasma_GLI4_all	NA	NA	NA	0.18	NA	0.03	0.006255432421712243	0.19510000000000002	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Choi2014	all	NA	23	GLI4	cmax	sample mean	NA	glimepiride	plasma	LC MS/MS	cmax_glimepiride_plasma_GLI4_all	NA	NA	NA	227.05	NA	72.64	15.146487037105912	0.31989999999999996	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GLI4	cmax	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	cmax_glimepiride_M1_plasma_GLI4_all	NA	NA	NA	28.26	NA	8.4	1.7515210780794281	0.2974	NA	NA	NA	NA	NA	ng/ml	NA
+Choi2014	all	NA	23	GLI4	thalf	sample mean	NA	glimepiride	plasma	LC MS/MS	thalf_glimepiride_plasma_GLI4_all	NA	NA	NA	6.37	NA	2.9	0.6046918007655169	0.4542	NA	NA	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GLI4	thalf	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	thalf_glimepiride_M1_plasma_GLI4_all	NA	NA	NA	6.42	NA	2.18	0.45456142264442306	0.3393	NA	NA	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GLI4	tmax	sample mean	NA	glimepiride	plasma	LC MS/MS	tmax_glimepiride_plasma_GLI4_all	NA	NA	NA	NA	4.0	NA	NA	0.2623	2.0	5.0	NA	NA	NA	hr	NA
+Choi2014	all	NA	23	GLI4	tmax	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	tmax_glimepiride_M1_plasma_GLI4_all	NA	NA	NA	NA	4.0	NA	NA	0.2557	3.0	6.0	NA	NA	NA	hr	NA

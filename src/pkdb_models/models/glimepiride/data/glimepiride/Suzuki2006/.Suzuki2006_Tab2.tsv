@@ -1,6 +1,16 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-Suzuki2006	group1	4	GLI1	auc_end	glimepiride	plasma	HPLC MS/MS	10.0	hr	292.0	NA	NA	NA	101.8	NA	NA	ng*hr/ml	NA
-Suzuki2006	group1	4	GLI1	cmax	glimepiride	plasma	HPLC MS/MS	NA	NA	89.5	NA	NA	NA	37.8	NA	NA	ng/ml	NA
-Suzuki2006	group1	4	GLI1	mrt	glimepiride	plasma	HPLC MS/MS	NA	NA	3.03	NA	NA	NA	0.11	NA	NA	hr	NA
-Suzuki2006	group1	4	GLI1	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	3.78	NA	NA	NA	1.44	NA	NA	l/hr	NA
-Suzuki2006	group1	4	GLI1	vd	glimepiride	plasma	HPLC MS/MS	NA	NA	9.23	NA	NA	NA	3.43	NA	NA	l	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Suzuki2006	group1	NA	4	GLI1	auc_end	sample mean	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI1_group1	10.0	hr	NA	292.0	NA	101.8	50.9	0.34863013698630135	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Suzuki2006	group1	NA	4	GLI1	clearance	sample mean	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI1_group1	NA	NA	NA	3.78	NA	1.44	0.72	0.38095238095238093	NA	NA	NA	NA	NA	l/hr	NA
+Suzuki2006	group1	NA	4	GLI1	cmax	sample mean	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI1_group1	NA	NA	NA	89.5	NA	37.8	18.9	0.42234636871508374	NA	NA	NA	NA	NA	ng/ml	NA
+Suzuki2006	group1	NA	4	GLI1	mrt	sample mean	NA	glimepiride	plasma	HPLC MS/MS	mrt_glimepiride_plasma_GLI1_group1	NA	NA	NA	3.03	NA	0.11	0.055	0.036303630363036306	NA	NA	NA	NA	NA	hr	NA
+Suzuki2006	group1	NA	4	GLI1	vd	sample mean	NA	glimepiride	plasma	HPLC MS/MS	vd_glimepiride_plasma_GLI1_group1	NA	NA	NA	9.23	NA	3.43	1.715	0.37161430119176597	NA	NA	NA	NA	NA	l	NA
+Suzuki2006	all	S1	1	GLI1	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI1_S1	10.0	hr	654.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Suzuki2006	all	S1	1	GLI1	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI1_S1	NA	NA	1.52	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	l/hr	NA
+Suzuki2006	all	S1	1	GLI1	cmax	NA	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI1_S1	NA	NA	123.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Suzuki2006	all	S1	1	GLI1	mrt	NA	NA	glimepiride	plasma	HPLC MS/MS	mrt_glimepiride_plasma_GLI1_S1	NA	NA	4.92	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Suzuki2006	all	S1	1	GLI1	vd	NA	NA	glimepiride	plasma	HPLC MS/MS	vd_glimepiride_plasma_GLI1_S1	NA	NA	6.89	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	l	NA
+Suzuki2006	all	S2	1	GLI1	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI1_S2	10.0	hr	870.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Suzuki2006	all	S2	1	GLI1	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI1_S2	NA	NA	1.18	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	l/hr	NA
+Suzuki2006	all	S2	1	GLI1	cmax	NA	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI1_S2	NA	NA	159.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Suzuki2006	all	S2	1	GLI1	mrt	NA	NA	glimepiride	plasma	HPLC MS/MS	mrt_glimepiride_plasma_GLI1_S2	NA	NA	5.23	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Suzuki2006	all	S2	1	GLI1	vd	NA	NA	glimepiride	plasma	HPLC MS/MS	vd_glimepiride_plasma_GLI1_S2	NA	NA	5.95	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	l	NA

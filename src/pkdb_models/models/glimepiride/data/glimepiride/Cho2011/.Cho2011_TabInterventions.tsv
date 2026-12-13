@@ -1,2 +1,2 @@
-study	name	time	time_end	time_unit	route	application	measurement_type	form	substance	value	unit	comments
-Cho2011	GLI2	0	NA	hr	oral	single dose	dosing	tablet	glimepiride	2	mg	Subjects consumed a standardized meal 4 and 8 hours post-dose; 
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Cho2011	GLI2	0.0	NA	hr	NA	NA	oral	single dose	dosing	tablet	glimepiride	2.0	mg	NA

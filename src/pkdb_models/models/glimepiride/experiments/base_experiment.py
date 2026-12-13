@@ -1,15 +1,13 @@
 """Base class of the glimepiride simulation experiments."""
 
-from collections.abc import Mapping
-from typing import ClassVar, NamedTuple
+from collections.abc import Mapping, Sequence
+from typing import ClassVar
 
 import numpy as np
 import pandas as pd
-from matplotlib.axes import Axes
-from matplotlib.typing import ColorType
-from pkpdsim.experiment import PKPDSimulationExperiment
-from pkpdsim.impairment import RENAL_COLORS_END_STAGE, RENAL_FUNCTION_GFR
-from sbmlsim import Q
+from pkpdsim.pbpk import PBPKSimulationExperiment, molecular_weights
+from sbmlsim.plot.chart import ChartPlot
+from sbmlsim.plot.colors import normalize_color
 from sbmlsim.result import ScanResult
 from sbmlsim.units import Quantity
 
@@ -18,27 +16,53 @@ from pkdb_models.models.glimepiride.glimepiride_pk import (
     band,
     calculate_glimepiride_pk,
 )
+from pkdb_models.models.glimepiride.models.definition import DEFINITION
 
 
-class MolecularWeights(NamedTuple):
-    """Molecular weights for the conversion of the data."""
+def map_color(colors: Sequence[str], fraction: float) -> str:
+    """Get the color at a fraction of a color map of its own colors.
 
-    gli: Quantity
-    m1: Quantity
-    m2: Quantity
-    m1_m2: Quantity
+    The map runs linearly between its colors, which are equally spaced from 0
+    to 1, in the 256 colors of `LinearSegmentedColormap.from_list` of
+    matplotlib; the named
+    colormaps of matplotlib are `sbmlsim_core.color_scale`.
+
+    Args:
+        colors: the colors of the map, from its start to its end.
+        fraction: the position in the map from 0 to 1, clipped to it.
+
+    Returns:
+        The color as `#rrggbb`.
+    """
+    rgb = np.array(
+        [
+            [int(hex_color[k : k + 2], 16) for k in (1, 3, 5)]
+            for hex_color in (str(normalize_color(c)) for c in colors)
+        ],
+        dtype=float,
+    )
+    # the 256 colors of the lookup table of matplotlib
+    n = 256
+    index = min(int(float(np.clip(fraction, 0.0, 1.0)) * n), n - 1)
+    position = index / (n - 1) * (len(rgb) - 1)
+    k = min(int(position), len(rgb) - 2)
+    mixed = rgb[k] + (position - k) * (rgb[k + 1] - rgb[k])
+    return "#" + "".join(f"{round(v):02x}" for v in mixed)
 
 
-class GlimepirideSimulationExperiment(PKPDSimulationExperiment):
+class GlimepirideSimulationExperiment(PBPKSimulationExperiment):
     """Base class of the glimepiride simulation experiments.
 
-    The model has no food effect (with a meal the AUC of glimepiride is 9 %
-    and its Cmax 8 % lower [Amaryl label]) and no factors of interacting
-    drugs: the coadministered drugs of the studies (gemigliptin, rosuvastatin,
+    The food effect is the slower gastric emptying of the fed state of the
+    library (`FED`, with a meal the AUC of glimepiride is 9 % and its Cmax
+    8 % lower [Amaryl label]), which the fed arms and the glucose loads of
+    the studies set; the model has no factors of interacting drugs: the
+    coadministered drugs of the studies (gemigliptin, rosuvastatin,
     dapagliflozin) do not change the pharmacokinetics of glimepiride. The
     CYP2C9 genotype is the activity `LI__f_cyp2c9` (`cyp2c9_activity`), the
-    renal function `KI__f_renal_function` (a measured creatinine clearance of
-    X ml/min is X/101, `renal_map`), cirrhosis `f_cirrhosis`.
+    renal function `f_renal_function` (a measured creatinine clearance is
+    `renal_function`, the classes of renal impairment `renal_map`), cirrhosis
+    the Child-Pugh severity `CP_severity` (`cirrhosis_map`).
     """
 
     pkpd_model = MODEL
@@ -47,32 +71,31 @@ class GlimepirideSimulationExperiment(PKPDSimulationExperiment):
         # dosing
         "IVDOSE_gli",
         "PODOSE_gli",
-        "IVDOSE_m1",
-        # venous plasma
-        "[Cve_gli]",
-        "[Cve_m1]",
-        "[Cve_m2]",
-        "[Cve_m1_m2]",
+        "IVDOSE_gli_m1",
+        # arm vein plasma
+        "Carm_gli",
+        "Carm_gli_m1",
+        "Carm_gli_m2",
+        "Carm_gli_m1_m2",
         # urine
-        "Aurine_m1",
-        "Aurine_m2",
-        "Aurine_m1_m2",
+        "Aurine_gli_m1",
+        "Aurine_gli_m2",
+        "Aurine_gli_m1_m2",
         # feces
         "Afeces_gli",
-        "Afeces_m1",
-        "Afeces_m2",
-        "Afeces_m1_m2",
+        "Afeces_gli_m1",
+        "Afeces_gli_m2",
+        "Afeces_gli_m1_m2",
         # cases
-        "KI__f_renal_function",
-        "f_cirrhosis",
+        "f_renal_function",
+        "CP_severity",
         "LI__f_cyp2c9",
         # liver
-        "[LI__gli]",
-        "[LI__m1]",
-        "[LI__m2]",
+        "[LI__Cic_gli]",
+        "[LI__Cic_gli_m1]",
+        "[LI__Cic_gli_m2]",
         # kidney
-        "KI__GFR",  # glomerular filtration rate
-        "KI__crcl",  # creatinine clearance
+        "GFR",  # glomerular filtration rate (the creatinine clearance)
     )
 
     font: ClassVar[dict[str, str | int]] = {"weight": "bold", "size": 22}
@@ -112,22 +135,21 @@ class GlimepirideSimulationExperiment(PKPDSimulationExperiment):
 
     labels: ClassVar[Mapping[str, str]] = {
         "time": "Time",
-        "[Cve_gli]": label_gli + " Plasma",
-        "[Cve_m1]": label_m1 + " Plasma",
-        "[Cve_m2]": label_m2 + " Plasma",
-        "[Cve_m1_m2]": label_m1_m2 + " Plasma",
-        "Aurine_m1": label_m1_urine,
-        "Aurine_m2": label_m2_urine,
-        "Aurine_m1_m2": label_m1_m2_urine,
+        "Carm_gli": label_gli + " Plasma",
+        "Carm_gli_m1": label_m1 + " Plasma",
+        "Carm_gli_m2": label_m2 + " Plasma",
+        "Carm_gli_m1_m2": label_m1_m2 + " Plasma",
+        "Aurine_gli_m1": label_m1_urine,
+        "Aurine_gli_m2": label_m2_urine,
+        "Aurine_gli_m1_m2": label_m1_m2_urine,
         "Afeces_gli": label_gli_feces,
-        "Afeces_m1": label_m1_feces,
-        "Afeces_m2": label_m2_feces,
-        "Afeces_m1_m2": label_m1_m2_feces,
-        "[LI__gli]": label_gli + " Liver",
-        "[LI__m1]": label_m1 + " Liver",
-        "[LI__m2]": label_m2 + " Liver",
-        "KI__GFR": "GFR",
-        "KI__crcl": "Creatinine clearance",
+        "Afeces_gli_m1": label_m1_feces,
+        "Afeces_gli_m2": label_m2_feces,
+        "Afeces_gli_m1_m2": label_m1_m2_feces,
+        "[LI__Cic_gli]": label_gli + " Liver",
+        "[LI__Cic_gli_m1]": label_m1 + " Liver",
+        "[LI__Cic_gli_m2]": label_m2 + " Liver",
+        "GFR": "GFR",
     }
 
     # units
@@ -151,29 +173,45 @@ class GlimepirideSimulationExperiment(PKPDSimulationExperiment):
 
     units: ClassVar[Mapping[str, str]] = {
         "time": unit_time,
-        "[Cve_gli]": unit_gli,
-        "[Cve_m1]": unit_m1,
-        "[Cve_m2]": unit_m2,
-        "[Cve_m1_m2]": unit_m1_m2,
-        "Aurine_m1": unit_m1_urine,
-        "Aurine_m2": unit_m2_urine,
-        "Aurine_m1_m2": unit_m1_m2_urine,
+        "Carm_gli": unit_gli,
+        "Carm_gli_m1": unit_m1,
+        "Carm_gli_m2": unit_m2,
+        "Carm_gli_m1_m2": unit_m1_m2,
+        "Aurine_gli_m1": unit_m1_urine,
+        "Aurine_gli_m2": unit_m2_urine,
+        "Aurine_gli_m1_m2": unit_m1_m2_urine,
         "Afeces_gli": unit_gli_feces,
-        "Afeces_m1": unit_m1_feces,
-        "Afeces_m2": unit_m2_feces,
-        "Afeces_m1_m2": unit_m1_m2_feces,
-        "[LI__gli]": unit_gli,
-        "[LI__m1]": unit_m1,
-        "[LI__m2]": unit_m2,
-        "KI__GFR": "ml/min",
-        "KI__crcl": "ml/min",
+        "Afeces_gli_m1": unit_m1_feces,
+        "Afeces_gli_m2": unit_m2_feces,
+        "Afeces_gli_m1_m2": unit_m1_m2_feces,
+        "[LI__Cic_gli]": unit_gli,
+        "[LI__Cic_gli_m1]": unit_m1,
+        "[LI__Cic_gli_m2]": unit_m2,
+        "GFR": "ml/min",
     }
 
-    # ----------- Renal map --------------
-    # the renal function of the classes of renal impairment relative to the
-    # GFR of 101 ml/min of the model (`KI__GFR_base`)
-    renal_map = RENAL_FUNCTION_GFR
-    renal_colors = RENAL_COLORS_END_STAGE
+    #: the substance of the short names of the studies (`gli`, `m1`, `m2`,
+    #: `m1_m2`, the keys of their mappings) in the ids of the model
+    substance_ids: ClassVar[Mapping[str, str]] = {
+        "gli": "gli",
+        "m1": "gli_m1",
+        "m2": "gli_m2",
+        "m1_m2": "gli_m1_m2",
+    }
+
+    @classmethod
+    def plasma_id(cls, sid: str) -> str:
+        """Get the concentration in the plasma of the arm vein of a short name.
+
+        Args:
+            sid: the short name of a substance of the studies (`gli`, `m1`,
+                `m2`, `m1_m2`).
+
+        Returns:
+            The id of the concentration in the plasma of the arm vein, e.g.
+            `Carm_gli_m1` of `m1`.
+        """
+        return f"Carm_{cls.substance_ids[sid]}"
 
     # ----------- Genotypes --------------
     # see https://www.pharmgkb.org/page/cyp2c9RefMaterials
@@ -292,13 +330,10 @@ class GlimepirideSimulationExperiment(PKPDSimulationExperiment):
         zip(bodyweights, bodyweight_palette, strict=True)
     )
 
-    # molecular weights of glimepiride and its metabolites
-    Mr: ClassVar[MolecularWeights] = MolecularWeights(
-        gli=Q(490.616, "g/mole"),
-        m1=Q(506.62, "g/mole"),
-        m2=Q(520.6, "g/mole"),
-        m1_m2=Q(513.6, "g/mole"),  # mean metabolites weight
-    )
+    #: the molecular weights of the model by the id of the substance (`gli`,
+    #: `gli_m1`, `gli_m2` and `gli_m1_m2`, the mean of M1 and M2), for the
+    #: conversion of the data
+    Mr: ClassVar[Mapping[str, Quantity]] = molecular_weights(DEFINITION)
 
     # --- Scans over the draws of the fitted parameters ---
     #: the opacity of the bands of the draws of the fitted parameters
@@ -319,8 +354,7 @@ class GlimepirideSimulationExperiment(PKPDSimulationExperiment):
         Returns:
             One row per substance, point and draw with the scanned value.
         """
-        across = None if self.uncertainty is None else self.uncertainty.id
-        df = calculate_glimepiride_pk(experiment=self, res=res, across=across)
+        df = calculate_glimepiride_pk(experiment=self, res=res, across=self.across())
         df[column] = np.asarray(values)[df["point"].to_numpy()]
         return df
 
@@ -337,20 +371,19 @@ class GlimepirideSimulationExperiment(PKPDSimulationExperiment):
 
     def fill_band(
         self,
-        ax: Axes,
+        plot: ChartPlot,
         x: pd.Series | np.ndarray,
         df: pd.DataFrame,
         column: str,
-        color: ColorType,
+        color: str,
     ) -> None:
         """Draw the band of the draws of a parameter of a scan, if there are draws."""
         if f"{column}_lower" not in df.columns:
             return
-        ax.fill_between(
+        plot.area(
             np.asarray(x, dtype=float),
             df[f"{column}_lower"].to_numpy(dtype=float),
             df[f"{column}_upper"].to_numpy(dtype=float),
             color=color,
-            alpha=self.band_alpha,
-            linewidth=0,
+            fill_opacity=self.band_alpha,
         )

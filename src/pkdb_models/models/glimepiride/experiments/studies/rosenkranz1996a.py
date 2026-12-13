@@ -12,6 +12,7 @@ from pkpdsim.metadata import (
     Route,
     Tissue,
 )
+from pkpdsim.pbpk import Sex
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
@@ -32,7 +33,8 @@ class Rosenkranz1996a(GlimepirideSimulationExperiment):
     2 diabetes and diabetic nephropathy (71.4 kg), in three groups of the
     creatinine clearance (>50, 20-50, <20 ml/min, measured 77.7, 27.4 and 9.4
     ml/min, Table 2). The renal function of a group is its measured
-    creatinine clearance relative to the GFR of 101 ml/min of the model. The
+    creatinine clearance relative to the healthy GFR of its individual
+    (`renal_function`, 71.4 kg). The
     urinary recovery of M1+M2 within 48 hr is reported per group (Table 2,
     in % of the dose, glimepiride equivalents), the serum concentrations of
     glimepiride, M1 and M2 of two patients: S2 with a normal creatinine
@@ -40,10 +42,18 @@ class Rosenkranz1996a(GlimepirideSimulationExperiment):
     with a creatinine clearance < 20 ml/min (Fig1B, group 3).
 
     The doubled apparent clearance of glimepiride in renal impairment (CL/f
-    41.6, 81.1 and 91.1 ml/min), explained by the authors with a lower
-    protein binding, is not part of the model.
+    41.6, 81.1 and 91.1 ml/min, x1.95 and x2.19 of group 1), explained by the
+    authors with a lower protein binding, rises in the model with the higher
+    fraction unbound in chronic kidney disease of the library (the CKD
+    profile of the albumin binding, `f_renal_function`) by less: CL/F 19.2,
+    23.3 and 30.1 ml/min, x1.21 and x1.57 (TODO.md P1, Glimepiride in renal
+    impairment). The breakfast is the fed state `FED`. The single dose study
+    has 7 men and 8 women (Table 1), a majority of women: the female build of
+    the model (`sex`); the groups are not reported by sex.
     """
 
+    #: most patients are women: the female build of the model
+    sex: ClassVar[Sex] = Sex.FEMALE
     bodyweight: ClassVar[float] = 71.4  # [kg] mean of the single dose study
 
     #: measured creatinine clearance of the groups [ml/min] (Table 2)
@@ -79,20 +89,25 @@ class Rosenkranz1996a(GlimepirideSimulationExperiment):
     @override
     def datasets(self) -> dict[str, DataSet]:
         dsets = {}
-        for fig_id in ["Fig1", "Tab2B"]:
+        # Fig1A: patient S2, Fig1B: patient S1, Tab2: the urinary recovery
+        for fig_id in ["Fig1A", "Fig1B", "Tab2"]:
             df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
                 label = str(label)
+                if fig_id == "Tab2" and not label.startswith(
+                    ("M1+M2_urine", "recovery_urine")
+                ):
+                    continue  # the pharmacokinetic parameters
                 dset = DataSet.from_df(df_label, self.ureg)
                 if label.startswith("glimepiride_"):
-                    dset.unit_conversion("value", 1 / self.Mr.gli)
+                    dset.unit_conversion("value", 1 / self.Mr["gli"])
                 elif label.startswith("glimepiride-M1"):
-                    dset.unit_conversion("value", 1 / self.Mr.m1)
+                    dset.unit_conversion("value", 1 / self.Mr["gli_m1"])
                 elif label.startswith("glimepiride-M2"):
-                    dset.unit_conversion("value", 1 / self.Mr.m2)
+                    dset.unit_conversion("value", 1 / self.Mr["gli_m2"])
                 elif label.startswith("M1+M2_urine"):
                     # the recovery in % of the dose, glimepiride equivalents
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
                 dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -107,8 +122,11 @@ class Rosenkranz1996a(GlimepirideSimulationExperiment):
                     **self.default_changes(),
                     "BW": Q(self.bodyweight, "kg"),
                     "PODOSE_gli": Q(3, "mg"),
-                    # creatinine clearance relative to the GFR of the model
-                    "KI__f_renal_function": Q(crcl / 101, "dimensionless"),
+                    # creatinine clearance relative to the healthy GFR of the
+                    # individual of the study
+                    "f_renal_function": self.renal_function(crcl, bw=self.bodyweight),
+                    # breakfast 30 min after the dose
+                    "FED": Q(1, "dimensionless"),
                 },
             )
         return tcsims
@@ -146,7 +164,7 @@ class Rosenkranz1996a(GlimepirideSimulationExperiment):
                     self,
                     task=self.to_sid(f"task_po_gli3_{group}"),
                     xid="time",
-                    yid="Aurine_m1_m2",
+                    yid="Aurine_gli_m1_m2",
                 ),
                 metadata=self.metadata(Tissue.URINE),
             )
@@ -167,7 +185,7 @@ class Rosenkranz1996a(GlimepirideSimulationExperiment):
                         self,
                         task=self.to_sid(f"task_po_gli3_{group}"),
                         xid="time",
-                        yid=f"[Cve_{sid}]",
+                        yid=self.plasma_id(sid),
                     ),
                     metadata=self.metadata(Tissue.SERUM),
                 )
@@ -200,7 +218,7 @@ class Rosenkranz1996a(GlimepirideSimulationExperiment):
                 plots[k].add_data(
                     task=self.to_sid(f"task_po_gli3_{group}"),
                     xid="time",
-                    yid=f"[Cve_{sid}]",
+                    yid=self.plasma_id(sid),
                     label=f"Sim 3mg PO ({self.group_labels[group]})",
                     color=self.group_colors[group],
                 )
@@ -219,7 +237,7 @@ class Rosenkranz1996a(GlimepirideSimulationExperiment):
             plots[3].add_data(
                 task=self.to_sid(f"task_po_gli3_{group}"),
                 xid="time",
-                yid="Aurine_m1_m2",
+                yid="Aurine_gli_m1_m2",
                 label=f"Sim 3mg PO ({self.group_labels[group]})",
                 color=color,
             )

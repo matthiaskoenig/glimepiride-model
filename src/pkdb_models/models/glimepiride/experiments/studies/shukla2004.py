@@ -4,7 +4,6 @@ from typing import ClassVar, override
 
 import numpy as np
 import pandas as pd
-from matplotlib.colors import LinearSegmentedColormap, to_hex
 from pkpdsim.metadata import (
     ApplicationForm,
     Coadministration,
@@ -24,6 +23,7 @@ from sbmlsim.simulation import Simulation
 from pkdb_models.models.glimepiride import MODEL
 from pkdb_models.models.glimepiride.experiments.base_experiment import (
     GlimepirideSimulationExperiment,
+    map_color,
 )
 
 
@@ -35,12 +35,11 @@ def _bodyweight_colors(
     The colors are hex strings, which the bands of a run over the draws of the
     fitted parameters take as well.
     """
-    cmap = LinearSegmentedColormap.from_list(
-        "custom_bw_cmap", ["#F5C6D0", "#BB4681", "#601038"]
-    )
     bw_min, bw_max = 45.0, 170.0
     return {
-        group: to_hex(cmap((bw - bw_min) / (bw_max - bw_min)))
+        group: map_color(
+            ["#F5C6D0", "#BB4681", "#601038"], (bw - bw_min) / (bw_max - bw_min)
+        )
         for group, bw in bodyweights.items()
     }
 
@@ -57,7 +56,9 @@ class Shukla2004(GlimepirideSimulationExperiment):
 
     The M1+M2 data (serum in nmol/l, urine) are the sums of the M1 and M2 data
     of the same subjects (aggregates, not fitted). The urinary M1+M2 is
-    computed here as the sum of the amounts of M1 and M2.
+    computed here as the sum of the amounts of M1 and M2. Each group has 7
+    men and 7 women, no majority of women: the male build of the model
+    (`sex`).
     """
 
     # bodyweight of the groups, `bodyweights` of the base class are the
@@ -77,13 +78,13 @@ class Shukla2004(GlimepirideSimulationExperiment):
 
     #: observable: (dataset label, key of the mapping)
     info: ClassVar[dict[str, tuple[str, str]]] = {
-        "[Cve_gli]": ("glimepiride", "gli"),
-        "[Cve_m1]": ("glimepiride-M1", "m1"),
-        "[Cve_m2]": ("glimepiride-M2", "m2"),
-        "[Cve_m1_m2]": ("M1+M2", "m1_m2"),
-        "Aurine_m1": ("glimepiride-M1_amount", "m1_urine"),
-        "Aurine_m2": ("glimepiride-M2_amount", "m2_urine"),
-        "Aurine_m1_m2": ("M1+M2_amount", "m1_m2_urine"),
+        "Carm_gli": ("glimepiride", "gli"),
+        "Carm_gli_m1": ("glimepiride-M1", "m1"),
+        "Carm_gli_m2": ("glimepiride-M2", "m2"),
+        "Carm_gli_m1_m2": ("M1+M2", "m1_m2"),
+        "Aurine_gli_m1": ("glimepiride-M1_amount", "m1_urine"),
+        "Aurine_gli_m2": ("glimepiride-M2_amount", "m2_urine"),
+        "Aurine_gli_m1_m2": ("M1+M2_amount", "m1_m2_urine"),
     }
 
     @override
@@ -97,11 +98,11 @@ class Shukla2004(GlimepirideSimulationExperiment):
                 label = str(label)
                 dset = DataSet.from_df(df_label, self.ureg)
                 if label.startswith("glimepiride-M1"):
-                    dset.unit_conversion("mean", 1 / self.Mr.m1)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli_m1"])
                 elif label.startswith("glimepiride-M2"):
-                    dset.unit_conversion("mean", 1 / self.Mr.m2)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli_m2"])
                 elif label.startswith("glimepiride_"):
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
                 # M1+M2: serum in nmol/l, urine in umole
                 dsets[self.to_sid(label)] = dset
         return dsets
@@ -113,8 +114,8 @@ class Shukla2004(GlimepirideSimulationExperiment):
         weight.
         """
         mw = {
-            "glimepiride-M1_amount": self.Mr.m1.to("g/mole").magnitude,
-            "glimepiride-M2_amount": self.Mr.m2.to("g/mole").magnitude,
+            "glimepiride-M1_amount": self.Mr["gli_m1"].to("g/mole").magnitude,
+            "glimepiride-M2_amount": self.Mr["gli_m2"].to("g/mole").magnitude,
         }
         df = df[~df["label"].str.startswith("M1+M2_amount")].copy()
         sums = []
@@ -126,7 +127,8 @@ class Shukla2004(GlimepirideSimulationExperiment):
                 parts.append(part.set_index("time")["mean"] / mr)  # [umole]
             df_sum = df[df["label"] == f"glimepiride-M1_amount_{group}"].copy()
             df_sum["mean"] = (parts[0] + parts[1]).to_numpy()
-            df_sum["sd"] = np.nan
+            # no spread of the sum: neither the SD nor the SE of M1
+            df_sum[["sd", "se", "cv"]] = np.nan
             df_sum["substance"] = "glimepiride-M1+glimepiride-M2"
             df_sum["label"] = f"M1+M2_amount_{group}"
             df_sum["unit"] = "µmole"
@@ -154,6 +156,7 @@ class Shukla2004(GlimepirideSimulationExperiment):
         for group in self.groups:
             for sid, (name, key) in self.info.items():
                 urine = sid.startswith("Aurine")
+                tissue = Tissue.URINE if urine else Tissue.SERUM
                 mappings[self.to_sid(f"fm_shukla2004_{key}_{group}")] = FitMapping(
                     self,
                     reference=FitData(
@@ -171,7 +174,7 @@ class Shukla2004(GlimepirideSimulationExperiment):
                         yid=sid,
                     ),
                     metadata=PKPDMappingMetaData(
-                        tissue=Tissue.URINE if urine else Tissue.SERUM,
+                        tissue=tissue,
                         route=Route.PO,
                         application_form=ApplicationForm.TABLET,
                         dosing=Dosing.SINGLE,
@@ -208,7 +211,7 @@ class Shukla2004(GlimepirideSimulationExperiment):
         plots[1].set_yaxis(self.label_m1_serum, self.unit_m1)
         plots[2].set_yaxis(self.label_m2_serum, self.unit_m2)
         plots[3].set_yaxis(self.label_m1_m2_serum, self.unit_m1_m2)
-        serum = [(sid, v[0]) for sid, v in self.info.items() if sid.startswith("[")]
+        serum = [(sid, v[0]) for sid, v in self.info.items() if sid.startswith("Carm_")]
         for k, (sid, name) in enumerate(serum):
             self._add_group_data(plots[k], sid, name, yid_sd=None)
         return self.figures_by_sid(fig)

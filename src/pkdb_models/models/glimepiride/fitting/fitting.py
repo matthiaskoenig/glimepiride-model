@@ -22,8 +22,11 @@ the `run_report` command:
     run_report pkdb_models.models.glimepiride --subset=PK results/fit/PK_<fit id>/parameters.json
 """
 
+from dataclasses import replace
+
 from pkpdsim.fit import default_fit_settings
 from sbmlsim.fit.cli import FitDefinition
+from sbmlsim.fit.options import CountWeightingType
 
 from pkdb_models.models.glimepiride import DATA_PATHS, GLIMEPIRIDE_PATH
 from pkdb_models.models.glimepiride.fitting.mapping_collections import (
@@ -37,6 +40,9 @@ from pkdb_models.models.glimepiride.tolerances import absolute_tolerance
 FIT_SETTINGS = default_fit_settings(
     absolute_tolerance=absolute_tolerance(1e-6, species=1e-10)
 )
+
+#: the adopted fits were made under the smallest count weighting
+FIT_SETTINGS = replace(FIT_SETTINGS, count_weighting=CountWeightingType.SMALLEST)
 
 #: the fit problems of the glimepiride model, the keys are the `--subset` argument
 FIT_DEFINITIONS: dict[str, FitDefinition] = {

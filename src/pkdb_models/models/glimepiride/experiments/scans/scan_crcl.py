@@ -1,23 +1,20 @@
 """Creatinine clearance (CrCl) scan of the glimepiride pharmacokinetics.
 
 The creatinine clearance is scanned from 0 to 150 ml/min, via the renal
-function relative to a normal creatinine clearance of 101 ml/min, after a
-single oral dose of 3 mg glimepiride. The matplotlib figures show the
+function relative to the healthy GFR of the model (`renal_function`), after a
+single oral dose of 3 mg glimepiride. The figures show the
 pharmacokinetic parameters of glimepiride and its metabolites M1 and M2 over
 the creatinine clearance together with the data of Rosenkranz1996a.
 """
 
+import re
 from typing import ClassVar, TypedDict, override
 
 import numpy as np
 import pandas as pd
-from matplotlib import pyplot as plt
-from matplotlib.axes import Axes
-from matplotlib.figure import Figure
-from matplotlib.patches import Patch
 from sbmlsim import Q
 from sbmlsim.data import Data
-from sbmlsim.plot.serialization_matplotlib import FigureMPL
+from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot
 from sbmlsim.simulation import Dimension, Scan, Simulation
 from scipy import stats
 
@@ -25,6 +22,10 @@ from pkdb_models.models.glimepiride import MODEL
 from pkdb_models.models.glimepiride.experiments.base_experiment import (
     GlimepirideSimulationExperiment,
 )
+
+#: the suffix of the labels of the scatter data of Rosenkranz1996a over the
+#: creatinine clearance, e.g. `glimepiride_clearance_vs_creatinine_multi_y`
+CRCL_SUFFIX = re.compile(r"_vs_creatinine(_multi)?_[xy]$")
 
 #: study data as (CrCl mean, CrCl SD, mean, SD) of the groups of a study
 ErrorBarData = list[tuple[float, float, float, float]]
@@ -46,6 +47,22 @@ class FigureConfig(TypedDict):
     n_plots: int
 
 
+class _Panel(TypedDict):
+    """Data of a panel of a figure.
+
+    A panel shows either the scatter data of the single and multiple doses
+    (with an optional regression line) or the error bar data of the groups.
+    """
+
+    x_label: str
+    y_label: str
+    single: pd.DataFrame | None
+    multi: pd.DataFrame | None
+    #: the x and y values of the regression line and its formula
+    regression: tuple[np.ndarray, np.ndarray, str] | None
+    error_data: ErrorBarData | None
+
+
 class GlimepirideCrClScan(GlimepirideSimulationExperiment):
     """Scan from CrCl=0 to 150 ml/min by varying f_renal_function.
 
@@ -58,16 +75,15 @@ class GlimepirideCrClScan(GlimepirideSimulationExperiment):
     # every 5 ml/min
     n_points = 31
     crcl_range = np.linspace(0, 150, n_points)
-    normal_crcl = 101.0  # ml/min, the healthy GFR of the model (`KI__GFR_base`)
 
-    # Plotting
+    # Plotting: the sizes in inches, the sizes of lines and markers in pixels
     figure_size_single = (28, 7)
     figure_size_extended = (32, 7)
-    marker_size = 70
-    line_width = 2
-    capsize = 3
-    font_size_label = 20
-    font_size_legend = 14
+    marker_size = 8.5
+    line_width = 2.0
+    capsize = 3.0
+    #: the margin of the y axis around the data as a fraction of their range
+    y_margin = 0.05
 
     # Renal function categories
     renal_categories: ClassVar[list[RenalCategory]] = [
@@ -80,16 +96,16 @@ class GlimepirideCrClScan(GlimepirideSimulationExperiment):
 
     # Compounds
     compounds: ClassVar[dict[str, dict[str, str]]] = {
-        "glimepiride": {"display": "Glimepiride", "mr_attr": "gli"},
-        "M1": {"display": "M1", "mr_attr": "m1"},
-        "M2": {"display": "M2", "mr_attr": "m2"},
+        "glimepiride": {"display": "Glimepiride", "substance": "gli"},
+        "M1": {"display": "M1", "substance": "gli_m1"},
+        "M2": {"display": "M2", "substance": "gli_m2"},
     }
 
-    # Parameter labels
+    # Parameter labels, by the parameters of the study data
     parameter_units: ClassVar[dict[str, str]] = {
-        "cl": "Clearance [ml/min]",
-        "cl_renal": "Renal Clearance [ml/min]",
-        "vd": "Volume of Distribution [L]",
+        "clearance": "Clearance [ml/min]",
+        "clearance_renal": "Renal Clearance [ml/min]",
+        "vd": "Vd/F [L]",
         "thalf": "Half-life [hr]",
         "auc": "AUC [ng*hr/ml]",
         "tmax": "Tmax [hr]",
@@ -178,8 +194,11 @@ class GlimepirideCrClScan(GlimepirideSimulationExperiment):
 
     @override
     def simulations(self) -> dict[str, Scan]:
-        # Calculate f_renal_function values from CrCl
-        f_renal_values = self.crcl_range / self.normal_crcl
+        # the renal function of every creatinine clearance, relative to the
+        # healthy GFR of the individual of the model, which the scan simulates
+        f_renal_values = np.array(
+            [self.renal_function(crcl).magnitude for crcl in self.crcl_range]
+        )
 
         return {
             "scan_crcl": Scan(
@@ -189,15 +208,13 @@ class GlimepirideCrClScan(GlimepirideSimulationExperiment):
                     preinit_changes={
                         **self.default_changes(),
                         "PODOSE_gli": Q(3, "mg"),
-                        "f_cirrhosis": Q(0.0, "dimensionless"),
+                        "CP_severity": Q(0.0, "dimensionless"),
                     },
                 ),
                 dimensions=[
                     Dimension(
                         "dim_crcl_scan",
-                        values={
-                            "KI__f_renal_function": Q(f_renal_values, "dimensionless")
-                        },
+                        values={"f_renal_function": Q(f_renal_values, "dimensionless")},
                     )
                 ],
             )
@@ -209,21 +226,21 @@ class GlimepirideCrClScan(GlimepirideSimulationExperiment):
             selections=[
                 "time",
                 "PODOSE_gli",
-                "[Cve_gli]",
-                "[Cve_m1]",
-                "[Cve_m2]",
-                "Aurine_m1",
-                "Aurine_m2",
+                "Carm_gli",
+                "Carm_gli_m1",
+                "Carm_gli_m2",
+                "Aurine_gli_m1",
+                "Aurine_gli_m2",
                 "Afeces_gli",
-                "Afeces_m1",
-                "Afeces_m2",
-                "KI__crcl",
+                "Afeces_gli_m1",
+                "Afeces_gli_m2",
+                "GFR",
             ]
         )
         return {}
 
     @override
-    def figures_mpl(self) -> dict[str, FigureMPL]:
+    def charts(self) -> dict[str, Chart]:
         # Calculate PK parameters
         pk_df = self._calculate_pk_parameters()
 
@@ -231,7 +248,7 @@ class GlimepirideCrClScan(GlimepirideSimulationExperiment):
         pk_df_converted = self.pk_band(self._convert_units(pk_df))
 
         # Generate plots for each compound
-        figures: dict[str, FigureMPL] = {}
+        figures: dict[str, Chart] = {}
         figure_map = {"Fig2": "glimepiride", "Fig3": "M1", "Fig4": "M2"}
 
         for fig_id, compound in figure_map.items():
@@ -258,7 +275,7 @@ class GlimepirideCrClScan(GlimepirideSimulationExperiment):
                 continue
 
             # Get molecular weight
-            mr = getattr(self.Mr, info["mr_attr"]).magnitude
+            mr = self.Mr[info["substance"]].magnitude
 
             # Clearance conversions
             if "cl_f" in df.columns:
@@ -287,8 +304,12 @@ class GlimepirideCrClScan(GlimepirideSimulationExperiment):
 
         return df
 
-    def _create_crcl_figure(self, fig_id: str, pk_df: pd.DataFrame) -> FigureMPL:
-        """Create figure for CrCl dependency."""
+    def _create_crcl_figure(self, fig_id: str, pk_df: pd.DataFrame) -> Chart:
+        """Create figure for CrCl dependency.
+
+        Every panel has the legend of its curves and data inside; the legend
+        of the categories of the renal function is below the panels, in a row.
+        """
         # Get configuration
         config = self.figure_config[fig_id]
         n_plots = config["n_plots"]
@@ -299,195 +320,398 @@ class GlimepirideCrClScan(GlimepirideSimulationExperiment):
             if fig_id == "Fig2"
             else self.figure_size_single[0]
         )
-        fig, axes = plt.subplots(1, n_plots, figsize=(fig_width, 7))
-        fig.subplots_adjust(bottom=0.15)
+        chart = Chart(
+            fig_width * 72.0,
+            self.figure_size_single[1] * 72.0,
+            columns=n_plots,
+            wspace=0.35,
+            # the fonts of the matplotlib figure
+            fonts={"label": 20, "label_weight": "bold", "tick": 10, "legend": 14},
+            # the categories of the renal function in a row below the panels
+            legends=[
+                {
+                    "groups": [self._renal_text(c) for c in self.renal_categories],
+                    "position": "bottom",
+                    "columns": len(self.renal_categories),
+                }
+            ],
+        )
 
         # Load experimental data
         df_exp = self.load_dataframe(fig_id, study="Rosenkranz1996a")
         df_single = df_exp[df_exp["intervention"] == "GLI3"]
         df_multi = df_exp[df_exp["intervention"] == "GLI_multi"]
 
-        # Plot data from dataframe first
+        # the panels of the scatter data by index
+        panels: dict[int, _Panel] = {}
         grouped = df_single.groupby(["x_label", "y_label"])
         for idx, ((x_label, y_label), group_single) in enumerate(grouped):
-            if idx >= len(axes):
+            if idx >= n_plots:
                 break
-
-            ax: Axes = axes[idx]
 
             # Get multi-dose data
             group_multi = df_multi[
                 (df_multi["x_label"].str.replace("_multi", "") == x_label)
                 & (df_multi["y_label"].str.replace("_multi", "") == y_label)
             ]
-
-            # Plot the subplot
-            self._plot_dataframe_data(
-                ax, x_label, y_label, group_single, group_multi, pk_df, fig_id, idx
+            regression = (
+                self._regression(group_single, group_multi, str(y_label))
+                if idx in self.regression_plots.get(fig_id, [])
+                else None
+            )
+            panels[idx] = _Panel(
+                x_label=str(x_label),
+                y_label=str(y_label),
+                single=group_single,
+                multi=group_multi,
+                regression=regression,
+                error_data=None,
             )
 
-        # Add error bar data at specific indices
+        # the panels of the error bar data replace the ones at their indices
         error_data = self.error_bar_data.get(fig_id, {})
         for idx, (x_label, y_label, data) in error_data.items():
-            if idx < len(axes):
-                ax = axes[idx]
-                # Clear and replot if this index was already used
-                ax.clear()
-                self._plot_error_bar_subplot(ax, x_label, y_label, data, pk_df)
+            if idx < n_plots:
+                panels[idx] = _Panel(
+                    x_label=x_label,
+                    y_label=y_label,
+                    single=None,
+                    multi=None,
+                    regression=None,
+                    error_data=data,
+                )
 
-        # Add renal function legend
-        self._add_renal_legend(fig)
+        plots = [
+            self._plot_panel(chart, idx, panels[idx], pk_df) for idx in sorted(panels)
+        ]
+        self._add_renal_legend(plots[0])
 
-        fig.tight_layout(rect=(0, 0.13, 1, 0.95))
-        return fig
+        return chart
 
-    def _plot_dataframe_data(
+    def _plot_panel(
         self,
-        ax: Axes,
-        x_label: str,
-        y_label: str,
-        group_single: pd.DataFrame,
-        group_multi: pd.DataFrame,
-        pk_df: pd.DataFrame,
-        fig_id: str,
+        chart: Chart,
         idx: int,
-    ) -> None:
-        """Plot subplot using data from dataframe.
-
-        Args:
-            ax: axes of the subplot.
-            x_label: label of the x data in the study data.
-            y_label: label of the y data in the study data.
-            group_single: study data after a single dose.
-            group_multi: study data after multiple doses.
-            pk_df: PK parameters of the scan.
-            fig_id: id of the figure of the study.
-            idx: index of the subplot in the figure.
-        """
-        # Add renal bands
-        if "creatinine_clearance" in x_label:
-            self._add_renal_bands(ax)
-
-        # Plot scatter data
-        ax.scatter(
-            group_single["x"],
-            group_single["y"],
-            color="black",
-            marker="D",
-            edgecolor="k",
-            alpha=0.8,
-            label="Single dose",
-            s=self.marker_size,
-            zorder=5,
-        )
-        ax.scatter(
-            group_multi["x"],
-            group_multi["y"],
-            color="black",
-            marker="s",
-            edgecolor="k",
-            alpha=0.8,
-            label="Multiple dose",
-            s=self.marker_size,
-            zorder=5,
-        )
-
-        # Add simulation line
-        self._add_simulation_line(ax, pk_df, x_label, y_label)
-
-        # Add regression if needed
-        if idx in self.regression_plots.get(fig_id, []):
-            self._add_regression_line(ax, group_single, group_multi, y_label)
-
-        # Format axis
-        self._format_axis(ax, x_label, y_label)
-
-        # Add legend
-        ax.legend(fontsize=self.font_size_legend)
-
-    def _plot_error_bar_subplot(
-        self,
-        ax: Axes,
-        x_label: str,
-        y_label: str,
-        error_data: ErrorBarData,
+        panel: _Panel,
         pk_df: pd.DataFrame,
-    ) -> None:
-        """Plot subplot with error bar data.
+    ) -> ChartPlot:
+        """Plot a panel of the figure.
 
         Args:
-            ax: axes of the subplot.
-            x_label: label of the x data in the study data.
-            y_label: label of the y data in the study data.
-            error_data: study data with error bars.
+            chart: the figure.
+            idx: the index of the panel.
+            panel: the data of the panel.
             pk_df: PK parameters of the scan.
+
+        Returns:
+            The panel.
         """
-        # Add renal bands
-        if "creatinine_clearance" in x_label:
-            self._add_renal_bands(ax)
+        crcl = self._is_crcl(panel["x_label"])
+        simulation = self._simulation(pk_df, panel["x_label"], panel["y_label"])
+
+        # the y values of the panel, which the bands of the renal function span
+        y_values: list[np.ndarray] = []
+        if simulation is not None:
+            y_values.extend(
+                simulation[c].to_numpy(dtype=float)
+                for c in simulation.columns
+                if c != "crcl"
+            )
+        for group in (panel["single"], panel["multi"]):
+            if group is not None:
+                y_values.append(group["y"].to_numpy(dtype=float))
+        if panel["regression"] is not None:
+            y_values.append(panel["regression"][1])
+        if panel["error_data"] is not None:
+            y_values.extend(
+                np.array([y - yerr, y + yerr]) for _, _, y, yerr in panel["error_data"]
+            )
+        values = np.concatenate(y_values) if y_values else np.array([0.0, 1.0])
+        values = values[np.isfinite(values)]
+        low, high = float(values.min()), float(values.max())
+        margin = self.y_margin * (high - low if high > low else 1.0)
+        low, high = low - margin, high + margin
+        legend_loc, high = self._legend_place(
+            chart, panel, simulation, (0.0, 130.0) if crcl else None, (low, high)
+        )
+
+        plot = chart.plot(
+            0,
+            idx,
+            x=ChartAxis(
+                label=self._get_axis_label(panel["x_label"]),
+                min=0.0 if crcl else None,
+                max=130.0 if crcl else None,
+                grid=True,
+            ),
+            y=ChartAxis(
+                label=self._get_axis_label(panel["y_label"]),
+                min=low,
+                max=high,
+                grid=True,
+            ),
+            legend_order=[
+                "Single dose",
+                "Multiple dose",
+                "Simulation",
+                "Regression",
+                "Study data",
+            ],
+            legend_loc=legend_loc,
+        )
+        if crcl:
+            self._add_renal_bands(plot, low, high)
+
+        if panel["single"] is not None and panel["multi"] is not None:
+            # Plot scatter data
+            for group, marker, label in [
+                (panel["single"], "diamond", "Single dose"),
+                (panel["multi"], "square", "Multiple dose"),
+            ]:
+                plot.curve(
+                    group["x"].to_numpy(dtype=float),
+                    group["y"].to_numpy(dtype=float),
+                    line="none",
+                    marker=marker,
+                    size=self.marker_size,
+                    color="black",
+                    opacity=0.8,
+                    label=label,
+                    legend=label,
+                )
 
         # Add simulation line
-        self._add_simulation_line(ax, pk_df, x_label, y_label)
+        if simulation is not None:
+            column = str(simulation.columns[1])
+            self.fill_band(plot, simulation["crcl"], simulation, column, "black")
+            plot.curve(
+                simulation["crcl"].to_numpy(dtype=float),
+                simulation[column].to_numpy(dtype=float),
+                color="black",
+                width=self.line_width,
+                label="Simulation",
+                legend="Simulation",
+            )
+
+        # Add regression
+        if panel["regression"] is not None:
+            x_range, y_range, formula = panel["regression"]
+            plot.curve(
+                x_range,
+                y_range,
+                color="black",
+                line="dashed",
+                width=2.0,
+                label=f"Regression ({formula})",
+                legend="Regression",
+            )
 
         # Add error bar data
-        self._add_study_data(ax, error_data)
+        if panel["error_data"] is not None:
+            self._add_study_data(plot, panel["error_data"])
+        return plot
 
-        # Format axis
-        self._format_axis(ax, x_label, y_label)
+    #: the places of a legend in their order of preference
+    legend_places: ClassVar[list[tuple[str, str]]] = [
+        ("upper", "left"),
+        ("upper", "right"),
+        ("upper", "center"),
+        ("lower", "right"),
+        ("lower", "left"),
+        ("lower", "center"),
+        ("center", "left"),
+        ("center", "right"),
+    ]
 
-        # Add legend
-        ax.legend(fontsize=self.font_size_legend)
+    def _legend_place(
+        self,
+        chart: Chart,
+        panel: _Panel,
+        simulation: pd.DataFrame | None,
+        x_range: tuple[float, float] | None,
+        y_range: tuple[float, float],
+    ) -> tuple[str, float]:
+        """Get the place of the legend of a panel where it covers no data.
 
-    def _add_renal_bands(self, ax: Axes) -> None:
-        """Add colored bands for renal function categories."""
+        The legend placement of the matplotlib figure: the data are the
+        markers and the bars of the error bars, with a margin; a data point
+        under the legend counts more than any number of points of the curves,
+        so a legend covers a curve rather than data. Of two places which cover
+        alike, the first of `legend_places` is taken. If every place covers
+        data, the y axis is extended upwards until the upper places are free.
+        The size of the legend is estimated from its entries and the fonts.
+
+        Returns:
+            The location of the legend and the upper end of the y axis.
+        """
+        # the entries of the legend and the size of a panel in pixels
+        labels: list[str] = []
+        if panel["single"] is not None and panel["multi"] is not None:
+            labels += ["Single dose", "Multiple dose"]
+        if simulation is not None:
+            labels.append("Simulation")
+        if panel["regression"] is not None:
+            labels.append(f"Regression ({panel['regression'][2]})")
+        if panel["error_data"] is not None:
+            labels.append("Study data")
+        font = float(chart.fonts["legend"]) if chart.fonts else 10.0
+        width_px = 0.8 * chart.width / (chart.columns + chart.wspace * chart.columns)
+        height_px = 0.7 * chart.height
+        w = (max(len(label) for label in labels) * 0.55 * font + 3.0 * font) / width_px
+        h = (len(labels) * 1.4 * font + font) / height_px
+        p, margin = 0.02, 0.03
+
+        # the data and the curves in data coordinates
+        data: list[np.ndarray] = []
+        curves: list[np.ndarray] = []
+        for group in (panel["single"], panel["multi"]):
+            if group is not None:
+                data.append(group[["x", "y"]].to_numpy(dtype=float))
+        if panel["error_data"] is not None:
+            t = np.linspace(0, 1, 20)
+            for x, xerr, y, yerr in panel["error_data"]:
+                data.append(np.array([[x, y]]))
+                data.append(np.column_stack([x - xerr + 2 * xerr * t, np.full(20, y)]))
+                data.append(np.column_stack([np.full(20, x), y - yerr + 2 * yerr * t]))
+        if simulation is not None:
+            curves.append(simulation.iloc[:, :2].to_numpy(dtype=float))
+        if panel["regression"] is not None:
+            curves.append(np.column_stack(panel["regression"][:2]))
+        data_xy = np.concatenate(data) if data else np.empty((0, 2))
+        curves_xy = np.concatenate(curves) if curves else np.empty((0, 2))
+        if x_range is None:
+            xs = np.concatenate([data_xy[:, 0], curves_xy[:, 0]])
+            xs = xs[np.isfinite(xs)]
+            pad = 0.05 * (xs.max() - xs.min()) if xs.size else 1.0
+            x_range = (float(xs.min()) - pad, float(xs.max()) + pad)
+
+        def covered(
+            points: np.ndarray, y_high: float, x0: float, y0: float, pad: float
+        ) -> int:
+            fx = (points[:, 0] - x_range[0]) / (x_range[1] - x_range[0])
+            fy = (points[:, 1] - y_range[0]) / (y_high - y_range[0])
+            inside = (
+                (fx >= x0 - pad)
+                & (fx <= x0 + w + pad)
+                & (fy >= y0 - pad)
+                & (fy <= y0 + h + pad)
+            )
+            return int(inside.sum())
+
+        def best_place(
+            places: list[tuple[str, str]], y_high: float
+        ) -> tuple[int, int, str]:
+            # the lower left corner of a place in axes coordinates
+            xs = {"left": p, "center": (1 - w) / 2, "right": 1 - p - w}
+            ys = {"lower": p, "center": (1 - h) / 2, "upper": 1 - p - h}
+            scores = [
+                (
+                    covered(data_xy, y_high, xs[horizontal], ys[vertical], margin),
+                    covered(curves_xy, y_high, xs[horizontal], ys[vertical], 0.0),
+                    f"{vertical} {horizontal}".replace("center center", "center"),
+                )
+                for vertical, horizontal in places
+            ]
+            return min(scores, key=lambda score: score[:2])
+
+        high = y_range[1]
+        best = best_place(self.legend_places, high)
+        if best[0] > 0 and len(data_xy):
+            # the data take the lower part of the axis, the legend the top
+            low = y_range[0]
+            top = max(high, float(np.nanmax(data_xy[:, 1])))
+            free = 1 - h - p - 2 * margin
+            high = low + (top - low) / free
+            best = best_place(
+                [pl for pl in self.legend_places if pl[0] == "upper"], high
+            )
+        return best[2], high
+
+    def _renal_text(self, category: RenalCategory) -> str:
+        """Get the entry of a category of the renal function in the legend."""
+        lower, upper = category["range"]
+        return f"{category['name']} ({lower}-{upper} ml/min)"
+
+    def _add_renal_bands(self, plot: ChartPlot, low: float, high: float) -> None:
+        """Add colored bands for renal function categories over the y axis."""
         for category in self.renal_categories:
             lower, upper = category["range"]
-            ax.axvspan(lower, upper, alpha=0.2, color=category["color"], zorder=0)
+            plot.area(
+                [lower, upper],
+                [low, low],
+                [high, high],
+                color=category["color"],
+                fill_opacity=0.2,
+            )
 
-    def _add_simulation_line(
-        self, ax: Axes, pk_df: pd.DataFrame, x_label: str, y_label: str
-    ) -> None:
-        """Add simulation line to plot."""
-        if "creatinine_clearance" not in x_label:
-            return
+    def _add_renal_legend(self, plot: ChartPlot) -> None:
+        """Add the entries of the categories of the renal function to a panel.
+
+        The legend of the figure lists them; an entry is a patch of the
+        category with a grey edge, so that the white band of the normal
+        function shows.
+        """
+        for category in self.renal_categories:
+            text = self._renal_text(category)
+            # a patch outside the panel, only its entry in the legend shows
+            plot.polygon(
+                [[(2.0, 2.0), (3.0, 2.0), (3.0, 3.0)]],
+                color="0.6",
+                width=1.0,
+                fill=category["color"],
+                fill_opacity=0.2,
+                label=text,
+                legend=text,
+                coordinates="axes",
+            )
+
+    def _simulation(
+        self, pk_df: pd.DataFrame, x_label: str, y_label: str
+    ) -> pd.DataFrame | None:
+        """Get the simulation of a panel: `crcl`, the parameter and its band.
+
+        `None` for a panel without a simulation.
+        """
+        if not self._is_crcl(x_label):
+            return None
 
         # Parse y_label to get compound and parameter
         compound, param = self._parse_label(y_label)
         if not compound or not param:
-            return
+            return None
 
         # Get column name
         col_name = self._get_column_name(param)
         if col_name not in pk_df.columns:
-            return
+            return None
 
-        # Plot data
         df_filtered = pk_df[pk_df["compound"] == compound].sort_values("crcl")
-        if not df_filtered.empty:
-            self.fill_band(ax, df_filtered["crcl"], df_filtered, col_name, "black")
-            ax.plot(
-                df_filtered["crcl"],
-                df_filtered[col_name],
-                color="black",
-                linewidth=self.line_width,
-                label="Simulation",
-                zorder=4,
-            )
+        if df_filtered.empty:
+            return None
+        columns = [
+            c
+            for c in ["crcl", col_name, f"{col_name}_lower", f"{col_name}_upper"]
+            if c in df_filtered.columns
+        ]
+        return df_filtered[columns]
 
-    def _add_regression_line(
+    def _regression(
         self,
-        ax: Axes,
         group_single: pd.DataFrame,
         group_multi: pd.DataFrame,
         y_label: str,
-    ) -> None:
-        """Add regression line to plot."""
+    ) -> tuple[np.ndarray, np.ndarray, str] | None:
+        """Get the regression line of the data, `None` for less than 2 points.
+
+        Returns:
+            The x and y values of the line and its formula.
+        """
         # Combine data
         all_x = pd.concat([group_single["x"], group_multi["x"]])
         all_y = pd.concat([group_single["y"], group_multi["y"]])
 
         if len(all_x) < 2:
-            return
+            return None
 
         # Determine if regression should go through origin
         force_origin = not ("clearance" in y_label and "renal" not in y_label)
@@ -501,76 +725,46 @@ class GlimepirideCrClScan(GlimepirideSimulationExperiment):
             slope, intercept, _, _, _ = stats.linregress(all_x, all_y)
             formula = f"y={slope:.2f}x+{intercept:.2f}"
 
-        # Plot line
         x_range = np.linspace(0, all_x.max(), 100)
-        y_range = slope * x_range + intercept
-        ax.plot(
-            x_range,
-            y_range,
-            color="black",
-            label=f"Regression ({formula})",
-            linestyle="--",
-            linewidth=2,
-        )
+        return x_range, slope * x_range + intercept, formula
 
-    def _add_study_data(self, ax: Axes, study_data: ErrorBarData) -> None:
+    def _add_study_data(self, plot: ChartPlot, study_data: ErrorBarData) -> None:
         """Add study data error bars."""
         for idx, (x, xerr, y, yerr) in enumerate(study_data):
             label = "Study data" if idx == 0 else None
-            ax.errorbar(
-                x,
-                y,
-                xerr=xerr,
-                yerr=yerr,
-                fmt="s",
-                markersize=8,
-                markerfacecolor="black",
-                markeredgecolor="black",
-                ecolor="black",
-                capsize=self.capsize,
+            plot.curve(
+                [x],
+                [y],
+                xerr=[xerr],
+                yerr=[yerr],
+                error_cap=self.capsize,
+                error_width=1.5,
+                line="none",
+                marker="square",
+                size=8.0,
+                color="black",
                 label=label,
+                legend=label,
             )
 
-    def _format_axis(self, ax: Axes, x_label: str, y_label: str) -> None:
-        """Format axis with labels and grid."""
-        ax.set_xlabel(
-            self._get_axis_label(x_label),
-            fontsize=self.font_size_label,
-            fontweight="bold",
-        )
-        ax.set_ylabel(
-            self._get_axis_label(y_label),
-            fontsize=self.font_size_label,
-            fontweight="bold",
-        )
-        ax.grid(True, linestyle="--", alpha=0.3, color="gray")
+    @staticmethod
+    def _is_crcl(label: str) -> bool:
+        """Check whether a label of the study data is the creatinine clearance.
 
-        if "creatinine_clearance" in x_label:
-            ax.set_xlim(0, 130)
-
-    def _add_renal_legend(self, fig: Figure) -> None:
-        """Add legend for renal function categories."""
-        patches = []
-        for category in self.renal_categories:
-            lower, upper = category["range"]
-            patch = Patch(
-                color=category["color"],
-                alpha=0.2,
-                label=f"{category['name']} ({lower}-{upper} ml/min)",
-            )
-            patches.append(patch)
-
-        fig.legend(
-            handles=patches,
-            loc="lower center",
-            ncol=len(patches),
-            bbox_to_anchor=(0.5, 0.03),
-            frameon=True,
-            fontsize=20,
+        The error bars name it `creatinine_clearance`, the scatter data of the
+        figures `<compound>_<parameter>_vs_creatinine[_multi]_x`.
+        """
+        return "creatinine_clearance" in label or bool(
+            CRCL_SUFFIX.search(label) and label.endswith("_x")
         )
 
     def _parse_label(self, label: str) -> tuple[str, str] | tuple[None, None]:
-        """Parse compound and parameter from label, `(None, None)` if no compound."""
+        """Parse compound and parameter from label, `(None, None)` if no compound.
+
+        A label of the scatter data (`glimepiride_clearance_vs_creatinine_y`)
+        is the parameter without its suffix (`glimepiride_clearance`).
+        """
+        label = CRCL_SUFFIX.sub("", label)
         # Handle special compound names
         if "glimepiride-M1" in label:
             compound = "M1"
@@ -603,7 +797,7 @@ class GlimepirideCrClScan(GlimepirideSimulationExperiment):
 
     def _get_axis_label(self, label: str) -> str:
         """Get formatted axis label with units."""
-        if "creatinine_clearance" in label:
+        if self._is_crcl(label):
             return "Creatinine Clearance [ml/min]"
 
         # Parse compound and parameter

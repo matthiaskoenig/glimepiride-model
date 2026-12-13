@@ -1,11 +1,11 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-FDA1995	all	12.0	GLI1.5iv	auc_end	glimepiride-M1	serum	LC MS/MS	12.0	hr	349.0	NA	NA	NA	110.0	NA	NA	ng*hr/ml	NA
-FDA1995	all	12.0	GLI1.5iv	estimated clearance	glimepiride-M1	urine	LC MS/MS	NA	NA	78.3	NA	NA	NA	24.3	NA	NA	ml/min	NA
-FDA1995	all	12.0	GLI1.5iv	thalf	glimepiride-M1	serum	LC MS/MS	NA	NA	1.2	NA	NA	NA	0.4	NA	NA	hr	NA
-FDA1995	all	12.0	GLI1.5iv	clearance	glimepiride-M1	urine	LC MS/MS	NA	NA	43.8	NA	NA	NA	15.9	NA	NA	ml/min	NA
-FDA1995	all	12.0	GLI1.5iv	cmax	glimepiride-M2	serum	LC MS/MS	NA	NA	16.2	NA	NA	NA	3.4	NA	NA	ng/ml	NA
-FDA1995	all	12.0	GLI1.5iv	tmax	glimepiride-M2	serum	LC MS/MS	NA	NA	1.5	NA	NA	NA	0.7	NA	NA	hr	NA
-FDA1995	all	12.0	GLI1.5iv	auc_inf	glimepiride-M2	serum	LC MS/MS	NA	NA	90.0	NA	NA	NA	40.0	NA	NA	ng*hr/ml	NA
-FDA1995	all	12.0	GLI1.5iv	thalf	glimepiride-M2	urine	LC MS/MS	NA	NA	2.8	NA	NA	NA	1.1	NA	NA	hr	NA
-FDA1995	all	12.0	GLI1.5iv	clearance	glimepiride-M2	serum	LC MS/MS	NA	NA	41.8	NA	NA	NA	5.7	NA	NA	ml/min	NA
-FDA1995	all	12.0	GLI1.5iv	recovery	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	12.0	hr	69.9	NA	NA	NA	7.4	NA	NA	percent	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+FDA1995	all	NA	12	M1_1.5iv	auc_inf	sample mean	NA	glimepiride-M1	serum	LC MS/MS	auc_inf_glimepiride_M1_serum_M1_1_5iv_all	NA	NA	NA	349.0	NA	110.0	31.75426480542942	0.3151862464183381	NA	NA	NA	NA	NA	ng*hr/ml	NA
+FDA1995	all	NA	12	M1_1.5iv	auc_inf	sample mean	NA	glimepiride-M2	serum	LC MS/MS	auc_inf_glimepiride_M2_serum_M1_1_5iv_all	NA	NA	NA	90.0	NA	40.0	11.547005383792516	0.4444444444444444	NA	NA	NA	NA	NA	ng*hr/ml	NA
+FDA1995	all	NA	12	M1_1.5iv	clearance	sample mean	NA	glimepiride-M1	serum	LC MS/MS	clearance_glimepiride_M1_serum_M1_1_5iv_all	NA	NA	NA	78.3	NA	24.3	7.014805770653954	0.3103448275862069	NA	NA	NA	NA	NA	ml/min	CL/f of M1 calculated as dose (M1)/AUC0-inf (M1) (footnote b)
+FDA1995	all	NA	12	M1_1.5iv	clearance_renal	sample mean	NA	glimepiride-M1	serum	LC MS/MS	clearance_renal_glimepiride_M1_serum_M1_1_5iv_all	NA	NA	NA	43.8	NA	15.9	4.589934640057526	0.363013698630137	NA	NA	NA	NA	NA	ml/min	NA
+FDA1995	all	NA	12	M1_1.5iv	clearance_renal	sample mean	NA	glimepiride-M2	serum	LC MS/MS	clearance_renal_glimepiride_M2_serum_M1_1_5iv_all	NA	NA	NA	41.8	NA	5.7	1.6454482671904336	0.13636363636363638	NA	NA	NA	NA	NA	ml/min	NA
+FDA1995	all	NA	12	M1_1.5iv	cmax	sample mean	NA	glimepiride-M2	serum	LC MS/MS	cmax_glimepiride_M2_serum_M1_1_5iv_all	NA	NA	NA	16.2	NA	3.4	0.9814954576223638	0.20987654320987656	NA	NA	NA	NA	NA	ng/ml	NA
+FDA1995	all	NA	12	M1_1.5iv	recovery	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	recovery_glimepiride_M1_glimepiride_M2_urine_M1_1_5iv_all	24.0	hr	NA	69.9	NA	7.4	2.1361959960016157	0.10586552217453504	NA	NA	NA	NA	NA	percent	Ae0-24 of M1 plus M2 as percent of the dose, corrected for the molecular weight (footnote c)
+FDA1995	all	NA	12	M1_1.5iv	thalf	sample mean	NA	glimepiride-M1	serum	LC MS/MS	thalf_glimepiride_M1_serum_M1_1_5iv_all	NA	NA	NA	1.2	NA	0.4	0.11547005383792516	0.33333333333333337	NA	NA	NA	NA	NA	hr	NA
+FDA1995	all	NA	12	M1_1.5iv	thalf	sample mean	NA	glimepiride-M2	serum	LC MS/MS	thalf_glimepiride_M2_serum_M1_1_5iv_all	NA	NA	NA	2.8	NA	1.1	0.3175426480542942	0.3928571428571429	NA	NA	NA	NA	NA	hr	NA
+FDA1995	all	NA	12	M1_1.5iv	tmax	sample mean	NA	glimepiride-M2	serum	LC MS/MS	tmax_glimepiride_M2_serum_M1_1_5iv_all	NA	NA	NA	1.5	NA	0.7	0.20207259421636903	0.4666666666666666	NA	NA	NA	NA	NA	hr	NA

@@ -1,9 +1,25 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	value	median	min	max	sd	se	cv	unit	comments
-Suzuki2006	group1	4.0	GLI1	concentration	glucose	blood	HPLC MS/MS	0.0	hr	141.0	NA	NA	NA	NA	22.5	NA	NA	mg/dl	NA
-Suzuki2006	group1	4.0	GLI1	concentration	glucose	blood	HPLC MS/MS	0.75	hr	203.3	NA	NA	NA	NA	47.8	NA	NA	mg/dl	NA
-Suzuki2006	group1	4.0	GLI1	concentration	glucose	blood	HPLC MS/MS	2.0	hr	217.8	NA	NA	NA	NA	35.3	NA	NA	mg/dl	NA
-Suzuki2006	group1	4.0	GLI1	concentration	glucose	blood	HPLC MS/MS	8.0	hr	198.8	NA	NA	NA	NA	93.8	NA	NA	mg/dl	NA
-Suzuki2006	group1	4.0	GLI1	concentration	insulin	plasma	HPLC MS/MS	0.0	hr	9.2	NA	NA	NA	NA	4900.0	NA	NA	IU/ml	NA
-Suzuki2006	group1	4.0	GLI1	concentration	insulin	plasma	HPLC MS/MS	0.75	hr	12.5	NA	NA	NA	NA	4500.0	NA	NA	IU/ml	NA
-Suzuki2006	group1	4.0	GLI1	concentration	insulin	plasma	HPLC MS/MS	2.0	hr	19.1	NA	NA	NA	NA	9000.0	NA	NA	IU/ml	NA
-Suzuki2006	group1	4.0	GLI1	concentration	insulin	plasma	HPLC MS/MS	8.0	hr	14.8	NA	NA	NA	NA	11000.0	NA	NA	IU/ml	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Suzuki2006	group1	NA	4	GLI1	concentration	sample mean	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_group1	0.0	hr	NA	141.0	NA	22.5	11.25	0.1595744680851064	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	group1	NA	4	GLI1	concentration	sample mean	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_group1	0.75	hr	NA	203.3	NA	47.8	23.9	0.235120511559272	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	group1	NA	4	GLI1	concentration	sample mean	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_group1	2.0	hr	NA	217.8	NA	35.3	17.65	0.16207529843893478	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	group1	NA	4	GLI1	concentration	sample mean	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_group1	8.0	hr	NA	198.8	NA	93.8	46.9	0.47183098591549294	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	group1	NA	4	GLI1	concentration	sample mean	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_group1	0.0	hr	NA	9.2	NA	4.9	2.45	0.532608695652174	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude
+Suzuki2006	group1	NA	4	GLI1	concentration	sample mean	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_group1	0.75	hr	NA	12.5	NA	4.5	2.25	0.36	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude
+Suzuki2006	group1	NA	4	GLI1	concentration	sample mean	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_group1	2.0	hr	NA	19.1	NA	9.0	4.5	0.47120418848167533	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude
+Suzuki2006	group1	NA	4	GLI1	concentration	sample mean	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_group1	8.0	hr	NA	14.8	NA	11.0	5.5	0.7432432432432432	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude
+Suzuki2006	all	S1	1	GLI1	concentration	NA	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_S1	0.0	hr	126.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	all	S1	1	GLI1	concentration	NA	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_S1	0.75	hr	168.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	all	S1	1	GLI1	concentration	NA	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_S1	2.0	hr	114.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	all	S1	1	GLI1	concentration	NA	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_S1	8.0	hr	117.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	all	S1	1	GLI1	concentration	NA	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_S1	0.0	hr	3.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude
+Suzuki2006	all	S1	1	GLI1	concentration	NA	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_S1	0.75	hr	6.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude
+Suzuki2006	all	S1	1	GLI1	concentration	NA	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_S1	2.0	hr	3.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude
+Suzuki2006	all	S1	1	GLI1	concentration	NA	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_S1	8.0	hr	1.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude
+Suzuki2006	all	S2	1	GLI1	concentration	NA	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_S2	0.0	hr	272.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	all	S2	1	GLI1	concentration	NA	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_S2	0.75	hr	286.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	all	S2	1	GLI1	concentration	NA	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_S2	2.0	hr	226.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	all	S2	1	GLI1	concentration	NA	NA	glucose	blood	NA	concentration_glucose_blood_GLI1_S2	8.0	hr	210.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg/dl	NA
+Suzuki2006	all	S2	1	GLI1	concentration	NA	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_S2	0.0	hr	65.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude
+Suzuki2006	all	S2	1	GLI1	concentration	NA	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_S2	0.75	hr	76.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude
+Suzuki2006	all	S2	1	GLI1	concentration	NA	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_S2	2.0	hr	42.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude
+Suzuki2006	all	S2	1	GLI1	concentration	NA	NA	insulin	plasma	NA	concentration_insulin_plasma_GLI1_S2	8.0	hr	31.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	µIU/ml	IRI printed in mU/ml; µU/ml by the magnitude

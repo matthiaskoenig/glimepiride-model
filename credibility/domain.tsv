@@ -1,0 +1,34 @@
+context	field	value	claimed	coverage	n
+describe	route	PO	True	calibrated	502
+describe	route	IV	True	calibrated	106
+describe	health	HEALTHY	True	calibrated	530
+describe	health	T2DM	True	calibrated	78
+describe	dosing	SINGLE	True	calibrated	595
+describe	dosing	CONSTANT_INFUSION	True	calibrated	13
+describe	genotype	CYP2C9_1_1	True	calibrated	52
+describe	genotype	CYP2C9_1_2	True	calibrated	11
+describe	genotype	CYP2C9_1_3	True	calibrated	55
+describe	genotype	CYP2C9_3_3	True	calibrated	24
+describe	genotype	NR	False		491
+dose	route	PO	True	validated	41
+dose	dosing	MULTIPLE	True	validated	41
+dose	health	HEALTHY	True	validated	15
+dose	health	T2DM	True	validated	26
+dose	coadministration	NONE	True	validated	41
+renal	route	PO	True	validated	51
+renal	dosing	SINGLE	True	validated	51
+renal	health	T2DM_RENAL_IMPAIRMENT	True	validated	51
+obesity	route	PO	True	validated	63
+obesity	dosing	SINGLE	True	validated	63
+obesity	health	OBESE	True	validated	63
+interaction	route	PO	True	validated	41
+interaction	health	HEALTHY	True	validated	41
+interaction	coadministration	GEMIGLIPTIN	True	validated	26
+interaction	coadministration	ROSUVASTATIN	True	validated	15
+genotypes	genotype	CYP2C9_2_2	True	uncovered	0
+genotypes	genotype	CYP2C9_2_3	True	uncovered	0
+genotypes	genotype	CYP2C9_1_13	True	uncovered	0
+genotypes	genotype	CYP2C9_1_1	False		56
+genotypes	genotype	CYP2C9_1_2	False		12
+genotypes	genotype	CYP2C9_1_3	False		60
+genotypes	genotype	CYP2C9_3_3	False		25

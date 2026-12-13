@@ -25,10 +25,10 @@ from typing import TYPE_CHECKING
 
 import pandas as pd
 from pkpdsim.pk import nca_frame, scan_nca
-from pkpdsim.scan import end_values, scan_dimensions, start_values
 from pkpdutils import Route, ureg
 from sbmlsim import Q
 from sbmlsim.result import ScanResult
+from sbmlsim.result.scan import end_values, scan_dimensions, start_values
 
 if TYPE_CHECKING:
     from pkdb_models.models.glimepiride.experiments.base_experiment import (
@@ -37,17 +37,18 @@ if TYPE_CHECKING:
 
 #: oral dose of the scans
 DOSE = "PODOSE_gli"
-#: the substances by id of the concentration in plasma (`[Cve_<id>]`)
+#: the substances by id of the concentration in plasma (`Carm_<id>`, the
+#: plasma of the arm vein)
 SUBSTANCES: dict[str, str] = {
     "gli": "glimepiride",
-    "m1": "M1",
-    "m2": "M2",
+    "gli_m1": "M1",
+    "gli_m2": "M2",
 }
 #: the metabolites which are excreted: the clearances by route of excretion ->
 #: the cumulative amount excreted
 EXCRETIONS: dict[str, dict[str, str]] = {
     sid: {"cl_renal": f"Aurine_{sid}", "cl_fecal": f"Afeces_{sid}"}
-    for sid in ["m1", "m2"]
+    for sid in ["gli_m1", "gli_m2"]
 }
 #: units of the parameters
 UNITS: dict[str, str] = {
@@ -113,8 +114,8 @@ def calculate_glimepiride_pk(
     for sid, substance in SUBSTANCES.items():
         result = scan_nca(
             res,
-            f"[Cve_{sid}]",
-            dose=(dose_mass / experiment.Mr.gli).to("mmole"),
+            f"Carm_{sid}",
+            dose=(dose_mass / experiment.Mr["gli"]).to("mmole"),
             route=Route.ORAL,
             substance=substance,
             lloq_fraction=LLOQ_FRACTION,
@@ -174,7 +175,7 @@ def band(df: pd.DataFrame, quantiles: tuple[float, float]) -> pd.DataFrame:
     ]
     other = [c for c in df.columns if c not in {*keys, *numeric, "draw"}]
     grouped = df.groupby(keys, sort=False)
-    return pd.concat(
+    result = pd.concat(
         [
             grouped[other].first(),
             grouped[numeric].median(),
@@ -182,4 +183,7 @@ def band(df: pd.DataFrame, quantiles: tuple[float, float]) -> pd.DataFrame:
             grouped[numeric].quantile(high).add_suffix("_upper"),
         ],
         axis=1,
-    ).reset_index()
+    )
+    # the statistics of a fragmented frame come in a block per column, and the
+    # index inserted into hundreds of blocks warns: one block per dtype first
+    return result.copy().reset_index()

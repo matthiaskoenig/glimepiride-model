@@ -1,9 +1,10 @@
 {
   "experiment_id": "Rosenkranz1996a",
-  "base_path": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride",
+  "engine": "core",
+  "base_path": "../../../src/pkdb_models/models/glimepiride",
   "data_path": [
-    "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/data/glimepiride",
-    "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/data/dapagliflozin"
+    "../../../src/pkdb_models/models/glimepiride/data/glimepiride",
+    "../../../src/pkdb_models/models/glimepiride/data/dapagliflozin"
   ],
   "models": {
     "model": {
@@ -12,35 +13,34 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml",
-        "path": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml",
+        "source": "../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_female_flat.xml",
+        "path": "../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_female_flat.xml",
         "content": null
       },
       "base_path": null,
       "changes": {},
       "selections": [
         "Afeces_gli",
-        "Afeces_m1",
-        "Afeces_m1_m2",
-        "Afeces_m2",
-        "Aurine_m1",
-        "Aurine_m1_m2",
-        "Aurine_m2",
+        "Afeces_gli_m1",
+        "Afeces_gli_m1_m2",
+        "Afeces_gli_m2",
+        "Aurine_gli_m1",
+        "Aurine_gli_m1_m2",
+        "Aurine_gli_m2",
+        "CP_severity",
+        "Carm_gli",
+        "Carm_gli_m1",
+        "Carm_gli_m1_m2",
+        "Carm_gli_m2",
+        "GFR",
         "IVDOSE_gli",
-        "IVDOSE_m1",
-        "KI__GFR",
-        "KI__crcl",
-        "KI__f_renal_function",
+        "IVDOSE_gli_m1",
         "LI__f_cyp2c9",
         "PODOSE_gli",
-        "[Cve_gli]",
-        "[Cve_m1]",
-        "[Cve_m1_m2]",
-        "[Cve_m2]",
-        "[LI__gli]",
-        "[LI__m1]",
-        "[LI__m2]",
-        "f_cirrhosis",
+        "[LI__Cic_gli]",
+        "[LI__Cic_gli_m1]",
+        "[LI__Cic_gli_m2]",
+        "f_renal_function",
         "time"
       ],
       "parameters": {}
@@ -85,8 +85,12 @@
           "value": 3,
           "unit": "milligram"
         },
-        "KI__f_renal_function": {
-          "value": 0.7693069306930693,
+        "f_renal_function": {
+          "value": 0.6620443175256773,
+          "unit": "dimensionless"
+        },
+        "FED": {
+          "value": 1,
           "unit": "dimensionless"
         }
       },
@@ -110,8 +114,12 @@
           "value": 3,
           "unit": "milligram"
         },
-        "KI__f_renal_function": {
-          "value": 0.27128712871287125,
+        "f_renal_function": {
+          "value": 0.23346221750583726,
+          "unit": "dimensionless"
+        },
+        "FED": {
+          "value": 1,
           "unit": "dimensionless"
         }
       },
@@ -135,8 +143,12 @@
           "value": 3,
           "unit": "milligram"
         },
-        "KI__f_renal_function": {
-          "value": 0.09306930693069307,
+        "f_renal_function": {
+          "value": 0.08009287753849892,
+          "unit": "dimensionless"
+        },
+        "FED": {
+          "value": 1,
           "unit": "dimensionless"
         }
       },
@@ -187,11 +199,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__IVDOSE_m1": {
+    "task_po_gli3_single_group1__IVDOSE_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__IVDOSE_m1",
-      "index": "IVDOSE_m1",
-      "selection": "IVDOSE_m1",
+      "sid": "task_po_gli3_single_group1__IVDOSE_gli_m1",
+      "index": "IVDOSE_gli_m1",
+      "selection": "IVDOSE_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -200,11 +212,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__conc__Cve_gli": {
+    "task_po_gli3_single_group1__Carm_gli": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__conc__Cve_gli",
-      "index": "Cve_gli",
-      "selection": "[Cve_gli]",
+      "sid": "task_po_gli3_single_group1__Carm_gli",
+      "index": "Carm_gli",
+      "selection": "Carm_gli",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -213,11 +225,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__conc__Cve_m1": {
+    "task_po_gli3_single_group1__Carm_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__conc__Cve_m1",
-      "index": "Cve_m1",
-      "selection": "[Cve_m1]",
+      "sid": "task_po_gli3_single_group1__Carm_gli_m1",
+      "index": "Carm_gli_m1",
+      "selection": "Carm_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -226,11 +238,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__conc__Cve_m2": {
+    "task_po_gli3_single_group1__Carm_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__conc__Cve_m2",
-      "index": "Cve_m2",
-      "selection": "[Cve_m2]",
+      "sid": "task_po_gli3_single_group1__Carm_gli_m2",
+      "index": "Carm_gli_m2",
+      "selection": "Carm_gli_m2",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -239,11 +251,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__conc__Cve_m1_m2": {
+    "task_po_gli3_single_group1__Carm_gli_m1_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__conc__Cve_m1_m2",
-      "index": "Cve_m1_m2",
-      "selection": "[Cve_m1_m2]",
+      "sid": "task_po_gli3_single_group1__Carm_gli_m1_m2",
+      "index": "Carm_gli_m1_m2",
+      "selection": "Carm_gli_m1_m2",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -252,11 +264,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__Aurine_m1": {
+    "task_po_gli3_single_group1__Aurine_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__Aurine_m1",
-      "index": "Aurine_m1",
-      "selection": "Aurine_m1",
+      "sid": "task_po_gli3_single_group1__Aurine_gli_m1",
+      "index": "Aurine_gli_m1",
+      "selection": "Aurine_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -265,11 +277,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__Aurine_m2": {
+    "task_po_gli3_single_group1__Aurine_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__Aurine_m2",
-      "index": "Aurine_m2",
-      "selection": "Aurine_m2",
+      "sid": "task_po_gli3_single_group1__Aurine_gli_m2",
+      "index": "Aurine_gli_m2",
+      "selection": "Aurine_gli_m2",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -278,11 +290,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__Aurine_m1_m2": {
+    "task_po_gli3_single_group1__Aurine_gli_m1_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__Aurine_m1_m2",
-      "index": "Aurine_m1_m2",
-      "selection": "Aurine_m1_m2",
+      "sid": "task_po_gli3_single_group1__Aurine_gli_m1_m2",
+      "index": "Aurine_gli_m1_m2",
+      "selection": "Aurine_gli_m1_m2",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -304,11 +316,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__Afeces_m1": {
+    "task_po_gli3_single_group1__Afeces_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__Afeces_m1",
-      "index": "Afeces_m1",
-      "selection": "Afeces_m1",
+      "sid": "task_po_gli3_single_group1__Afeces_gli_m1",
+      "index": "Afeces_gli_m1",
+      "selection": "Afeces_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -317,11 +329,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__Afeces_m2": {
+    "task_po_gli3_single_group1__Afeces_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__Afeces_m2",
-      "index": "Afeces_m2",
-      "selection": "Afeces_m2",
+      "sid": "task_po_gli3_single_group1__Afeces_gli_m2",
+      "index": "Afeces_gli_m2",
+      "selection": "Afeces_gli_m2",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -330,11 +342,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__Afeces_m1_m2": {
+    "task_po_gli3_single_group1__Afeces_gli_m1_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__Afeces_m1_m2",
-      "index": "Afeces_m1_m2",
-      "selection": "Afeces_m1_m2",
+      "sid": "task_po_gli3_single_group1__Afeces_gli_m1_m2",
+      "index": "Afeces_gli_m1_m2",
+      "selection": "Afeces_gli_m1_m2",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -343,11 +355,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__KI__f_renal_function": {
+    "task_po_gli3_single_group1__f_renal_function": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__KI__f_renal_function",
-      "index": "KI__f_renal_function",
-      "selection": "KI__f_renal_function",
+      "sid": "task_po_gli3_single_group1__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -356,11 +368,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__f_cirrhosis": {
+    "task_po_gli3_single_group1__CP_severity": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__f_cirrhosis",
-      "index": "f_cirrhosis",
-      "selection": "f_cirrhosis",
+      "sid": "task_po_gli3_single_group1__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -382,11 +394,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__conc__LI__gli": {
+    "task_po_gli3_single_group1__conc__LI__Cic_gli": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__conc__LI__gli",
-      "index": "LI__gli",
-      "selection": "[LI__gli]",
+      "sid": "task_po_gli3_single_group1__conc__LI__Cic_gli",
+      "index": "LI__Cic_gli",
+      "selection": "[LI__Cic_gli]",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -395,11 +407,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__conc__LI__m1": {
+    "task_po_gli3_single_group1__conc__LI__Cic_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__conc__LI__m1",
-      "index": "LI__m1",
-      "selection": "[LI__m1]",
+      "sid": "task_po_gli3_single_group1__conc__LI__Cic_gli_m1",
+      "index": "LI__Cic_gli_m1",
+      "selection": "[LI__Cic_gli_m1]",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -408,11 +420,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__conc__LI__m2": {
+    "task_po_gli3_single_group1__conc__LI__Cic_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__conc__LI__m2",
-      "index": "LI__m2",
-      "selection": "[LI__m2]",
+      "sid": "task_po_gli3_single_group1__conc__LI__Cic_gli_m2",
+      "index": "LI__Cic_gli_m2",
+      "selection": "[LI__Cic_gli_m2]",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -421,24 +433,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group1__KI__GFR": {
+    "task_po_gli3_single_group1__GFR": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group1__KI__GFR",
-      "index": "KI__GFR",
-      "selection": "KI__GFR",
-      "unit": null,
-      "task": "task_po_gli3_single_group1",
-      "dataset": null,
-      "function": null,
-      "variables": null,
-      "parameters": {},
-      "sel": null
-    },
-    "task_po_gli3_single_group1__KI__crcl": {
-      "type": "TASK",
-      "sid": "task_po_gli3_single_group1__KI__crcl",
-      "index": "KI__crcl",
-      "selection": "KI__crcl",
+      "sid": "task_po_gli3_single_group1__GFR",
+      "index": "GFR",
+      "selection": "GFR",
       "unit": null,
       "task": "task_po_gli3_single_group1",
       "dataset": null,
@@ -486,11 +485,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__IVDOSE_m1": {
+    "task_po_gli3_single_group2__IVDOSE_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__IVDOSE_m1",
-      "index": "IVDOSE_m1",
-      "selection": "IVDOSE_m1",
+      "sid": "task_po_gli3_single_group2__IVDOSE_gli_m1",
+      "index": "IVDOSE_gli_m1",
+      "selection": "IVDOSE_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -499,11 +498,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__conc__Cve_gli": {
+    "task_po_gli3_single_group2__Carm_gli": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__conc__Cve_gli",
-      "index": "Cve_gli",
-      "selection": "[Cve_gli]",
+      "sid": "task_po_gli3_single_group2__Carm_gli",
+      "index": "Carm_gli",
+      "selection": "Carm_gli",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -512,11 +511,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__conc__Cve_m1": {
+    "task_po_gli3_single_group2__Carm_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__conc__Cve_m1",
-      "index": "Cve_m1",
-      "selection": "[Cve_m1]",
+      "sid": "task_po_gli3_single_group2__Carm_gli_m1",
+      "index": "Carm_gli_m1",
+      "selection": "Carm_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -525,11 +524,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__conc__Cve_m2": {
+    "task_po_gli3_single_group2__Carm_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__conc__Cve_m2",
-      "index": "Cve_m2",
-      "selection": "[Cve_m2]",
+      "sid": "task_po_gli3_single_group2__Carm_gli_m2",
+      "index": "Carm_gli_m2",
+      "selection": "Carm_gli_m2",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -538,11 +537,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__conc__Cve_m1_m2": {
+    "task_po_gli3_single_group2__Carm_gli_m1_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__conc__Cve_m1_m2",
-      "index": "Cve_m1_m2",
-      "selection": "[Cve_m1_m2]",
+      "sid": "task_po_gli3_single_group2__Carm_gli_m1_m2",
+      "index": "Carm_gli_m1_m2",
+      "selection": "Carm_gli_m1_m2",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -551,11 +550,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__Aurine_m1": {
+    "task_po_gli3_single_group2__Aurine_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__Aurine_m1",
-      "index": "Aurine_m1",
-      "selection": "Aurine_m1",
+      "sid": "task_po_gli3_single_group2__Aurine_gli_m1",
+      "index": "Aurine_gli_m1",
+      "selection": "Aurine_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -564,11 +563,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__Aurine_m2": {
+    "task_po_gli3_single_group2__Aurine_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__Aurine_m2",
-      "index": "Aurine_m2",
-      "selection": "Aurine_m2",
+      "sid": "task_po_gli3_single_group2__Aurine_gli_m2",
+      "index": "Aurine_gli_m2",
+      "selection": "Aurine_gli_m2",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -577,11 +576,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__Aurine_m1_m2": {
+    "task_po_gli3_single_group2__Aurine_gli_m1_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__Aurine_m1_m2",
-      "index": "Aurine_m1_m2",
-      "selection": "Aurine_m1_m2",
+      "sid": "task_po_gli3_single_group2__Aurine_gli_m1_m2",
+      "index": "Aurine_gli_m1_m2",
+      "selection": "Aurine_gli_m1_m2",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -603,11 +602,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__Afeces_m1": {
+    "task_po_gli3_single_group2__Afeces_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__Afeces_m1",
-      "index": "Afeces_m1",
-      "selection": "Afeces_m1",
+      "sid": "task_po_gli3_single_group2__Afeces_gli_m1",
+      "index": "Afeces_gli_m1",
+      "selection": "Afeces_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -616,11 +615,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__Afeces_m2": {
+    "task_po_gli3_single_group2__Afeces_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__Afeces_m2",
-      "index": "Afeces_m2",
-      "selection": "Afeces_m2",
+      "sid": "task_po_gli3_single_group2__Afeces_gli_m2",
+      "index": "Afeces_gli_m2",
+      "selection": "Afeces_gli_m2",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -629,11 +628,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__Afeces_m1_m2": {
+    "task_po_gli3_single_group2__Afeces_gli_m1_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__Afeces_m1_m2",
-      "index": "Afeces_m1_m2",
-      "selection": "Afeces_m1_m2",
+      "sid": "task_po_gli3_single_group2__Afeces_gli_m1_m2",
+      "index": "Afeces_gli_m1_m2",
+      "selection": "Afeces_gli_m1_m2",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -642,11 +641,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__KI__f_renal_function": {
+    "task_po_gli3_single_group2__f_renal_function": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__KI__f_renal_function",
-      "index": "KI__f_renal_function",
-      "selection": "KI__f_renal_function",
+      "sid": "task_po_gli3_single_group2__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -655,11 +654,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__f_cirrhosis": {
+    "task_po_gli3_single_group2__CP_severity": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__f_cirrhosis",
-      "index": "f_cirrhosis",
-      "selection": "f_cirrhosis",
+      "sid": "task_po_gli3_single_group2__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -681,11 +680,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__conc__LI__gli": {
+    "task_po_gli3_single_group2__conc__LI__Cic_gli": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__conc__LI__gli",
-      "index": "LI__gli",
-      "selection": "[LI__gli]",
+      "sid": "task_po_gli3_single_group2__conc__LI__Cic_gli",
+      "index": "LI__Cic_gli",
+      "selection": "[LI__Cic_gli]",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -694,11 +693,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__conc__LI__m1": {
+    "task_po_gli3_single_group2__conc__LI__Cic_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__conc__LI__m1",
-      "index": "LI__m1",
-      "selection": "[LI__m1]",
+      "sid": "task_po_gli3_single_group2__conc__LI__Cic_gli_m1",
+      "index": "LI__Cic_gli_m1",
+      "selection": "[LI__Cic_gli_m1]",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -707,11 +706,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__conc__LI__m2": {
+    "task_po_gli3_single_group2__conc__LI__Cic_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__conc__LI__m2",
-      "index": "LI__m2",
-      "selection": "[LI__m2]",
+      "sid": "task_po_gli3_single_group2__conc__LI__Cic_gli_m2",
+      "index": "LI__Cic_gli_m2",
+      "selection": "[LI__Cic_gli_m2]",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -720,24 +719,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group2__KI__GFR": {
+    "task_po_gli3_single_group2__GFR": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group2__KI__GFR",
-      "index": "KI__GFR",
-      "selection": "KI__GFR",
-      "unit": null,
-      "task": "task_po_gli3_single_group2",
-      "dataset": null,
-      "function": null,
-      "variables": null,
-      "parameters": {},
-      "sel": null
-    },
-    "task_po_gli3_single_group2__KI__crcl": {
-      "type": "TASK",
-      "sid": "task_po_gli3_single_group2__KI__crcl",
-      "index": "KI__crcl",
-      "selection": "KI__crcl",
+      "sid": "task_po_gli3_single_group2__GFR",
+      "index": "GFR",
+      "selection": "GFR",
       "unit": null,
       "task": "task_po_gli3_single_group2",
       "dataset": null,
@@ -785,11 +771,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__IVDOSE_m1": {
+    "task_po_gli3_single_group3__IVDOSE_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__IVDOSE_m1",
-      "index": "IVDOSE_m1",
-      "selection": "IVDOSE_m1",
+      "sid": "task_po_gli3_single_group3__IVDOSE_gli_m1",
+      "index": "IVDOSE_gli_m1",
+      "selection": "IVDOSE_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -798,11 +784,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__conc__Cve_gli": {
+    "task_po_gli3_single_group3__Carm_gli": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__conc__Cve_gli",
-      "index": "Cve_gli",
-      "selection": "[Cve_gli]",
+      "sid": "task_po_gli3_single_group3__Carm_gli",
+      "index": "Carm_gli",
+      "selection": "Carm_gli",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -811,11 +797,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__conc__Cve_m1": {
+    "task_po_gli3_single_group3__Carm_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__conc__Cve_m1",
-      "index": "Cve_m1",
-      "selection": "[Cve_m1]",
+      "sid": "task_po_gli3_single_group3__Carm_gli_m1",
+      "index": "Carm_gli_m1",
+      "selection": "Carm_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -824,11 +810,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__conc__Cve_m2": {
+    "task_po_gli3_single_group3__Carm_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__conc__Cve_m2",
-      "index": "Cve_m2",
-      "selection": "[Cve_m2]",
+      "sid": "task_po_gli3_single_group3__Carm_gli_m2",
+      "index": "Carm_gli_m2",
+      "selection": "Carm_gli_m2",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -837,11 +823,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__conc__Cve_m1_m2": {
+    "task_po_gli3_single_group3__Carm_gli_m1_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__conc__Cve_m1_m2",
-      "index": "Cve_m1_m2",
-      "selection": "[Cve_m1_m2]",
+      "sid": "task_po_gli3_single_group3__Carm_gli_m1_m2",
+      "index": "Carm_gli_m1_m2",
+      "selection": "Carm_gli_m1_m2",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -850,11 +836,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__Aurine_m1": {
+    "task_po_gli3_single_group3__Aurine_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__Aurine_m1",
-      "index": "Aurine_m1",
-      "selection": "Aurine_m1",
+      "sid": "task_po_gli3_single_group3__Aurine_gli_m1",
+      "index": "Aurine_gli_m1",
+      "selection": "Aurine_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -863,11 +849,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__Aurine_m2": {
+    "task_po_gli3_single_group3__Aurine_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__Aurine_m2",
-      "index": "Aurine_m2",
-      "selection": "Aurine_m2",
+      "sid": "task_po_gli3_single_group3__Aurine_gli_m2",
+      "index": "Aurine_gli_m2",
+      "selection": "Aurine_gli_m2",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -876,11 +862,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__Aurine_m1_m2": {
+    "task_po_gli3_single_group3__Aurine_gli_m1_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__Aurine_m1_m2",
-      "index": "Aurine_m1_m2",
-      "selection": "Aurine_m1_m2",
+      "sid": "task_po_gli3_single_group3__Aurine_gli_m1_m2",
+      "index": "Aurine_gli_m1_m2",
+      "selection": "Aurine_gli_m1_m2",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -902,11 +888,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__Afeces_m1": {
+    "task_po_gli3_single_group3__Afeces_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__Afeces_m1",
-      "index": "Afeces_m1",
-      "selection": "Afeces_m1",
+      "sid": "task_po_gli3_single_group3__Afeces_gli_m1",
+      "index": "Afeces_gli_m1",
+      "selection": "Afeces_gli_m1",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -915,11 +901,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__Afeces_m2": {
+    "task_po_gli3_single_group3__Afeces_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__Afeces_m2",
-      "index": "Afeces_m2",
-      "selection": "Afeces_m2",
+      "sid": "task_po_gli3_single_group3__Afeces_gli_m2",
+      "index": "Afeces_gli_m2",
+      "selection": "Afeces_gli_m2",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -928,11 +914,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__Afeces_m1_m2": {
+    "task_po_gli3_single_group3__Afeces_gli_m1_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__Afeces_m1_m2",
-      "index": "Afeces_m1_m2",
-      "selection": "Afeces_m1_m2",
+      "sid": "task_po_gli3_single_group3__Afeces_gli_m1_m2",
+      "index": "Afeces_gli_m1_m2",
+      "selection": "Afeces_gli_m1_m2",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -941,11 +927,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__KI__f_renal_function": {
+    "task_po_gli3_single_group3__f_renal_function": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__KI__f_renal_function",
-      "index": "KI__f_renal_function",
-      "selection": "KI__f_renal_function",
+      "sid": "task_po_gli3_single_group3__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -954,11 +940,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__f_cirrhosis": {
+    "task_po_gli3_single_group3__CP_severity": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__f_cirrhosis",
-      "index": "f_cirrhosis",
-      "selection": "f_cirrhosis",
+      "sid": "task_po_gli3_single_group3__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -980,11 +966,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__conc__LI__gli": {
+    "task_po_gli3_single_group3__conc__LI__Cic_gli": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__conc__LI__gli",
-      "index": "LI__gli",
-      "selection": "[LI__gli]",
+      "sid": "task_po_gli3_single_group3__conc__LI__Cic_gli",
+      "index": "LI__Cic_gli",
+      "selection": "[LI__Cic_gli]",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -993,11 +979,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__conc__LI__m1": {
+    "task_po_gli3_single_group3__conc__LI__Cic_gli_m1": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__conc__LI__m1",
-      "index": "LI__m1",
-      "selection": "[LI__m1]",
+      "sid": "task_po_gli3_single_group3__conc__LI__Cic_gli_m1",
+      "index": "LI__Cic_gli_m1",
+      "selection": "[LI__Cic_gli_m1]",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -1006,11 +992,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__conc__LI__m2": {
+    "task_po_gli3_single_group3__conc__LI__Cic_gli_m2": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__conc__LI__m2",
-      "index": "LI__m2",
-      "selection": "[LI__m2]",
+      "sid": "task_po_gli3_single_group3__conc__LI__Cic_gli_m2",
+      "index": "LI__Cic_gli_m2",
+      "selection": "[LI__Cic_gli_m2]",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -1019,24 +1005,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_po_gli3_single_group3__KI__GFR": {
+    "task_po_gli3_single_group3__GFR": {
       "type": "TASK",
-      "sid": "task_po_gli3_single_group3__KI__GFR",
-      "index": "KI__GFR",
-      "selection": "KI__GFR",
-      "unit": null,
-      "task": "task_po_gli3_single_group3",
-      "dataset": null,
-      "function": null,
-      "variables": null,
-      "parameters": {},
-      "sel": null
-    },
-    "task_po_gli3_single_group3__KI__crcl": {
-      "type": "TASK",
-      "sid": "task_po_gli3_single_group3__KI__crcl",
-      "index": "KI__crcl",
-      "selection": "KI__crcl",
+      "sid": "task_po_gli3_single_group3__GFR",
+      "index": "GFR",
+      "selection": "GFR",
       "unit": null,
       "task": "task_po_gli3_single_group3",
       "dataset": null,
@@ -1057,6 +1030,7 @@
       "settings": {
         "legend_scope": "row"
       },
+      "caption": "Glimepiride Serum [\u03bcM], M1 Serum [\u03bcM], M2 Serum [\u03bcM] and M1+M2 Urine [\u03bcmol] over Time [h] in 4 panels. Lines are the simulations of the model and markers the measured data with their error bars.",
       "subplots": [
         {
           "sid": null,
@@ -1066,7 +1040,7 @@
             "name": null,
             "xaxis": {
               "sid": "Fig1_Tab2__plot0_xaxis",
-              "name": "Time [hr]",
+              "name": "Time [h]",
               "label": "Time",
               "unit": "hr",
               "scale": "LINEAR",
@@ -1078,7 +1052,7 @@
             },
             "yaxis": {
               "sid": "Fig1_Tab2__plot0_yaxis",
-              "name": "Glimepiride Serum [\u00b5M]",
+              "name": "Glimepiride Serum [\u03bcM]",
               "label": "Glimepiride Serum",
               "unit": "\u00b5M",
               "scale": "LOG10",
@@ -1097,7 +1071,7 @@
                 "sid": "Fig1_Tab2__plot0_curve0",
                 "name": "Sim 3mg PO (CLcr > 50 ml/min)",
                 "x": "task_po_gli3_single_group1__time",
-                "y": "task_po_gli3_single_group1__conc__Cve_gli",
+                "y": "task_po_gli3_single_group1__Carm_gli",
                 "xerr": null,
                 "yerr": null,
                 "over": [],
@@ -1123,6 +1097,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -1155,13 +1131,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
                 "sid": "Fig1_Tab2__plot0_curve2",
                 "name": "Sim 3mg PO (CLcr < 20 ml/min)",
                 "x": "task_po_gli3_single_group3__time",
-                "y": "task_po_gli3_single_group3__conc__Cve_gli",
+                "y": "task_po_gli3_single_group3__Carm_gli",
                 "xerr": null,
                 "yerr": null,
                 "over": [],
@@ -1187,6 +1165,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -1219,11 +1199,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 1,
           "col": 1,
@@ -1238,7 +1222,7 @@
             "name": null,
             "xaxis": {
               "sid": "Fig1_Tab2__plot1_xaxis",
-              "name": "Time [hr]",
+              "name": "Time [h]",
               "label": "Time",
               "unit": "hr",
               "scale": "LINEAR",
@@ -1250,7 +1234,7 @@
             },
             "yaxis": {
               "sid": "Fig1_Tab2__plot1_yaxis",
-              "name": "M1 Serum [\u00b5M]",
+              "name": "M1 Serum [\u03bcM]",
               "label": "M1 Serum",
               "unit": "\u00b5M",
               "scale": "LOG10",
@@ -1269,7 +1253,7 @@
                 "sid": "Fig1_Tab2__plot1_curve0",
                 "name": "Sim 3mg PO (CLcr > 50 ml/min)",
                 "x": "task_po_gli3_single_group1__time",
-                "y": "task_po_gli3_single_group1__conc__Cve_m1",
+                "y": "task_po_gli3_single_group1__Carm_gli_m1",
                 "xerr": null,
                 "yerr": null,
                 "over": [],
@@ -1295,6 +1279,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -1327,13 +1313,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
                 "sid": "Fig1_Tab2__plot1_curve2",
                 "name": "Sim 3mg PO (CLcr < 20 ml/min)",
                 "x": "task_po_gli3_single_group3__time",
-                "y": "task_po_gli3_single_group3__conc__Cve_m1",
+                "y": "task_po_gli3_single_group3__Carm_gli_m1",
                 "xerr": null,
                 "yerr": null,
                 "over": [],
@@ -1359,6 +1347,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -1391,11 +1381,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 1,
           "col": 2,
@@ -1410,7 +1404,7 @@
             "name": null,
             "xaxis": {
               "sid": "Fig1_Tab2__plot2_xaxis",
-              "name": "Time [hr]",
+              "name": "Time [h]",
               "label": "Time",
               "unit": "hr",
               "scale": "LINEAR",
@@ -1422,7 +1416,7 @@
             },
             "yaxis": {
               "sid": "Fig1_Tab2__plot2_yaxis",
-              "name": "M2 Serum [\u00b5M]",
+              "name": "M2 Serum [\u03bcM]",
               "label": "M2 Serum",
               "unit": "\u00b5M",
               "scale": "LOG10",
@@ -1441,7 +1435,7 @@
                 "sid": "Fig1_Tab2__plot2_curve0",
                 "name": "Sim 3mg PO (CLcr > 50 ml/min)",
                 "x": "task_po_gli3_single_group1__time",
-                "y": "task_po_gli3_single_group1__conc__Cve_m2",
+                "y": "task_po_gli3_single_group1__Carm_gli_m2",
                 "xerr": null,
                 "yerr": null,
                 "over": [],
@@ -1467,6 +1461,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -1499,13 +1495,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
                 "sid": "Fig1_Tab2__plot2_curve2",
                 "name": "Sim 3mg PO (CLcr < 20 ml/min)",
                 "x": "task_po_gli3_single_group3__time",
-                "y": "task_po_gli3_single_group3__conc__Cve_m2",
+                "y": "task_po_gli3_single_group3__Carm_gli_m2",
                 "xerr": null,
                 "yerr": null,
                 "over": [],
@@ -1531,6 +1529,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -1563,11 +1563,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 1,
           "col": 3,
@@ -1582,7 +1586,7 @@
             "name": null,
             "xaxis": {
               "sid": "Fig1_Tab2__plot3_xaxis",
-              "name": "Time [hr]",
+              "name": "Time [h]",
               "label": "Time",
               "unit": "hr",
               "scale": "LINEAR",
@@ -1594,7 +1598,7 @@
             },
             "yaxis": {
               "sid": "Fig1_Tab2__plot3_yaxis",
-              "name": "M1+M2 Urine [\u00b5mole]",
+              "name": "M1+M2 Urine [\u03bcmol]",
               "label": "M1+M2 Urine",
               "unit": "\u00b5mole",
               "scale": "LINEAR",
@@ -1613,7 +1617,7 @@
                 "sid": "Fig1_Tab2__plot3_curve0",
                 "name": "Sim 3mg PO (CLcr > 50 ml/min)",
                 "x": "task_po_gli3_single_group1__time",
-                "y": "task_po_gli3_single_group1__Aurine_m1_m2",
+                "y": "task_po_gli3_single_group1__Aurine_gli_m1_m2",
                 "xerr": null,
                 "yerr": null,
                 "over": [],
@@ -1639,11 +1643,13 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
                 "sid": "Fig1_Tab2__plot3_curve1",
-                "name": "Data group (CLcr > 50 ml/min)\u00b1SD (n=5)",
+                "name": "Data group (CLcr > 50 ml/min) \u00b1 SD (n=5)",
                 "x": "M1_M2_urine_GLI3_single_group1__time",
                 "y": "M1_M2_urine_GLI3_single_group1__mean",
                 "xerr": null,
@@ -1671,13 +1677,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
                 "sid": "Fig1_Tab2__plot3_curve2",
                 "name": "Sim 3mg PO (CLcr 20-50 ml/min)",
                 "x": "task_po_gli3_single_group2__time",
-                "y": "task_po_gli3_single_group2__Aurine_m1_m2",
+                "y": "task_po_gli3_single_group2__Aurine_gli_m1_m2",
                 "xerr": null,
                 "yerr": null,
                 "over": [],
@@ -1703,11 +1711,13 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
                 "sid": "Fig1_Tab2__plot3_curve3",
-                "name": "Data group (CLcr 20-50 ml/min)\u00b1SD (n=3)",
+                "name": "Data group (CLcr 20-50 ml/min) \u00b1 SD (n=3)",
                 "x": "M1_M2_urine_GLI3_single_group2__time",
                 "y": "M1_M2_urine_GLI3_single_group2__mean",
                 "xerr": null,
@@ -1735,13 +1745,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               },
               {
                 "sid": "Fig1_Tab2__plot3_curve4",
                 "name": "Sim 3mg PO (CLcr < 20 ml/min)",
                 "x": "task_po_gli3_single_group3__time",
-                "y": "task_po_gli3_single_group3__Aurine_m1_m2",
+                "y": "task_po_gli3_single_group3__Aurine_gli_m1_m2",
                 "xerr": null,
                 "yerr": null,
                 "over": [],
@@ -1767,11 +1779,13 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 4
               },
               {
                 "sid": "Fig1_Tab2__plot3_curve5",
-                "name": "Data group (CLcr < 20 ml/min)\u00b1SD (n=7)",
+                "name": "Data group (CLcr < 20 ml/min) \u00b1 SD (n=7)",
                 "x": "M1_M2_urine_GLI3_single_group3__time",
                 "y": "M1_M2_urine_GLI3_single_group3__mean",
                 "xerr": null,
@@ -1799,18 +1813,23 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 5
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 1,
           "col": 4,
           "row_span": 1,
           "col_span": 1
         }
-      ]
+      ],
+      "rules": []
     }
   }
 }

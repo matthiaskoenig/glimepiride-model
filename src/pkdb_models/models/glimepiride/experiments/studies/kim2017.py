@@ -53,7 +53,7 @@ class Kim2017(GlimepirideSimulationExperiment):
                 dset = DataSet.from_df(df_label, self.ureg)
                 # Unit conversion
                 if label.startswith("glimepiride"):
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
                 dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -98,7 +98,7 @@ class Kim2017(GlimepirideSimulationExperiment):
                             self,
                             task="task_po_gli4",
                             xid="time",
-                            yid=f"[Cve_{sid}]",
+                            yid=self.plasma_id(sid),
                         ),
                         metadata=PKPDMappingMetaData(
                             tissue=Tissue.PLASMA,
@@ -135,7 +135,7 @@ class Kim2017(GlimepirideSimulationExperiment):
         plots[0].add_data(
             task="task_po_gli4",
             xid="time",
-            yid="[Cve_gli]",
+            yid="Carm_gli",
             label="Sim 4mg GLI PO",
             color="black",
         )

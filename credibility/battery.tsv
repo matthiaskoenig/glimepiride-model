@@ -1,0 +1,9 @@
+check	factor	status	cases	largest	at	statement	problems
+dose_states	use_error	passed	2			Every state in mg which a reaction reads is a dose state the battery knows, so every dose of the model is checked.	
+mass_balance	numerical_code_verification	passed	12	5.624611887355968e-15	female IVDOSE_gli_m1	The amounts of the substances, of their sinks and doses change by the infusion and the flows of the reactions which read no dose alone, at most 1e-06 of the largest term.	
+non_negativity	numerical_code_verification	passed	330	3.01040800195342e-31	female PODOSE_gli small at 0 and 720 min: GU__Asolid_ile2_gli	No species becomes negative beyond 1e-06 of its largest value.	
+zero_dose	numerical_code_verification	passed	330	0.0		Without a dose the species of a substance which starts at zero stay zero.	
+steady_state	numerical_code_verification	passed	326	0.0		Without a change every state but the sinks stays at its start, within 1e-06 of it.	
+superposition	numerical_code_verification	passed	10	5.787851186447842e-06	female IVDOSE_gli twice the dose: LI__Cic_gli_m1	Twice a dose of 0.01 mg gives twice the response, and two doses at 0 and 720 min the sum of their responses, within 0.01 of the largest response.	
+plausibility	use_error	passed	1637			The initial state has finite values, positive compartments and species which are not negative, and no fitted value lies within 0.001 of the range of a bound.	
+rebuild	software_quality_assurance	passed	4			The factory builds the models of the project again, equal but for the dates of the model history.	

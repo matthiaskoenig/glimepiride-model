@@ -1,0 +1,22 @@
+{
+  "study": "Kasichayanula2011c",
+  "collected": "2024-11-29",
+  "dating": "git",
+  "dating_commit": "924fe48b80dc55c229e5196767f4b13e6cd626e9",
+  "updated": "2026-10-25",
+  "released": "2024-11-13",
+  "pkdb_id": "PKDB00924",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Kasichayanula2011c_Fig3.tsv": "f3195c31868d10035a85759114dc43c1273642270b45735163ededab3e7e378d",
+    ".Kasichayanula2011c_Fig4.tsv": "f3d7478293ffe8da09c1e7805bfdb4f67c7dc76841d517f06a68ff17f11ddb1f",
+    ".Kasichayanula2011c_Tab2.tsv": "f28ed49ad1c75b414b76c9f023878cf5f1cb8b53512e188b6130ba5df1022142",
+    ".Kasichayanula2011c_Tab3.tsv": "9fb29df15c9bc328d5c1be2256c7336dbd411ca1d681f43ccbf3a5e4e33e0076",
+    ".Kasichayanula2011c_TabGroups.tsv": "4b9f51be3fc321a0ec406f9086146d40b4f6b9a6530c0c8355aab10a61884864",
+    ".Kasichayanula2011c_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Kasichayanula2011c_TabInterventions.tsv": "58c0877412cdbb344cf3056fd9205294b0d80bf35ee611d7ee4139869f91edc8"
+  },
+  "versions": {}
+}

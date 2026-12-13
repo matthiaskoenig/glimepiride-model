@@ -1,7 +1,7 @@
-study	individual	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	mean	value	comments	mean_unit	value_unit	count_unit
-Suzuki2006	S2	1.0	GLI1	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	0.0	hr		0.0		ng/ml	mole/meter^3	dimensionless
-Suzuki2006	S2	1.0	GLI1	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	0.75	hr		0.00019985342571644219		ng/ml	mole/meter^3	dimensionless
-Suzuki2006	S2	1.0	GLI1	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	2.0	hr		0.0003269568642895625		ng/ml	mole/meter^3	dimensionless
-Suzuki2006	S2	1.0	GLI1	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	4.0	hr		0.00018981894473115655		ng/ml	mole/meter^3	dimensionless
-Suzuki2006	S2	1.0	GLI1	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	6.0	hr		0.00011874138384488541		ng/ml	mole/meter^3	dimensionless
-Suzuki2006	S2	1.0	GLI1	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	8.0	hr		7.943961561450686e-05		ng/ml	mole/meter^3	dimensionless
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+Suzuki2006	all	S2	1	dimensionless	GLI1	concentration			glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	0.0	hr	0.0	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Suzuki2006	all	S2	1	dimensionless	GLI1	concentration			glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	0.75	hr	0.00020084954424641677	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Suzuki2006	all	S2	1	dimensionless	GLI1	concentration			glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	2.0	hr	0.00032571298123175766	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Suzuki2006	all	S2	1	dimensionless	GLI1	concentration			glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	4.0	hr	0.0001916366363918013	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Suzuki2006	all	S2	1	dimensionless	GLI1	concentration			glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	6.0	hr	0.00011815758148939293	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Suzuki2006	all	S2	1	dimensionless	GLI1	concentration			glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S2	8.0	hr	7.881928025176513e-05	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		

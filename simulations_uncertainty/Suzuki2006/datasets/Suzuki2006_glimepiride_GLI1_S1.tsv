@@ -1,6 +1,6 @@
-study	individual	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	mean	value	comments	mean_unit	value_unit	count_unit
-Suzuki2006	S1	1.0	GLI1	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S1	0.0	hr		0.0		ng/ml	mole/meter^3	dimensionless
-Suzuki2006	S1	1.0	GLI1	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S1	0.75	hr		0.00016138792803234954		ng/ml	mole/meter^3	dimensionless
-Suzuki2006	S1	1.0	GLI1	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S1	2.0	hr		0.00025086202463214205		ng/ml	mole/meter^3	dimensionless
-Suzuki2006	S1	1.0	GLI1	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S1	4.0	hr		0.00014800859453296386		ng/ml	mole/meter^3	dimensionless
-Suzuki2006	S1	1.0	GLI1	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S1	6.0	hr		8.94740965997925e-05		ng/ml	mole/meter^3	dimensionless
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+Suzuki2006	all	S1	1	dimensionless	GLI1	concentration			glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S1	0.0	hr	0.0	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Suzuki2006	all	S1	1	dimensionless	GLI1	concentration			glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S1	0.75	hr	0.0001592691636636392	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Suzuki2006	all	S1	1	dimensionless	GLI1	concentration			glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S1	2.0	hr	0.0002519281882368288	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Suzuki2006	all	S1	1	dimensionless	GLI1	concentration			glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S1	4.0	hr	0.000147814176463874	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Suzuki2006	all	S1	1	dimensionless	GLI1	concentration			glimepiride	plasma	HPLC MS/MS	glimepiride_GLI1_S1	6.0	hr	9.055962300454938e-05	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		

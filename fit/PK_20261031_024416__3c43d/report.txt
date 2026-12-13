@@ -1,0 +1,916 @@
+--------------------------------------------------------------------------------
+OptimizationProblem: PK
+--------------------------------------------------------------------------------
+Experiments
+	*** FitMappingCollection ***
+experiment: Ahmed2016
+mappings: ['fm_ahmed2016_po_gli1']
+weights: [3.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Badian1994
+mappings: ['fm_badian1994_po_gli', 'fm_badian1994_po_m1', 'fm_badian1994_po_urine_m1', 'fm_badian1994_po_urine_m2', 'fm_badian1994_po_urine_m1_m2', 'fm_badian1994_iv_gli', 'fm_badian1994_iv_m1', 'fm_badian1994_iv_urine_m1', 'fm_badian1994_iv_urine_m2', 'fm_badian1994_iv_urine_m1_m2']
+weights: [12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Badian1994
+mappings: ['fm_badian1994_po_m2', 'fm_badian1994_iv_m2']
+weights: [12.0, 12.0]
+use_mapping_weights: False
+kind: outlier
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Badian1994
+mappings: ['fm_badian1994_po_m1_m2', 'fm_badian1994_iv_m1_m2']
+weights: [12.0, 12.0]
+use_mapping_weights: False
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Badian1996
+mappings: ['fm_badian1996_iv_m1_m1', 'fm_badian1996_iv_m1_m2', 'fm_badian1996_iv_m1_urine_m1', 'fm_badian1996_iv_m1_urine_m2']
+weights: [12.0, 12.0, 12.0, 12.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Badian1996
+mappings: ['fm_badian1996_iv_m1_urine_m1_m2']
+weights: [12.0]
+use_mapping_weights: False
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Choi2014
+mappings: ['fm_choi2014_po_gli4_gli', 'fm_choi2014_po_gli4_m1']
+weights: [12.0, 12.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Choi2014
+mappings: ['fm_choi2014_po_gli4_gem50_gli', 'fm_choi2014_po_gli4_gem50_m1']
+weights: [12.0, 12.0]
+use_mapping_weights: False
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: FDA1995
+mappings: ['fm_fda1995_capsule_feces_gli', 'fm_fda1995_capsule_feces_m1', 'fm_fda1995_capsule_feces_m2']
+weights: [3.0, 3.0, 3.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: FDA1995
+mappings: ['fm_fda1995_iv_gli', 'fm_fda1995_iv_m1', 'fm_fda1995_iv_m2', 'fm_fda1995_iv_m1_m2', 'fm_fda1995_iv_urine_m1_m2', 'fm_fda1995_po_gli', 'fm_fda1995_po_m1', 'fm_fda1995_po_m2', 'fm_fda1995_po_m1_m2', 'fm_fda1995_po_urine_m1_m2', 'fm_fda1995_capsule_feces_m1_m2']
+weights: [12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 3.0]
+use_mapping_weights: False
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Helmy2013
+mappings: ['fm_helmy2013_po_gli1', 'fm_helmy2013_po_gli2', 'fm_helmy2013_po_gli3', 'fm_helmy2013_po_gli4', 'fm_helmy2013_po_gli6']
+weights: [12.0, 12.0, 12.0, 12.0, 12.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Kasichayanula2011c
+mappings: ['fm_kasichayanula2011c_po_GLI4', 'fm_kasichayanula2011c_po_DAP20_GLI4']
+weights: [12.0, 12.0]
+use_mapping_weights: False
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Kim2017
+mappings: ['fm_kim2017_po_GLI4_gli', 'fm_kim2017_po_GLI4_ROS20_gli']
+weights: [12.0, 12.0]
+use_mapping_weights: False
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Lee2012
+mappings: ['fm_lee2012_po_GLI2_group1', 'fm_lee2012_po_GLI2_S23', 'fm_lee2012_po_GLI2_S21']
+weights: [12.0, 1.0, 1.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Lehr1990
+mappings: ['fm_lehr1990_po_GLI3_gli', 'fm_lehr1990_po_GLI3_m1', 'fm_lehr1990_po_GLI3_m2']
+weights: [1.0, 1.0, 1.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Lehr1990
+mappings: ['fm_lehr1990_po_GLI3_m1_m2']
+weights: [1.0]
+use_mapping_weights: False
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Liu2010
+mappings: ['fm_liu2010_po_GLI2test_gli', 'fm_liu2010_po_GLI2ref_gli', 'fm_liu2010_po_GLI2test_m1', 'fm_liu2010_po_GLI2ref_m1']
+weights: [12.0, 12.0, 12.0, 12.0]
+use_mapping_weights: False
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Malerczyk1994
+mappings: ['fm_malerczyk1994_po_GLI1_gli', 'fm_malerczyk1994_po_GLI2_gli', 'fm_malerczyk1994_po_GLI4_gli', 'fm_malerczyk1994_po_GLI8_gli', 'fm_malerczyk1994_po_GLI1_m1_m2', 'fm_malerczyk1994_po_GLI2_m1_m2', 'fm_malerczyk1994_po_GLI4_m1_m2', 'fm_malerczyk1994_po_GLI8_m1_m2']
+weights: [12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Malerczyk1994
+mappings: ['fm_malerczyk1994_po_GLI1_mean_m1_m2', 'fm_malerczyk1994_po_GLI2_mean_m1_m2', 'fm_malerczyk1994_po_GLI4_mean_m1_m2', 'fm_malerczyk1994_po_GLI8_mean_m1_m2']
+weights: [12.0, 12.0, 12.0, 12.0]
+use_mapping_weights: False
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Matsuki2007
+mappings: ['fm_matsuki2007_po_GLI2_gli', 'fm_matsuki2007_po_GLI1_gli']
+weights: [8.0, 8.0]
+use_mapping_weights: False
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Niemi2002
+mappings: ['fm_niemi2002_po_GLI0p5_group1', 'fm_niemi2002_po_GLI0p5_group2', 'fm_niemi2002_po_GLI0p5_group3']
+weights: [12.0, 5.0, 3.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Ratheiser1993
+mappings: ['fm_ratheiser1993_iv_GLI0p25_gli', 'fm_ratheiser1993_iv_GLI0p5_gli', 'fm_ratheiser1993_iv_GLI0p75_gli', 'fm_ratheiser1993_iv_GLI1_gli', 'fm_ratheiser1993_iv_GLI1p25_gli', 'fm_ratheiser1993_iv_GLI1p5_gli', 'fm_ratheiser1993_iv_GLI1p25_m1_m2_urine']
+weights: [7.0, 7.0, 7.0, 7.0, 7.0, 6.0, 7.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Rosenkranz1996a
+mappings: ['fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group1', 'fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group2', 'fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group3', 'fm_rosenkranz1996a_po_GLI3_gli_S2', 'fm_rosenkranz1996a_po_GLI3_m1_S2', 'fm_rosenkranz1996a_po_GLI3_m2_S2', 'fm_rosenkranz1996a_po_GLI3_gli_S1', 'fm_rosenkranz1996a_po_GLI3_m1_S1', 'fm_rosenkranz1996a_po_GLI3_m2_S1']
+weights: [5.0, 3.0, 7.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+use_mapping_weights: False
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shukla2004
+mappings: ['fm_shukla2004_gli_normal', 'fm_shukla2004_m1_normal', 'fm_shukla2004_m2_normal', 'fm_shukla2004_m1_urine_normal', 'fm_shukla2004_m2_urine_normal']
+weights: [12.0, 12.0, 12.0, 12.0, 12.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shukla2004
+mappings: ['fm_shukla2004_gli_obese', 'fm_shukla2004_m1_obese', 'fm_shukla2004_m2_obese', 'fm_shukla2004_m1_urine_obese', 'fm_shukla2004_m2_urine_obese']
+weights: [12.0, 12.0, 12.0, 12.0, 12.0]
+use_mapping_weights: False
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shukla2004
+mappings: ['fm_shukla2004_m1_m2_normal', 'fm_shukla2004_m1_m2_urine_normal', 'fm_shukla2004_m1_m2_obese', 'fm_shukla2004_m1_m2_urine_obese']
+weights: [12.0, 12.0, 12.0, 12.0]
+use_mapping_weights: False
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Suzuki2006
+mappings: ['fm_suzuki2006_po_GLI1_group1', 'fm_suzuki2006_po_GLI1_S1', 'fm_suzuki2006_po_GLI1_S2']
+weights: [4.0, 1.0, 1.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Wang2005
+mappings: ['fm_wang2005_po_GLI4_group1', 'fm_wang2005_po_GLI4_group2', 'fm_wang2005_po_GLI4_group3']
+weights: [9.0, 9.0, 1.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Yoo2011
+mappings: ['fm_yoo2011_po_GLI2_group1', 'fm_yoo2011_po_GLI2_group2']
+weights: [12.0, 12.0]
+use_mapping_weights: False
+kind: training
+fit_parameters: {}
+Parameters
+	FitParameter<ftissue_gli = 5.92551888726994 [1.33303 - 1333.03]>
+	FitParameter<Kp_gli = 0.6665151022956629 [0.01 - 2]>
+	FitParameter<ka_gli = 0.6767443421943926 [0.06 - 12]>
+	FitParameter<LI__GLI2M1_Vmax = 0.004876620887271706 [6.75966e-05 - 0.675966]>
+	FitParameter<LI__kps_gli_m1 = 0.0756456243717518 [0.00140371 - 14.0371]>
+	FitParameter<LI__M12M2_k = 0.029402727013018458 [0.000140371 - 1.40371]>
+	FitParameter<LI__M1BIL_k = 0.0069590241147227914 [1.40371e-05 - 1.40371]>
+	FitParameter<LI__M2BIL_k = 0.03291242819374033 [2.08985e-05 - 2.08985]>
+	FitParameter<fu_ref_gli_m1 = 0.4815563721764232 [0.01 - 1]>
+	FitParameter<fu_ref_gli_m2 = 0.32345147860654355 [0.01 - 1]>
+FitSettings:
+	residual: NORMALIZED
+	parameter_scale: LOG10
+	loss_function: LINEAR
+	weighting_curves: ['MAPPING', 'POINTS']
+	weighting_points: ERROR_WEIGHTING
+	relative_tolerance: 1e-06
+	absolute_tolerance: {'amount': 1e-10, 'concentration': 1e-10, 'other': 1e-06, 'ids': {}, 'relative': None, 'scales': {}}
+	initial_time_step: 0.0
+	data_at_change: before
+	objective: least_squares
+	count_weighting: smallest
+	error_model: None
+Engine: core
+Mappings: 90 (62 training, 26 validation, 2 outlier)
+Data
+	experiment_keys: ['Ahmed2016', 'Badian1994', 'Badian1994', 'Badian1994', 'Badian1994', 'Badian1994', 'Badian1994', 'Badian1994', 'Badian1994', 'Badian1994', 'Badian1994', 'Badian1994', 'Badian1994', 'Badian1996', 'Badian1996', 'Badian1996', 'Badian1996', 'Choi2014', 'Choi2014', 'Choi2014', 'Choi2014', 'FDA1995', 'FDA1995', 'FDA1995', 'Helmy2013', 'Helmy2013', 'Helmy2013', 'Helmy2013', 'Helmy2013', 'Kasichayanula2011c', 'Kasichayanula2011c', 'Kim2017', 'Kim2017', 'Lee2012', 'Lee2012', 'Lee2012', 'Lehr1990', 'Lehr1990', 'Lehr1990', 'Liu2010', 'Liu2010', 'Liu2010', 'Liu2010', 'Malerczyk1994', 'Malerczyk1994', 'Malerczyk1994', 'Malerczyk1994', 'Malerczyk1994', 'Malerczyk1994', 'Malerczyk1994', 'Malerczyk1994', 'Matsuki2007', 'Matsuki2007', 'Niemi2002', 'Niemi2002', 'Niemi2002', 'Ratheiser1993', 'Ratheiser1993', 'Ratheiser1993', 'Ratheiser1993', 'Ratheiser1993', 'Ratheiser1993', 'Ratheiser1993', 'Rosenkranz1996a', 'Rosenkranz1996a', 'Rosenkranz1996a', 'Rosenkranz1996a', 'Rosenkranz1996a', 'Rosenkranz1996a', 'Rosenkranz1996a', 'Rosenkranz1996a', 'Rosenkranz1996a', 'Shukla2004', 'Shukla2004', 'Shukla2004', 'Shukla2004', 'Shukla2004', 'Shukla2004', 'Shukla2004', 'Shukla2004', 'Shukla2004', 'Shukla2004', 'Suzuki2006', 'Suzuki2006', 'Suzuki2006', 'Wang2005', 'Wang2005', 'Wang2005', 'Yoo2011', 'Yoo2011']
+	mapping_keys: ['fm_ahmed2016_po_gli1', 'fm_badian1994_po_gli', 'fm_badian1994_po_m1', 'fm_badian1994_po_urine_m1', 'fm_badian1994_po_urine_m2', 'fm_badian1994_po_urine_m1_m2', 'fm_badian1994_iv_gli', 'fm_badian1994_iv_m1', 'fm_badian1994_iv_urine_m1', 'fm_badian1994_iv_urine_m2', 'fm_badian1994_iv_urine_m1_m2', 'fm_badian1994_po_m2', 'fm_badian1994_iv_m2', 'fm_badian1996_iv_m1_m1', 'fm_badian1996_iv_m1_m2', 'fm_badian1996_iv_m1_urine_m1', 'fm_badian1996_iv_m1_urine_m2', 'fm_choi2014_po_gli4_gli', 'fm_choi2014_po_gli4_m1', 'fm_choi2014_po_gli4_gem50_gli', 'fm_choi2014_po_gli4_gem50_m1', 'fm_fda1995_capsule_feces_gli', 'fm_fda1995_capsule_feces_m1', 'fm_fda1995_capsule_feces_m2', 'fm_helmy2013_po_gli1', 'fm_helmy2013_po_gli2', 'fm_helmy2013_po_gli3', 'fm_helmy2013_po_gli4', 'fm_helmy2013_po_gli6', 'fm_kasichayanula2011c_po_GLI4', 'fm_kasichayanula2011c_po_DAP20_GLI4', 'fm_kim2017_po_GLI4_gli', 'fm_kim2017_po_GLI4_ROS20_gli', 'fm_lee2012_po_GLI2_group1', 'fm_lee2012_po_GLI2_S23', 'fm_lee2012_po_GLI2_S21', 'fm_lehr1990_po_GLI3_gli', 'fm_lehr1990_po_GLI3_m1', 'fm_lehr1990_po_GLI3_m2', 'fm_liu2010_po_GLI2test_gli', 'fm_liu2010_po_GLI2ref_gli', 'fm_liu2010_po_GLI2test_m1', 'fm_liu2010_po_GLI2ref_m1', 'fm_malerczyk1994_po_GLI1_gli', 'fm_malerczyk1994_po_GLI2_gli', 'fm_malerczyk1994_po_GLI4_gli', 'fm_malerczyk1994_po_GLI8_gli', 'fm_malerczyk1994_po_GLI1_m1_m2', 'fm_malerczyk1994_po_GLI2_m1_m2', 'fm_malerczyk1994_po_GLI4_m1_m2', 'fm_malerczyk1994_po_GLI8_m1_m2', 'fm_matsuki2007_po_GLI2_gli', 'fm_matsuki2007_po_GLI1_gli', 'fm_niemi2002_po_GLI0p5_group1', 'fm_niemi2002_po_GLI0p5_group2', 'fm_niemi2002_po_GLI0p5_group3', 'fm_ratheiser1993_iv_GLI0p25_gli', 'fm_ratheiser1993_iv_GLI0p5_gli', 'fm_ratheiser1993_iv_GLI0p75_gli', 'fm_ratheiser1993_iv_GLI1_gli', 'fm_ratheiser1993_iv_GLI1p25_gli', 'fm_ratheiser1993_iv_GLI1p5_gli', 'fm_ratheiser1993_iv_GLI1p25_m1_m2_urine', 'fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group1', 'fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group2', 'fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group3', 'fm_rosenkranz1996a_po_GLI3_gli_S2', 'fm_rosenkranz1996a_po_GLI3_m1_S2', 'fm_rosenkranz1996a_po_GLI3_m2_S2', 'fm_rosenkranz1996a_po_GLI3_gli_S1', 'fm_rosenkranz1996a_po_GLI3_m1_S1', 'fm_rosenkranz1996a_po_GLI3_m2_S1', 'fm_shukla2004_gli_normal', 'fm_shukla2004_m1_normal', 'fm_shukla2004_m2_normal', 'fm_shukla2004_m1_urine_normal', 'fm_shukla2004_m2_urine_normal', 'fm_shukla2004_gli_obese', 'fm_shukla2004_m1_obese', 'fm_shukla2004_m2_obese', 'fm_shukla2004_m1_urine_obese', 'fm_shukla2004_m2_urine_obese', 'fm_suzuki2006_po_GLI1_group1', 'fm_suzuki2006_po_GLI1_S1', 'fm_suzuki2006_po_GLI1_S2', 'fm_wang2005_po_GLI4_group1', 'fm_wang2005_po_GLI4_group2', 'fm_wang2005_po_GLI4_group3', 'fm_yoo2011_po_GLI2_group1', 'fm_yoo2011_po_GLI2_group2']
+	xid_observable: ['time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time']
+	yid_observable: ['Carm_gli', 'Carm_gli', 'Carm_gli_m1', 'Aurine_gli_m1', 'Aurine_gli_m2', 'Aurine_gli_m1_m2', 'Carm_gli', 'Carm_gli_m1', 'Aurine_gli_m1', 'Aurine_gli_m2', 'Aurine_gli_m1_m2', 'Carm_gli_m2', 'Carm_gli_m2', 'Carm_gli_m1', 'Carm_gli_m2', 'Aurine_gli_m1', 'Aurine_gli_m2', 'Carm_gli', 'Carm_gli_m1', 'Carm_gli', 'Carm_gli_m1', 'Afeces_gli', 'Afeces_gli_m1', 'Afeces_gli_m2', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli_m1', 'Carm_gli_m2', 'Carm_gli', 'Carm_gli', 'Carm_gli_m1', 'Carm_gli_m1', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Aurine_gli_m1_m2', 'Aurine_gli_m1_m2', 'Aurine_gli_m1_m2', 'Aurine_gli_m1_m2', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Aurine_gli_m1_m2', 'Aurine_gli_m1_m2', 'Aurine_gli_m1_m2', 'Aurine_gli_m1_m2', 'Carm_gli', 'Carm_gli_m1', 'Carm_gli_m2', 'Carm_gli', 'Carm_gli_m1', 'Carm_gli_m2', 'Carm_gli', 'Carm_gli_m1', 'Carm_gli_m2', 'Aurine_gli_m1', 'Aurine_gli_m2', 'Carm_gli', 'Carm_gli_m1', 'Carm_gli_m2', 'Aurine_gli_m1', 'Aurine_gli_m2', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli', 'Carm_gli']
+	x_references: [array([   0.    ,   15.1578,   30.    ,   45.    ,   60.    ,   90.    ,
+        120.    ,  150.    ,  240.    ,  360.    ,  480.    ,  600.    ,
+        720.    , 1440.    ]), array([ 15.   ,  19.998,  30.   ,  40.002,  49.998,  60.   ,  75.   ,
+        90.   , 105.   , 120.   , 150.   , 180.   , 240.   , 300.   ,
+       360.   , 420.   , 480.   , 540.   , 600.   , 660.   , 720.   ]), array([ 40.002,  49.998,  60.   ,  75.   ,  90.   , 105.   , 120.   ,
+       150.   , 180.   , 240.   , 300.   , 360.   , 420.   , 480.   ,
+       540.   , 600.   , 660.   , 720.   ]), array([   0., 2880.]), array([   0., 2880.]), array([ 120.,  240.,  480.,  720., 1440., 2880.]), array([  4.998,  10.002,  15.   ,  19.998,  30.   ,  40.002,  49.998,
+        60.   ,  75.   ,  90.   , 105.   , 120.   , 150.   , 180.   ,
+       240.   , 300.   , 360.   , 420.   , 480.   , 540.   , 600.   ,
+       660.   , 720.   ]), array([ 15.   ,  19.998,  30.   ,  40.002,  49.998,  60.   ,  75.   ,
+        90.   , 105.   , 120.   , 150.   , 180.   , 240.   , 300.   ,
+       360.   , 480.   , 540.   ]), array([   0., 2880.]), array([   0., 2880.]), array([ 120.,  240.,  480.,  720., 1440., 2880.]), array([ 90., 105., 120., 150., 180., 240., 300., 360., 420., 480., 540.,
+       600., 720.]), array([ 30.   ,  40.002,  49.998,  60.   ,  75.   ,  90.   , 105.   ,
+       120.   , 150.   , 180.   , 240.   , 300.   , 360.   , 420.   ]), array([  4.998,  10.002,  15.   ,  19.998,  30.   ,  40.002,  49.998,
+        60.   ,  75.   ,  90.   , 105.   , 120.   , 150.   , 180.   ,
+       240.   , 300.   , 360.   ]), array([ 10.002,  15.   ,  19.998,  30.   ,  40.002,  49.998,  60.   ,
+        75.   ,  90.   , 105.   , 120.   , 150.   , 180.   , 240.   ,
+       300.   , 360.   ]), array([ 120.,  240.,  480.,  720., 1440., 2880.]), array([ 120.,  240.,  480.,  720., 1440., 2880.]), array([   0.,   30.,   60.,   90.,  120.,  180.,  240.,  300.,  360.,
+        480.,  600.,  720.,  840., 1440.]), array([   0.,   30.,   60.,   90.,  120.,  180.,  240.,  300.,  360.,
+        480.,  600.,  720.,  840., 1440.]), array([   0.,   30.,   60.,   90.,  120.,  180.,  240.,  300.,  360.,
+        480.,  600.,  720.,  840., 1440.]), array([   0.,   30.,   60.,   90.,  120.,  180.,  240.,  300.,  360.,
+        480.,  600.,  720.,  840., 1440.]), array([    0., 10080.]), array([    0., 10080.]), array([    0., 10080.]), array([   0.,   15.,   30.,   45.,   60.,   90.,  120.,  150.,  180.,
+        240.,  360.,  480.,  600.,  720., 1440.]), array([   0.,   15.,   30.,   45.,   60.,   90.,  120.,  150.,  180.,
+        240.,  360.,  480.,  600.,  720., 1440.]), array([   0.,   15.,   30.,   45.,   60.,   90.,  120.,  150.,  180.,
+        240.,  360.,  480.,  600.,  720., 1440.]), array([   0.,   15.,   30.,   45.,   60.,   90.,  120.,  150.,  180.,
+        240.,  360.,  480.,  600.,  720., 1440.]), array([   0.,   15.,   30.,   45.,   60.,   90.,  120.,  150.,  180.,
+        240.,  360.,  480.,  600.,  720., 1440.]), array([  30.,   60.,   90.,  120.,  180.,  240.,  360.,  480.,  720.,
+        960., 1440., 2160., 2880.]), array([  30.,   60.,   90.,  120.,  180.,  240.,  360.,  480.,  720.,
+        960., 1440., 2160., 2880.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  240.,  300.,
+        360.,  480.,  600.,  720., 1440., 2880.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  240.,  300.,
+        360.,  480.,  600.,  720., 1440., 2880.]), array([  0.,  30.,  60.,  90., 120., 150., 180., 240., 360., 480., 600.,
+       720.]), array([  0.,  30.,  60.,  90., 120., 150., 180., 240., 360., 480., 600.,
+       720.]), array([  0.,  30.,  60.,  90., 120., 150., 180., 240., 360., 480., 600.,
+       720.]), array([ 15.,  30.,  45.,  60.,  75.,  90., 120., 150., 180., 210., 240.,
+       300., 360.]), array([ 30.,  45.,  60.,  75.,  90., 120., 150., 180., 210., 240., 300.,
+       360., 420.]), array([ 60.,  75.,  90., 120., 150., 180., 210., 240., 300., 360., 420.,
+       480.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  240.,  300.,
+        360.,  480.,  600.,  720., 1440., 2880.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  240.,  300.,
+        360.,  480.,  600.,  720., 1440., 2880.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  240.,  300.,
+        360.,  480.,  600.,  720., 1440., 2880.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  240.,  300.,
+        360.,  480.,  600.,  720., 1440., 2880.]), array([ 15.,  30.,  45.,  60.,  90., 120., 150., 180., 210., 240., 360.,
+       480., 600., 720., 840., 960.]), array([  15.,   30.,   45.,   60.,   90.,  120.,  150.,  180.,  210.,
+        240.,  360.,  480.,  600.,  720.,  840.,  960., 1200., 1440.]), array([  15.,   30.,   45.,   60.,   90.,  120.,  150.,  180.,  210.,
+        240.,  360.,  480.,  600.,  720.,  840.,  960., 1200., 1440.,
+       1680., 1920., 2160.]), array([  15.,   30.,   45.,   60.,   90.,  120.,  150.,  180.,  210.,
+        240.,  360.,  480.,  600.,  720.,  840.,  960., 1200., 1440.,
+       1680., 1920., 2160.]), array([   0.,  120.,  240.,  480.,  720., 1440., 2880.]), array([   0.,  120.,  240.,  480.,  720., 1440., 2880.]), array([   0.,  120.,  240.,  480.,  720., 1440., 2880.]), array([   0.,  120.,  240.,  480.,  720., 1440., 2880.]), array([   0.,   30.,   60.,  120.,  180.,  240.,  360.,  480.,  600.,
+        630.,  660.,  720.,  840., 1440.]), array([   0.,   30.,   60.,  120.,  180.,  240.,  360.,  480.,  600.,
+        630.,  660.,  720.,  840., 1440.]), array([  0.,  30.,  60.,  90., 120., 150., 180., 240., 300., 420., 540.,
+       720.]), array([  0.,  30.,  60.,  90., 120., 150., 180., 240., 300., 420., 540.,
+       720.]), array([  0.,  30.,  60.,  90., 120., 150., 180., 240., 300., 420., 540.,
+       720.]), array([ 30., 180.]), array([ 30., 180.]), array([ 30., 180.]), array([ 30., 180.]), array([ 30., 180.]), array([ 30., 180.]), array([   0., 2880.]), array([   0., 2880.]), array([   0., 2880.]), array([   0., 2880.]), array([ 30.,  60.,  90., 120., 150., 180., 240., 300., 420., 540.]), array([ 90., 120., 150., 180., 240., 300., 420.]), array([ 90., 120., 150., 180., 240., 300., 420., 540.]), array([ 30.,  60.,  90., 120., 150., 180., 240., 300., 420.]), array([ 60.,  90., 120., 150., 180., 240., 300., 420., 540., 660., 780.]), array([  90.,  120.,  150.,  180.,  300.,  420.,  540.,  660.,  780.,
+       1440., 2040., 2880.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  210.,  240.,
+        270.,  300.,  360.,  420.,  480.,  600.,  720.,  840., 1440.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  210.,  240.,
+        270.,  300.,  360.,  420.,  480.,  600.,  720.,  840., 1440.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  210.,  240.,
+        270.,  300.,  360.,  420.,  480.,  600.,  720.,  840., 1440.]), array([   0.,  120.,  240.,  360.,  480.,  720., 1440.]), array([   0.,  120.,  240.,  360.,  480.,  720., 1440.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  210.,  240.,
+        270.,  300.,  360.,  420.,  480.,  600.,  720.,  840., 1440.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  210.,  240.,
+        270.,  300.,  360.,  420.,  480.,  600.,  720.,  840., 1440.]), array([   0.,   30.,   60.,   90.,  120.,  150.,  180.,  210.,  240.,
+        270.,  300.,  360.,  420.,  480.,  600.,  720.,  840., 1440.]), array([   0.,  120.,  240.,  360.,  480.,  720., 1440.]), array([   0.,  120.,  240.,  360.,  480.,  720., 1440.]), array([  0.,  45., 120., 240., 360., 480., 600.]), array([  0.,  45., 120., 240., 360.]), array([  0.,  45., 120., 240., 360., 480.]), array([  30.,   60.,  120.,  180.,  240.,  360.,  480.,  600.,  720.,
+        960., 1440., 2160., 2880.]), array([  30.,   60.,  120.,  180.,  240.,  360.,  480.,  600.,  720.,
+        960., 1440., 2160., 2880.]), array([  30.,   60.,  120.,  180.,  240.,  360.,  480.,  600.,  720.,
+        960., 1440., 2160., 2880.]), array([  0.,  30.,  60.,  90., 120., 150., 180., 240., 300., 360., 480.,
+       720.]), array([  0.,  30.,  60.,  90., 120., 150., 180., 240., 300., 360., 480.,
+       720.])]
+	y_references: [array([0.00000000e+00, 1.34095912e-05, 2.62827547e-05, 8.42120926e-05,
+       1.33022894e-04, 1.87197543e-04, 2.31717290e-04, 2.75700670e-04,
+       1.95779653e-04, 1.24440785e-04, 3.96923256e-05, 2.36008202e-05,
+       6.97298906e-06, 1.07275344e-06]), array([1.91595871e-05, 3.53229410e-05, 4.21307091e-05, 5.69080503e-05,
+       6.93006343e-05, 7.93084612e-05, 1.02789147e-04, 1.16425066e-04,
+       1.25189558e-04, 1.29143770e-04, 1.38866242e-04, 1.21357640e-04,
+       9.55941103e-05, 7.60880200e-05, 6.64878439e-05, 5.40341122e-05,
+       4.92238329e-05, 4.25587425e-05, 4.08466092e-05, 3.91752409e-05,
+       3.49560552e-05]), array([2.42982906e-05, 2.40416881e-05, 3.42070980e-05, 3.34965063e-05,
+       3.79377048e-05, 3.67731238e-05, 3.75429316e-05, 3.99510481e-05,
+       3.71678970e-05, 3.38518021e-05, 3.11476057e-05, 2.86802732e-05,
+       2.47917571e-05, 2.66669298e-05, 2.35482215e-05, 2.53247010e-05,
+       2.12190597e-05, 2.23639019e-05]), array([0.        , 0.00075007]), array([0.        , 0.00026892]), array([8.15301580e-05, 2.84336426e-04, 6.48164756e-04, 8.11225072e-04,
+       9.93241150e-04, 1.01647724e-03]), array([5.07749442e-04, 4.57730690e-04, 3.91772792e-04, 3.71981346e-04,
+       3.15093678e-04, 2.66909355e-04, 2.35683304e-04, 2.03825395e-04,
+       1.63936765e-04, 1.40313402e-04, 1.25189558e-04, 1.08272050e-04,
+       8.61773770e-05, 7.45185644e-05, 5.40341122e-05, 3.91752409e-05,
+       3.25101505e-05, 2.96158299e-05, 2.90043537e-05, 2.56004696e-05,
+       2.78221664e-05, 2.43163696e-05, 2.45609601e-05]), array([2.80881134e-05, 3.42070980e-05, 2.86802732e-05, 3.14831629e-05,
+       3.52927243e-05, 3.75429316e-05, 3.99510481e-05, 4.62082034e-05,
+       4.25170739e-05, 4.12143224e-05, 3.87272512e-05, 3.42070980e-05,
+       2.89763531e-05, 2.47917571e-05, 2.30547550e-05, 2.42982906e-05,
+       2.80881134e-05]), array([0.        , 0.00073033]), array([0.        , 0.00032655]), array([0.00026579, 0.00052689, 0.00080898, 0.00090927, 0.00103503,
+       0.00103747]), array([1.14291202e-05, 1.20437956e-05, 1.22935075e-05, 1.40799078e-05,
+       1.57702651e-05, 1.45217057e-05, 1.33691894e-05, 1.24279677e-05,
+       1.21782559e-05, 1.15635805e-05, 9.58509412e-06, 9.79638878e-06,
+       1.08528621e-05]), array([1.14291202e-05, 1.32155206e-05, 1.32155206e-05, 1.62696888e-05,
+       1.64425663e-05, 1.88052247e-05, 1.90165194e-05, 1.73069535e-05,
+       1.88052247e-05, 1.62696888e-05, 1.45217057e-05, 1.26776796e-05,
+       1.22935075e-05, 1.07376104e-05]), array([7.49457187e-04, 5.89929336e-04, 5.03533220e-04, 4.18874107e-04,
+       3.35833564e-04, 2.78334847e-04, 2.37574513e-04, 1.97623465e-04,
+       1.64995460e-04, 1.39808930e-04, 1.18905689e-04, 9.85353914e-05,
+       7.61517508e-05, 5.73408077e-05, 4.10169358e-05, 3.36346769e-05,
+       2.62721566e-05]), array([9.29696504e-06, 1.21590473e-05, 1.41375336e-05, 1.42912025e-05,
+       1.92470227e-05, 2.28006147e-05, 2.40107568e-05, 2.71225509e-05,
+       2.87744910e-05, 2.92931233e-05, 2.80253554e-05, 2.63349981e-05,
+       2.38378794e-05, 2.08029197e-05, 1.79600461e-05, 1.61928544e-05]), array([0.00115405, 0.00142102, 0.00161281, 0.00165196, 0.001687  ,
+       0.00168733]), array([0.00012838, 0.00024731, 0.00036048, 0.0003632 , 0.00038337,
+       0.00038257]), array([0.00000000e+00, 5.23276435e-05, 1.71393773e-04, 2.63405039e-04,
+       3.28360641e-04, 4.06860539e-04, 4.02389676e-04, 2.82477882e-04,
+       1.45427915e-04, 7.33544305e-05, 4.81764151e-05, 3.02126548e-05,
+       1.94663620e-05, 1.17252727e-05]), array([0.00000000e+00, 1.24353559e-06, 9.07978366e-06, 1.83569539e-05,
+       2.96079902e-05, 4.73727843e-05, 5.13205164e-05, 4.14511863e-05,
+       3.75034543e-05, 2.56602582e-05, 1.46066085e-05, 9.07978366e-06,
+       6.11898464e-06, 2.58576448e-06]), array([0.00000000e+00, 5.32295258e-05, 1.60571988e-04, 2.29134316e-04,
+       2.88677018e-04, 3.98744401e-04, 4.21329204e-04, 3.08632468e-04,
+       1.46329797e-04, 7.33528243e-05, 4.81756120e-05, 3.11145371e-05,
+       1.94655589e-05, 1.08233904e-05]), array([0.00000000e+00, 1.36196755e-06, 9.13899964e-06, 1.69160317e-05,
+       2.87592278e-05, 4.39974735e-05, 5.43602700e-05, 4.44317240e-05,
+       4.08392878e-05, 2.45943705e-05, 1.47842564e-05, 9.47455687e-06,
+       6.09924598e-06, 2.36863922e-06]), array([0.00000000e+00, 3.05738093e-05]), array([0.       , 0.0001865]), array([0.        , 0.00031644]), array([0.00000000e+00, 1.65913872e-05, 4.31498361e-05, 6.97082851e-05,
+       9.29443801e-05, 1.24476169e-04, 1.26147537e-04, 1.46061278e-04,
+       1.34443231e-04, 1.07884782e-04, 7.13796533e-05, 4.31498361e-05,
+       2.48870807e-05, 1.99137411e-05, 8.29569358e-06]), array([0.00000000e+00, 5.14455297e-05, 1.02911442e-04, 1.62652665e-04,
+       2.02500530e-04, 2.72208815e-04, 2.80504509e-04, 3.17030019e-04,
+       3.03740604e-04, 2.45650366e-04, 1.61001680e-04, 9.46157484e-05,
+       6.14125915e-05, 5.31168979e-05, 1.82627554e-05]), array([0.00000000e+00, 1.32785315e-05, 2.98766856e-05, 5.80935599e-05,
+       1.14527309e-04, 1.94198457e-04, 3.40262262e-04, 4.11634354e-04,
+       4.43170851e-04, 4.28232508e-04, 2.83828514e-04, 1.94198457e-04,
+       1.41084351e-04, 1.04568400e-04, 3.31827743e-05]), array([0.00000000e+00, 2.15776086e-05, 4.97944829e-05, 8.29907912e-05,
+       1.51043240e-04, 2.57271471e-04, 4.39851228e-04, 5.17862565e-04,
+       5.72636502e-04, 5.44419628e-04, 3.58520248e-04, 2.42333128e-04,
+       1.82579757e-04, 1.32785274e-04, 4.64721901e-05]), array([0.00000000e+00, 5.97616058e-05, 1.11207136e-04, 1.69297373e-04,
+       2.40677026e-04, 4.19941461e-04, 5.82594127e-04, 6.62269473e-04,
+       7.50240514e-04, 8.46507248e-04, 6.19119637e-04, 4.41506188e-04,
+       2.83826863e-04, 2.14118577e-04, 7.13796533e-05]), array([6.68751121e-05, 1.36909518e-04, 1.44838326e-04, 1.33852137e-04,
+       7.76982406e-05, 5.04671678e-05, 1.37154108e-04, 2.61915633e-04,
+       1.09311559e-04, 3.71777521e-05, 1.21072285e-05, 6.56929248e-06,
+       5.43398503e-06]), array([7.84320120e-05, 1.73720384e-04, 2.06067474e-04, 1.88314282e-04,
+       1.26534805e-04, 7.85746898e-05, 1.90454449e-04, 2.39494839e-04,
+       1.15854355e-04, 3.72388997e-05, 1.33974432e-05, 8.05925612e-06,
+       6.37362010e-06]), array([8.49271120e-06, 3.48062286e-05, 9.60652178e-05, 1.78207989e-04,
+       2.18209714e-04, 2.60441325e-04, 2.83181435e-04, 2.94551453e-04,
+       2.71811343e-04, 1.82475319e-04, 7.36477935e-05, 4.60348082e-05,
+       3.30404491e-05, 1.67975559e-05, 3.80319675e-06]), array([8.49271120e-06, 4.44105412e-05, 1.24000814e-04, 1.93845337e-04,
+       2.44198432e-04, 2.76684218e-04, 3.07545812e-04, 3.07545812e-04,
+       2.97800061e-04, 1.93845337e-04, 7.85206689e-05, 4.60348082e-05,
+       3.30404491e-05, 1.51732889e-05, 2.17892975e-06]), array([0.00000000e+00, 5.25755225e-05, 1.72584867e-04, 2.46876366e-04,
+       3.17739027e-04, 3.53170357e-04, 3.74886334e-04, 3.13167242e-04,
+       1.01722206e-04, 4.68607918e-05, 2.97165996e-05, 2.05730305e-05]), array([0.00000000e+00, 1.25724075e-05, 4.00031149e-05, 6.97197146e-05,
+       1.09722829e-04, 1.97729682e-04, 3.28025542e-04, 3.15453135e-04,
+       1.53154783e-04, 8.22921221e-05, 4.80037379e-05, 3.42883842e-05]), array([0.00000000e+00, 2.28589228e-05, 5.37184686e-05, 8.80068528e-05,
+       1.29152914e-04, 2.58305828e-04, 3.98888203e-04, 5.46328255e-04,
+       4.03459988e-04, 3.46312680e-04, 3.08595458e-04, 2.86879481e-04]), array([5.85192704e-05, 4.00707871e-04, 7.11157223e-04, 7.05206117e-04,
+       5.30640324e-04, 4.09634530e-04, 2.45979112e-04, 1.72582077e-04,
+       1.58696193e-04, 9.81932505e-05, 6.74459296e-05, 6.24866140e-05,
+       4.26496239e-05]), array([1.92104324e-05, 6.62757895e-05, 1.13341235e-04, 1.65209244e-04,
+       1.76735468e-04, 1.69051348e-04, 1.45998899e-04, 1.51762011e-04,
+       9.02887860e-05, 8.06835698e-05, 6.72363375e-05, 3.93813248e-05,
+       2.40129965e-05]), array([1.58903867e-05, 2.71070900e-05, 3.08459340e-05, 4.58015670e-05,
+       5.23446724e-05, 6.26266219e-05, 5.42140944e-05, 4.11279691e-05,
+       3.73890395e-05, 2.61723362e-05, 1.86945625e-05, 1.58903867e-05]), array([0.00000000e+00, 2.31020864e-05, 4.86713784e-05, 6.14560243e-05,
+       6.54932810e-05, 6.59418582e-05, 6.59418582e-05, 7.28949181e-05,
+       1.12370309e-04, 1.20444823e-04, 8.50066880e-05, 7.11005681e-05,
+       4.55312762e-05, 7.62593602e-06, 3.58867940e-06]), array([0.00000000e+00, 3.90268140e-05, 8.32123380e-05, 9.80156225e-05,
+       9.82399112e-05, 9.08382740e-05, 8.50066880e-05, 8.25394619e-05,
+       1.05192971e-04, 1.02277168e-04, 7.42406703e-05, 6.97548159e-05,
+       4.95685328e-05, 5.83158606e-06, 3.14008164e-06]), array([0.00000000e+00, 8.67630067e-07, 5.20580026e-06, 1.04116005e-05,
+       1.48582183e-05, 1.78949384e-05, 1.96302085e-05, 2.42937362e-05,
+       3.12348015e-05, 4.08872245e-05, 4.02364995e-05, 3.52476092e-05,
+       2.70050888e-05, 4.55507523e-06, 6.50725032e-07]), array([0.00000000e+00, 1.73527006e-06, 1.05200580e-05, 2.02809335e-05,
+       2.61374588e-05, 2.98248990e-05, 3.13432590e-05, 3.43799742e-05,
+       3.67659643e-05, 4.06703145e-05, 3.74166894e-05, 3.27531616e-05,
+       2.66797263e-05, 3.90435019e-06, 5.42267550e-07]), array([1.40843348e-05, 4.21918568e-05, 5.71934058e-05, 8.18562786e-05,
+       1.26392127e-04, 1.73190438e-04, 1.82851762e-04, 1.31997326e-04,
+       9.95279404e-05, 7.83708644e-05, 3.43241965e-05, 2.32157125e-05,
+       1.75086014e-05, 1.99545062e-05, 1.71213332e-05, 1.21072285e-05]), array([1.19645507e-05, 4.70429012e-05, 1.08557405e-04, 1.60512499e-04,
+       2.67418918e-04, 3.11322908e-04, 3.35924634e-04, 2.50542176e-04,
+       1.82851762e-04, 1.39375805e-04, 6.51629788e-05, 4.17434409e-05,
+       2.94935347e-05, 2.22373506e-05, 1.73251586e-05, 3.04718966e-05,
+       1.39416570e-05, 1.17199602e-05]), array([4.85919742e-05, 1.06233796e-04, 2.12875243e-04, 3.25162653e-04,
+       4.40711269e-04, 5.24361211e-04, 5.97371468e-04, 4.45541931e-04,
+       3.58549252e-04, 2.98094640e-04, 1.42433186e-04, 1.00608215e-04,
+       5.78252646e-05, 4.40670504e-05, 3.01253934e-05, 2.50501410e-05,
+       1.82831379e-05, 1.71213332e-05, 1.53684348e-05, 1.17199602e-05,
+       9.74285388e-06]), array([2.45201950e-05, 1.99443149e-04, 3.66416913e-04, 4.96640957e-04,
+       6.87951473e-04, 9.02579614e-04, 8.83175437e-04, 7.42291324e-04,
+       6.65897566e-04, 6.03893880e-04, 3.62462700e-04, 2.12875243e-04,
+       1.53684348e-04, 1.15874737e-04, 6.23909534e-05, 3.70350743e-05,
+       3.07980172e-05, 2.79240791e-05, 2.39902490e-05, 2.17481696e-05,
+       2.06067474e-05]), array([0.        , 0.00012617, 0.00032734, 0.00073377, 0.00086789,
+       0.00092904, 0.00093107]), array([0.        , 0.00019323, 0.00070605, 0.00158576, 0.00185033,
+       0.00209084, 0.00210266]), array([0.        , 0.00032367, 0.00135748, 0.00272963, 0.00334518,
+       0.00384252, 0.00392894]), array([0.        , 0.00067833, 0.00238231, 0.00467168, 0.00587017,
+       0.00702138, 0.00743229]), array([0.00000000e+00, 1.63788264e-04, 3.45775224e-04, 4.01887846e-04,
+       3.15444041e-04, 1.75920682e-04, 7.73444579e-05, 2.72980440e-05,
+       1.21324177e-05, 1.06158134e-05, 9.09934799e-06, 1.21324177e-05,
+       1.51646544e-06, 6.11476185e-07]), array([0.00000000e+00, 1.30423942e-04, 2.15351213e-04, 2.56298279e-04,
+       1.42556359e-04, 1.09192176e-04, 6.67285057e-05, 1.97151614e-05,
+       4.54967400e-06, 1.03125898e-04, 1.98669052e-04, 1.95635982e-04,
+       9.70596193e-05, 6.11476185e-07]), array([0.00000000e+00, 2.78872804e-05, 5.76726593e-05, 5.76726593e-05,
+       4.67221548e-05, 3.66476906e-05, 3.10994328e-05, 2.27770494e-05,
+       1.86888566e-05, 9.34443497e-06, 3.21215244e-06, 1.16804936e-06]), array([0.00000000e+00, 1.22645650e-05, 4.36560135e-05, 5.06643364e-05,
+       5.02263162e-05, 4.70141705e-05, 4.67221548e-05, 4.14659126e-05,
+       2.77412825e-05, 1.27025852e-05, 5.54825116e-06, 1.60606954e-06]), array([0.00000000e+00, 1.83968476e-05, 4.77441997e-05, 6.19068566e-05,
+       6.59950427e-05, 7.37334015e-05, 7.31493701e-05, 6.73091033e-05,
+       5.03723207e-05, 3.43115852e-05, 2.10249687e-05, 1.15345359e-05]), array([1.10065713e-04, 3.46503172e-05]), array([1.88075255e-04, 3.70591757e-05]), array([0.00029277, 0.0001121 ]), array([3.03885129e-04, 7.13388815e-05]), array([0.00039839, 0.00011674]), array([0.00050345, 0.00014675]), array([0.        , 0.00127391]), array([0.        , 0.00271495]), array([0.        , 0.00133913]), array([0.        , 0.00056867]), array([5.20773884e-05, 2.20946728e-04, 4.86531218e-04, 4.64110424e-04,
+       4.23141520e-04, 2.81279045e-04, 1.45938983e-04, 8.39149151e-05,
+       3.50987330e-05, 1.53684348e-05]), array([5.93146737e-05, 7.91125498e-05, 9.89104260e-05, 1.10260156e-04,
+       7.96652323e-05, 5.49129525e-05, 1.95550906e-05]), array([1.16039186e-05, 1.92278141e-05, 2.97733385e-05, 4.25662697e-05,
+       4.88282751e-05, 4.47944679e-05, 2.23396081e-05, 1.34690741e-05]), array([4.41893456e-05, 4.39039901e-04, 5.56443328e-04, 2.90858839e-04,
+       1.45021769e-04, 8.50563373e-05, 4.61460694e-05, 2.71699252e-05,
+       1.26208685e-05]), array([4.55568276e-05, 1.27590699e-04, 2.37456081e-04, 2.34100509e-04,
+       2.21862540e-04, 1.61304331e-04, 1.38131144e-04, 9.74102878e-05,
+       5.64723067e-05, 4.35040069e-05, 3.30227784e-05]), array([2.58739915e-05, 6.67691126e-05, 9.41797925e-05, 1.23031118e-04,
+       1.68651556e-04, 1.75797157e-04, 1.50364964e-04, 1.32885133e-04,
+       1.14905878e-04, 5.13446024e-05, 3.15597388e-05, 1.74606224e-05]), array([0.00000000e+00, 1.90834326e-04, 4.85149237e-04, 7.36459229e-04,
+       9.16542326e-04, 1.00792778e-03, 9.59547244e-04, 9.09822807e-04,
+       8.53378852e-04, 7.28395807e-04, 6.67920141e-04, 4.44832126e-04,
+       2.97002718e-04, 2.25775822e-04, 1.90834326e-04, 1.39765985e-04,
+       1.04824489e-04, 7.12268963e-05]), array([0.00000000e+00, 1.02096518e-05, 6.53417715e-05, 1.27824840e-04,
+       1.95208542e-04, 2.28696200e-04, 2.91179269e-04, 3.24666927e-04,
+       3.20991452e-04, 3.34876579e-04, 3.34468193e-04, 2.37680694e-04,
+       1.91124682e-04, 1.54778321e-04, 1.29458385e-04, 8.90281637e-05,
+       6.82004740e-05, 4.77811704e-05]), array([0.00000000e+00, 1.19225827e-06, 1.58967769e-06, 8.74322731e-06,
+       2.78193596e-05, 3.73574258e-05, 5.88180746e-05, 7.35225933e-05,
+       7.47148516e-05, 8.62400148e-05, 8.78296925e-05, 7.86890458e-05,
+       6.71638825e-05, 6.00103329e-05, 4.45109754e-05, 2.94090373e-05,
+       2.58322625e-05, 7.55096904e-06]), array([0.        , 0.0001112 , 0.00052822, 0.00111204, 0.00163469,
+       0.00196275, 0.00258971]), array([0.00000000e+00, 1.62326243e-05, 2.21845866e-04, 6.54715848e-04,
+       1.00101183e-03, 1.28237732e-03, 1.82865924e-03]), array([0.00000000e+00, 8.46659333e-05, 4.11234533e-04, 5.84598111e-04,
+       7.35115326e-04, 7.44522652e-04, 7.43178748e-04, 6.85390889e-04,
+       6.12820089e-04, 5.60407844e-04, 5.09339504e-04, 3.83012555e-04,
+       2.80875874e-04, 2.37870955e-04, 2.20400207e-04, 1.72019674e-04,
+       1.22295237e-04, 7.25708000e-05]), array([0.00000000e+00, 2.04193036e-06, 2.98121832e-05, 9.63791130e-05,
+       1.34767404e-04, 1.82548574e-04, 2.07868511e-04, 2.31963289e-04,
+       2.55649681e-04, 2.45031643e-04, 2.45848415e-04, 1.97250473e-04,
+       1.51102847e-04, 1.24557752e-04, 1.22924208e-04, 8.08604422e-05,
+       6.73837019e-05, 4.12469933e-05]), array([0.00000000e+00, 2.38451654e-06, 2.38451654e-06, 4.37161366e-06,
+       1.27174215e-05, 2.70245208e-05, 4.21264589e-05, 4.84851696e-05,
+       6.08051718e-05, 6.12025912e-05, 6.23948494e-05, 5.72283969e-05,
+       4.80877502e-05, 4.45109754e-05, 3.49729092e-05, 2.26529071e-05,
+       1.70890352e-05, 2.78193596e-06]), array([0.        , 0.00010564, 0.0007117 , 0.00145677, 0.00210731,
+       0.00267445, 0.00334768]), array([0.00000000e+00, 5.41087478e-06, 3.35474236e-04, 8.49507340e-04,
+       1.35271869e-03, 1.86675180e-03, 2.50480215e-03]), array([0.00000000e+00, 1.51340356e-04, 1.84951163e-04, 5.59908360e-05,
+       2.69457172e-05, 9.82438404e-06, 7.07274121e-06]), array([0.00000000e+00, 1.59269164e-04, 2.51928188e-04, 1.47814176e-04,
+       9.05596230e-05]), array([0.00000000e+00, 2.00849544e-04, 3.25712981e-04, 1.91636636e-04,
+       1.18157581e-04, 7.88192803e-05]), array([1.52318300e-04, 3.17708830e-04, 4.43208008e-04, 4.19286911e-04,
+       2.92337620e-04, 1.48150826e-04, 7.40455843e-05, 5.93080595e-05,
+       4.19286733e-05, 2.50968590e-05, 1.56603138e-05, 8.15957547e-06,
+       5.61069888e-06]), array([1.54445893e-04, 2.50968696e-04, 3.75248048e-04, 4.68493848e-04,
+       3.40525672e-04, 1.74981942e-04, 1.13827202e-04, 8.62510353e-05,
+       7.30256044e-05, 4.43208101e-05, 2.84339054e-05, 2.15453967e-05,
+       1.27185914e-05]), array([2.50968696e-04, 4.49398484e-04, 7.93632870e-04, 5.38201668e-04,
+       1.92824323e-04, 7.40455843e-05, 7.30256044e-05, 5.02139699e-05,
+       4.95222397e-05, 3.70078839e-05, 3.22146473e-05, 2.37423309e-05,
+       1.72571379e-05]), array([0.00000000e+00, 9.06709064e-05, 2.36629059e-04, 3.33934427e-04,
+       3.98067690e-04, 4.40085811e-04, 4.35662905e-04, 3.95856136e-04,
+       2.72012922e-04, 1.34900582e-04, 5.97101535e-05, 2.87491982e-05]), array([0.00000000e+00, 6.63446150e-05, 2.27783043e-04, 3.93644581e-04,
+       5.13064888e-04, 5.50660305e-04, 5.52871657e-04, 5.30756920e-04,
+       3.80375658e-04, 2.16725675e-04, 1.23843214e-04, 5.52870442e-05])]
+	y_errors: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, array([1.78571888e-04, 6.40336418e-05, 1.36184224e-04, 1.69554672e-04,
+       1.78571888e-04, 1.74965965e-04, 1.44301165e-04, 1.12733679e-04,
+       7.21521885e-05, 4.32887432e-05, 2.52519007e-05, 1.53328018e-05,
+       9.01801969e-06, 7.21425513e-06]), array([2.09229797e-05, 2.13177530e-06, 8.40866922e-06, 1.30077770e-05,
+       2.09229797e-05, 2.03110813e-05, 2.00742174e-05, 1.28103904e-05,
+       1.29090837e-05, 7.50069085e-06, 6.25715526e-06, 4.91492637e-06,
+       3.02001500e-06, 1.36196755e-06]), array([1.72259515e-04, 6.31309564e-05, 9.65014038e-05, 1.01912698e-04,
+       1.31675616e-04, 1.72259515e-04, 1.59633163e-04, 1.27164598e-04,
+       7.12487000e-05, 4.14873879e-05, 2.61545861e-05, 1.44301165e-05,
+       9.92150817e-06, 8.11613741e-06]), array([1.95215349e-05, 2.13177530e-06, 8.23102128e-06, 9.02056768e-06,
+       1.29682997e-05, 1.75871462e-05, 1.95215349e-05, 1.15076389e-05,
+       1.20603213e-05, 8.68501046e-06, 6.19793928e-06, 4.61884647e-06,
+       3.03975366e-06, 1.46066085e-06]), None, array([8.86640468e-05, 8.86640468e-05]), array([9.63074991e-05, 9.63074991e-05]), None, None, None, None, None, array([3.74223425e-05, 5.78864122e-05, 3.92975362e-05, 7.69033215e-05,
+       6.07603503e-05, 2.63546236e-05, 1.24761524e-04, 2.05863649e-04,
+       8.58512564e-05, 2.34806855e-05, 8.29569358e-06, 3.79319060e-06,
+       4.83066186e-06]), array([4.81027932e-05, 8.77875976e-05, 1.11084840e-04, 1.01525429e-04,
+       7.49465977e-05, 5.68061376e-05, 1.27309342e-04, 1.08842761e-04,
+       8.15097755e-05, 3.07572521e-05, 7.00547883e-06, 4.20899441e-06,
+       3.89102679e-06]), array([9.70598187e-06, 3.88415649e-05, 5.87971158e-05, 9.68519625e-05,
+       1.16949009e-04, 1.20197618e-04, 1.33191902e-04, 1.13700401e-04,
+       9.42089736e-05, 7.30931307e-05, 3.73586617e-05, 2.59886439e-05,
+       1.78672345e-05, 9.74575077e-06, 1.62434136e-06]), array([9.70598187e-06, 2.92372523e-05, 6.00987716e-05, 8.77117569e-05,
+       9.74575077e-05, 1.15324742e-04, 1.13700401e-04, 1.29943294e-04,
+       1.57556279e-04, 1.13700475e-04, 5.03530208e-05, 2.92372523e-05,
+       2.11158429e-05, 1.29942848e-05, 3.24860837e-06]), array([1.96586736e-04, 5.02896302e-05, 1.34867645e-04, 1.73727813e-04,
+       1.96586736e-04, 1.80585490e-04, 1.46297106e-04, 1.24581129e-04,
+       4.91466840e-05, 2.28589228e-05, 2.05730305e-05, 1.82870963e-05]), None, None, None, None, None, array([4.23912048e-05, 1.07660177e-05, 7.62593602e-06, 1.36818210e-05,
+       2.24292103e-05, 2.96065486e-05, 3.36438052e-05, 4.05968651e-05,
+       4.10454423e-05, 4.08211537e-05, 2.96065486e-05, 4.23912048e-05,
+       3.52138357e-05, 4.03725662e-06, 2.69150442e-06]), array([4.57555751e-05, 1.43546971e-05, 1.54761607e-05, 2.55692919e-05,
+       2.44478386e-05, 2.28777875e-05, 1.95134070e-05, 2.71393430e-05,
+       4.57555751e-05, 4.19426173e-05, 2.60178897e-05, 4.48584001e-05,
+       3.99239685e-05, 3.58865886e-06, 2.24290666e-06]), array([1.35567682e-05, 8.67639996e-07, 6.50725032e-06, 7.70024787e-06,
+       9.86933297e-06, 1.29060481e-05, 1.26891381e-05, 1.19299606e-05,
+       1.11707830e-05, 1.32314106e-05, 1.13876881e-05, 1.35567682e-05,
+       1.18215081e-05, 1.40990755e-06, 1.08454503e-06]), array([1.49666757e-05, 9.76087548e-07, 5.96498277e-06, 9.00170290e-06,
+       1.00862380e-05, 1.13876881e-05, 1.11707830e-05, 1.27975906e-05,
+       1.49666757e-05, 1.47497657e-05, 1.16045931e-05, 1.08454155e-05,
+       9.43551297e-06, 1.62681258e-06, 1.08907349e-06]), None, None, None, None, None, None, None, None, array([1.75868490e-04, 7.72105280e-05, 1.41552635e-04, 1.75868490e-04,
+       1.37263226e-04, 7.72105280e-05, 4.28944760e-05, 3.00260546e-05,
+       1.28684213e-05, 1.71580260e-05, 2.57368427e-05, 4.28960468e-06,
+       1.71580260e-05, 8.07107386e-06]), array([1.15815792e-04, 8.57893447e-05, 9.00789494e-05, 1.15815792e-04,
+       6.00528947e-05, 5.14736854e-05, 3.00264474e-05, 2.14476307e-05,
+       2.57368427e-05, 4.71840807e-05, 7.29211197e-05, 8.14999364e-05,
+       4.28948687e-05, 8.07107386e-06]), array([2.22544218e-05, 1.51734641e-05, 2.22544218e-05, 1.71965850e-05,
+       1.71965850e-05, 1.41618921e-05, 1.26445689e-05, 1.41619153e-05,
+       1.46677129e-05, 7.08093450e-06, 5.05779051e-06, 4.55203924e-06]), array([1.89358911e-05, 6.20314832e-06, 1.66505293e-05, 1.56710864e-05,
+       1.37122006e-05, 1.27327577e-05, 1.30592337e-05, 1.89358911e-05,
+       1.40386766e-05, 5.87665739e-06, 2.93832870e-06, 4.24426252e-06]), array([2.68064495e-05, 1.74494838e-05, 2.50362158e-05, 2.52891030e-05,
+       2.20015230e-05, 2.68064495e-05, 2.50362158e-05, 2.12428498e-05,
+       1.69437093e-05, 1.82081570e-05, 1.21387713e-05, 7.08093450e-06]), array([1.42677777e-05, 1.22295237e-05]), array([5.63783446e-05, 2.45122384e-05]), array([1.05403067e-04, 8.08907466e-05]), array([5.39271372e-05, 3.67685212e-05]), array([4.41221845e-05, 4.90246404e-05]), array([1.10065713e-04, 7.33771422e-05]), None, array([0.00171213, 0.00171213]), array([0.00078269, 0.00078269]), array([0.00064816, 0.00064816]), None, None, None, None, None, None, None, None, None, array([0.00071059, 0.00071059, 0.00071059, 0.00071059, 0.00071059,
+       0.00071059, 0.00071059]), array([0.00053784, 0.00053784, 0.00053784, 0.00053784, 0.00053784,
+       0.00053784, 0.00053784]), None, None, None, array([0.00113695, 0.00113695, 0.00113695, 0.00113695, 0.00113695,
+       0.00113695, 0.00113695]), array([0.00061468, 0.00061468, 0.00061468, 0.00061468, 0.00061468,
+       0.00061468, 0.00061468]), array([3.64032155e-05, 3.39165457e-05, 3.64032155e-05, 1.06804507e-05,
+       3.64032155e-05, 3.64032155e-05, 3.64032155e-05]), None, None, array([1.28103916e-04, 2.43361533e-04, 1.17862355e-04, 1.34054342e-04,
+       1.21173340e-04, 7.33639435e-05, 3.36380655e-05, 2.00552443e-05,
+       3.00909557e-05, 1.74174771e-05, 8.08201702e-06, 6.05165239e-06,
+       3.13487702e-06]), None, None, array([1.94610938e-04, 7.74019834e-05, 1.74707554e-04, 1.85764922e-04,
+       1.94610938e-04, 1.94610736e-04, 1.81342015e-04, 1.68073092e-04,
+       1.30477878e-04, 7.29790765e-05, 3.75954168e-05, 1.76918299e-05]), array([1.68073092e-04, 5.30756920e-05, 1.48169708e-04, 1.68073092e-04,
+       1.45958254e-04, 1.01728376e-04, 1.26054870e-04, 1.54804068e-04,
+       1.43746801e-04, 9.28824611e-05, 6.85561697e-05, 3.75954168e-05])]
+	y_errors_type: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'SD', 'SD', 'SD', 'SD', None, 'SD', 'SD', None, None, None, None, None, 'SD', 'SD', 'SD', 'SD', 'SD', None, None, None, None, None, 'SD', 'SD', 'SD', 'SD', None, None, None, None, None, None, None, None, 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', None, 'SD', 'SD', 'SD', None, None, None, None, None, None, None, None, None, 'SD', 'SD', None, None, None, 'SD', 'SD', 'SD', None, None, 'SD', None, None, 'SD', 'SD']
+	y_errors_log: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+	weights: [array([0.42857143, 0.42857143, 0.42857143, 0.42857143, 0.42857143,
+       0.42857143, 0.42857143, 0.42857143, 0.42857143, 0.42857143,
+       0.42857143, 0.42857143, 0.42857143, 0.42857143]), array([1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714]), array([1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333]), array([12., 12.]), array([12., 12.]), array([4., 4., 4., 4., 4., 4.]), array([1.04347826, 1.04347826, 1.04347826, 1.04347826, 1.04347826,
+       1.04347826, 1.04347826, 1.04347826, 1.04347826, 1.04347826,
+       1.04347826, 1.04347826, 1.04347826, 1.04347826, 1.04347826,
+       1.04347826, 1.04347826, 1.04347826, 1.04347826, 1.04347826,
+       1.04347826, 1.04347826, 1.04347826]), array([1.41176471, 1.41176471, 1.41176471, 1.41176471, 1.41176471,
+       1.41176471, 1.41176471, 1.41176471, 1.41176471, 1.41176471,
+       1.41176471, 1.41176471, 1.41176471, 1.41176471, 1.41176471,
+       1.41176471, 1.41176471]), array([12., 12.]), array([12., 12.]), array([4., 4., 4., 4., 4., 4.]), array([1.84615385, 1.84615385, 1.84615385, 1.84615385, 1.84615385,
+       1.84615385, 1.84615385, 1.84615385, 1.84615385, 1.84615385,
+       1.84615385, 1.84615385, 1.84615385]), array([1.71428571, 1.71428571, 1.71428571, 1.71428571, 1.71428571,
+       1.71428571, 1.71428571, 1.71428571, 1.71428571, 1.71428571,
+       1.71428571, 1.71428571, 1.71428571, 1.71428571]), array([1.41176471, 1.41176471, 1.41176471, 1.41176471, 1.41176471,
+       1.41176471, 1.41176471, 1.41176471, 1.41176471, 1.41176471,
+       1.41176471, 1.41176471, 1.41176471, 1.41176471, 1.41176471,
+       1.41176471, 1.41176471]), array([1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5,
+       1.5, 1.5, 1.5]), array([4., 4., 4., 4., 4., 4.]), array([4., 4., 4., 4., 4., 4.]), array([0.        , 0.70044846, 1.07875159, 1.33158082, 1.57612702,
+       1.99317395, 2.39017778, 2.14775125, 1.72763296, 1.45246135,
+       1.63528562, 1.68896471, 1.85023472, 1.39310762]), array([0.        , 0.5       , 0.92555332, 1.20962497, 1.21293801,
+       1.99916701, 2.19131901, 2.77349769, 2.49017038, 2.93233083,
+       2.00090131, 1.58347676, 1.73669468, 1.62732919]), array([0.        , 0.72270896, 1.42622933, 1.92714791, 1.879144  ,
+       1.98410471, 2.26230759, 2.0803126 , 1.76039058, 1.51549308,
+       1.57881993, 1.84819043, 1.68167626, 1.14305505]), array([0.        , 0.54761905, 0.95169579, 1.60737731, 1.90084801,
+       2.14430014, 2.38682652, 3.30948297, 2.90250175, 2.42727273,
+       2.04458599, 1.75824176, 1.71985158, 1.38996139]), array([3., 3.]), array([0.        , 3.15517241]), array([0.        , 4.92857143]), array([1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6,
+       1.6, 1.6]), array([1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6,
+       1.6, 1.6]), array([1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6,
+       1.6, 1.6]), array([1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6,
+       1.6, 1.6]), array([1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6,
+       1.6, 1.6]), array([1.64957265, 2.18320693, 3.40217044, 1.60663826, 1.18039894,
+       1.76762449, 1.01476632, 1.17440975, 1.17532325, 1.46153846,
+       1.34719335, 1.59864424, 1.03836417]), array([1.50508475, 1.82665071, 1.71235004, 1.71216778, 1.55846112,
+       1.27680715, 1.38092071, 2.03111495, 1.31202031, 1.11760208,
+       1.76531412, 1.76747998, 1.51202805]), array([0.69999811, 0.71688623, 1.30707388, 1.47200312, 1.49268277,
+       1.73342088, 1.7008928 , 2.07247433, 2.30815671, 1.99718159,
+       1.57709704, 1.41707458, 1.47937607, 1.37886193, 1.87310221]), array([0.69999811, 1.21517688, 1.65062694, 1.76802147, 2.00455306,
+       1.91933986, 2.1639031 , 1.89341552, 1.51209492, 1.36390168,
+       1.24752267, 1.25962064, 1.25177855, 0.93415154, 0.5365817 ]), array([0.        , 1.04545455, 1.27966102, 1.42105263, 1.61627907,
+       1.9556962 , 2.5625    , 2.51376147, 2.06976744, 2.05      ,
+       1.44444444, 1.12500258]), array([0.16666667, 0.16666667, 0.16666667, 0.16666667, 0.16666667,
+       0.16666667, 0.16666667, 0.16666667, 0.16666667, 0.16666667,
+       0.16666667, 0.16666667]), array([0.16666667, 0.16666667, 0.16666667, 0.16666667, 0.16666667,
+       0.16666667, 0.16666667, 0.16666667, 0.16666667, 0.16666667,
+       0.16666667, 0.16666667]), array([0.15384615, 0.15384615, 0.15384615, 0.15384615, 0.15384615,
+       0.15384615, 0.15384615, 0.15384615, 0.15384615, 0.15384615,
+       0.15384615, 0.15384615, 0.15384615]), array([0.15384615, 0.15384615, 0.15384615, 0.15384615, 0.15384615,
+       0.15384615, 0.15384615, 0.15384615, 0.15384615, 0.15384615,
+       0.15384615, 0.15384615, 0.15384615]), array([0.16666667, 0.16666667, 0.16666667, 0.16666667, 0.16666667,
+       0.16666667, 0.16666667, 0.16666667, 0.16666667, 0.16666667,
+       0.16666667, 0.16666667]), array([0.        , 1.71666718, 5.10587849, 3.59344123, 2.33599953,
+       1.78181818, 1.568     , 1.43646398, 2.19016393, 2.36043936,
+       2.29696988, 1.34179849, 1.03439515, 1.51111247, 1.0666687 ]), array([0.        , 2.17499896, 4.30144607, 3.06666677, 3.214678  ,
+       3.17647059, 3.48505775, 2.43305704, 1.83921581, 1.95080182,
+       2.28275763, 1.24400007, 0.99325863, 1.30000343, 1.12000439]), array([0.        , 0.79999084, 0.64      , 1.08168991, 1.20439493,
+       1.10924356, 1.23760705, 1.62909079, 2.23689254, 2.47213094,
+       2.82666678, 2.0800007 , 1.82752242, 2.58460932, 0.47999854]), array([0.        , 1.42222493, 1.41090875, 1.80240861, 2.07311854,
+       2.09523821, 2.24465977, 2.14915292, 1.96521739, 2.2058826 ,
+       2.57943999, 2.41600049, 2.26206897, 1.92      , 0.39833312]), array([1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5,
+       1.5, 1.5, 1.5]), array([1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333]), array([1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714]), array([1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714, 1.14285714, 1.14285714, 1.14285714, 1.14285714,
+       1.14285714]), array([3.42857143, 3.42857143, 3.42857143, 3.42857143, 3.42857143,
+       3.42857143, 3.42857143]), array([3.42857143, 3.42857143, 3.42857143, 3.42857143, 3.42857143,
+       3.42857143, 3.42857143]), array([3.42857143, 3.42857143, 3.42857143, 3.42857143, 3.42857143,
+       3.42857143, 3.42857143]), array([3.42857143, 3.42857143, 3.42857143, 3.42857143, 3.42857143,
+       3.42857143, 3.42857143]), array([0.        , 1.21218305, 1.39584715, 1.30580639, 1.31319759,
+       1.30197405, 1.03036188, 0.51951155, 0.53874597, 0.35354761,
+       0.20203051, 1.61618858, 0.05050416, 0.04329225]), array([0.        , 0.86873221, 1.36611091, 1.26456122, 1.35648377,
+       1.21218305, 1.26989964, 0.52527044, 0.10101525, 1.24891878,
+       1.55682157, 1.37168193, 1.29299008, 0.04329225]), array([0.        , 1.83789806, 2.59151461, 3.35372746, 2.71694379,
+       2.58776795, 2.45950914, 1.60833114, 1.27414933, 1.31966126,
+       0.63509005, 0.25659914]), array([0.        , 0.82381319, 1.0924581 , 1.34707573, 1.5262052 ,
+       1.53849136, 1.49071262, 0.91241883, 0.82335879, 0.90063849,
+       0.78676403, 0.15767065]), array([0.        , 0.26357295, 0.47675136, 0.61199142, 0.74989175,
+       0.6876461 , 0.73043557, 0.79213834, 0.74323042, 0.47110184,
+       0.4330127 , 0.40723918]), array([27.        ,  9.91666667]), array([11.67581983,  5.2915247 ]), array([9.72159385, 4.85054095]), array([19.72287067,  6.79075679]), array([31.60203841,  8.33411928]), array([13.72222222,  6.        ]), array([7., 7.]), array([0.        , 3.96428571]), array([0.        , 2.56640625]), array([0.        , 3.07075472]), array([0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]), array([0.28571429, 0.28571429, 0.28571429, 0.28571429, 0.28571429,
+       0.28571429, 0.28571429]), array([0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]), array([0.22222222, 0.22222222, 0.22222222, 0.22222222, 0.22222222,
+       0.22222222, 0.22222222, 0.22222222, 0.22222222]), array([0.18181818, 0.18181818, 0.18181818, 0.18181818, 0.18181818,
+       0.18181818, 0.18181818, 0.18181818, 0.18181818, 0.18181818,
+       0.18181818]), array([0.16666667, 0.16666667, 0.16666667, 0.16666667, 0.16666667,
+       0.16666667, 0.16666667, 0.16666667, 0.16666667, 0.16666667,
+       0.16666667, 0.16666667]), array([1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333]), array([1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333]), array([1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333]), array([0.        , 0.26827632, 1.27431254, 2.68276325, 3.94366197,
+       4.73507713, 6.24761905]), array([0.        , 0.05173901, 0.70709974, 2.08680655, 3.190572  ,
+       4.08738143, 5.82857143]), array([1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333]), array([1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333]), array([1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333, 1.33333333, 1.33333333,
+       1.33333333, 1.33333333, 1.33333333]), array([0.        , 0.15928907, 1.0731053 , 2.19651241, 3.17739772,
+       4.0325285 , 5.04761905]), array([0.        , 0.01509054, 0.93561368, 2.36921529, 3.77263581,
+       5.20623742, 6.98571429]), array([0.        , 2.54979396, 2.90321549, 2.99563795, 0.42297232,
+       0.15421533, 0.11102224]), array([0.4, 0.4, 0.4, 0.4, 0.4]), array([0.33333333, 0.33333333, 0.33333333, 0.33333333, 0.33333333,
+       0.33333333]), array([0.82316868, 0.90380868, 2.60334449, 2.16535735, 1.67023195,
+       1.39804312, 1.52393804, 2.04731616, 0.96466006, 0.9975468 ,
+       1.34146658, 0.93345363, 1.23906934]), array([1.38461538, 1.38461538, 1.38461538, 1.38461538, 1.38461538,
+       1.38461538, 1.38461538, 1.38461538, 1.38461538, 1.38461538,
+       1.38461538, 1.38461538, 1.38461538]), array([0.15384615, 0.15384615, 0.15384615, 0.15384615, 0.15384615,
+       0.15384615, 0.15384615, 0.15384615, 0.15384615, 0.15384615,
+       0.15384615, 0.15384615, 0.15384615]), array([0.        , 1.17142872, 1.35442947, 1.79761832, 2.04545384,
+       2.26136451, 2.40243776, 2.35526181, 2.08474361, 1.848483  ,
+       1.58822959, 1.62499857]), array([0.        , 1.25      , 1.53731182, 2.34210352, 3.51514815,
+       5.41304527, 4.38596032, 3.42857218, 2.64615042, 2.33333261,
+       1.80644885, 1.47057937])]
+	weights_points: [array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2.]), array([2., 2.]), array([2., 2.]), array([2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2.]), array([2., 2.]), array([2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2.]), array([0.        , 0.81718987, 1.25854352, 1.55351095, 1.83881486,
+       2.32536961, 2.78854074, 2.50570979, 2.01557178, 1.69453824,
+       1.90783322, 1.97045883, 2.15860718, 1.62529222]), array([0.        , 0.58333333, 1.07981221, 1.41122914, 1.41509434,
+       2.33236152, 2.55653884, 3.2357473 , 2.90519878, 3.42105263,
+       2.33438486, 1.84738956, 2.02614379, 1.89855072]), array([0.        , 0.84316045, 1.66393422, 2.24833923, 2.19233467,
+       2.31478883, 2.63935886, 2.42703136, 2.05378901, 1.76807526,
+       1.84195658, 2.15622217, 1.96195564, 1.33356422]), array([0.        , 0.63888889, 1.11031175, 1.87527352, 2.21765601,
+       2.5016835 , 2.78463094, 3.86106346, 3.38625205, 2.83181818,
+       2.38535032, 2.05128205, 2.00649351, 1.62162162]), array([2., 2.]), array([0.        , 2.10344828]), array([0.        , 3.28571429]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([1.78703704, 2.36514085, 3.68568465, 1.74052478, 1.27876551,
+       1.91492653, 1.09933017, 1.27227723, 1.27326686, 1.58333333,
+       1.45945946, 1.73186459, 1.12489451]), array([1.63050847, 1.9788716 , 1.85504587, 1.85484842, 1.68833288,
+       1.38320775, 1.49599744, 2.20037453, 1.42135534, 1.21073559,
+       1.91242363, 1.91476998, 1.63803038]), array([0.87499764, 0.89610778, 1.63384235, 1.8400039 , 1.86585346,
+       2.1667761 , 2.126116  , 2.59059291, 2.88519588, 2.49647699,
+       1.9713713 , 1.77134322, 1.84922009, 1.72357741, 2.34137777]), array([0.87499764, 1.5189711 , 2.06328367, 2.21002684, 2.50569133,
+       2.39917483, 2.70487887, 2.3667694 , 1.89011865, 1.7048771 ,
+       1.55940334, 1.5745258 , 1.56472319, 1.16768942, 0.67072712]), array([0.        , 1.04545455, 1.27966102, 1.42105263, 1.61627907,
+       1.9556962 , 2.5625    , 2.51376147, 2.06976744, 2.05      ,
+       1.44444444, 1.12500258]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([0.        , 2.14583397, 6.38234811, 4.49180153, 2.91999941,
+       2.22727273, 1.96      , 1.79557998, 2.73770492, 2.9505492 ,
+       2.87121235, 1.67724811, 1.29299394, 1.88889058, 1.33333588]), array([0.        , 2.7187487 , 5.37680758, 3.83333347, 4.0183475 ,
+       3.97058824, 4.35632219, 3.04132129, 2.29901976, 2.43850228,
+       2.85344704, 1.55500008, 1.24157329, 1.62500429, 1.40000549]), array([0.        , 0.99998856, 0.8       , 1.35211239, 1.50549367,
+       1.38655444, 1.54700881, 2.03636349, 2.79611568, 3.09016367,
+       3.53333348, 2.60000088, 2.28440303, 3.23076165, 0.59999817]), array([0.        , 1.77778117, 1.76363594, 2.25301076, 2.59139818,
+       2.61904776, 2.80582471, 2.68644115, 2.45652174, 2.75735325,
+       3.22429999, 3.02000061, 2.82758621, 2.4       , 0.4979164 ]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2.]), array([0.        , 2.12132034, 2.44273252, 2.28516118, 2.29809577,
+       2.27845458, 1.8031333 , 0.90914522, 0.94280545, 0.61870832,
+       0.35355339, 2.82833002, 0.08838228, 0.07576144]), array([0.        , 1.52028136, 2.3906941 , 2.21298213, 2.37384659,
+       2.12132034, 2.22232437, 0.91922328, 0.1767767 , 2.18560786,
+       2.72443775, 2.40044337, 2.26273264, 0.07576144]), array([0.        , 1.83789806, 2.59151461, 3.35372746, 2.71694379,
+       2.58776795, 2.45950914, 1.60833114, 1.27414933, 1.31966126,
+       0.63509005, 0.25659914]), array([0.        , 1.97715167, 2.62189945, 3.23298176, 3.66289247,
+       3.69237927, 3.5777103 , 2.1898052 , 1.97606109, 2.16153238,
+       1.88823366, 0.37840957]), array([0.        , 1.0542918 , 1.90700543, 2.44796569, 2.99956702,
+       2.75058439, 2.92174227, 3.16855337, 2.97292167, 1.88440737,
+       1.73205081, 1.62895673]), array([7.71428571, 2.83333333]), array([3.33594852, 1.5118642 ]), array([2.77759824, 1.38586884]), array([5.63510591, 1.94021623]), array([9.02915383, 2.38117694]), array([4.57407407, 2.        ]), array([2., 2.]), array([0.        , 1.58571429]), array([0.       , 1.7109375]), array([0.        , 0.87735849]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2.]), array([0.        , 0.15649452, 0.74334898, 1.56494523, 2.30046948,
+       2.76212833, 3.64444444]), array([0.        , 0.03018109, 0.41247485, 1.21730382, 1.861167  ,
+       2.38430584, 3.4       ]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
+       2.]), array([0.        , 0.09291862, 0.62597809, 1.2812989 , 1.853482  ,
+       2.35230829, 2.94444444]), array([0.        , 0.00880282, 0.54577465, 1.38204225, 2.20070423,
+       3.03697183, 4.075     ]), array([0.        , 4.46213942, 5.0806271 , 5.24236641, 0.74020157,
+       0.26987682, 0.19428891]), array([2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2.]), array([1.18902142, 1.30550143, 3.76038648, 3.12773839, 2.41255726,
+       2.01939561, 2.20124384, 2.95723446, 1.39339786, 1.44090094,
+       1.93767395, 1.3483219 , 1.78976682]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([0.        , 1.17142872, 1.35442947, 1.79761832, 2.04545384,
+       2.26136451, 2.40243776, 2.35526181, 2.08474361, 1.848483  ,
+       1.58822959, 1.62499857]), array([0.        , 1.25      , 1.53731182, 2.34210352, 3.51514815,
+       5.41304527, 4.38596032, 3.42857218, 2.64615042, 2.33333261,
+       1.80644885, 1.47057937])]
+	weights_curves: [0.21428571428571427, 0.5714285714285714, 0.6666666666666666, 6.0, 6.0, 2.0, 0.5217391304347826, 0.7058823529411765, 6.0, 6.0, 2.0, 0.9230769230769231, 0.8571428571428571, 0.7058823529411765, 0.75, 2.0, 2.0, 0.8571428571428571, 0.8571428571428571, 0.8571428571428571, 0.8571428571428571, 1.5, 1.5, 1.5, 0.8, 0.8, 0.8, 0.8, 0.8, 0.9230769230769231, 0.9230769230769231, 0.8, 0.8, 1.0, 0.08333333333333333, 0.08333333333333333, 0.07692307692307693, 0.07692307692307693, 0.08333333333333333, 0.8, 0.8, 0.8, 0.8, 0.75, 0.6666666666666666, 0.5714285714285714, 0.5714285714285714, 1.7142857142857142, 1.7142857142857142, 1.7142857142857142, 1.7142857142857142, 0.5714285714285714, 0.5714285714285714, 1.0, 0.4166666666666667, 0.25, 3.5, 3.5, 3.5, 3.5, 3.5, 3.0, 3.5, 2.5, 1.5, 3.5, 0.1, 0.14285714285714285, 0.125, 0.1111111111111111, 0.09090909090909091, 0.08333333333333333, 0.6666666666666666, 0.6666666666666666, 0.6666666666666666, 1.7142857142857142, 1.7142857142857142, 0.6666666666666666, 0.6666666666666666, 0.6666666666666666, 1.7142857142857142, 1.7142857142857142, 0.5714285714285714, 0.2, 0.16666666666666666, 0.6923076923076923, 0.6923076923076923, 0.07692307692307693, 1.0, 1.0]
+	weights_counts: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+--------------------------------------------------------------------------------
+Parameter sets: ['PK_20261031_024416__3c43d_0']
+--------------------------------------------------------------------------------
+      parameter          unit  PK_20261031_024416__3c43d_0
+    ftissue_gli         l/min                     6.005657
+         Kp_gli dimensionless                     0.587707
+         ka_gli          1/hr                     1.280735
+LI__GLI2M1_Vmax   mmole/min/l                     0.004202
+ LI__kps_gli_m1         1/min                     0.058284
+    LI__M12M2_k         1/min                     0.024495
+    LI__M1BIL_k         1/min                     0.005626
+    LI__M2BIL_k         1/min                     0.031336
+  fu_ref_gli_m1 dimensionless                     0.414100
+  fu_ref_gli_m2 dimensionless                     0.319367
+
+PK_20261031_024416__3c43d_0: cost = 131.002
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Metrics: PK_20261031_024416__3c43d_0
+--------------------------------------------------------------------------------
+              parameter_set       kind   n  k       cost          MSE     RMSE    NRMSE   RMSE_w        R2  within_2fold           AIC           BIC     GMFE      AFE  within_1.25fold  within_1.5fold  within_1sd  within_2sd
+PK_20261031_024416__3c43d_0   training 644 10 129.510345 4.266985e-08 0.000207 0.520045 0.634197  0.896749     67.105263 -10908.533908 -10863.856921 1.813036 0.870176        29.769737       45.723684   53.225806   80.645161
+PK_20261031_024416__3c43d_0 validation 303 10        NaN 2.704408e-08 0.000164 1.100009 1.413261  0.825232     52.613240  -5260.016743  -5222.879415 2.399286 1.294453        18.466899       30.313589   35.502959   53.846154
+PK_20261031_024416__3c43d_0    outlier  27 10        NaN 4.803859e-11 0.000007 0.507572 0.678144 -5.615514     48.148148   -621.493447   -608.535078 2.130737 0.469321         0.000000        0.000000         NaN         NaN
+
+        experiment                                              mapping       kind  n          MSE     RMSE    NRMSE   RMSE_w         R2  within_2fold     GMFE      AFE  within_1.25fold  within_1.5fold  within_1sd  within_2sd
+         Ahmed2016                                 fm_ahmed2016_po_gli1   training 14 4.070888e-09 0.000064 0.665064 0.435387   0.515164     53.846154 2.150329 0.804247        15.384615       23.076923         NaN         NaN
+        Badian1994                                 fm_badian1994_po_gli   training 21 2.241788e-10 0.000015 0.204855 0.218999   0.825307     85.714286 1.518517 0.659363        47.619048       61.904762         NaN         NaN
+        Badian1994                                  fm_badian1994_po_m1   training 18 5.089555e-10 0.000023 0.747832 0.863522 -12.701204      0.000000 4.644633 0.215302         0.000000        0.000000         NaN         NaN
+        Badian1994                            fm_badian1994_po_urine_m1   training  2 8.380562e-09 0.000092 0.244099 0.845582   0.940416    100.000000 1.208611 0.827396       100.000000      100.000000         NaN         NaN
+        Badian1994                            fm_badian1994_po_urine_m2   training  2 1.574765e-09 0.000040 0.295130 1.022362   0.912898    100.000000 1.208689 1.208689       100.000000      100.000000         NaN         NaN
+        Badian1994                         fm_badian1994_po_urine_m1_m2   training  6 5.185815e-08 0.000228 0.356285 0.712569   0.576253     83.333333 1.579964 0.632926        16.666667       33.333333         NaN         NaN
+        Badian1994                                 fm_badian1994_iv_gli   training 23 8.337435e-09 0.000091 0.562162 0.574253   0.628946     95.652174 1.280570 0.831436        56.521739       78.260870         NaN         NaN
+        Badian1994                                  fm_badian1994_iv_m1   training 17 4.311789e-10 0.000021 0.622219 0.739306  -8.550732      0.000000 2.928068 0.341522         0.000000        0.000000         NaN         NaN
+        Badian1994                            fm_badian1994_iv_urine_m1   training  2 3.716747e-09 0.000061 0.166952 0.578339   0.972127    100.000000 1.133855 0.881947       100.000000      100.000000         NaN         NaN
+        Badian1994                            fm_badian1994_iv_urine_m2   training  2 6.612624e-11 0.000008 0.049805 0.172529   0.997519    100.000000 1.035217 1.035217       100.000000      100.000000         NaN         NaN
+        Badian1994                         fm_badian1994_iv_urine_m1_m2   training  6 7.968270e-08 0.000282 0.369525 0.739049  -0.004819     83.333333 1.637227 0.610789        16.666667       33.333333         NaN         NaN
+        Badian1994                                  fm_badian1994_po_m2    outlier 13 4.344189e-11 0.000007 0.535818 0.728034 -13.699021     38.461538 2.281045 0.438396         0.000000        0.000000         NaN         NaN
+        Badian1994                                  fm_badian1994_iv_m2    outlier 14 5.230694e-11 0.000007 0.479857 0.628280  -5.916183     57.142857 2.000047 0.499988         0.000000        0.000000         NaN         NaN
+        Badian1996                               fm_badian1996_iv_m1_m1   training 17 1.706864e-09 0.000041 0.172658 0.205148   0.960484     58.823529 1.857980 0.549077        41.176471       47.058824         NaN         NaN
+        Badian1996                               fm_badian1996_iv_m1_m2   training 16 7.539382e-11 0.000009 0.415593 0.508995  -0.986054     75.000000 1.800304 0.685347        25.000000       62.500000         NaN         NaN
+        Badian1996                         fm_badian1996_iv_m1_urine_m1   training  6 4.588105e-08 0.000214 0.139480 0.278960  -0.228133    100.000000 1.121958 1.121958        83.333333      100.000000         NaN         NaN
+        Badian1996                         fm_badian1996_iv_m1_urine_m2   training  6 8.839182e-09 0.000094 0.302416 0.604832  -0.001780    100.000000 1.329753 0.752019        33.333333       66.666667         NaN         NaN
+          Choi2014                              fm_choi2014_po_gli4_gli   training 14 1.146387e-08 0.000107 0.670508 0.806086   0.446300     69.230769 1.872263 1.843600        23.076923       30.769231   38.461538   76.923077
+          Choi2014                               fm_choi2014_po_gli4_m1   training 14 1.566412e-10 0.000013 0.596008 0.775380   0.468392     84.615385 1.616990 1.616990        23.076923       46.153846   53.846154   84.615385
+          Choi2014                        fm_choi2014_po_gli4_gem50_gli validation 14 1.465567e-08 0.000121 0.774052 1.043889   0.278436     53.846154 1.948003 1.878883        23.076923       30.769231   38.461538   61.538462
+          Choi2014                         fm_choi2014_po_gli4_gem50_m1 validation 14 1.650803e-10 0.000013 0.605390 0.852584   0.472528     76.923077 1.611254 1.611254        38.461538       53.846154   53.846154   69.230769
+           FDA1995                         fm_fda1995_capsule_feces_gli   training  2 8.705777e-11 0.000009 0.610357 1.057170   0.627464    100.000000 1.431588 1.431588         0.000000      100.000000         NaN         NaN
+           FDA1995                          fm_fda1995_capsule_feces_m1   training  2 2.459110e-12 0.000002 0.016817 0.029871   0.999717    100.000000 1.012034 0.988109       100.000000      100.000000  100.000000  100.000000
+           FDA1995                          fm_fda1995_capsule_feces_m2   training  2 1.909373e-10 0.000014 0.087334 0.193886   0.992373    100.000000 1.065819 0.938245       100.000000      100.000000  100.000000  100.000000
+         Helmy2013                                 fm_helmy2013_po_gli1   training 15 1.686139e-10 0.000013 0.189282 0.239425   0.928832     85.714286 1.373697 0.792472        57.142857       78.571429         NaN         NaN
+         Helmy2013                                 fm_helmy2013_po_gli2   training 15 1.818540e-09 0.000043 0.274882 0.347701   0.837028     85.714286 1.563858 0.677798        28.571429       64.285714         NaN         NaN
+         Helmy2013                                 fm_helmy2013_po_gli3   training 15 8.236923e-09 0.000091 0.487920 0.617175   0.648495     71.428571 1.648537 0.998649        28.571429       35.714286         NaN         NaN
+         Helmy2013                                 fm_helmy2013_po_gli4   training 15 1.304950e-08 0.000114 0.475958 0.602045   0.651154     85.714286 1.606601 0.987743        21.428571       35.714286         NaN         NaN
+         Helmy2013                                 fm_helmy2013_po_gli6   training 15 3.537235e-08 0.000188 0.515515 0.652081   0.494466     78.571429 1.649155 0.884511        28.571429       35.714286         NaN         NaN
+Kasichayanula2011c                        fm_kasichayanula2011c_po_GLI4 validation 13 3.453840e-08 0.000186 2.046908 2.605943  -5.962036     46.153846 2.914945 2.377918         0.000000       15.384615   38.461538   46.153846
+Kasichayanula2011c                  fm_kasichayanula2011c_po_DAP20_GLI4 validation 13 2.528806e-08 0.000159 1.413515 1.738044  -3.077140     53.846154 2.399518 1.919267         7.692308       23.076923   46.153846   53.846154
+           Kim2017                               fm_kim2017_po_GLI4_gli validation 15 7.499858e-08 0.000274 2.052333 2.546507  -5.476814     20.000000 4.209693 4.209693         0.000000        6.666667    0.000000   13.333333
+           Kim2017                         fm_kim2017_po_GLI4_ROS20_gli validation 15 6.781099e-08 0.000260 1.797290 2.392658  -4.052037     20.000000 4.088301 4.088301         0.000000        6.666667    6.666667   20.000000
+           Lee2012                            fm_lee2012_po_GLI2_group1   training 12 3.601317e-09 0.000060 0.354767 0.547150   0.810692    100.000000 1.327540 0.986559        45.454545       63.636364   81.818182  100.000000
+           Lee2012                               fm_lee2012_po_GLI2_S23   training 12 9.319181e-09 0.000097 0.832825 0.339999   0.185760     63.636364 1.908724 1.688781        27.272727       45.454545         NaN         NaN
+           Lee2012                               fm_lee2012_po_GLI2_S21   training 12 2.954965e-08 0.000172 0.725698 0.296265  -0.045805     27.272727 2.284765 0.928009         0.000000       18.181818         NaN         NaN
+          Lehr1990                              fm_lehr1990_po_GLI3_gli   training 13 7.254254e-08 0.000269 0.955644 0.374835  -0.311265     23.076923 2.956150 1.023090         7.692308        7.692308         NaN         NaN
+          Lehr1990                               fm_lehr1990_po_GLI3_m1   training 13 7.575802e-09 0.000087 0.864283 0.339000  -1.556125     38.461538 3.883099 0.257526         7.692308       15.384615         NaN         NaN
+          Lehr1990                               fm_lehr1990_po_GLI3_m2   training 12 3.707480e-10 0.000019 0.539723 0.220341  -0.622877     50.000000 1.951195 0.512506        25.000000       41.666667         NaN         NaN
+           Liu2010                           fm_liu2010_po_GLI2test_gli validation 15 1.062395e-08 0.000103 1.820706 2.594467  -7.629809     42.857143 2.179273 2.102683        35.714286       35.714286   35.714286   42.857143
+           Liu2010                            fm_liu2010_po_GLI2ref_gli validation 15 8.101193e-09 0.000090 1.368041 2.386524  -5.240949     57.142857 2.055731 1.831835        28.571429       35.714286   28.571429   50.000000
+           Liu2010                            fm_liu2010_po_GLI2test_m1 validation 15 1.409419e-10 0.000012 0.652352 0.944786   0.281919     64.285714 1.859242 0.954656        14.285714       42.857143   50.000000   85.714286
+           Liu2010                             fm_liu2010_po_GLI2ref_m1 validation 15 1.052568e-10 0.000010 0.462202 0.702458   0.486959     57.142857 1.973836 0.737283        28.571429       35.714286   50.000000   92.857143
+     Malerczyk1994                         fm_malerczyk1994_po_GLI1_gli   training 16 4.029991e-10 0.000020 0.288876 0.353799   0.872112     87.500000 1.335101 0.872539        50.000000       87.500000         NaN         NaN
+     Malerczyk1994                         fm_malerczyk1994_po_GLI2_gli   training 18 8.495485e-10 0.000029 0.256224 0.295862   0.928141     88.888889 1.389166 1.156608        50.000000       66.666667         NaN         NaN
+     Malerczyk1994                         fm_malerczyk1994_po_GLI4_gli   training 21 1.394174e-09 0.000037 0.204737 0.218874   0.960781     61.904762 1.742794 1.447383        42.857143       52.380952         NaN         NaN
+     Malerczyk1994                         fm_malerczyk1994_po_GLI8_gli   training 21 9.830036e-09 0.000099 0.313462 0.335105   0.895193     66.666667 1.689888 1.658947        57.142857       66.666667         NaN         NaN
+     Malerczyk1994                       fm_malerczyk1994_po_GLI1_m1_m2   training  7 5.420131e-08 0.000233 0.416236 0.770720   0.602635     83.333333 1.759433 0.571315        16.666667       33.333333         NaN         NaN
+     Malerczyk1994                       fm_malerczyk1994_po_GLI2_m1_m2   training  7 3.217949e-07 0.000567 0.465582 0.862090   0.537968     66.666667 1.806748 0.553481        16.666667       16.666667         NaN         NaN
+     Malerczyk1994                       fm_malerczyk1994_po_GLI4_m1_m2   training  7 7.740156e-07 0.000880 0.396619 0.734396   0.668560     83.333333 1.629700 0.613610        16.666667       33.333333         NaN         NaN
+     Malerczyk1994                       fm_malerczyk1994_po_GLI8_m1_m2   training  7 1.562339e-06 0.001250 0.311858 0.577450   0.799362     83.333333 1.504753 0.668434        16.666667       33.333333         NaN         NaN
+       Matsuki2007                           fm_matsuki2007_po_GLI2_gli validation 14 1.075894e-08 0.000104 0.934723 0.866002   0.448615     38.461538 5.890098 4.722902        15.384615       15.384615   23.076923   38.461538
+       Matsuki2007                           fm_matsuki2007_po_GLI1_gli validation 14 5.321122e-09 0.000073 0.663181 0.605862   0.212516     61.538462 2.863887 2.326785        23.076923       38.461538   46.153846   61.538462
+         Niemi2002                        fm_niemi2002_po_GLI0p5_group1   training 12 5.029225e-10 0.000022 0.860076 1.230510  -0.275440     27.272727 2.744798 1.669247         0.000000       18.181818   18.181818   54.545455
+         Niemi2002                        fm_niemi2002_po_GLI0p5_group2   training 12 2.094805e-10 0.000014 0.511411 0.528938   0.454891     63.636364 1.975492 1.510816        18.181818       45.454545   27.272727   72.727273
+         Niemi2002                        fm_niemi2002_po_GLI0p5_group3   training 12 8.453182e-11 0.000009 0.209960 0.145870   0.862974     90.909091 1.313895 0.858808        63.636364       72.727273   90.909091  100.000000
+     Ratheiser1993                      fm_ratheiser1993_iv_GLI0p25_gli   training  2 1.601854e-09 0.000040 0.553127 2.828211  -0.126583     50.000000 1.777733 0.562514         0.000000        0.000000    0.000000   50.000000
+     Ratheiser1993                       fm_ratheiser1993_iv_GLI0p5_gli   training  2 3.087173e-09 0.000056 0.493592 1.683036   0.458530    100.000000 1.425480 0.832225        50.000000       50.000000   50.000000  100.000000
+     Ratheiser1993                      fm_ratheiser1993_iv_GLI0p75_gli   training  2 9.265140e-09 0.000096 0.475487 1.439212  -0.135459    100.000000 1.738262 0.575287         0.000000        0.000000   50.000000  100.000000
+     Ratheiser1993                         fm_ratheiser1993_iv_GLI1_gli   training  2 3.688966e-09 0.000061 0.323737 1.420022   0.727136    100.000000 1.306015 0.943818        50.000000      100.000000   50.000000  100.000000
+     Ratheiser1993                      fm_ratheiser1993_iv_GLI1p25_gli   training  2 7.695365e-09 0.000088 0.340592 1.912534   0.611965    100.000000 1.241446 0.805513        50.000000      100.000000   50.000000   50.000000
+     Ratheiser1993                       fm_ratheiser1993_iv_GLI1p5_gli   training  2 1.525314e-08 0.000124 0.379892 1.404394   0.520458    100.000000 1.303927 0.766914        50.000000       50.000000   50.000000  100.000000
+     Ratheiser1993              fm_ratheiser1993_iv_GLI1p25_m1_m2_urine   training  2 2.891170e-10 0.000017 0.026695 0.070628   0.999287    100.000000 1.019239 0.981124       100.000000      100.000000         NaN         NaN
+   Rosenkranz1996a fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group1 validation  2 4.709803e-08 0.000217 0.159871 0.318311   0.974441    100.000000 1.127454 0.886954       100.000000      100.000000  100.000000  100.000000
+   Rosenkranz1996a fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group2 validation  2 3.253518e-09 0.000057 0.085189 0.136473   0.992743    100.000000 1.060238 1.060238       100.000000      100.000000  100.000000  100.000000
+   Rosenkranz1996a fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group3 validation  2 3.831650e-09 0.000062 0.217701 0.381490   0.952606    100.000000 1.153938 1.153938       100.000000      100.000000  100.000000  100.000000
+   Rosenkranz1996a                    fm_rosenkranz1996a_po_GLI3_gli_S2 validation 10 1.593058e-08 0.000126 0.571527 0.255595   0.475811     60.000000 2.094557 1.280726        10.000000       20.000000         NaN         NaN
+   Rosenkranz1996a                     fm_rosenkranz1996a_po_GLI3_m1_S2 validation  7 1.854771e-09 0.000043 0.600858 0.321172  -1.360629     42.857143 2.107219 0.545257        14.285714       14.285714         NaN         NaN
+   Rosenkranz1996a                     fm_rosenkranz1996a_po_GLI3_m2_S2 validation  8 1.510704e-10 0.000012 0.422732 0.211366   0.200110    100.000000 1.517122 0.688572        25.000000       25.000000         NaN         NaN
+   Rosenkranz1996a                    fm_rosenkranz1996a_po_GLI3_gli_S1 validation  9 4.188263e-08 0.000205 1.118628 0.527326  -0.181662     22.222222 3.399740 1.293608         0.000000       22.222222         NaN         NaN
+   Rosenkranz1996a                     fm_rosenkranz1996a_po_GLI3_m1_S1 validation 11 1.155997e-08 0.000108 0.846950 0.361141  -1.042496     45.454545 2.730129 0.379884        27.272727       27.272727         NaN         NaN
+   Rosenkranz1996a                     fm_rosenkranz1996a_po_GLI3_m2_S1 validation 12 6.772058e-09 0.000082 0.856601 0.349706  -1.312568     25.000000 3.219194 0.326211         8.333333       16.666667         NaN         NaN
+        Shukla2004                             fm_shukla2004_gli_normal   training 18 9.722050e-09 0.000099 0.198741 0.229487   0.916753    100.000000 1.172788 1.073333        76.470588       94.117647         NaN         NaN
+        Shukla2004                              fm_shukla2004_m1_normal   training 18 1.551544e-08 0.000125 0.711435 0.821494  -0.240251     17.647059 2.494637 0.400860         0.000000        0.000000         NaN         NaN
+        Shukla2004                              fm_shukla2004_m2_normal   training 18 2.380086e-10 0.000015 0.360179 0.415899   0.743455     82.352941 1.604694 1.176739        29.411765       58.823529         NaN         NaN
+        Shukla2004                        fm_shukla2004_m1_urine_normal   training  7 3.547452e-07 0.000596 0.525184 1.119878   0.568597     66.666667 1.598422 1.598422         0.000000       50.000000    0.000000  100.000000
+        Shukla2004                        fm_shukla2004_m2_urine_normal   training  7 8.603466e-09 0.000093 0.129731 0.128672   0.979163     83.333333 1.480786 1.477770        66.666667       66.666667  100.000000  100.000000
+        Shukla2004                              fm_shukla2004_gli_obese validation 18 1.038346e-08 0.000102 0.256160 0.295788   0.832536    100.000000 1.327134 0.806156        35.294118       76.470588         NaN         NaN
+        Shukla2004                               fm_shukla2004_m1_obese validation 18 1.177919e-08 0.000109 0.808185 0.933212  -0.695455     17.647059 2.870054 0.350095         5.882353        5.882353         NaN         NaN
+        Shukla2004                               fm_shukla2004_m2_obese validation 18 2.145080e-10 0.000015 0.478265 0.552253   0.576103     58.823529 1.918633 0.981345        11.764706       29.411765         NaN         NaN
+        Shukla2004                         fm_shukla2004_m1_urine_obese validation  7 1.250353e-07 0.000354 0.237921 0.471494   0.912284    100.000000 1.302135 1.015811        50.000000       83.333333  100.000000  100.000000
+        Shukla2004                         fm_shukla2004_m2_urine_obese validation  7 3.445740e-07 0.000587 0.594249 1.427315   0.568705     83.333333 2.171752 1.052686        16.666667       33.333333    0.000000  100.000000
+        Suzuki2006                         fm_suzuki2006_po_GLI1_group1   training  7 3.693807e-09 0.000061 0.975493 1.529650   0.238306     33.333333 2.892891 1.350533         0.000000        0.000000    0.000000    0.000000
+        Suzuki2006                             fm_suzuki2006_po_GLI1_S1   training  5 6.600192e-09 0.000081 0.625348 0.395505   0.043340     75.000000 1.916841 0.521692        50.000000       50.000000         NaN         NaN
+        Suzuki2006                             fm_suzuki2006_po_GLI1_S2   training  6 1.380615e-08 0.000117 0.770341 0.444756  -0.299676     60.000000 2.425838 0.412229         0.000000        0.000000         NaN         NaN
+          Wang2005                           fm_wang2005_po_GLI4_group1   training 13 2.975612e-09 0.000055 0.354070 0.472275   0.873979     69.230769 1.960641 1.793822        30.769231       38.461538   46.153846   69.230769
+          Wang2005                           fm_wang2005_po_GLI4_group2   training 13 7.054087e-09 0.000084 0.509073 0.599024   0.659078     69.230769 1.841585 1.685817         7.692308       30.769231         NaN         NaN
+          Wang2005                           fm_wang2005_po_GLI4_group3   training 13 2.771166e-08 0.000166 0.838125 0.328740   0.505048     23.076923 3.070022 2.404760         7.692308       23.076923         NaN         NaN
+           Yoo2011                            fm_yoo2011_po_GLI2_group1   training 12 1.147714e-08 0.000107 0.454865 0.676455   0.548870     81.818182 1.529005 0.719218         9.090909       54.545455   90.909091  100.000000
+           Yoo2011                            fm_yoo2011_po_GLI2_group2   training 12 2.735943e-08 0.000165 0.549622 1.071866   0.327639     81.818182 1.601589 0.637534         9.090909       45.454545   54.545455   81.818182
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Optimization results: PK_20261031_024416__3c43d
+--------------------------------------------------------------------------------
+   run  success     duration        cost  ftissue_gli    Kp_gli    ka_gli  LI__GLI2M1_Vmax  LI__kps_gli_m1  LI__M12M2_k  LI__M1BIL_k  LI__M2BIL_k  fu_ref_gli_m1  fu_ref_gli_m2                                message                                                  x                                                 x0
+0    1     True  3152.891654  131.002340     6.005657  0.587707  1.280735         0.004202        0.058284     0.024495     0.005626     0.031336       0.414100       0.319367  Optimization terminated successfully.  [6.005657, 0.587707, 1.280735, 0.004202, 0.058...  [5.925519, 0.666515, 0.676744, 0.004877, 0.075...
+1    2     True  2562.189051  131.002343     6.004930  0.587718  1.280681         0.004202        0.058324     0.024502     0.005633     0.031330       0.414088       0.319455  Optimization terminated successfully.  [6.00493, 0.587718, 1.280681, 0.004202, 0.0583...  [5.925519, 0.666515, 0.676744, 0.004877, 0.075...
+2    0     True  2755.754975  131.002367     6.005178  0.587857  1.280791         0.004202        0.058184     0.024472     0.005618     0.031316       0.414185       0.319269  Optimization terminated successfully.  [6.005178, 0.587857, 1.280791, 0.004202, 0.058...  [5.925519, 0.666515, 0.676744, 0.004877, 0.075...
+--------------------------------------------------------------------------------
+Optimal parameters:
+	'ftissue_gli': Q(6.005656765343495, 'l/min'),  # [1.33303 - 1333.03]
+	'Kp_gli': Q(0.5877065381450769, 'dimensionless'),  # [0.01 - 2]
+	'ka_gli': Q(1.280734559758487, '1/hr'),  # [0.06 - 12]
+	'LI__GLI2M1_Vmax': Q(0.004201732513665567, 'mmol/min/l'),  # [6.75966e-05 - 0.675966]
+	'LI__kps_gli_m1': Q(0.05828382018981087, '1/min'),  # [0.00140371 - 14.0371]
+	'LI__M12M2_k': Q(0.02449494083627941, '1/min'),  # [0.000140371 - 1.40371]
+	'LI__M1BIL_k': Q(0.005625679333671634, '1/min'),  # [1.40371e-05 - 1.40371]
+	'LI__M2BIL_k': Q(0.031335566777787836, '1/min'),  # [2.08985e-05 - 2.08985]
+	'fu_ref_gli_m1': Q(0.4141000060438733, 'dimensionless'),  # [0.01 - 1]
+	'fu_ref_gli_m2': Q(0.3193665960246566, 'dimensionless'),  # [0.01 - 1]
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Identifiability 'PK_20261031_024416__3c43d'
+--------------------------------------------------------------------------------
+parameter set: PK_20261031_024416__3c43d_0
+cost: 131.002
+cost_min: 131.002
+alpha: 0.95
+degrees of freedom: 1
+threshold: 132.923
+reoptimize: True
+duration: 1299.8 s
+
+      parameter    value          unit  lower_bound  upper_bound  ci_lower  ci_upper identifiability  n_points  cost_min  converged
+    ftissue_gli 6.005657         l/min     1.333030  1333.030000  4.858869  7.337076    identifiable        15 131.00234       True
+         Kp_gli 0.587707 dimensionless     0.010000     2.000000  0.440464  0.807764    identifiable        16 131.00234       True
+         ka_gli 1.280735          1/hr     0.060000    12.000000  1.152892  1.456930    identifiable        12 131.00234       True
+LI__GLI2M1_Vmax 0.004202   mmole/min/l     0.000068     0.675966  0.003597  0.004905    identifiable        11 131.00234       True
+ LI__kps_gli_m1 0.058284         1/min     0.001404    14.037100  0.034402  0.101419    identifiable        15 131.00234       True
+    LI__M12M2_k 0.024495         1/min     0.000140     1.403710  0.017496  0.033006    identifiable        16 131.00234       True
+    LI__M1BIL_k 0.005626         1/min     0.000014     1.403710  0.002313  0.009927    identifiable        15 131.00234       True
+    LI__M2BIL_k 0.031336         1/min     0.000021     2.089850  0.015856  0.050045    identifiable        18 131.00234       True
+  fu_ref_gli_m1 0.414100 dimensionless     0.010000     1.000000  0.328887  0.525691    identifiable        15 131.00234       True
+  fu_ref_gli_m2 0.319367 dimensionless     0.010000     1.000000  0.213845  0.499654    identifiable        18 131.00234       True
+--------------------------------------------------------------------------------

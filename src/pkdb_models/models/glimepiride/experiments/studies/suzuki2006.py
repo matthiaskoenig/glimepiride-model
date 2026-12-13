@@ -1,5 +1,7 @@
 """Simulation experiment of the study Suzuki2006."""
 
+from collections.abc import Mapping
+from types import MappingProxyType
 from typing import ClassVar, override
 
 from pkpdsim.metadata import (
@@ -13,6 +15,7 @@ from pkpdsim.metadata import (
     Route,
     Tissue,
 )
+from pkpdsim.pbpk import Sex
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
@@ -24,6 +27,24 @@ from pkdb_models.models.glimepiride.experiments.base_experiment import (
     GlimepirideSimulationExperiment,
 )
 
+#: the subjects of the data (the group, mean; the individuals, value) and
+#: their CYP2C9 genotypes
+SUBJECTS: dict[str, str] = {
+    "group1": "*1/*1",
+    "S1": "*1/*3",
+    "S2": "*1/*3",
+}
+#: the subjects who are women, simulated on the female build: case #1; the
+#: group (2 women, 2 men) and case #2 on the male build
+WOMEN: frozenset[str] = frozenset({"S1"})
+
+
+def simulation_key(subject: str) -> str:
+    """Get the key of the simulation of a subject: by genotype and sex."""
+    genotype = SUBJECTS[subject].replace("*", "").replace("/", "_")
+    key = f"po_gli1_{genotype}"
+    return f"{key}_female" if subject in WOMEN else key
+
 
 class Suzuki2006(GlimepirideSimulationExperiment):
     """Simulation experiment of Suzuki2006.
@@ -34,59 +55,64 @@ class Suzuki2006(GlimepirideSimulationExperiment):
     before the day of the pharmacokinetics (1 mg/day for 6 months, resumed 2
     weeks before, 17 months); the concentration before the dose is 0 (Fig3)
     and the dose is simulated as a single dose (the accumulation of a half-life
-    of 2 to 5 hr is a few ng/ml at most).
+    of 2 to 5 hr is a few ng/ml at most). Case #1 is a woman, simulated on the
+    female build of the model (`simulation_sexes`); case #2 and the *1/*1
+    group (2 women and 2 men, no majority of women) on the male build.
     """
 
     #: the data of the group (mean) and of the individuals (value)
-    subjects: ClassVar[dict[str, str]] = {
-        "group1": "*1/*1",
-        "S1": "*1/*3",
-        "S2": "*1/*3",
-    }
+    subjects: ClassVar[dict[str, str]] = SUBJECTS
     subject_labels: ClassVar[dict[str, str]] = {
         "group1": "*1/*1, n=4",
         "S1": "*1/*3, case #1 (F)",
         "S2": "*1/*3, case #2 (M)",
+    }
+    #: the labels of the simulations of the subjects
+    simulation_labels: ClassVar[dict[str, str]] = {
+        "group1": "*1/*1",
+        "S1": "*1/*3, case #1, female build",
+        "S2": "*1/*3, case #2",
     }
     subject_markers: ClassVar[dict[str, str]] = {
         "group1": "o",
         "S1": "s",
         "S2": "^",
     }
-    genotypes: ClassVar[list[str]] = ["*1/*1", "*1/*3"]
+    simulation_sexes: ClassVar[Mapping[str, Sex]] = MappingProxyType(
+        {simulation_key(subject): Sex.FEMALE for subject in WOMEN}
+    )
 
-    @staticmethod
-    def _genotype_sid(genotype: str) -> str:
-        """Part of the SIds of a genotype."""
-        return genotype.replace("*", "").replace("/", "_")
+    def _simulation_key(self, subject: str) -> str:
+        """Get the SId of the simulation of a subject (`simulation_key`)."""
+        return self.to_sid(simulation_key(subject))
 
     @override
     def datasets(self) -> dict[str, DataSet]:
         dsets = {}
-        for fig_id in ["Fig3", "Fig3A"]:
-            df = self.load_dataframe(fig_id)
-            for label, df_label in df.groupby("label"):
-                label = str(label)
-                dset = DataSet.from_df(df_label, self.ureg)
-                if label.startswith("glimepiride_"):
-                    if fig_id == "Fig3":
-                        dset.unit_conversion("mean", 1 / self.Mr.gli)
-                    else:
-                        dset.unit_conversion("value", 1 / self.Mr.gli)
-                dsets[self.to_sid(label)] = dset
+        # Fig3: the mean of the group and the values of the two individuals
+        df = self.load_dataframe("Fig3")
+        for label, df_label in df.groupby("label"):
+            label = str(label)
+            dset = DataSet.from_df(df_label, self.ureg)
+            if label.startswith("glimepiride_"):
+                yid = "mean" if label.endswith("group1") else "value"
+                dset.unit_conversion(yid, 1 / self.Mr["gli"])
+            dsets[self.to_sid(label)] = dset
         return dsets
 
     @override
     def simulations(self) -> dict[str, Simulation]:
         tcsims = {}
-        for genotype in self.genotypes:
-            tcsims[self.to_sid(f"po_gli1_{self._genotype_sid(genotype)}")] = Simulation(
+        for subject, genotype in self.subjects.items():
+            tcsims[self._simulation_key(subject)] = Simulation(
                 time_unit="hr",
                 end=11,
                 preinit_changes={
                     **self.default_changes(),
                     "PODOSE_gli": Q(1, "mg"),
                     "LI__f_cyp2c9": Q(self.cyp2c9_activity[genotype], "dimensionless"),
+                    # after a meal
+                    "FED": Q(1, "dimensionless"),
                 },
             )
         return tcsims
@@ -108,9 +134,9 @@ class Suzuki2006(GlimepirideSimulationExperiment):
                 ),
                 observable=FitData(
                     self,
-                    task=self.to_sid(f"task_po_gli1_{self._genotype_sid(genotype)}"),
+                    task=f"task_{self._simulation_key(subject)}",
                     xid="time",
-                    yid="[Cve_gli]",
+                    yid="Carm_gli",
                 ),
                 metadata=PKPDMappingMetaData(
                     tissue=Tissue.PLASMA,
@@ -138,13 +164,14 @@ class Suzuki2006(GlimepirideSimulationExperiment):
             xaxis=Axis(self.label_time, unit=self.unit_time), legend=True
         )[0]
         plot.set_yaxis(self.label_gli_plasma, unit=self.unit_gli)
-        for genotype in self.genotypes:
+        for subject, genotype in self.subjects.items():
             plot.add_data(
-                task=self.to_sid(f"task_po_gli1_{self._genotype_sid(genotype)}"),
+                task=f"task_{self._simulation_key(subject)}",
                 xid="time",
-                yid="[Cve_gli]",
-                label=f"Sim 1mg PO ({genotype})",
+                yid="Carm_gli",
+                label=f"Sim 1mg PO ({self.simulation_labels[subject]})",
                 color=self.cyp2c9_colors[genotype],
+                linestyle="--" if subject in WOMEN else "-",
             )
         for subject, genotype in self.subjects.items():
             group = subject.startswith("group")

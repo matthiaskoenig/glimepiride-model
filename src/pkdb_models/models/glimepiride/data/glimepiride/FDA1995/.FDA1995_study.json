@@ -1,0 +1,23 @@
+{
+  "study": "FDA1995",
+  "collected": "2024-12-05",
+  "dating": "git",
+  "dating_commit": "97abceb082469ee5b369b6ceb9eeeda333d8b345",
+  "updated": "2026-10-25",
+  "released": "2024-12-06",
+  "pkdb_id": "PKDB00946",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".FDA1995_Fig1.tsv": "f18faae94c3b29aa81bd6ad79270ff72473d2c7797d7c67b6b585b3262f27ea0",
+    ".FDA1995_Fig2.tsv": "80f544be54d2d5db6dc1c21559f5d0f384b0fc0e54ba98ac2f9f2ce2b7ed67c3",
+    ".FDA1995_Tab1.tsv": "a46a2177cb5d7c8c2e1b27d4c5c4f94b1f6e19b1e37694e7f5db57dc5209c3aa",
+    ".FDA1995_Tab2.tsv": "9ec58374633939324f5d53bcc7dd91c35a39c9a6f1777686187f24fa55656e65",
+    ".FDA1995_Tab3.tsv": "50c1ff2c6c381ec7e3dbbd3025cc4fd091938b41b2349d99d05e0a168540335e",
+    ".FDA1995_TabGroups.tsv": "fd2bfb66a9edff63a2de02a399aeee4a08a7587e064a426d8dae6d89ff0ede08",
+    ".FDA1995_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".FDA1995_TabInterventions.tsv": "0bd5173e15570b719cb6c9d442738694eed57122310736bd12d4aa2d351e628f"
+  },
+  "versions": {}
+}

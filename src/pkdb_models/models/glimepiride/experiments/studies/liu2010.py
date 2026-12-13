@@ -31,7 +31,8 @@ class Liu2010(GlimepirideSimulationExperiment):
     10 hr fast with 240 ml of 20 % glucose and 60 ml every 15 min for 4 hr
     (240 g glucose), meals at 4 and 9 hr. The glucose load delays the
     absorption (two peaks, tmax 5-6 hr), which the model does not describe:
-    the data validate a limitation of the model.
+    it simulates the glucose load as the fed state (`FED`, a slower gastric
+    emptying); the data validate a limitation of the model.
     """
 
     bodyweight = 64.0  # "64.0 [8.4] kg [range, 52.0–82.0 kg]"
@@ -55,9 +56,9 @@ class Liu2010(GlimepirideSimulationExperiment):
                 dset = DataSet.from_df(df_label, self.ureg)
                 # unit conversion
                 if label.startswith("glimepiride_"):
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
                 elif label.startswith("glimepiride-M1"):
-                    dset.unit_conversion("mean", 1 / self.Mr.m1)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli_m1"])
                 dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -71,6 +72,8 @@ class Liu2010(GlimepirideSimulationExperiment):
                 **self.default_changes(),
                 "BW": Q(self.bodyweight, "kg"),
                 "PODOSE_gli": Q(2, "mg"),
+                # the glucose load with the dose and over 4 hr
+                "FED": Q(1, "dimensionless"),
             },
         )
         return tcsims
@@ -95,7 +98,7 @@ class Liu2010(GlimepirideSimulationExperiment):
                             self,
                             task="task_po_GLI2",
                             xid="time",
-                            yid=f"[Cve_{sid}]",
+                            yid=self.plasma_id(sid),
                         ),
                         metadata=PKPDMappingMetaData(
                             tissue=Tissue.PLASMA,
@@ -131,7 +134,7 @@ class Liu2010(GlimepirideSimulationExperiment):
             plots[0 if sid == "gli" else 1].add_data(
                 task="task_po_GLI2",
                 xid="time",
-                yid=f"[Cve_{sid}]",
+                yid=self.plasma_id(sid),
                 label="Sim 2mg PO",
                 color="black",
             )

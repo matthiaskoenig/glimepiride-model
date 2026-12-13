@@ -3,21 +3,26 @@
 [![GitHub Action](https://github.com/matthiaskoenig/glimepiride-model/actions/workflows/docker.yml/badge.svg)](https://github.com/matthiaskoenig/glimepiride-model/actions/workflows/docker.yml)
 
 # Glimepiride Model
-This repository (https://github.com/matthiaskoenig/glimepiride-model) provides the glimepiride physiologically based pharmacokinetic (PBPK) model: the oral and intravenous dosing of glimepiride, its distribution, its metabolism by CYP2C9 in the liver to hydroxy-glimepiride (M1) and carboxy-glimepiride (M2) (with the CYP2C9 genotypes), the renal excretion of M1 and M2 relative to the glomerular filtration rate (renal impairment), their biliary excretion into the feces, and the effects of hepatic impairment and of the body weight. The fitted parameters come with their uncertainty (`distrib:uncertainty` of the SBML).
+This repository (https://github.com/matthiaskoenig/glimepiride-model) provides the glimepiride physiologically based pharmacokinetic (PBPK) model: the oral and intravenous dosing of glimepiride, its distribution, its metabolism by CYP2C9 in the liver to hydroxy-glimepiride (M1) and carboxy-glimepiride (M2) (with the CYP2C9 genotypes), the renal excretion of M1 and M2 relative to the glomerular filtration rate (renal impairment), their biliary excretion into the feces, and the effects of hepatic impairment and of the body weight.
 
-The model is distributed in [SBML](http://sbml.org) format available from [`glimepiride_body_flat.xml`](./models/glimepiride_body_flat.xml) with 
-corresponding [SBML4humans model report](https://sbml4humans.de/report?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmatthiaskoenig%2Fglimepiride-model%2Fmain%2Fmodels%2Fglimepiride_body_flat.xml) and [model equations](./models/glimepiride_body_flat.md).
+The model is built with the PBPK library `pkpdsim.pbpk` of
+[pkpdsim](https://matthiaskoenig.github.io/pkpdsim/) from the definition
+`models/definition.py` of the model folder. It is distributed in
+[SBML](http://sbml.org) format available from [`glimepiride_body_flat.xml`](./models/glimepiride_body_flat.xml) with
+corresponding [model equations](./models/glimepiride_body_flat.md) and [antimony](./models/glimepiride_body_flat.ant).
 
 The COMBINE archive is available from [`glimepiride_model.omex`](./glimepiride_model.omex).
-The FAIR assessment is available from [`glimepiride_model_fair.xlsx`](./glimepiride_model_fair.xlsx).
+The FAIR assessment is available from [`glimepiride_model_fair.xlsx`](./glimepiride_model_fair.xlsx) (of the hand-written model of the publication).
 
-![model overview](./figures/glimepiride_model.png)
+The figure of the model, [`glimepiride_body.svg`](./models/glimepiride_body.svg), shows its organs, the routes of
+the doses, glimepiride and its metabolites with their distribution and the processes of the liver, the kidney
+and the intestine; the PBPK library draws it from the definition.
 
-### Comp submodels
-* **liver** submodel [`glimepiride_liver.xml`](./models/glimepiride_liver.xml) with [SBML4humans report](https://sbml4humans.de/report?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmatthiaskoenig%2Fglimepiride-model%2Fmain%2Fmodels%2Fglimepiride_liver.xml) and [equations](./models/glimepiride_liver.md).
-* **kidney** submodel [`glimepiride_kidney.xml`](./models/glimepiride_kidney.xml) with [SBML4humans report](https://sbml4humans.de/report?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmatthiaskoenig%2Fglimepiride-model%2Fmain%2Fmodels%2Fglimepiride_kidney.xml) and [equations](./models/glimepiride_kidney.md).
-* **intestine** submodel [`glimepiride_intestine.xml`](./models/glimepiride_intestine.xml) with [SBML4humans report](https://sbml4humans.de/report?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmatthiaskoenig%2Fglimepiride-model%2Fmain%2Fmodels%2Fglimepiride_intestine.xml) and [equations](./models/glimepiride_intestine.md).
-* **whole-body** submodel [`glimepiride_body.xml`](./models/glimepiride_body.xml) with [SBML4humans report](https://sbml4humans.de/report?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmatthiaskoenig%2Fglimepiride-model%2Fmain%2Fmodels%2Fglimepiride_body.xml) and [equations](./models/glimepiride_body.md).
+![model figure](./models/glimepiride_body.svg)
+
+### Models
+* **whole-body** comp model [`glimepiride_body.xml`](./models/glimepiride_body.xml): one submodel per organ, the build of the reference man; the flattened model [`glimepiride_body_flat.xml`](./models/glimepiride_body_flat.xml) is the one which is simulated.
+* **whole-body female** comp model [`glimepiride_body_female.xml`](./models/glimepiride_body_female.xml): the same model built with the physiology of the reference woman, which the studies of women simulate; the flattened model [`glimepiride_body_female_flat.xml`](./models/glimepiride_body_female_flat.xml) with its [model equations](./models/glimepiride_body_female_flat.md) and [antimony](./models/glimepiride_body_female_flat.ant).
 
 ## How to cite
 To cite the model repository

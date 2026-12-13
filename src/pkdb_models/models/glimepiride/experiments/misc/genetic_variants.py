@@ -52,17 +52,17 @@ class GeneticVariantExperiment(GlimepirideSimulationExperiment):
 
         sids = [
             # plasma
-            "[Cve_gli]",
-            "[Cve_m1]",
-            "[Cve_m2]",
+            "Carm_gli",
+            "Carm_gli_m1",
+            "Carm_gli_m2",
             # urine
-            "Aurine_m1_m2",
-            "Aurine_m1",
-            "Aurine_m2",
+            "Aurine_gli_m1_m2",
+            "Aurine_gli_m1",
+            "Aurine_gli_m2",
             # feces
-            "Afeces_m1_m2",
-            "Afeces_m1",
-            "Afeces_m2",
+            "Afeces_gli_m1_m2",
+            "Afeces_gli_m1",
+            "Afeces_gli_m2",
         ]
 
         for ksid, sid in enumerate(sids):
@@ -92,12 +92,12 @@ class GeneticVariantExperiment(GlimepirideSimulationExperiment):
 
         sids = [
             # plasma & liver compartments
-            "[Cve_gli]",
-            "[Cve_m1]",
-            "[Cve_m2]",
-            "[LI__gli]",
-            "[LI__m1]",
-            "[LI__m2]",
+            "Carm_gli",
+            "Carm_gli_m1",
+            "Carm_gli_m2",
+            "[LI__Cic_gli]",
+            "[LI__Cic_gli_m1]",
+            "[LI__Cic_gli_m2]",
         ]
 
         for ksid, sid in enumerate(sids):

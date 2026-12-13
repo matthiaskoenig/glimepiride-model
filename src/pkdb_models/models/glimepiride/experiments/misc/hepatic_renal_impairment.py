@@ -21,8 +21,8 @@ class HepaticRenalImpairmentExperiment(GlimepirideSimulationExperiment):
         "renal": GlimepirideSimulationExperiment.renal_map,
     }
     parameters: ClassVar[dict[str, str]] = {
-        "hepatic": "f_cirrhosis",
-        "renal": "KI__f_renal_function",
+        "hepatic": "CP_severity",
+        "renal": "f_renal_function",
     }
     colors: ClassVar[dict[str, Mapping[str, str]]] = {
         "hepatic": GlimepirideSimulationExperiment.cirrhosis_colors,
@@ -73,17 +73,17 @@ class HepaticRenalImpairmentExperiment(GlimepirideSimulationExperiment):
             # Species to plot in each subplot
             species = [
                 # plasma
-                "[Cve_gli]",
-                "[Cve_m1]",
-                "[Cve_m2]",
+                "Carm_gli",
+                "Carm_gli_m1",
+                "Carm_gli_m2",
                 # urine
-                "Aurine_m1_m2",
-                "Aurine_m1",
-                "Aurine_m2",
+                "Aurine_gli_m1_m2",
+                "Aurine_gli_m1",
+                "Aurine_gli_m2",
                 # feces
-                "Afeces_m1_m2",
-                "Afeces_m1",
-                "Afeces_m2",
+                "Afeces_gli_m1_m2",
+                "Afeces_gli_m1",
+                "Afeces_gli_m2",
             ]
 
             for ksid, sid in enumerate(species):

@@ -1,0 +1,21 @@
+{
+  "study": "Suzuki2006",
+  "collected": "2024-12-10",
+  "dating": "git",
+  "dating_commit": "34cce4eb8905e0b3da66d281819d69a63fd43d62",
+  "updated": "2026-10-25",
+  "released": "2024-12-13",
+  "pkdb_id": "PKDB00956",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Suzuki2006_Fig3.tsv": "db2d3ea57ddc0bcad65c4812e644f0db115df5ee56e2c970126be2851191ec6d",
+    ".Suzuki2006_Tab1.tsv": "2b194cb930cbe3feba6d338b0e9878b16046b52b2f51e13f87ecd87cb6ae1e5f",
+    ".Suzuki2006_Tab2.tsv": "106568c268272c42b2e8a4e13ced40e08683f3508b29df957c39d0ebce006c70",
+    ".Suzuki2006_TabGroups.tsv": "edd89f476a66a27442681f67cff3a14e4d884bb4a8177260d0f79c22718a9fda",
+    ".Suzuki2006_TabIndividuals.tsv": "5148711fd7ad036249b2b4b5666b0a08abf5c47fe75410e7a6e0dfd2fcba4965",
+    ".Suzuki2006_TabInterventions.tsv": "f5997e202479dc3753b7efea96de638aef1c70fb0b7562e2e2ba4036acca1199"
+  },
+  "versions": {}
+}

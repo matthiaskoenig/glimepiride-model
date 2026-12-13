@@ -1,6 +1,6 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Helmy2013	NA	all	24	GLI1	cmax	glimepiride	plasma	HPLC/UV	glimepiride_GLI1_mean_cmax	NA	NA	NA	82.33	90.23	38.701937935974236	7.900000000000006	ng/ml	Linear regression equation: y=84,44+2,02 ; r^2=0,999
-Helmy2013	NA	all	24	GLI2	cmax	glimepiride	plasma	HPLC/UV	glimepiride_GLI2_mean_cmax	NA	NA	NA	165.79	179.32	66.28319243971279	13.530000000000001	ng/ml	Linear regression equation: y=84,44+2,02 ; r^2=0,999
-Helmy2013	NA	all	24	GLI3	cmax	glimepiride	plasma	HPLC/UV	glimepiride_GLI3_mean_cmax	NA	NA	NA	249.25	280.83	154.70977215418543	31.579999999999984	ng/ml	Linear regression equation: y=84,44+2,02 ; r^2=0,999
-Helmy2013	NA	all	24	GLI4	cmax	glimepiride	plasma	HPLC/UV	glimepiride_GLI4_mean_cmax	NA	NA	NA	331.58	354.14	110.520977194377	22.560000000000002	ng/ml	Linear regression equation: y=84,44+2,02 ; r^2=0,999
-Helmy2013	NA	all	24	GLI6	cmax	glimepiride	plasma	HPLC/UV	glimepiride_GLI6_mean_cmax	NA	NA	NA	512.03	533.46	104.98513037568732	21.430000000000064	ng/ml	Linear regression equation: y=84,44+2,02 ; r^2=0,999
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Helmy2013	all	NA	24	GLI1	cmax	sample mean	NA	glimepiride	plasma	HPLC/UV	cmax_glimepiride_plasma_GLI1_all_Fig2	NA	NA	NA	82.33	NA	38.701937935974236	7.900000000000006	0.47008305521649746	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	cmax	sample mean	NA	glimepiride	plasma	HPLC/UV	cmax_glimepiride_plasma_GLI2_all_Fig2	NA	NA	NA	165.79	NA	66.28319243971279	13.530000000000001	0.39980211375663666	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	cmax	sample mean	NA	glimepiride	plasma	HPLC/UV	cmax_glimepiride_plasma_GLI3_all_Fig2	NA	NA	NA	249.25	NA	154.70977215418543	31.579999999999984	0.6207011921933216	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	cmax	sample mean	NA	glimepiride	plasma	HPLC/UV	cmax_glimepiride_plasma_GLI4_all_Fig2	NA	NA	NA	331.58	NA	110.520977194377	22.560000000000002	0.33331617466185237	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	cmax	sample mean	NA	glimepiride	plasma	HPLC/UV	cmax_glimepiride_plasma_GLI6_all_Fig2	NA	NA	NA	512.03	NA	104.98513037568732	21.430000000000064	0.20503706887425996	NA	NA	NA	NA	NA	ng/ml	NA

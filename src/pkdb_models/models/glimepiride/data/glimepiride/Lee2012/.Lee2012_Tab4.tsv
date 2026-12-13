@@ -1,97 +1,97 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	value	mean	median	min	max	sd	se	cv	unit	comments
-Lee2012	S1	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	1245.2	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S1	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	1308.6	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S1	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.6	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S1	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	1528.3	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S2	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	315.2	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S2	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	332.0	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S2	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.4	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S2	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	6024.9	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S3	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	908.5	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S3	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	980.1	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S3	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	3.0	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S3	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	2040.7	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S4	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	977.1	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S4	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	1048.3	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S4	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	3.0	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S4	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	1907.9	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S5	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	755.2	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S5	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	776.3	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S5	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.8	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S5	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	2576.3	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S6	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	1188.8	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S6	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	1234.7	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S6	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.7	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S6	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	1619.8	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S7	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	809.1	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S7	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	846.5	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S7	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	3.1	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S7	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	2362.6	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S8	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	1074.5	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S8	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	1112.3	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S8	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.5	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S8	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	1798.1	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S9	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	1035.7	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S9	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	1076.7	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S9	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.5	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S9	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	1857.6	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S10	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	727.3	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S10	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	756.8	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S10	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.6	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S10	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	2642.8	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S11	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	611.4	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S11	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	630.4	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S11	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	3.4	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S11	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	3172.4	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S12	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	962.7	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S12	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	1038.2	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S12	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	3.0	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S12	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	1926.3	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S13	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	487.9	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S13	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	523.3	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S13	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	3.3	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S13	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	3822.1	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S14	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	1827.5	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S14	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	1992.2	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S14	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	3.5	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S14	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	1003.9	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S15	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	821.9	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S15	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	845.0	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S15	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	1.9	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S15	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	2366.7	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S16	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	783.4	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S16	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	844.7	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S16	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	3.2	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S16	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	2367.6	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S17	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	667.1	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S17	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	737.3	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S17	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	5.1	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S17	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	2712.6	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S18	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	604.8	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S18	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	628.0	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S18	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.8	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S18	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	3184.6	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S19	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	752.6	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S19	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	770.0	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S19	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.3	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S19	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	2597.4	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S20	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	775.6	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S20	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	831.2	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S20	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.5	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S20	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	2406.0	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S21	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	1864.2	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S21	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	4371.9	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S21	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	12.3	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S21	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	457.5	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S22	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	653.5	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S22	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	746.8	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S22	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	3.9	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S22	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	2678.0	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S23	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	757.5	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S23	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	832.9	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S23	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.9	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S23	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	2401.3	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
-Lee2012	S24	NA	1.0	GLI2	auc_end	glimepiride	plasma	HPLC MS/MS	12.0	hr	561.5	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S24	NA	1.0	GLI2	auc_inf	glimepiride	plasma	HPLC MS/MS	NA	NA	579.9	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
-Lee2012	S24	NA	1.0	GLI2	thalf	glimepiride	plasma	HPLC MS/MS	NA	NA	2.3	NA	NA	NA	NA	NA	NA	NA	hr	NA
-Lee2012	S24	NA	1.0	GLI2	clearance	glimepiride	plasma	HPLC MS/MS	NA	NA	3448.8	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Lee2012	group1	S1	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S1	12.0	hr	1245.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S1	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S1	NA	NA	1308.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S1	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S1	NA	NA	1528.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S1	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S1	NA	NA	2.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S2	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S2	12.0	hr	315.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S2	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S2	NA	NA	332.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S2	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S2	NA	NA	6024.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S2	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S2	NA	NA	2.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S3	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S3	12.0	hr	908.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S3	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S3	NA	NA	980.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S3	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S3	NA	NA	2040.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S3	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S3	NA	NA	3.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S4	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S4	12.0	hr	977.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S4	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S4	NA	NA	1048.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S4	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S4	NA	NA	1907.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S4	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S4	NA	NA	3.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S5	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S5	12.0	hr	755.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S5	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S5	NA	NA	776.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S5	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S5	NA	NA	2576.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S5	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S5	NA	NA	2.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S6	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S6	12.0	hr	1188.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S6	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S6	NA	NA	1234.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S6	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S6	NA	NA	1619.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S6	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S6	NA	NA	2.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S7	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S7	12.0	hr	809.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S7	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S7	NA	NA	846.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S7	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S7	NA	NA	2362.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S7	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S7	NA	NA	3.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S8	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S8	12.0	hr	1074.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S8	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S8	NA	NA	1112.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S8	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S8	NA	NA	1798.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S8	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S8	NA	NA	2.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S9	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S9	12.0	hr	1035.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S9	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S9	NA	NA	1076.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S9	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S9	NA	NA	1857.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S9	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S9	NA	NA	2.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S10	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S10	12.0	hr	727.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S10	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S10	NA	NA	756.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S10	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S10	NA	NA	2642.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S10	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S10	NA	NA	2.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S11	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S11	12.0	hr	611.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S11	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S11	NA	NA	630.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S11	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S11	NA	NA	3172.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S11	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S11	NA	NA	3.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S12	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S12	12.0	hr	962.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S12	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S12	NA	NA	1038.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S12	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S12	NA	NA	1926.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S12	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S12	NA	NA	3.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S13	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S13	12.0	hr	487.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S13	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S13	NA	NA	523.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S13	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S13	NA	NA	3822.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S13	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S13	NA	NA	3.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S14	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S14	12.0	hr	1827.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S14	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S14	NA	NA	1992.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S14	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S14	NA	NA	1003.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S14	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S14	NA	NA	3.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S15	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S15	12.0	hr	821.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S15	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S15	NA	NA	845.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S15	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S15	NA	NA	2366.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S15	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S15	NA	NA	1.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S16	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S16	12.0	hr	783.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S16	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S16	NA	NA	844.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S16	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S16	NA	NA	2367.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S16	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S16	NA	NA	3.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S17	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S17	12.0	hr	667.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S17	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S17	NA	NA	737.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S17	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S17	NA	NA	2712.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S17	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S17	NA	NA	5.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S18	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S18	12.0	hr	604.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S18	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S18	NA	NA	628.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S18	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S18	NA	NA	3184.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S18	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S18	NA	NA	2.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S19	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S19	12.0	hr	752.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S19	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S19	NA	NA	770.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S19	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S19	NA	NA	2597.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S19	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S19	NA	NA	2.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S20	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S20	12.0	hr	775.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S20	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S20	NA	NA	831.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S20	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S20	NA	NA	2406.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S20	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S20	NA	NA	2.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S22	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S22	12.0	hr	653.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S22	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S22	NA	NA	746.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S22	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S22	NA	NA	2678.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S22	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S22	NA	NA	3.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	group1	S24	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S24	12.0	hr	561.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S24	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S24	NA	NA	579.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	group1	S24	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S24	NA	NA	3448.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	group1	S24	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S24	NA	NA	2.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	all	S21	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S21_Tab4	12.0	hr	1864.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	all	S21	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S21_Tab4	NA	NA	4371.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	all	S21	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S21	NA	NA	457.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	all	S21	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S21_Tab4	NA	NA	12.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Lee2012	all	S23	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI2_S23_Tab4	12.0	hr	757.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	all	S23	1	GLI2	auc_inf	NA	NA	glimepiride	plasma	HPLC MS/MS	auc_inf_glimepiride_plasma_GLI2_S23_Tab4	NA	NA	832.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Lee2012	all	S23	1	GLI2	clearance	NA	NA	glimepiride	plasma	HPLC MS/MS	clearance_glimepiride_plasma_GLI2_S23	NA	NA	2401.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/hr	NA
+Lee2012	all	S23	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC MS/MS	thalf_glimepiride_plasma_GLI2_S23_Tab4	NA	NA	2.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA

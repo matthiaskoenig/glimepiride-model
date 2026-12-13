@@ -1,8 +1,8 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	mean_unit	value_unit	count_unit
-FDA1995		all	12.0	GLI1iv	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	0.0	hr		0.0					mole	mg	dimensionless
-FDA1995		all	12.0	GLI1iv	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	2.0	hr		2.576124792461681e-07					mole	mg	dimensionless
-FDA1995		all	12.0	GLI1iv	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	4.0	hr		5.20886947805422e-07					mole	mg	dimensionless
-FDA1995		all	12.0	GLI1iv	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	8.0	hr		8.039778606056856e-07					mole	mg	dimensionless
-FDA1995		all	12.0	GLI1iv	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	12.0	hr		9.200450130404186e-07					mole	mg	dimensionless
-FDA1995		all	12.0	GLI1iv	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	24.0	hr		1.0389431601316935e-06					mole	mg	dimensionless
-FDA1995		all	12.0	GLI1iv	cumulative amount	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	48.0	hr		1.0474358849239281e-06					mole	mg	dimensionless
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+FDA1995	all		12	dimensionless	GLI1iv	cumulative amount	sample mean		glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	0.0	hr		mg	0.0			mole		mg					mg		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	cumulative amount	sample mean		glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	2.0	hr		mg	2.576124792461681e-07			mole		mg					mg		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	cumulative amount	sample mean		glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	4.0	hr		mg	5.208869478054221e-07			mole		mg					mg		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	cumulative amount	sample mean		glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	8.0	hr		mg	8.039778606056856e-07			mole		mg					mg		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	cumulative amount	sample mean		glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	12.0	hr		mg	9.200450130404186e-07			mole		mg					mg		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	cumulative amount	sample mean		glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	24.0	hr		mg	1.0389431601316935e-06			mole		mg					mg		dimensionless		
+FDA1995	all		12	dimensionless	GLI1iv	cumulative amount	sample mean		glimepiride-M1+glimepiride-M2	urine	LC MS/MS	urine_M1+M2_GLI1iv	48.0	hr		mg	1.0474358849239281e-06			mole		mg					mg		dimensionless		

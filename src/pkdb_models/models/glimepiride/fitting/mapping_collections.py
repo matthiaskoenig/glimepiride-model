@@ -32,6 +32,7 @@ from pkpdsim.metadata import Coadministration, Dosing, Health, Route
 from sbmlsim.console import console
 from sbmlsim.experiment import SimulationExperiment
 from sbmlsim.fit import FitMapping, FitMappingCollection, MappingKind
+from sbmlsim.fit.filters import NamedMappings, named
 from sbmlsim.fit.helpers import FitMappings, MappingFilter
 
 from pkdb_models.models.glimepiride import DATA_PATHS, GLIMEPIRIDE_PATH
@@ -57,11 +58,6 @@ from pkdb_models.models.glimepiride.experiments.studies import (
     Wang2005,
     Yoo2011,
 )
-
-#: the keys of fit mappings by study: the keys of the mappings are SIds of their
-#: experiment, which two studies can share, so a named mapping is named with
-#: its study
-type NamedMappings = dict[str, set[str]]
 
 EXPERIMENT_CLASSES: list[type[SimulationExperiment]] = [
     Ahmed2016,
@@ -162,7 +158,7 @@ LIMITATION_VALIDATION: NamedMappings = {
     # dapagliflozin arm is an interaction arm as well (AUC ratio 1.13)
     "Kasichayanula2011c": {
         "fm_kasichayanula2011c_po_GLI4",
-        "fm_kasichayanula2011c_po_DAP20__GLI4",
+        "fm_kasichayanula2011c_po_DAP20_GLI4",
     },
     # 240 g glucose over 4 hr, the same delayed gastric emptying
     "Liu2010": {
@@ -234,18 +230,6 @@ VALIDATION_MAPPINGS: NamedMappings = {
     | POPULATION_VALIDATION
     | LIMITATION_VALIDATION
 }
-
-
-def study(fit_mapping: FitMapping) -> str:
-    """Get the study of a fit mapping, the id of its experiment."""
-    return fit_mapping.reference.experiment.sid
-
-
-def named(
-    mappings: NamedMappings, fit_mapping_key: str, fit_mapping: FitMapping
-) -> bool:
-    """Check whether a fit mapping is one of the named mappings of its study."""
-    return fit_mapping_key in mappings.get(study(fit_mapping), set())
 
 
 def check_named(mappings: NamedMappings, fit_mappings: FitMappings) -> None:

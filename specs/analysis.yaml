@@ -1,0 +1,37 @@
+# The analyses of the release as a workflow of simrun, the same analyses
+# as the specs beside this file; run them on this machine with
+#
+#   uv run --group simrun simrun submit specs/analysis.yaml --source model=. --local
+#
+# see docs/running.md.
+name: glimepiride
+tasks:
+  - id: factory
+    type: sbmlsim.factory
+    settings:
+      project: pkdb_models.models.glimepiride:MODEL
+  - id: simulate
+    type: sbmlsim.simulate
+    settings:
+      project: pkdb_models.models.glimepiride:MODEL
+  - id: uncertainty
+    type: sbmlsim.simulate
+    settings:
+      project: pkdb_models.models.glimepiride:MODEL
+      uncertainty:
+        draws: 100
+        quantiles:
+          - 0.05
+          - 0.95
+        seed: 1234
+  - id: report
+    type: sbmlsim.report
+    settings:
+      adopted: true
+      project: pkdb_models.models.glimepiride:MODEL
+      subset: all
+  - id: credibility
+    type: sbmlsim.credibility
+    settings:
+      project: pkdb_models.models.glimepiride:MODEL
+      source_commit: 2e80016d6be368900f0a7cb242e9669da1df4553

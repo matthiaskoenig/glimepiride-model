@@ -1,22 +1,22 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	sd	median	min	max	se	cv	unit	comments
-Wang2005	group1	9.0	GLI4	thalf	glimepiride	plasma	LC MS/MS	NA	NA	11.4	4.3	NA	NA	NA	NA	NA	hr	NA
-Wang2005	group1	9.0	GLI4	auc_end	glimepiride	plasma	LC MS/MS	48.0	hr	1355.4	314.0	NA	NA	NA	NA	NA	µg*hr/l	NA
-Wang2005	group1	9.0	GLI4	auc_inf	glimepiride	plasma	LC MS/MS	NA	NA	1461.9	341.9	NA	NA	NA	NA	NA	µg*hr/l	NA
-Wang2005	group1	9.0	GLI4	tmax	glimepiride	plasma	LC MS/MS	NA	NA	2.1	0.6	NA	NA	NA	NA	NA	hr	NA
-Wang2005	group1	9.0	GLI4	cmax	glimepiride	plasma	LC MS/MS	NA	NA	260.3	81.5	NA	NA	NA	NA	NA	µg/l	NA
-Wang2005	group1	9.0	GLI4	oral clearance	glimepiride	plasma	LC MS/MS	NA	NA	3.0	0.6	NA	NA	NA	NA	NA	l/hr	NA
-Wang2005	group1	9.0	GLI4	clearance	glimepiride	plasma	LC MS/MS	NA	NA	1.3	0.3	NA	NA	NA	NA	NA	l/hr	NA
-Wang2005	group2	9.0	GLI4	thalf	glimepiride	plasma	LC MS/MS	NA	NA	18.6	6.1	NA	NA	NA	NA	NA	hr	NA
-Wang2005	group2	9.0	GLI4	auc_end	glimepiride	plasma	LC MS/MS	48.0	hr	1707.5	500.2	NA	NA	NA	NA	NA	µg*hr/l	NA
-Wang2005	group2	9.0	GLI4	auc_inf	glimepiride	plasma	LC MS/MS	NA	NA	1877.8	508.7	NA	NA	NA	NA	NA	µg*hr/l	NA
-Wang2005	group2	9.0	GLI4	tmax	glimepiride	plasma	LC MS/MS	NA	NA	2.6	0.5	NA	NA	NA	NA	NA	hr	NA
-Wang2005	group2	9.0	GLI4	cmax	glimepiride	plasma	LC MS/MS	NA	NA	272.9	86.6	NA	NA	NA	NA	NA	µg/l	NA
-Wang2005	group2	9.0	GLI4	oral clearance	glimepiride	plasma	LC MS/MS	NA	NA	2.3	0.4	NA	NA	NA	NA	NA	l/hr	NA
-Wang2005	group2	9.0	GLI4	clearance	glimepiride	plasma	LC MS/MS	NA	NA	0.8	0.2	NA	NA	NA	NA	NA	l/hr	NA
-Wang2005	group3	1.0	GLI4	thalf	glimepiride	plasma	LC MS/MS	NA	NA	38.2	NA	NA	NA	NA	NA	NA	hr	NA
-Wang2005	group3	1.0	GLI4	auc_end	glimepiride	plasma	LC MS/MS	48.0	hr	1893.5	NA	NA	NA	NA	NA	NA	µg*hr/l	NA
-Wang2005	group3	1.0	GLI4	auc_inf	glimepiride	plasma	LC MS/MS	NA	NA	2247.5	NA	NA	NA	NA	NA	NA	µg*hr/l	NA
-Wang2005	group3	1.0	GLI4	tmax	glimepiride	plasma	LC MS/MS	NA	NA	2.0	NA	NA	NA	NA	NA	NA	hr	NA
-Wang2005	group3	1.0	GLI4	cmax	glimepiride	plasma	LC MS/MS	NA	NA	391.6	NA	NA	NA	NA	NA	NA	µg/l	NA
-Wang2005	group3	1.0	GLI4	oral clearance	glimepiride	plasma	LC MS/MS	NA	NA	1.8	NA	NA	NA	NA	NA	NA	l/hr	NA
-Wang2005	group3	1.0	GLI4	clearance	glimepiride	plasma	LC MS/MS	NA	NA	1.1	NA	NA	NA	NA	NA	NA	l/hr	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Wang2005	group1	NA	9	GLI4	auc_end	sample mean	NA	glimepiride	plasma	LC MS/MS	auc_end_glimepiride_plasma_GLI4_group1	48.0	hr	NA	1355.4	NA	314.0	104.66666666666667	0.23166592887708423	NA	NA	NA	NA	NA	µg*hr/l	NA
+Wang2005	group1	NA	9	GLI4	auc_inf	sample mean	NA	glimepiride	plasma	LC MS/MS	auc_inf_glimepiride_plasma_GLI4_group1	NA	NA	NA	1461.9	NA	341.9	113.96666666666665	0.23387372597304873	NA	NA	NA	NA	NA	µg*hr/l	NA
+Wang2005	group1	NA	9	GLI4	clearance	sample mean	NA	glimepiride	plasma	LC MS/MS	clearance_glimepiride_plasma_GLI4_group1	NA	NA	NA	1.3	NA	0.3	0.09999999999999999	0.23076923076923075	NA	NA	NA	NA	NA	l/hr	NA
+Wang2005	group1	NA	9	GLI4	cmax	sample mean	NA	glimepiride	plasma	LC MS/MS	cmax_glimepiride_plasma_GLI4_group1	NA	NA	NA	260.3	NA	81.5	27.166666666666668	0.3131002689204764	NA	NA	NA	NA	NA	µg/l	NA
+Wang2005	group1	NA	9	GLI4	oral clearance	sample mean	NA	glimepiride	plasma	LC MS/MS	oral_clearance_glimepiride_plasma_GLI4_group1	NA	NA	NA	3.0	NA	0.6	0.19999999999999998	0.19999999999999998	NA	NA	NA	NA	NA	l/hr	NA
+Wang2005	group1	NA	9	GLI4	thalf	sample mean	NA	glimepiride	plasma	LC MS/MS	thalf_glimepiride_plasma_GLI4_group1	NA	NA	NA	11.4	NA	4.3	1.4333333333333333	0.3771929824561403	NA	NA	NA	NA	NA	hr	NA
+Wang2005	group1	NA	9	GLI4	tmax	sample mean	NA	glimepiride	plasma	LC MS/MS	tmax_glimepiride_plasma_GLI4_group1	NA	NA	NA	2.1	NA	0.6	0.19999999999999998	0.2857142857142857	NA	NA	NA	NA	NA	hr	NA
+Wang2005	group2	NA	9	GLI4	auc_end	sample mean	NA	glimepiride	plasma	LC MS/MS	auc_end_glimepiride_plasma_GLI4_group2	48.0	hr	NA	1707.5	NA	500.2	166.73333333333332	0.2929428989751098	NA	NA	NA	NA	NA	µg*hr/l	NA
+Wang2005	group2	NA	9	GLI4	auc_inf	sample mean	NA	glimepiride	plasma	LC MS/MS	auc_inf_glimepiride_plasma_GLI4_group2	NA	NA	NA	1877.8	NA	508.7	169.56666666666666	0.27090211950154436	NA	NA	NA	NA	NA	µg*hr/l	NA
+Wang2005	group2	NA	9	GLI4	clearance	sample mean	NA	glimepiride	plasma	LC MS/MS	clearance_glimepiride_plasma_GLI4_group2	NA	NA	NA	0.8	NA	0.2	0.06666666666666667	0.25	NA	NA	NA	NA	NA	l/hr	NA
+Wang2005	group2	NA	9	GLI4	cmax	sample mean	NA	glimepiride	plasma	LC MS/MS	cmax_glimepiride_plasma_GLI4_group2	NA	NA	NA	272.9	NA	86.6	28.866666666666664	0.31733235617442285	NA	NA	NA	NA	NA	µg/l	NA
+Wang2005	group2	NA	9	GLI4	oral clearance	sample mean	NA	glimepiride	plasma	LC MS/MS	oral_clearance_glimepiride_plasma_GLI4_group2	NA	NA	NA	2.3	NA	0.4	0.13333333333333333	0.1739130434782609	NA	NA	NA	NA	NA	l/hr	NA
+Wang2005	group2	NA	9	GLI4	thalf	sample mean	NA	glimepiride	plasma	LC MS/MS	thalf_glimepiride_plasma_GLI4_group2	NA	NA	NA	18.6	NA	6.1	2.033333333333333	0.32795698924731176	NA	NA	NA	NA	NA	hr	NA
+Wang2005	group2	NA	9	GLI4	tmax	sample mean	NA	glimepiride	plasma	LC MS/MS	tmax_glimepiride_plasma_GLI4_group2	NA	NA	NA	2.6	NA	0.5	0.16666666666666666	0.1923076923076923	NA	NA	NA	NA	NA	hr	NA
+Wang2005	all	group3	1	GLI4	auc_end	NA	NA	glimepiride	plasma	LC MS/MS	auc_end_glimepiride_plasma_GLI4_group3	48.0	hr	1893.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	µg*hr/l	NA
+Wang2005	all	group3	1	GLI4	auc_inf	NA	NA	glimepiride	plasma	LC MS/MS	auc_inf_glimepiride_plasma_GLI4_group3	NA	NA	2247.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	µg*hr/l	NA
+Wang2005	all	group3	1	GLI4	clearance	NA	NA	glimepiride	plasma	LC MS/MS	clearance_glimepiride_plasma_GLI4_group3	NA	NA	1.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	l/hr	NA
+Wang2005	all	group3	1	GLI4	cmax	NA	NA	glimepiride	plasma	LC MS/MS	cmax_glimepiride_plasma_GLI4_group3	NA	NA	391.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	µg/l	NA
+Wang2005	all	group3	1	GLI4	oral clearance	NA	NA	glimepiride	plasma	LC MS/MS	oral_clearance_glimepiride_plasma_GLI4_group3	NA	NA	1.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	l/hr	NA
+Wang2005	all	group3	1	GLI4	thalf	NA	NA	glimepiride	plasma	LC MS/MS	thalf_glimepiride_plasma_GLI4_group3	NA	NA	38.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Wang2005	all	group3	1	GLI4	tmax	NA	NA	glimepiride	plasma	LC MS/MS	tmax_glimepiride_plasma_GLI4_group3	NA	NA	2.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA

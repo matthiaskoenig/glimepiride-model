@@ -1,0 +1,21 @@
+{
+  "study": "Ratheiser1993",
+  "collected": "2025-07-26",
+  "dating": "git",
+  "dating_commit": "606fe91c3b7e9ad2b335f5320246f0f7d8064a8b",
+  "updated": "2026-10-25",
+  "released": "2025-08-11",
+  "pkdb_id": "PKDB01022",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Ratheiser1993_Fig1.tsv": "dbe415cd3663c91cd3c396cb8e339ce51b0be091fa37af093f1bb6003175debd",
+    ".Ratheiser1993_Tab1.tsv": "7bfd02a4dba8646542ebb231b67a29e3a880ba7097964534333cf4fd56b56b5e",
+    ".Ratheiser1993_TabGroups.tsv": "71a7ad408e7d9e976d965f3d42c20834ed4e84bd73ee8e2a50bbfd6bd4881822",
+    ".Ratheiser1993_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Ratheiser1993_TabInterventions.tsv": "97e9a2732f5cb67a3d341b625c81450ea1342dafa5e34cf15525f5b82438c512",
+    ".Ratheiser1993_TabText1.tsv": "ce26f411ae6490ad40cc301670d563866a541f9f7115d9a8db509d57248cc45f"
+  },
+  "versions": {}
+}

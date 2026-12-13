@@ -1,7 +1,10 @@
 """Simulation experiment of the study FDA1995."""
 
+from collections.abc import Sequence
 from typing import ClassVar, override
 
+import numpy as np
+import pandas as pd
 from pkpdsim.metadata import (
     ApplicationForm,
     Coadministration,
@@ -29,9 +32,13 @@ class FDA1995(GlimepirideSimulationExperiment):
 
     Fig1 and Fig2 are the trial HOE490/1/A/114 of Badian1994 (1 mg tablet and
     injection over 1 min in 12 healthy men, 12 hr fast, serum and urine), a
-    second digitization of the same means (the times are the protocol times of
-    the samples, M1+M2 in serum is the sum of the M1 and M2 curves in nmol/ml,
-    M1+M2 in urine in mg glimepiride equivalents). Tab3 is the 14C pilot study
+    second digitization of the same means (M1+M2 in serum is the sum of the M1
+    and M2 curves in nmol/ml, M1+M2 in urine in mg glimepiride equivalents).
+    The times of Fig1 are digitized, up to 0.1 hr before the samples; the
+    sampling schedule is not in the review, the points are moved to the
+    protocol times of Badian1994 (`sampling_times`). The two IV points of
+    183 ng/ml at 0.24 and 0.26 hr are the samples at 0.25 and 0.33 hr of
+    Badian1994 (192 and 183 ng/ml). Tab3 is the 14C pilot study
     1/ZA/101: about 1.0 mg 14C-glimepiride in capsules in 3 healthy
     volunteers, fasting not reported, the feces of 7 days as glimepiride
     equivalents (midpoints of the reported ranges): parent drug 1-2 % of the
@@ -43,24 +50,91 @@ class FDA1995(GlimepirideSimulationExperiment):
     #: observable: (data label, key of the mapping)
     info: ClassVar[dict[str, tuple[str, str]]] = {
         # Fig1 (serum)
-        "[Cve_gli]": ("glimepiride", "gli"),
-        "[Cve_m1]": ("glimepiride-M1", "m1"),
-        "[Cve_m2]": ("glimepiride-M2", "m2"),
-        "[Cve_m1_m2]": ("M1+M2", "m1_m2"),
+        "Carm_gli": ("glimepiride", "gli"),
+        "Carm_gli_m1": ("glimepiride-M1", "m1"),
+        "Carm_gli_m2": ("glimepiride-M2", "m2"),
+        "Carm_gli_m1_m2": ("M1+M2", "m1_m2"),
         # Fig2 (urine)
-        "Aurine_m1_m2": ("urine_M1+M2", "urine_m1_m2"),
+        "Aurine_gli_m1_m2": ("urine_M1+M2", "urine_m1_m2"),
     }
     info_feces: ClassVar[dict[str, tuple[str, str]]] = {
         # Tab3 (feces, capsule)
         "Afeces_gli": ("feces_glimepiride", "feces_gli"),
-        "Afeces_m1": ("feces_glimepiride-M1", "feces_m1"),
-        "Afeces_m2": ("feces_glimepiride-M2", "feces_m2"),
-        "Afeces_m1_m2": ("feces_M1+M2", "feces_m1_m2"),
+        "Afeces_gli_m1": ("feces_glimepiride-M1", "feces_m1"),
+        "Afeces_gli_m2": ("feces_glimepiride-M2", "feces_m2"),
+        "Afeces_gli_m1_m2": ("feces_M1+M2", "feces_m1_m2"),
     }
     colors: ClassVar[dict[str, str]] = {
         "iv": "tab:blue",
         "po": "black",
     }
+    #: the sampling times of Fig1 [hr], the protocol of Badian1994
+    times: ClassVar[list[float]] = [
+        5 / 60,
+        10 / 60,
+        15 / 60,
+        20 / 60,
+        30 / 60,
+        40 / 60,
+        50 / 60,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2.0,
+        2.5,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        24.0,
+    ]
+
+    @staticmethod
+    def sampling_times(df: pd.DataFrame, times: Sequence[float]) -> pd.DataFrame:
+        """Move the digitized times of the curves to the sampling times.
+
+        Within a curve (`label`) the points keep their order and go to distinct
+        sampling times, the assignment with the least total shift.
+
+        Args:
+            df: the data of the curves, with the columns `time` and `label`.
+            times: the sampling times in the time unit of the data.
+
+        Returns:
+            A copy of the data with the sampling times, sorted by time within a
+            curve.
+
+        Raises:
+            ValueError: if a curve has more points than sampling times.
+        """
+        samples = np.sort(np.asarray(times, dtype=float))
+        df = df.sort_values(["label", "time"]).copy()
+        for curve, df_curve in df.groupby("label"):
+            points = df_curve["time"].to_numpy(dtype=float)
+            n, m = len(points), len(samples)
+            if n > m:
+                raise ValueError(f"'{curve}' has {n} points for {m} sampling times.")
+            # cost[i, j]: the least shift of the points 0..i with point i at sample j
+            shift = np.abs(points[:, None] - samples[None, :])
+            cost = np.full((n, m), np.inf)
+            cost[0] = shift[0]
+            for i in range(1, n):
+                cost[i, 1:] = np.minimum.accumulate(cost[i - 1])[:-1] + shift[i, 1:]
+            assigned = np.empty(n, dtype=int)
+            j = int(np.argmin(cost[-1]))
+            for i in range(n - 1, -1, -1):
+                assigned[i] = j
+                if i:
+                    j = int(np.argmin(cost[i - 1, :j]))
+            df.loc[df_curve.index, "time"] = samples[assigned]
+        return df
 
     @override
     def datasets(self) -> dict[str, DataSet]:
@@ -69,17 +143,19 @@ class FDA1995(GlimepirideSimulationExperiment):
         # are glimepiride equivalents (recovery x dose), M1+M2 in serum is in
         # nmol/ml
         molecular_weights = {
-            "glimepiride": self.Mr.gli,
-            "glimepiride-M1": self.Mr.m1,
-            "glimepiride-M2": self.Mr.m2,
-            "urine_M1+M2": self.Mr.gli,
-            "feces_glimepiride": self.Mr.gli,
-            "feces_glimepiride-M1": self.Mr.gli,
-            "feces_glimepiride-M2": self.Mr.gli,
-            "feces_M1+M2": self.Mr.gli,
+            "glimepiride": self.Mr["gli"],
+            "glimepiride-M1": self.Mr["gli_m1"],
+            "glimepiride-M2": self.Mr["gli_m2"],
+            "urine_M1+M2": self.Mr["gli"],
+            "feces_glimepiride": self.Mr["gli"],
+            "feces_glimepiride-M1": self.Mr["gli"],
+            "feces_glimepiride-M2": self.Mr["gli"],
+            "feces_M1+M2": self.Mr["gli"],
         }
-        for fig_id in ["Fig1", "Fig2", "Tab3A"]:
+        for fig_id in ["Fig1", "Fig2", "Tab3"]:
             df = self.load_dataframe(fig_id)
+            if fig_id == "Fig1":
+                df = self.sampling_times(df, self.times)
             for label, df_label in df.groupby("label"):
                 name = str(label).rsplit("_", 1)[0]
                 if name not in molecular_weights and name != "M1+M2":
@@ -128,6 +204,7 @@ class FDA1995(GlimepirideSimulationExperiment):
         mappings = {}
         for route in self.colors:
             for sid, (name, key) in self.info.items():
+                tissue = Tissue.URINE if "urine" in name else Tissue.SERUM
                 mappings[f"fm_fda1995_{route}_{key}"] = FitMapping(
                     self,
                     reference=FitData(
@@ -141,7 +218,7 @@ class FDA1995(GlimepirideSimulationExperiment):
                         self, task=f"task_GLI1_{route}", xid="time", yid=sid
                     ),
                     metadata=PKPDMappingMetaData(
-                        tissue=Tissue.URINE if "urine" in name else Tissue.SERUM,
+                        tissue=tissue,
                         route=Route(route),
                         application_form=ApplicationForm.TABLET
                         if route == "po"
@@ -204,7 +281,7 @@ class FDA1995(GlimepirideSimulationExperiment):
 
         for route, color in self.colors.items():
             for k, substance in enumerate(["gli", "m1", "m2", "m1_m2"]):
-                sid = f"[Cve_{substance}]"
+                sid = self.plasma_id(substance)
                 name = self.info[sid][0]
                 plots[k].add_data(
                     task=f"task_GLI1_{route}",
@@ -241,7 +318,7 @@ class FDA1995(GlimepirideSimulationExperiment):
             plots[0].add_data(
                 task=f"task_GLI1_{route}",
                 xid="time",
-                yid="Aurine_m1_m2",
+                yid="Aurine_gli_m1_m2",
                 label=f"Sim 1mg {route.upper()}",
                 color=color,
             )
@@ -275,7 +352,7 @@ class FDA1995(GlimepirideSimulationExperiment):
             "m1_m2": "tab:brown",
         }
         for substance, color in colors.items():
-            sid = f"Afeces_{substance}"
+            sid = f"Afeces_{self.substance_ids[substance]}"
             name = self.info_feces[sid][0]
             label = "M1+M2" if substance == "m1_m2" else substance.upper()
             plots[0].add_data(

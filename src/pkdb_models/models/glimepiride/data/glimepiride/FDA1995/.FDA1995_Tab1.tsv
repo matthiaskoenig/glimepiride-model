@@ -1,23 +1,23 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-FDA1995	all	3.0	GLI1po	cmax	glimepiride	serum	LC MS/MS	NA	NA	87.9	NA	NA	NA	21.1	NA	NA	ng/ml	NA
-FDA1995	all	3.0	GLI1po	tmax	glimepiride	serum	LC MS/MS	NA	NA	2.7	NA	NA	NA	1.4	NA	NA	hr	NA
-FDA1995	all	3.0	GLI1po	auc_end	glimepiride	serum	LC MS/MS	24.0	hr	412.0	NA	NA	NA	233.0	NA	NA	ng*hr/ml	NA
-FDA1995	all	3.0	GLI1po	auc_inf	glimepiride	serum	LC MS/MS	NA	NA	449.0	NA	NA	NA	248.0	NA	NA	ng*hr/ml	NA
-FDA1995	all	3.0	GLI1po	clearance	glimepiride	urine	LC MS/MS	NA	NA	44.9	NA	NA	NA	16.3	NA	NA	ml/min	NA
-FDA1995	all	3.0	GLI1po	thalf	glimepiride	serum	LC MS/MS	NA	NA	3.1	NA	NA	NA	1.2	NA	NA	hr	NA
-FDA1995	all	3.0	GLI1iv	auc_end	glimepiride	serum	LC MS/MS	12.0	hr	371.0	NA	NA	NA	161.0	NA	NA	ng*hr/ml	NA
-FDA1995	all	3.0	GLI1iv	auc_inf	glimepiride	serum	LC MS/MS	NA	NA	412.0	NA	NA	NA	184.0	NA	NA	ng*hr/ml	NA
-FDA1995	all	3.0	GLI1iv	clearance	glimepiride	urine	LC MS/MS	NA	NA	47.8	NA	NA	NA	19.7	NA	NA	ml/min	NA
-FDA1995	all	3.0	GLI1iv	thalf	glimepiride	serum	LC MS/MS	NA	NA	3.4	NA	NA	NA	2.0	NA	NA	hr	NA
-FDA1995	all	3.0	GLI1po	cmax	glimepiride-M1	serum	LC MS/MS	NA	NA	20.3	NA	NA	NA	5.7	NA	NA	ng/ml	NA
-FDA1995	all	3.0	GLI1po	tmax	glimepiride-M1	serum	LC MS/MS	NA	NA	3.9	NA	NA	NA	1.9	NA	NA	hr	NA
-FDA1995	all	3.0	GLI1po	auc_end	glimepiride-M1	serum	LC MS/MS	9.0	hr	80.0	NA	NA	NA	40.0	NA	NA	ng*hr/ml	NA
-FDA1995	all	3.0	GLI1po	auc_inf	glimepiride-M1	serum	LC MS/MS	NA	NA	134.0	NA	NA	NA	46.0	NA	NA	ng*hr/ml	NA
-FDA1995	all	3.0	GLI1po	thalf	glimepiride-M1	serum	LC MS/MS	NA	NA	3.3	NA	NA	NA	1.2	NA	NA	hr	NA
-FDA1995	all	3.0	GLI1po	recovery	glimepiride-M1	urine	LC MS/MS	9.0	hr	50.0	NA	NA	NA	NA	NA	NA	percent	NA
-FDA1995	all	3.0	GLI1iv	cmax	glimepiride-M1	serum	LC MS/MS	NA	NA	24.4	NA	NA	NA	5.3	NA	NA	ng/ml	NA
-FDA1995	all	3.0	GLI1iv	tmax	glimepiride-M1	serum	LC MS/MS	NA	NA	1.6	NA	NA	NA	0.4	NA	NA	hr	NA
-FDA1995	all	3.0	GLI1iv	auc_end	glimepiride-M1	serum	LC MS/MS	12.0	hr	68.0	NA	NA	NA	33.0	NA	NA	ng*hr/ml	NA
-FDA1995	all	3.0	GLI1iv	auc_inf	glimepiride-M1	serum	LC MS/MS	NA	NA	115.0	NA	NA	NA	39.0	NA	NA	ng*hr/ml	NA
-FDA1995	all	3.0	GLI1iv	thalf	glimepiride-M1	serum	LC MS/MS	NA	NA	2.7	NA	NA	NA	1.0	NA	NA	hr	NA
-FDA1995	all	3.0	GLI1iv	recovery	glimepiride-M1	urine	LC MS/MS	12.0	hr	51.0	NA	NA	NA	NA	NA	NA	percent	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+FDA1995	all	NA	12	GLI1iv	auc_end	sample mean	NA	glimepiride	serum	LC MS/MS	auc_end_glimepiride_serum_GLI1iv_all	12.0	hr	NA	371.0	NA	161.0	46.47669666976488	0.4339622641509434	NA	NA	NA	NA	NA	ng*hr/ml	NA
+FDA1995	all	NA	12	GLI1iv	auc_end	sample mean	NA	glimepiride-M1	serum	LC MS/MS	auc_end_glimepiride_M1_serum_GLI1iv_all	9.0	hr	NA	68.0	NA	33.0	9.526279441628825	0.4852941176470588	NA	NA	NA	NA	NA	ng*hr/ml	NA
+FDA1995	all	NA	12	GLI1iv	auc_inf	sample mean	NA	glimepiride	serum	LC MS/MS	auc_inf_glimepiride_serum_GLI1iv_all	NA	NA	NA	412.0	NA	184.0	53.11622476544557	0.44660194174757284	NA	NA	NA	NA	NA	ng*hr/ml	NA
+FDA1995	all	NA	12	GLI1iv	auc_inf	sample mean	NA	glimepiride-M1	serum	LC MS/MS	auc_inf_glimepiride_M1_serum_GLI1iv_all	NA	NA	NA	115.0	NA	39.0	11.258330249197703	0.3391304347826087	NA	NA	NA	NA	NA	ng*hr/ml	NA
+FDA1995	all	NA	12	GLI1iv	clearance	sample mean	NA	glimepiride	serum	LC MS/MS	clearance_glimepiride_serum_GLI1iv_all	NA	NA	NA	47.8	NA	19.7	5.686900151517814	0.4121338912133891	NA	NA	NA	NA	NA	ml/min	NA
+FDA1995	all	NA	12	GLI1iv	cmax	sample mean	NA	glimepiride-M1	serum	LC MS/MS	cmax_glimepiride_M1_serum_GLI1iv_all	NA	NA	NA	24.4	NA	5.3	1.5299782133525084	0.21721311475409838	NA	NA	NA	NA	NA	ng/ml	NA
+FDA1995	all	NA	12	GLI1iv	recovery	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	recovery_glimepiride_M1_glimepiride_M2_urine_GLI1iv_all	48.0	hr	NA	51.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	Ae0-48 of M1 plus M2 as percent of the dose, corrected for the molecular weight (footnote d)
+FDA1995	all	NA	12	GLI1iv	thalf	sample mean	NA	glimepiride	serum	LC MS/MS	thalf_glimepiride_serum_GLI1iv_all	NA	NA	NA	3.4	NA	2.0	0.5773502691896258	0.5882352941176471	NA	NA	NA	NA	NA	hr	NA
+FDA1995	all	NA	12	GLI1iv	thalf	sample mean	NA	glimepiride-M1	serum	LC MS/MS	thalf_glimepiride_M1_serum_GLI1iv_all	NA	NA	NA	2.7	NA	1.0	0.2886751345948129	0.37037037037037035	NA	NA	NA	NA	NA	hr	NA
+FDA1995	all	NA	12	GLI1iv	tmax	sample mean	NA	glimepiride-M1	serum	LC MS/MS	tmax_glimepiride_M1_serum_GLI1iv_all	NA	NA	NA	1.6	NA	0.4	0.11547005383792516	0.25	NA	NA	NA	NA	NA	hr	NA
+FDA1995	all	NA	12	GLI1po	auc_end	sample mean	NA	glimepiride	serum	LC MS/MS	auc_end_glimepiride_serum_GLI1po_all	24.0	hr	NA	412.0	NA	233.0	67.2613063605914	0.5655339805825242	NA	NA	NA	NA	NA	ng*hr/ml	NA
+FDA1995	all	NA	12	GLI1po	auc_end	sample mean	NA	glimepiride-M1	serum	LC MS/MS	auc_end_glimepiride_M1_serum_GLI1po_all	12.0	hr	NA	80.0	NA	40.0	11.547005383792516	0.5	NA	NA	NA	NA	NA	ng*hr/ml	NA
+FDA1995	all	NA	12	GLI1po	auc_inf	sample mean	NA	glimepiride	serum	LC MS/MS	auc_inf_glimepiride_serum_GLI1po_all	NA	NA	NA	449.0	NA	248.0	71.5914333795136	0.5523385300668151	NA	NA	NA	NA	NA	ng*hr/ml	NA
+FDA1995	all	NA	12	GLI1po	auc_inf	sample mean	NA	glimepiride-M1	serum	LC MS/MS	auc_inf_glimepiride_M1_serum_GLI1po_all	NA	NA	NA	134.0	NA	46.0	13.279056191361393	0.34328358208955223	NA	NA	NA	NA	NA	ng*hr/ml	NA
+FDA1995	all	NA	12	GLI1po	clearance	sample mean	NA	glimepiride	serum	LC MS/MS	clearance_glimepiride_serum_GLI1po_all	NA	NA	NA	44.9	NA	16.3	4.70540469389545	0.3630289532293987	NA	NA	NA	NA	NA	ml/min	NA
+FDA1995	all	NA	12	GLI1po	cmax	sample mean	NA	glimepiride	serum	LC MS/MS	cmax_glimepiride_serum_GLI1po_all	NA	NA	NA	87.9	NA	21.1	6.091045339950552	0.24004550625711035	NA	NA	NA	NA	NA	ng/ml	NA
+FDA1995	all	NA	12	GLI1po	cmax	sample mean	NA	glimepiride-M1	serum	LC MS/MS	cmax_glimepiride_M1_serum_GLI1po_all	NA	NA	NA	20.3	NA	5.7	1.6454482671904336	0.28078817733990147	NA	NA	NA	NA	NA	ng/ml	NA
+FDA1995	all	NA	12	GLI1po	recovery	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	LC MS/MS	recovery_glimepiride_M1_glimepiride_M2_urine_GLI1po_all	48.0	hr	NA	50.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	Ae0-48 of M1 plus M2 as percent of the dose, corrected for the molecular weight (footnote d)
+FDA1995	all	NA	12	GLI1po	thalf	sample mean	NA	glimepiride	serum	LC MS/MS	thalf_glimepiride_serum_GLI1po_all	NA	NA	NA	3.1	NA	1.2	0.34641016151377546	0.3870967741935484	NA	NA	NA	NA	NA	hr	NA
+FDA1995	all	NA	12	GLI1po	thalf	sample mean	NA	glimepiride-M1	serum	LC MS/MS	thalf_glimepiride_M1_serum_GLI1po_all	NA	NA	NA	3.3	NA	1.2	0.34641016151377546	0.36363636363636365	NA	NA	NA	NA	NA	hr	NA
+FDA1995	all	NA	12	GLI1po	tmax	sample mean	NA	glimepiride	serum	LC MS/MS	tmax_glimepiride_serum_GLI1po_all	NA	NA	NA	2.7	NA	1.4	0.40414518843273806	0.5185185185185185	NA	NA	NA	NA	NA	hr	NA
+FDA1995	all	NA	12	GLI1po	tmax	sample mean	NA	glimepiride-M1	serum	LC MS/MS	tmax_glimepiride_M1_serum_GLI1po_all	NA	NA	NA	3.9	NA	1.9	0.5484827557301445	0.48717948717948717	NA	NA	NA	NA	NA	hr	NA

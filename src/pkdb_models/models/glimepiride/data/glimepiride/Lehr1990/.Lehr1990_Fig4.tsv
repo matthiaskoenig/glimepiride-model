@@ -1,51 +1,51 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	0.25	hr	NA	28.7104903890517	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	0.5	hr	NA	196.593692718634	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	0.75	hr	NA	348.905112334474	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	1.0	hr	NA	345.985404467873	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	1.25	hr	NA	260.340632955696	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	1.5	hr	NA	200.973254518536	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	2.0	hr	NA	120.681288186997	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	2.5	hr	NA	84.6715281314416	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	3.0	hr	NA	77.8588912931071	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	3.5	hr	NA	48.1751797989237	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	4.0	hr	NA	33.0900521889539	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	5.0	hr	NA	30.656932599315	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3	6.0	hr	NA	20.9245878943791	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	0.5	hr	NA	9.73238925614242	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	0.75	hr	NA	33.5766404659165	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	1.0	hr	NA	57.420936226897	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	1.25	hr	NA	83.6983070263099	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	1.5	hr	NA	89.5377227595128	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	2.0	hr	NA	85.6447937877797	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	2.5	hr	NA	73.965962321374	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	3.0	hr	NA	76.8856701879754	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	3.5	hr	NA	45.7421047604913	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	4.0	hr	NA	40.8759101324201	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	5.0	hr	NA	34.0632732940855	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	6.0	hr	NA	19.9513667892474	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	7.0	hr	NA	12.1654642945748	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	1.0	hr	NA	8.27253532284171	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	1.25	hr	NA	14.1119510560445	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	1.5	hr	NA	16.0583932663079	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	2.0	hr	NA	23.8442957609805	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	2.5	hr	NA	27.250636455751	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	3.0	hr	NA	32.6034193607848	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	3.5	hr	NA	28.2238575608827	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	4.0	hr	NA	21.4112207225481	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	5.0	hr	NA	19.4647339610783	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	6.0	hr	NA	13.6253182278755	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	7.0	hr	NA	9.73238925614242	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	8.0	hr	NA	8.27253532284171	NA	NA	NA	ng/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	1.0	hr	NA	0.12923162122199977	NA	NA	NA	nmol/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	1.25	hr	NA	0.19231633367040285	NA	NA	NA	nmol/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	1.5	hr	NA	0.20758140197348107	NA	NA	NA	nmol/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	2.0	hr	NA	0.21485291469467513	NA	NA	NA	nmol/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	2.5	hr	NA	0.19834357162539423	NA	NA	NA	nmol/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	3.0	hr	NA	0.21438863324505103	NA	NA	NA	nmol/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	3.5	hr	NA	0.1445028804256165	NA	NA	NA	nmol/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	4.0	hr	NA	0.12181153891813619	NA	NA	NA	nmol/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	5.0	hr	NA	0.10462537697490071	NA	NA	NA	nmol/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	6.0	hr	NA	0.0655536610417848	NA	NA	NA	nmol/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	7.0	hr	NA	0.04270755905109669	NA	NA	NA	nmol/ml	NA
-Lehr1990	NA	all	1.0	GLI3	concentration	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	8.0	hr	NA	0.015890386713103555	NA	NA	NA	nmol/ml	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	0.5	hr	9.73238925614242	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	0.75	hr	33.5766404659165	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	1.0	hr	57.420936226897	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	1.25	hr	83.6983070263099	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	1.5	hr	89.5377227595128	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	2.0	hr	85.6447937877797	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	2.5	hr	73.965962321374	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	3.0	hr	76.8856701879754	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	3.5	hr	45.7421047604913	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	4.0	hr	40.8759101324201	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	5.0	hr	34.0632732940855	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	6.0	hr	19.9513667892474	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI3	7.0	hr	12.1654642945748	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	1.0	hr	8.27253532284171	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	1.25	hr	14.1119510560445	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	1.5	hr	16.0583932663079	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	2.0	hr	23.8442957609805	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	2.5	hr	27.250636455751	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	3.0	hr	32.6034193607848	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	3.5	hr	28.2238575608827	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	4.0	hr	21.4112207225481	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	5.0	hr	19.4647339610783	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	6.0	hr	13.6253182278755	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	7.0	hr	9.73238925614242	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M2	serum	HPLC	glimepiride-M2_GLI3	8.0	hr	8.27253532284171	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	0.25	hr	28.7104903890517	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	0.5	hr	196.593692718634	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	0.75	hr	348.905112334474	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	1.0	hr	345.985404467873	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	1.25	hr	260.340632955696	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	1.5	hr	200.973254518536	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	2.0	hr	120.681288186997	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	2.5	hr	84.6715281314416	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	3.0	hr	77.8588912931071	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	3.5	hr	48.1751797989237	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	4.0	hr	33.0900521889539	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	5.0	hr	30.656932599315	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride	serum	HPLC	glimepiride_GLI3	6.0	hr	20.9245878943791	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	1.0	hr	0.12923162122199977	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	1.25	hr	0.19231633367040285	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	1.5	hr	0.20758140197348107	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	2.0	hr	0.21485291469467513	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	2.5	hr	0.19834357162539423	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	3.0	hr	0.21438863324505103	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	3.5	hr	0.1445028804256165	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	4.0	hr	0.12181153891813619	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	5.0	hr	0.10462537697490071	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	6.0	hr	0.0655536610417848	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	7.0	hr	0.04270755905109669	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.
+Lehr1990	NA	all	1	GLI3	concentration	NA	NA	glimepiride-M1+glimepiride-M2	serum	HPLC	M1+M2_GLI3	8.0	hr	0.015890386713103555	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nmol/ml	Computed by the curator, not plotted: M1/506.6 + M2/520.6 (g/mol) of the digitized Fig4 values at the same time; M1 is not plotted at 8 h (below its detection limit of 10 ng/ml), the 8 h value is M2 only.

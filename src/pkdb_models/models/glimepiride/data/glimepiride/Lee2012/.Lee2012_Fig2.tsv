@@ -1,13 +1,37 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	0.0	hr	NA	0.0	NA	NA	NA	ng/ml	NA
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	0.5	hr	NA	25.7943925233644	50.4672897196261	24.6728971962617	NA	ng/ml	NA
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	1.0	hr	NA	84.6728971962616	150.841121495327	66.1682242990654	NA	ng/ml	NA
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	1.5	hr	NA	121.121495327102	206.355140186915	85.233644859813	NA	ng/ml	NA
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	2.0	hr	NA	155.887850467289	252.33644859813	96.448598130841	NA	ng/ml	NA
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	2.5	hr	NA	173.271028037383	261.869158878504	88.598130841121	NA	ng/ml	NA
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	3.0	hr	NA	183.925233644859	255.700934579439	71.77570093458	NA	ng/ml	NA
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	4.0	hr	NA	153.644859813084	214.766355140186	61.121495327102	NA	ng/ml	NA
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	6.0	hr	NA	49.9065420560747	74.018691588785	24.1121495327103	NA	ng/ml	NA
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	8.0	hr	NA	22.9906542056074	34.2056074766355	11.2149532710281	NA	ng/ml	NA
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	10.0	hr	NA	14.5794392523364	24.6728971962616	10.0934579439252	NA	ng/ml	NA
-Lee2012	NA	group1	22.0	GLI2	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	12.0	hr	NA	10.0934579439252	19.0654	8.9719420560748	NA	ng/ml	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	0.5	hr	NA	25.7943925233644	NA	24.6728971962617	5.260279356811327	0.9565217391304387	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	1.0	hr	NA	84.6728971962616	NA	66.1682242990654	14.107112820539452	0.7814569536423847	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	1.5	hr	NA	121.121495327102	NA	85.233644859813	18.171874141711825	0.7037037037037077	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	2.0	hr	NA	155.887850467289	NA	96.448598130841	20.562910212989692	0.6187050359712251	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	2.5	hr	NA	173.271028037383	NA	88.598130841121	18.8891849630951	0.5113268608414216	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	3.0	hr	NA	183.925233644859	NA	71.77570093458	15.302630856178514	0.3902439024390292	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	4.0	hr	NA	153.644859813084	NA	61.121495327102	13.03114658846424	0.3978102189780972	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	6.0	hr	NA	49.9065420560747	NA	24.1121495327103	5.140727553247434	0.4831460674157314	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	8.0	hr	NA	22.9906542056074	NA	11.2149532710281	2.3910360712778873	0.4878048780487849	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	10.0	hr	NA	14.5794392523364	NA	10.0934579439252	2.151932464150079	0.6923076923076923	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	group1	NA	22	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_group1	12.0	hr	NA	10.0934579439252	NA	8.9719420560748	1.9128244734561757	0.8888868518518581	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	0.0	hr	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	0.5	hr	11.214953271028	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	1.0	hr	26.3551401869158	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	1.5	hr	43.1775700934579	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	2.0	hr	63.3644859813084	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	2.5	hr	126.728971962616	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	3.0	hr	195.700934579439	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	4.0	hr	268.03738317757	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	6.0	hr	197.943925233644	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	8.0	hr	169.906542056074	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	10.0	hr	151.401869158878	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S21	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S21	12.0	hr	140.747663551401	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	0.0	hr	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	0.5	hr	6.16822429906542	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	1.0	hr	19.626168224299	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	1.5	hr	34.2056074766355	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	2.0	hr	53.8317757009345	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	2.5	hr	97.0093457943925	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	3.0	hr	160.934579439252	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	4.0	hr	154.766355140186	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	6.0	hr	75.1401869158878	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	8.0	hr	40.3738317757009	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	10.0	hr	23.5514018691588	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Lee2012	all	S23	1	GLI2	concentration	NA	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI2_S23	12.0	hr	16.822429906542	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA

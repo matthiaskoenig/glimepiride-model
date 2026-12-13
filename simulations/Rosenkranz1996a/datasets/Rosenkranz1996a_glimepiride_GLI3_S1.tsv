@@ -1,10 +1,10 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	mean_unit	value_unit	count_unit
-Rosenkranz1996a	S1		1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3_S1	0.5	hr	4.360044264019824e-05					Fig1B	ng/ml	mole/meter^3	dimensionless
-Rosenkranz1996a	S1		1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3_S1	1.0	hr	0.0004454439669946516					Fig1B	ng/ml	mole/meter^3	dimensionless
-Rosenkranz1996a	S1		1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3_S1	1.5	hr	0.0005698622505097571					Fig1B	ng/ml	mole/meter^3	dimensionless
-Rosenkranz1996a	S1		1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3_S1	2.0	hr	0.00028714123394894174					Fig1B	ng/ml	mole/meter^3	dimensionless
-Rosenkranz1996a	S1		1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3_S1	2.5	hr	0.00014781667154319816					Fig1B	ng/ml	mole/meter^3	dimensionless
-Rosenkranz1996a	S1		1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3_S1	3.0	hr	8.290116734571152e-05					Fig1B	ng/ml	mole/meter^3	dimensionless
-Rosenkranz1996a	S1		1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3_S1	4.0	hr	4.6994708986261766e-05					Fig1B	ng/ml	mole/meter^3	dimensionless
-Rosenkranz1996a	S1		1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3_S1	5.0	hr	2.6927038271374762e-05					Fig1B	ng/ml	mole/meter^3	dimensionless
-Rosenkranz1996a	S1		1.0	GLI3	concentration	glimepiride	serum	HPLC	glimepiride_GLI3_S1	7.0	hr	1.299898579941123e-05					Fig1B	ng/ml	mole/meter^3	dimensionless
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+Rosenkranz1996a	single_group3	S1	1	dimensionless	GLI3	concentration			glimepiride	serum	HPLC	glimepiride_GLI3_S1	0.5	hr	4.418934563895185e-05	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Rosenkranz1996a	single_group3	S1	1	dimensionless	GLI3	concentration			glimepiride	serum	HPLC	glimepiride_GLI3_S1	1.0	hr	0.0004390399008593279	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Rosenkranz1996a	single_group3	S1	1	dimensionless	GLI3	concentration			glimepiride	serum	HPLC	glimepiride_GLI3_S1	1.5	hr	0.0005564433283871704	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Rosenkranz1996a	single_group3	S1	1	dimensionless	GLI3	concentration			glimepiride	serum	HPLC	glimepiride_GLI3_S1	2.0	hr	0.00029085883868442937	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Rosenkranz1996a	single_group3	S1	1	dimensionless	GLI3	concentration			glimepiride	serum	HPLC	glimepiride_GLI3_S1	2.5	hr	0.00014502176855218747	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Rosenkranz1996a	single_group3	S1	1	dimensionless	GLI3	concentration			glimepiride	serum	HPLC	glimepiride_GLI3_S1	3.0	hr	8.505633733918177e-05	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Rosenkranz1996a	single_group3	S1	1	dimensionless	GLI3	concentration			glimepiride	serum	HPLC	glimepiride_GLI3_S1	4.0	hr	4.6146069431082555e-05	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Rosenkranz1996a	single_group3	S1	1	dimensionless	GLI3	concentration			glimepiride	serum	HPLC	glimepiride_GLI3_S1	5.0	hr	2.7169925155314954e-05	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		
+Rosenkranz1996a	single_group3	S1	1	dimensionless	GLI3	concentration			glimepiride	serum	HPLC	glimepiride_GLI3_S1	7.0	hr	1.2620868459243075e-05	mole/meter^3				ng/ml		ng/ml					ng/ml		dimensionless		

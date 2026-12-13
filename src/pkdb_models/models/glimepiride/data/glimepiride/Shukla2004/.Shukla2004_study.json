@@ -1,0 +1,22 @@
+{
+  "study": "Shukla2004",
+  "collected": "2024-11-28",
+  "dating": "git",
+  "dating_commit": "4cbfe6bf4f81e513f52a9d59f1f6a15f8b8f88d2",
+  "updated": "2026-10-25",
+  "released": "2024-12-13",
+  "pkdb_id": "PKDB00955",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Shukla2004_Fig1.tsv": "ad39d1a98e807d6faa2b127eebdebbf90bc5381ff861ffad877c36580dc2cf12",
+    ".Shukla2004_Fig2.tsv": "9a0f52d96eb3f00e5cc177f28489faddfbba88b63ae8da1b3a7e6056f40f8082",
+    ".Shukla2004_Tab1.tsv": "63598fb6818668e781c1da55aceb99f2d6b80f149e253b5c08e2c7100c768aeb",
+    ".Shukla2004_Tab2.tsv": "81e4dc6a516d6c5c21940427bad71b6e8d63d498262e3ac5b5c635a0700130ea",
+    ".Shukla2004_TabGroups.tsv": "1d235ee24c0a4394fe4b50e7180d89e3946c1dab3655ba3fc374c8264ffc7e5e",
+    ".Shukla2004_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Shukla2004_TabInterventions.tsv": "6b57f956db513e018b04780846251d79099a70f4e8517e2acafa782567afd414"
+  },
+  "versions": {}
+}

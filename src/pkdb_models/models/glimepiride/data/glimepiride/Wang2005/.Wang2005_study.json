@@ -1,0 +1,20 @@
+{
+  "study": "Wang2005",
+  "collected": "2024-11-28",
+  "dating": "git",
+  "dating_commit": "9b8fe794c9db0c6158be8116cc1310b592c6eea1",
+  "updated": "2026-10-25",
+  "released": "2024-12-13",
+  "pkdb_id": "PKDB00957",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Wang2005_Fig1.tsv": "658316ed0c0a42e8ee8cedf8c71a233be54af62fb5bb0e452bb5baa4c9f8a40c",
+    ".Wang2005_Tab1.tsv": "1336c88876810d6dbc5fef5b89cddff2c32e6ee8a0184511f047854fff2be2a3",
+    ".Wang2005_TabGroups.tsv": "e76e901c680525f89d9e8c2dc3712652f6edb8820739fdea0897103892084ca1",
+    ".Wang2005_TabIndividuals.tsv": "f9bdbefd9edcaccd54138e519a863704c31f7702b06eaee85f3a60acece25e1c",
+    ".Wang2005_TabInterventions.tsv": "0508536049a914b4748a6f290b267d1017eba8d994db131da85fbaf4353250d6"
+  },
+  "versions": {}
+}

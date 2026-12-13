@@ -1,9 +1,10 @@
 {
   "experiment_id": "GlimepirideBodyweightScan",
-  "base_path": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride",
+  "engine": "core",
+  "base_path": "../../../src/pkdb_models/models/glimepiride",
   "data_path": [
-    "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/data/glimepiride",
-    "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/data/dapagliflozin"
+    "../../../src/pkdb_models/models/glimepiride/data/glimepiride",
+    "../../../src/pkdb_models/models/glimepiride/data/dapagliflozin"
   ],
   "models": {
     "model": {
@@ -12,23 +13,23 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml",
-        "path": "/home/mkoenig/git/glimepiride-model/src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml",
+        "source": "../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml",
+        "path": "../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml",
         "content": null
       },
       "base_path": null,
       "changes": {},
       "selections": [
         "Afeces_gli",
-        "Afeces_m1",
-        "Afeces_m2",
-        "Aurine_m1",
-        "Aurine_m2",
+        "Afeces_gli_m1",
+        "Afeces_gli_m2",
+        "Aurine_gli_m1",
+        "Aurine_gli_m2",
         "BW",
+        "Carm_gli",
+        "Carm_gli_m1",
+        "Carm_gli_m2",
         "PODOSE_gli",
-        "[Cve_gli]",
-        "[Cve_m1]",
-        "[Cve_m2]",
         "time"
       ],
       "parameters": {}
@@ -53,11 +54,11 @@
         "start": 0.0,
         "end": 24,
         "preinit_changes": {
-          "KI__f_renal_function": {
+          "f_renal_function": {
             "value": 1.0,
             "unit": "dimensionless"
           },
-          "f_cirrhosis": {
+          "CP_severity": {
             "value": 0.0,
             "unit": "dimensionless"
           },
@@ -186,11 +187,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_bodyweight_scan__conc__Cve_gli": {
+    "task_bodyweight_scan__Carm_gli": {
       "type": "TASK",
-      "sid": "task_bodyweight_scan__conc__Cve_gli",
-      "index": "Cve_gli",
-      "selection": "[Cve_gli]",
+      "sid": "task_bodyweight_scan__Carm_gli",
+      "index": "Carm_gli",
+      "selection": "Carm_gli",
       "unit": null,
       "task": "task_bodyweight_scan",
       "dataset": null,
@@ -199,11 +200,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_bodyweight_scan__conc__Cve_m1": {
+    "task_bodyweight_scan__Carm_gli_m1": {
       "type": "TASK",
-      "sid": "task_bodyweight_scan__conc__Cve_m1",
-      "index": "Cve_m1",
-      "selection": "[Cve_m1]",
+      "sid": "task_bodyweight_scan__Carm_gli_m1",
+      "index": "Carm_gli_m1",
+      "selection": "Carm_gli_m1",
       "unit": null,
       "task": "task_bodyweight_scan",
       "dataset": null,
@@ -212,11 +213,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_bodyweight_scan__conc__Cve_m2": {
+    "task_bodyweight_scan__Carm_gli_m2": {
       "type": "TASK",
-      "sid": "task_bodyweight_scan__conc__Cve_m2",
-      "index": "Cve_m2",
-      "selection": "[Cve_m2]",
+      "sid": "task_bodyweight_scan__Carm_gli_m2",
+      "index": "Carm_gli_m2",
+      "selection": "Carm_gli_m2",
       "unit": null,
       "task": "task_bodyweight_scan",
       "dataset": null,
@@ -225,11 +226,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_bodyweight_scan__Aurine_m1": {
+    "task_bodyweight_scan__Aurine_gli_m1": {
       "type": "TASK",
-      "sid": "task_bodyweight_scan__Aurine_m1",
-      "index": "Aurine_m1",
-      "selection": "Aurine_m1",
+      "sid": "task_bodyweight_scan__Aurine_gli_m1",
+      "index": "Aurine_gli_m1",
+      "selection": "Aurine_gli_m1",
       "unit": null,
       "task": "task_bodyweight_scan",
       "dataset": null,
@@ -238,11 +239,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_bodyweight_scan__Aurine_m2": {
+    "task_bodyweight_scan__Aurine_gli_m2": {
       "type": "TASK",
-      "sid": "task_bodyweight_scan__Aurine_m2",
-      "index": "Aurine_m2",
-      "selection": "Aurine_m2",
+      "sid": "task_bodyweight_scan__Aurine_gli_m2",
+      "index": "Aurine_gli_m2",
+      "selection": "Aurine_gli_m2",
       "unit": null,
       "task": "task_bodyweight_scan",
       "dataset": null,
@@ -264,11 +265,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_bodyweight_scan__Afeces_m1": {
+    "task_bodyweight_scan__Afeces_gli_m1": {
       "type": "TASK",
-      "sid": "task_bodyweight_scan__Afeces_m1",
-      "index": "Afeces_m1",
-      "selection": "Afeces_m1",
+      "sid": "task_bodyweight_scan__Afeces_gli_m1",
+      "index": "Afeces_gli_m1",
+      "selection": "Afeces_gli_m1",
       "unit": null,
       "task": "task_bodyweight_scan",
       "dataset": null,
@@ -277,11 +278,11 @@
       "parameters": {},
       "sel": null
     },
-    "task_bodyweight_scan__Afeces_m2": {
+    "task_bodyweight_scan__Afeces_gli_m2": {
       "type": "TASK",
-      "sid": "task_bodyweight_scan__Afeces_m2",
-      "index": "Afeces_m2",
-      "selection": "Afeces_m2",
+      "sid": "task_bodyweight_scan__Afeces_gli_m2",
+      "index": "Afeces_gli_m2",
+      "selection": "Afeces_gli_m2",
       "unit": null,
       "task": "task_bodyweight_scan",
       "dataset": null,

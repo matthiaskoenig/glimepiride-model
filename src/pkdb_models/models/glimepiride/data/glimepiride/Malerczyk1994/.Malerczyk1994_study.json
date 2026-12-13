@@ -1,0 +1,23 @@
+{
+  "study": "Malerczyk1994",
+  "collected": "2024-10-18",
+  "dating": "git",
+  "dating_commit": "c1a212236a52a5556d66c1bcf04eb1e81f7cd813",
+  "updated": "2026-10-25",
+  "released": "2024-10-11",
+  "pkdb_id": "PKDB00906",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Malerczyk1994_Fig1.tsv": "ccf03e943df518445b2366f3e50027fbfaf7ec0189faad0dd502025453b52bc1",
+    ".Malerczyk1994_Fig2.tsv": "ccefd1d03745ebdb1750abb9260ed32dfc2a9366852fa03de3c81c647025b97e",
+    ".Malerczyk1994_Fig4.tsv": "c60a9e4df06171caa3c0d454cd6b898e6c76f6a58b6681b08a3283ff2666a1aa",
+    ".Malerczyk1994_Fig6.tsv": "93b192271cfdd3c7076ba4e41649b62ebc6e14c853d0d34a11d8d0edc3e5a1b2",
+    ".Malerczyk1994_Tab1.tsv": "276ca8fb059a148244bc4e9631ecb0adbc6a7263ac0824cfe7ee8c3b416bd5c6",
+    ".Malerczyk1994_TabGroups.tsv": "c2503581d36f490119aea09e1d88a668071eec8f9cb5975f5b9493c85bc22c09",
+    ".Malerczyk1994_TabIndividuals.tsv": "e4348fe298d0acf8537343df0159ea9e962d1f427f6dc806fc292326e2d47e89",
+    ".Malerczyk1994_TabInterventions.tsv": "9f91868e0c665ffc6530b1a7e5e6d3b25b519a80563b11c0822a6483f07c524a"
+  },
+  "versions": {}
+}

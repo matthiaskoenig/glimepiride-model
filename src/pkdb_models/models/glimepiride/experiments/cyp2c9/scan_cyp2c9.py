@@ -16,11 +16,10 @@ from typing import ClassVar, NamedTuple, override
 
 import numpy as np
 import pandas as pd
-from pkpdsim.experiment import to_sid
-from pkpdsim.run import create_simulator
 from sbmlsim import Q
 from sbmlsim.data import Data
 from sbmlsim.experiment import ExperimentRunner
+from sbmlsim.experiment.sids import to_sid
 from sbmlsim.simulation import Dimension, Scan, Simulation
 
 from pkdb_models.models.glimepiride import (
@@ -75,10 +74,10 @@ TABLE_PARAMETERS: list[str] = [
     "lambda_z",
     "cl_f",
     "vz_f",
-    "Aurine_m1",
-    "Afeces_m1",
-    "Aurine_m2",
-    "Afeces_m2",
+    "Aurine_gli_m1",
+    "Afeces_gli_m1",
+    "Aurine_gli_m2",
+    "Afeces_gli_m2",
     "cl_renal",
     "cl_fecal",
     "cl_total",
@@ -191,8 +190,8 @@ class GlimepirideCYP2C9Scan(GlimepirideSimulationExperiment):
             preinit_changes={
                 **self.default_changes(),
                 "PODOSE_gli": Q(4, "mg"),
-                "KI__f_renal_function": Q(1.0, "dimensionless"),
-                "f_cirrhosis": Q(0.0, "dimensionless"),
+                "f_renal_function": Q(1.0, "dimensionless"),
+                "CP_severity": Q(0.0, "dimensionless"),
             },
         )
 
@@ -233,16 +232,16 @@ class GlimepirideCYP2C9Scan(GlimepirideSimulationExperiment):
                 "time",
                 "PODOSE_gli",
                 # venous plasma
-                "[Cve_gli]",
-                "[Cve_m1]",
-                "[Cve_m2]",
+                "Carm_gli",
+                "Carm_gli_m1",
+                "Carm_gli_m2",
                 # urine
-                "Aurine_m1",
-                "Aurine_m2",
+                "Aurine_gli_m1",
+                "Aurine_gli_m2",
                 # feces
                 "Afeces_gli",
-                "Afeces_m1",
-                "Afeces_m2",
+                "Afeces_gli_m1",
+                "Afeces_gli_m2",
                 "LI__f_cyp2c9",
             ]
         )
@@ -290,7 +289,7 @@ def run_cyp2c9_scan(output_dir: Path) -> dict[str, Path]:
         experiment_classes=[GlimepirideCYP2C9Scan],
         data_path=DATA_PATHS,
         base_path=GLIMEPIRIDE_PATH,
-        simulator=create_simulator(MODEL.simulator),
+        simulator=MODEL.simulator.simulator(1),
         on_error="raise",
     )
     experiment = runner.experiments[GlimepirideCYP2C9Scan.__name__]

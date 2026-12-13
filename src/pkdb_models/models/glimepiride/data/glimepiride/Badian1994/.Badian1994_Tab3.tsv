@@ -1,4 +1,4 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-Badian1994	all	12	GLI1po, GLI1iv	bioavailability	glimepiride	serum	HPLC	NA	NA	107	NA	87	130	NA	NA	NA	dimensionless	bioavailability, ratio of oral to iv data, AUC glimepiride
-Badian1994	all	12	GLI1po, GLI1iv	bioavailability	glimepiride-M1	serum	HPLC	NA	NA	109	NA	92	129	NA	NA	NA	dimensionless	bioavailability, ratio of oral to iv data, AUC M1
-Badian1994	all	12	GLI1po, GLI1iv	bioavailability	glimepiride	urine	HPLC	NA	NA	97	NA	93	102	NA	NA	NA	dimensionless	bioavailability, ratio of oral to iv data, urinary recovery
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Badian1994	all	NA	12	GLI1iv,GLI1po	bioavailability	sample mean	NA	glimepiride	serum	HPLC	bioavailability_glimepiride_serum_GLI1iv_GLI1po_all	NA	NA	NA	107.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	90% CI 87-130, point estimate of the ratio of oral to intravenous AUDC of glimepiride
+Badian1994	all	NA	12	GLI1iv,GLI1po	bioavailability	sample mean	NA	glimepiride	urine	HPLC	bioavailability_glimepiride_urine_GLI1iv_GLI1po_all	NA	NA	NA	97.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	90% CI 93-102, point estimate of the ratio of oral to intravenous urinary recovery
+Badian1994	all	NA	12	GLI1iv,GLI1po	bioavailability	sample mean	NA	glimepiride-M1	serum	HPLC	bioavailability_glimepiride_M1_serum_GLI1iv_GLI1po_all	NA	NA	NA	109.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	90% CI 92-129, point estimate of the ratio of oral to intravenous AUDC of metabolite M1

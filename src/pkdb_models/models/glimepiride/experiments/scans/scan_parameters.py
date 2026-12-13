@@ -1,7 +1,7 @@
 """Parameter scans of glimepiride (renal function and cirrhosis).
 
-The renal function and the degree of cirrhosis are scanned after a single oral
-dose of 4 mg glimepiride. The matplotlib figures show the timecourses of the
+The renal function and the Child-Pugh severity of cirrhosis are scanned after a single oral
+dose of 4 mg glimepiride. The figures show the timecourses of the
 scans and the pharmacokinetic parameters of glimepiride over the scanned
 parameter.
 """
@@ -10,11 +10,10 @@ from typing import ClassVar, Literal, TypedDict, override
 
 import numpy as np
 import pandas as pd
-from matplotlib import colormaps
-from matplotlib import pyplot as plt
-from pkpdsim.scan import point_band, point_timecourse
 from sbmlsim import Q
-from sbmlsim.plot.serialization_matplotlib import FigureMPL
+from sbmlsim.engine import import_core
+from sbmlsim.plot.chart import Chart, ChartAxis
+from sbmlsim.result.scan import point_band, point_timecourse
 from sbmlsim.simulation import Dimension, Scan, Simulation
 
 from pkdb_models.models.glimepiride import MODEL
@@ -31,7 +30,7 @@ class ScanSpec(TypedDict):
     default: float
     range: np.ndarray
     scale: Literal["linear", "log"]
-    #: name of a matplotlib colormap
+    #: the name of a sequential colormap of matplotlib
     colormap: str
     units: str
     label: str
@@ -46,16 +45,19 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
     the band of their quantiles.
     """
 
-    #: PK parameters of the scans by task key, set by `figures_mpl`
+    #: PK parameters of the scans by task key, set by `charts()`
     pk_dfs: dict[str, pd.DataFrame]
 
     # Number of points in each scan
     num_points = 15
+    #: the start of the colormaps of the timecourses: the first scanned value
+    #: is drawn in a visible shade
+    colormap_start = 0.3
 
     # Defines parameter scans for 'renal_scan' and 'hepatic_scan'
     scan_map: ClassVar[dict[str, ScanSpec]] = {
         "renal_scan": {
-            "parameter": "KI__f_renal_function",
+            "parameter": "f_renal_function",
             "default": 1.0,
             "range": np.sort(
                 np.append(
@@ -69,15 +71,14 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
             "label": "Renal function",
         },
         "hepatic_scan": {
-            "parameter": "f_cirrhosis",
+            "parameter": "CP_severity",
             "default": 0.0,
-            "range": np.linspace(
-                0, 0.9, num=num_points
-            ),  # Normal to severe hepatic impairment
+            # healthy (0) to Child-Pugh C (3), every 0.1 as the cirrhosis scan
+            "range": np.linspace(0, 3, 31),
             "scale": "linear",
             "colormap": "Blues",
             "units": "dimensionless",
-            "label": "Cirrhosis degree",
+            "label": "Child-Pugh severity",
         },
     }
 
@@ -96,7 +97,7 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
                 preinit_changes={
                     **self.default_changes(),
                     "PODOSE_gli": Q(4, "mg"),
-                    "f_cirrhosis": Q(0.0, "dimensionless"),
+                    "CP_severity": Q(0.0, "dimensionless"),
                 },
             ),
             dimensions=[
@@ -120,7 +121,7 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
                 preinit_changes={
                     **self.default_changes(),
                     "PODOSE_gli": Q(4, "mg"),
-                    "KI__f_renal_function": Q(1.0, "dimensionless"),
+                    "f_renal_function": Q(1.0, "dimensionless"),
                 },
             ),
             dimensions=[
@@ -138,27 +139,27 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
         return tcscans
 
     @override
-    def figures_mpl(self) -> dict[str, FigureMPL]:
+    def charts(self) -> dict[str, Chart]:
         # Calculate PK parameters for each scenario
         self.pk_dfs = self.calculate_glimepiride_pk()
 
         return {
-            **self.figures_mpl_timecourses(),
-            **self.figures_mpl_pharmacokinetics(),
+            **self.charts_timecourses(),
+            **self.charts_pharmacokinetics(),
         }
 
-    def figures_mpl_timecourses(self) -> dict[str, FigureMPL]:
+    def charts_timecourses(self) -> dict[str, Chart]:
         """Visualize timecourse data for renal and hepatic scans."""
         sids = [
-            "[Cve_gli]",
-            "[Cve_m1]",
-            "[Cve_m2]",
-            "Aurine_m1",
-            "Aurine_m2",
-            "Afeces_m1",
-            "Afeces_m2",
+            "Carm_gli",
+            "Carm_gli_m1",
+            "Carm_gli_m2",
+            "Aurine_gli_m1",
+            "Aurine_gli_m2",
+            "Afeces_gli_m1",
+            "Afeces_gli_m2",
         ]
-        figures: dict[str, FigureMPL] = {}
+        figures: dict[str, Chart] = {}
 
         scenario_keys = {
             "scan_po_renal": self.scan_map["renal_scan"],
@@ -166,7 +167,6 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
         }
 
         for scenario_key, scan_data in scenario_keys.items():
-            cmap = colormaps[scan_data["colormap"]]
             range_values = scan_data["range"]
             rmin, rmax = range_values[0], range_values[-1]
 
@@ -174,26 +174,54 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
 
             # Subplots
             num_rows = int(np.ceil(len(sids) / 2))
-            f, axes = plt.subplots(
-                nrows=num_rows,
-                ncols=2,
-                figsize=(12, 4 * num_rows),
-                dpi=150,
+            chart = Chart(
+                12 * 72.0,
+                4 * 72.0 * num_rows,
+                rows=num_rows,
+                columns=2,
+                wspace=0.2,
+                hspace=0.3,
+                # the fonts of the matplotlib figure
+                fonts={
+                    "plot_title": 18,
+                    "title_weight": "bold",
+                    "label": 16,
+                    "label_weight": "bold",
+                    "tick": 8,
+                },
             )
-            axes = axes.flatten()
+            # the light end of the colormap is invisible on white
+            if scan_data["scale"] == "linear":
+                positions = (range_values - rmin) / (rmax - rmin)
+            else:  # "log"
+                positions = (np.log10(range_values) - np.log10(rmin)) / (
+                    np.log10(rmax) - np.log10(rmin)
+                )
+            colors = import_core().color_scale(
+                scan_data["colormap"].lower(),
+                0.0,
+                1.0,
+                [float(c) for c in positions],
+                start=self.colormap_start,
+            )
 
             for row, sid in enumerate(sids):
-                ax = axes[row]
-                for idx, value in enumerate(range_values):
-                    # Calculate color based on parameter value
-                    if scan_data["scale"] == "linear":
-                        c = (value - rmin) / (rmax - rmin)
-                    else:  # "log"
-                        c = (np.log10(value) - np.log10(rmin)) / (
-                            np.log10(rmax) - np.log10(rmin)
-                        )
-
-                    color = cmap(c)
+                ylabel = (
+                    "Concentration [mM]"
+                    if sid.startswith("Carm_")
+                    else "Amount [mmole]"
+                )
+                plot = chart.plot(
+                    row // 2,
+                    row % 2,
+                    title=f"{self.labels[sid]} - {scan_data['label']}",
+                    x=ChartAxis(label="Time [hr]"),
+                    y=ChartAxis(label=ylabel),
+                    legend=False,
+                )
+                for idx, (value, color) in enumerate(
+                    zip(range_values, colors, strict=True)
+                ):
                     run = self.uncertainty
                     if run is None:
                         time, values = point_timecourse(res, sid, dim_scan=idx)
@@ -209,42 +237,26 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
                     # the band of the draws of the reference only, the bands
                     # of all points would cover each other
                     if run is not None and np.isclose(value, scan_data["default"]):
-                        ax.fill_between(
+                        plot.area(
                             time_data,
                             lower,
                             upper,
                             color=color,
-                            alpha=self.band_alpha,
-                            linewidth=0,
+                            fill_opacity=self.band_alpha,
                         )
-                    ax.plot(time_data, values, color=color)
+                    plot.curve(time_data, values, color=color, width=1.5)
 
-                ax.set_title(f"{sid} - {scenario_key}", fontsize=18, fontweight="bold")
-                ax.set_xlabel("Time [hr]", fontsize=16, fontweight="bold")
-                ylabel = (
-                    "Concentration [mM]" if sid.startswith("[") else "Amount [mmole]"
-                )
-                ax.set_ylabel(ylabel, fontsize=16, fontweight="bold")
-                ax.tick_params(axis="both", labelsize=8)
-
-            # Remove unused subplots
-            for idx in range(len(sids), len(axes)):
-                f.delaxes(axes[idx])
-
-            f.tight_layout()
-            f.subplots_adjust(hspace=0.3, wspace=0.2)
-
-            figures[f"timecourse_{scenario_key}"] = f
+            figures[f"timecourse_{scenario_key}"] = chart
 
         return figures
 
-    def figures_mpl_pharmacokinetics(self) -> dict[str, FigureMPL]:
+    def charts_pharmacokinetics(self) -> dict[str, Chart]:
         """Plot PK parameters vs scanned values."""
         pk_parameters = {
             "glimepiride": ["auc_last", "tmax", "thalf", "cl_f"],
         }
 
-        figures: dict[str, FigureMPL] = {}
+        figures: dict[str, Chart] = {}
 
         scenario_keys = {
             "scan_po_renal": self.scan_map["renal_scan"],
@@ -253,30 +265,32 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
 
         for substance, parameters in pk_parameters.items():
             for scenario_key, scan_data in scenario_keys.items():
-                f, axes = plt.subplots(
-                    nrows=1,
-                    ncols=len(parameters),
-                    figsize=(6 * len(parameters), 6),
-                    dpi=300,
-                )
-                f.suptitle(
-                    f"PK Parameters: {substance.capitalize()} ({scenario_key.capitalize()})",
-                    fontsize=22,
-                    fontweight="bold",
-                )
-
-                axes = axes.flatten()
-
                 df = self.pk_dfs[f"task_{scenario_key}"]
                 df_sub = df[df.substance == substance]
 
                 if df_sub.empty:
                     continue
 
-                for col, pk_param in enumerate(parameters):
-                    ax = axes[col]
-                    ax.axvline(x=scan_data["default"], color="grey", linestyle="--")
+                chart = Chart(
+                    6 * 72.0 * len(parameters),
+                    6 * 72.0,
+                    title=(
+                        f"PK Parameters: {substance.capitalize()} "
+                        f"({scan_data['label']})"
+                    ),
+                    columns=len(parameters),
+                    # the fonts of the matplotlib figure
+                    fonts={
+                        "title": 22,
+                        "title_weight": "bold",
+                        "plot_title": 18,
+                        "label": 16,
+                        "label_weight": "bold",
+                        "tick": 10,
+                    },
+                )
 
+                for col, pk_param in enumerate(parameters):
                     param_values = df_sub[pk_param].to_numpy(dtype=float)
 
                     # Get unit label
@@ -287,49 +301,53 @@ class GlimepirideParameterScan(GlimepirideSimulationExperiment):
                         else ""
                     )
 
-                    # Set color based on scenario
-                    color = (
-                        "tab:green" if scenario_key == "scan_po_renal" else "tab:blue"
-                    )
-
-                    self.fill_band(ax, df_sub["value"], df_sub, pk_param, color)
-                    ax.plot(
-                        df_sub["value"],
-                        param_values,
-                        label=substance,
-                        color=color,
-                        linewidth=2,
-                    )
-
-                    # Disable scientific notation on y-axis
-                    ax.ticklabel_format(style="plain", axis="y")
-
                     # Set y-axis limits, above the band of the draws
                     upper_col = f"{pk_param}_upper"
                     if upper_col in df_sub.columns:
                         param_values = df_sub[upper_col].to_numpy(dtype=float)
                     max_val = param_values.max() if param_values.size > 0 else 1
-                    ax.set_ylim(bottom=0, top=max_val * 1.5)
 
                     # Format parameter name for title/label
                     formatted_pk = {"auc_last": "AUC", "cl_f": "CL"}.get(
                         pk_param, pk_param.capitalize()
                     )
 
-                    # Set subplot title and labels
-                    ax.set_title(formatted_pk, fontsize=18, fontweight="bold")
-                    ax.set_ylabel(
-                        f"{formatted_pk} [{unit}]", fontsize=16, fontweight="bold"
+                    plot = chart.plot(
+                        0,
+                        col,
+                        title=formatted_pk,
+                        x=ChartAxis(label=scan_data["label"], grid=True),
+                        y=ChartAxis(
+                            label=f"{formatted_pk} [{unit}]",
+                            min=0.0,
+                            max=float(max_val) * 1.5,
+                            grid=True,
+                        ),
+                        legend=len(pk_parameters) > 1,
                     )
-                    ax.set_xlabel(scan_data["label"], fontsize=16, fontweight="bold")
+                    plot.rule(
+                        scan_data["default"],
+                        orientation="vertical",
+                        color="grey",
+                        line="dashed",
+                        width=1.5,
+                    )
 
-                    # Add grid
-                    ax.grid(True, linestyle="--", alpha=0.6)
+                    # Set color based on scenario
+                    color = (
+                        "tab:green" if scenario_key == "scan_po_renal" else "tab:blue"
+                    )
 
-                    if len(pk_parameters) > 1:
-                        ax.legend()
+                    self.fill_band(plot, df_sub["value"], df_sub, pk_param, color)
+                    plot.curve(
+                        df_sub["value"].to_numpy(dtype=float),
+                        df_sub[pk_param].to_numpy(dtype=float),
+                        label=substance,
+                        color=color,
+                        width=2.0,
+                    )
 
-                figures[f"{substance}_{scenario_key}"] = f
+                figures[f"{substance}_{scenario_key}"] = chart
         return figures
 
     def calculate_glimepiride_pk(self) -> dict[str, pd.DataFrame]:

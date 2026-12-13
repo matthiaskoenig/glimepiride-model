@@ -1,13 +1,157 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	2.0	hr	NA	0.5846666666666666	NA	0.09412403164619305	NA	mg	NA
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	4.0	hr	NA	0.7199166666666668	NA	0.09400624576284262	NA	mg	NA
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	8.0	hr	NA	0.8170833333333333	NA	0.09318647808008249	NA	mg	NA
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	12.0	hr	NA	0.8369166666666666	NA	0.09951286653524155	NA	mg	NA
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	24.0	hr	NA	0.8546666666666668	NA	0.11537475171515278	NA	mg	NA
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	48.0	hr	NA	0.8548333333333334	NA	0.11595362186771979	NA	mg	NA
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	2.0	hr	NA	0.06683333333333334	NA	0.013776352158241224	NA	mg	NA
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	4.0	hr	NA	0.12875	NA	0.012955342878168416	NA	mg	NA
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	8.0	hr	NA	0.18766666666666668	NA	0.02706669652185255	NA	mg	NA
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	12.0	hr	NA	0.18908333333333335	NA	0.03377857936980811	NA	mg	NA
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	24.0	hr	NA	0.1995833333333333	NA	0.03371662210335762	NA	mg	NA
-Badian1996	NA	all	12.0	GLIM1	cumulative amount	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	48.0	hr	NA	0.19916666666666663	NA	0.033097193875376484	NA	mg	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S1	2.0	hr	0.708	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S1	4.0	hr	0.877	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S1	8.0	hr	0.981	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S1	12.0	hr	1.024	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S1	24.0	hr	1.08	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S1	48.0	hr	1.083	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S1	2.0	hr	0.092	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S1	4.0	hr	0.156	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S1	8.0	hr	0.235	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S1	12.0	hr	0.237	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S1	24.0	hr	0.266	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S1	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S1	48.0	hr	0.265	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S2	2.0	hr	0.708	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S2	4.0	hr	0.824	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S2	8.0	hr	0.907	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S2	12.0	hr	0.893	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S2	24.0	hr	0.939	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S2	48.0	hr	0.943	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S2	2.0	hr	0.074	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S2	4.0	hr	0.138	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S2	8.0	hr	0.208	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S2	12.0	hr	0.221	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S2	24.0	hr	0.235	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S2	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S2	48.0	hr	0.225	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S3	2.0	hr	0.654	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S3	4.0	hr	0.824	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S3	8.0	hr	0.886	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S3	12.0	hr	0.877	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S3	24.0	hr	0.915	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S3	48.0	hr	0.915	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S3	2.0	hr	0.071	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S3	4.0	hr	0.126	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S3	8.0	hr	0.202	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S3	12.0	hr	0.201	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S3	24.0	hr	0.209	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S3	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S3	48.0	hr	0.227	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S4	2.0	hr	0.635	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S4	4.0	hr	0.772	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S4	8.0	hr	0.855	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S4	12.0	hr	0.867	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S4	24.0	hr	0.907	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S4	48.0	hr	0.905	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S4	2.0	hr	0.074	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S4	4.0	hr	0.116	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S4	8.0	hr	0.194	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S4	12.0	hr	0.201	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S4	24.0	hr	0.208	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S4	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S4	48.0	hr	0.204	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S5	2.0	hr	0.635	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S5	4.0	hr	0.737	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S5	8.0	hr	0.849	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S5	12.0	hr	0.867	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S5	24.0	hr	0.907	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S5	48.0	hr	0.905	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S5	2.0	hr	0.067	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S5	4.0	hr	0.106	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S5	8.0	hr	0.192	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S5	12.0	hr	0.199	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S5	24.0	hr	0.202	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S5	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S5	48.0	hr	0.199	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S6	2.0	hr	0.607	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S6	4.0	hr	0.737	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S6	8.0	hr	0.849	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S6	12.0	hr	0.863	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S6	24.0	hr	0.886	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S6	48.0	hr	0.886	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S6	2.0	hr	0.04	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S6	4.0	hr	0.125	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S6	8.0	hr	0.189	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S6	12.0	hr	0.196	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S6	24.0	hr	0.202	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S6	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S6	48.0	hr	0.19	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S7	2.0	hr	0.592	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S7	4.0	hr	0.699	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S7	8.0	hr	0.813	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S7	12.0	hr	0.779	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S7	24.0	hr	0.86	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S7	48.0	hr	0.858	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S7	2.0	hr	0.061	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S7	4.0	hr	0.133	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S7	8.0	hr	0.171	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S7	12.0	hr	0.196	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S7	24.0	hr	0.197	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S7	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S7	48.0	hr	0.185	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S8	2.0	hr	0.571	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S8	4.0	hr	0.663	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S8	8.0	hr	0.813	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S8	12.0	hr	0.754	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S8	24.0	hr	0.86	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S8	48.0	hr	0.86	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S8	2.0	hr	0.069	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S8	4.0	hr	0.133	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S8	8.0	hr	0.168	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S8	12.0	hr	0.194	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S8	24.0	hr	0.192	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S8	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S8	48.0	hr	0.19	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S9	2.0	hr	0.552	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S9	4.0	hr	0.663	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S9	8.0	hr	0.751	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S9	12.0	hr	0.728	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S9	24.0	hr	0.779	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S9	48.0	hr	0.78	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S9	2.0	hr	0.052	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S9	4.0	hr	0.138	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S9	8.0	hr	0.19	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S9	12.0	hr	0.189	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S9	24.0	hr	0.189	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S9	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S9	48.0	hr	0.194	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S10	2.0	hr	0.488	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S10	4.0	hr	0.649	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S10	8.0	hr	0.751	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S10	12.0	hr	0.635	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S10	24.0	hr	0.756	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S10	48.0	hr	0.756	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S10	2.0	hr	0.076	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S10	4.0	hr	0.116	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S10	8.0	hr	0.121	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S10	12.0	hr	0.189	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S10	24.0	hr	0.187	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S10	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S10	48.0	hr	0.123	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S11	2.0	hr	0.433	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S11	4.0	hr	0.649	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S11	8.0	hr	0.715	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S11	12.0	hr	0.893	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S11	24.0	hr	0.73	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S11	48.0	hr	0.73	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S11	2.0	hr	0.074	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S11	4.0	hr	0.133	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S11	8.0	hr	0.19	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S11	12.0	hr	0.123	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S11	24.0	hr	0.187	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S11	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S11	48.0	hr	0.194	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S12	2.0	hr	0.433	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S12	4.0	hr	0.545	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S12	8.0	hr	0.635	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S12	12.0	hr	0.863	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S12	24.0	hr	0.637	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M1	urine	HPLC	cumulative_amount_glimepiride_M1_urine_GLIM1_AMOUNT_GLIM1_S12	48.0	hr	0.637	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S12	2.0	hr	0.052	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S12	4.0	hr	0.125	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S12	8.0	hr	0.192	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S12	12.0	hr	0.123	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S12	24.0	hr	0.121	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	AMOUNT_GLIM1_S12	1	GLIM1	cumulative amount	NA	NA	glimepiride-M2	urine	HPLC	cumulative_amount_glimepiride_M2_urine_GLIM1_AMOUNT_GLIM1_S12	48.0	hr	0.194	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	2.0	hr	NA	0.5846666666666666	NA	0.09412403164619305	0.027171267504071207	0.160987511367491	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	4.0	hr	NA	0.7199166666666668	NA	0.09400624576284262	0.027137265648341655	0.13057934357612125	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	8.0	hr	NA	0.8170833333333333	NA	0.09318647808008249	0.026900619102184394	0.11404770392258949	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	12.0	hr	NA	0.8369166666666666	NA	0.09951286653524155	0.028726890140976506	0.11890415198873829	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	24.0	hr	NA	0.8546666666666668	NA	0.11537475171515278	0.03330582198021485	0.1349938592610992	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M1	urine	HPLC	glimepiride-M1_urine	48.0	hr	NA	0.8548333333333334	NA	0.11595362186771979	0.03347292739942005	0.13564471265477065	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	2.0	hr	NA	0.06683333333333334	NA	0.013776352158241224	0.003976890313505827	0.20612995747991855	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	4.0	hr	NA	0.12875	NA	0.012955342878168416	0.003739885349077218	0.10062402235470615	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	8.0	hr	NA	0.18766666666666668	NA	0.02706669652185255	0.007813482261482738	0.14422751254983596	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	12.0	hr	NA	0.18908333333333335	NA	0.03377857936980811	0.009751035946000927	0.17864387502763213	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	24.0	hr	NA	0.1995833333333333	NA	0.03371662210335762	0.009733150423769205	0.1689350585554453	NA	NA	NA	NA	NA	mg	NA
+Badian1996	all	NA	12	GLIM1	cumulative amount	sample mean	NA	glimepiride-M2	urine	HPLC	glimepiride-M2_urine	48.0	hr	NA	0.19916666666666663	NA	0.033097193875376484	0.009554336896684924	0.16617837929059326	NA	NA	NA	NA	NA	mg	NA

@@ -1,3 +1,6 @@
-study	name	time	time_end	time_unit	route	application	measurement_type	form	substance	value	unit	comments
-Liu2010	GLI2test	0	NA	hr	oral	single dose	dosing	tablet	glimepiride	2	mg	test formulation
-Liu2010	GLI2ref	0	NA	hr	oral	single dose	dosing	tablet	glimepiride	2	mg	Amaryl®
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Liu2010	FASTED	0.0	NA	hr	NA	NA	NA	NA	fasting	NA	NA	NA	NA	Fasted 10 hours before each study drug administration; food intake allowed 4 hours after treatment.
+Liu2010	GLI2ref	0.0	NA	hr	NA	NA	oral	single dose	dosing	tablet	glimepiride	2.0	mg	NA
+Liu2010	GLI2test	0.0	NA	hr	NA	NA	oral	single dose	dosing	tablet	glimepiride	2.0	mg	NA
+Liu2010	GLU12	0.25	NA	hr	0.25	16.0	oral	multiple dose	dosing	solution	glucose	12.0	g	60 mL of 20% glucose solution (12 g glucose) every 15 minutes for the 4 hours after dosing (16 doses, 192 g); with GLU48 240 g glucose in total.
+Liu2010	GLU48	0.0	NA	hr	NA	NA	oral	single dose	dosing	solution	glucose	48.0	g	Each dose administered with 240 mL of 20% glucose solution (48 g glucose).

@@ -1,0 +1,22 @@
+{
+  "study": "Helmy2013",
+  "collected": "2024-10-18",
+  "dating": "git",
+  "dating_commit": "c1a212236a52a5556d66c1bcf04eb1e81f7cd813",
+  "updated": "2026-10-25",
+  "released": "2024-10-11",
+  "pkdb_id": "PKDB00905",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Helmy2013_Fig1.tsv": "5b27929e1071192abd598d4b3e3dede962a128fe5dc6fde71b075aa9f9b551bf",
+    ".Helmy2013_Fig2.tsv": "e4a32d54e36ce14d809a8e90d897ffd5924b908657bf87950ff4f48d3ed12243",
+    ".Helmy2013_Fig3.tsv": "66a7d4938ae4fb58ee86bfaf0cb9c6f53339c479b0098a68285d4cfcc653f70e",
+    ".Helmy2013_Tab1.tsv": "6fc7bd7aef233b738ea1582883e5f3bd2cd78886faccc8f91584a9f516ef8f8f",
+    ".Helmy2013_TabGroups.tsv": "a004adda14398d8698002b6172e5203f28afe85966804679309875ddf38b3c9e",
+    ".Helmy2013_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Helmy2013_TabInterventions.tsv": "8185f1102db0b3f5de02118757d0d4b1b5494a0764a090f0c6817f74bd14984b"
+  },
+  "versions": {}
+}

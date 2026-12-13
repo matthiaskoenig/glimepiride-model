@@ -1,0 +1,16 @@
+context	target	kind	unit	n_mappings	low	high	n_equivalent	n_in_range	n_differs	n_not_reported
+describe	BW	covariate	kg	62	60.0	78.0	43	0	0	19
+describe	HEIGHT	covariate	cm	62	163.0	176.0	27	0	0	35
+describe	PODOSE_gli	dose	mg	46	0.5	8.0	46	0	0	0
+dose	BW	covariate	kg	3	60.0	68.8	1	0	0	2
+dose	HEIGHT	covariate	cm	3	176.0	176.0	0	0	0	3
+dose	PODOSE_gli	dose	mg	3	1.0	4.0	3	0	0	0
+renal	BW	covariate	kg	8	71.4	71.4	8	0	0	0
+renal	HEIGHT	covariate	cm	8	163.0	163.0	0	0	0	8
+renal	PODOSE_gli	dose	mg	8	3.0	3.0	8	0	0	0
+obesity	BW	covariate	kg	5	130.0	130.0	5	0	0	0
+obesity	HEIGHT	covariate	cm	5	176.0	176.0	0	0	0	5
+obesity	PODOSE_gli	dose	mg	5	8.0	8.0	5	0	0	0
+interaction	BW	covariate	kg	3	68.8	70.8	3	0	0	0
+interaction	HEIGHT	covariate	cm	3	176.0	176.0	2	0	0	1
+interaction	PODOSE_gli	dose	mg	3	4.0	4.0	3	0	0	0

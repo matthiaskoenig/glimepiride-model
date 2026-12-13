@@ -1,0 +1,21 @@
+study	folder	fits	n_points	recorded	collected	dating	updated	released	pkdb_id	source_digest	pkdb_data_commit	pkdb_data_dirty	n_tables	changed
+Ahmed2016	data/glimepiride/Ahmed2016	PK	14	True	2024-10-18	git	2026-10-25	2024-10-11	PKDB00904				5	
+Badian1994	data/glimepiride/Badian1994	PK	126	True	2024-10-18	git	2026-10-25	2024-10-11	PKDB00907				9	
+Badian1996	data/glimepiride/Badian1996	PK	45	True	2024-10-18	git	2026-10-25	2024-10-11	PKDB00908				13	
+Choi2014	data/glimepiride/Choi2014	PK	56	True	2024-10-18	git	2026-10-25	2024-10-11	PKDB00903				7	
+FDA1995	data/glimepiride/FDA1995	PK	6	True	2024-12-05	git	2026-10-25	2024-12-06	PKDB00946				8	
+Helmy2013	data/glimepiride/Helmy2013	PK	75	True	2024-10-18	git	2026-10-25	2024-10-11	PKDB00905				7	
+Kasichayanula2011c	data/dapagliflozin/Kasichayanula2011c	PK	26	True	2024-11-29	git	2026-10-25	2024-11-13	PKDB00924				7	
+Kim2017	data/glimepiride/Kim2017	PK	30	True	2024-12-02	git	2026-10-25	2024-12-06	PKDB00947				9	
+Lee2012	data/glimepiride/Lee2012	PK	36	True	2024-10-18	git	2026-10-25	2024-12-06	PKDB00948				7	
+Lehr1990	data/glimepiride/Lehr1990	PK	38	True	2024-10-18	git	2026-10-25	2024-12-06	PKDB00949				5	
+Liu2010	data/glimepiride/Liu2010	PK	60	True	2024-11-28	git	2026-10-25	2024-12-06	PKDB00950				6	
+Malerczyk1994	data/glimepiride/Malerczyk1994	PK	104	True	2024-10-18	git	2026-10-25	2024-10-11	PKDB00906				8	
+Matsuki2007	data/glimepiride/Matsuki2007	PK	28	True	2024-11-26	git	2026-10-25	2024-12-06	PKDB00951				9	
+Niemi2002	data/glimepiride/Niemi2002	PK	36	True	2024-11-26	git	2026-10-25	2024-12-06	PKDB00952				7	
+Ratheiser1993	data/glimepiride/Ratheiser1993	PK	14	True	2025-07-26	git	2026-10-25	2025-08-11	PKDB01022				6	
+Rosenkranz1996a	data/glimepiride/Rosenkranz1996a	PK	63	True	2024-12-05	git	2026-10-25	2024-12-13	PKDB00954				9	
+Shukla2004	data/glimepiride/Shukla2004	PK	136	True	2024-11-28	git	2026-10-25	2024-12-13	PKDB00955				7	
+Suzuki2006	data/glimepiride/Suzuki2006	PK	18	True	2024-12-10	git	2026-10-25	2024-12-13	PKDB00956				6	
+Wang2005	data/glimepiride/Wang2005	PK	39	True	2024-11-28	git	2026-10-25	2024-12-13	PKDB00957				5	
+Yoo2011	data/glimepiride/Yoo2011	PK	24	True	2024-11-28	git	2026-10-25	2024-12-13	PKDB00958				4	

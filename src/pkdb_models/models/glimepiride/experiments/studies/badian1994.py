@@ -42,13 +42,13 @@ class Badian1994(GlimepirideSimulationExperiment):
 
     #: observable: (data label, key of the mapping)
     info: ClassVar[dict[str, tuple[str, str]]] = {
-        "[Cve_gli]": ("glimepiride", "gli"),
-        "[Cve_m1]": ("glimepiride-M1", "m1"),
-        "[Cve_m2]": ("glimepiride-M2", "m2"),
-        "[Cve_m1_m2]": ("M1+M2", "m1_m2"),
-        "Aurine_m1": ("glimepiride_urine-M1", "urine_m1"),
-        "Aurine_m2": ("glimepiride_urine-M2", "urine_m2"),
-        "Aurine_m1_m2": ("glimepiride_urine-M1+M2", "urine_m1_m2"),
+        "Carm_gli": ("glimepiride", "gli"),
+        "Carm_gli_m1": ("glimepiride-M1", "m1"),
+        "Carm_gli_m2": ("glimepiride-M2", "m2"),
+        "Carm_gli_m1_m2": ("M1+M2", "m1_m2"),
+        "Aurine_gli_m1": ("glimepiride_urine-M1", "urine_m1"),
+        "Aurine_gli_m2": ("glimepiride_urine-M2", "urine_m2"),
+        "Aurine_gli_m1_m2": ("glimepiride_urine-M1+M2", "urine_m1_m2"),
     }
     routes: ClassVar[list[str]] = ["po", "iv"]
 
@@ -58,14 +58,14 @@ class Badian1994(GlimepirideSimulationExperiment):
         # molecular weight of the data by name; M1+M2 in serum is in nmol/ml
         # already, M1+M2 in urine in mg glimepiride equivalents
         molecular_weights = {
-            "glimepiride": self.Mr.gli,
-            "glimepiride-M1": self.Mr.m1,
-            "glimepiride-M2": self.Mr.m2,
-            "glimepiride_urine-M1": self.Mr.m1,
-            "glimepiride_urine-M2": self.Mr.m2,
-            "glimepiride_urine-M1+M2": self.Mr.gli,
+            "glimepiride": self.Mr["gli"],
+            "glimepiride-M1": self.Mr["gli_m1"],
+            "glimepiride-M2": self.Mr["gli_m2"],
+            "glimepiride_urine-M1": self.Mr["gli_m1"],
+            "glimepiride_urine-M2": self.Mr["gli_m2"],
+            "glimepiride_urine-M1+M2": self.Mr["gli"],
         }
-        for fig_id in ["Fig1", "Fig2", "Tab2B"]:
+        for fig_id in ["Fig1", "Fig2", "Tab2"]:
             df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
                 name = str(label).rsplit("_", 1)[0]
@@ -107,6 +107,7 @@ class Badian1994(GlimepirideSimulationExperiment):
         mappings = {}
         for route in self.routes:
             for sid, (name, key) in self.info.items():
+                tissue = Tissue.URINE if "urine" in name else Tissue.SERUM
                 mappings[f"fm_badian1994_{route}_{key}"] = FitMapping(
                     self,
                     reference=FitData(
@@ -123,7 +124,7 @@ class Badian1994(GlimepirideSimulationExperiment):
                         yid=sid,
                     ),
                     metadata=PKPDMappingMetaData(
-                        tissue=Tissue.URINE if "urine" in name else Tissue.SERUM,
+                        tissue=tissue,
                         route=Route.IV if route == "iv" else Route.PO,
                         application_form=ApplicationForm.SOLUTION
                         if route == "iv"
@@ -169,16 +170,16 @@ class Badian1994(GlimepirideSimulationExperiment):
         plots_urine[2].set_yaxis(self.label_m1_m2_urine, unit=self.unit_m1_m2_urine)
 
         panels = {
-            "[Cve_gli]": plots_serum[0],
-            "[Cve_m1]": plots_serum[1],
-            "[Cve_m2]": plots_serum[2],
-            "[Cve_m1_m2]": plots_serum[3],
-            "Aurine_m1": plots_urine[0],
-            "Aurine_m2": plots_urine[1],
-            "Aurine_m1_m2": plots_urine[2],
+            "Carm_gli": plots_serum[0],
+            "Carm_gli_m1": plots_serum[1],
+            "Carm_gli_m2": plots_serum[2],
+            "Carm_gli_m1_m2": plots_serum[3],
+            "Aurine_gli_m1": plots_urine[0],
+            "Aurine_gli_m2": plots_urine[1],
+            "Aurine_gli_m1_m2": plots_urine[2],
         }
         # the amounts of M1 and M2 in urine are at 48 hr only (Tab2)
-        amounts = {"Aurine_m1", "Aurine_m2"}
+        amounts = {"Aurine_gli_m1", "Aurine_gli_m2"}
         for route in self.routes:
             color = "tab:blue" if route == "iv" else "black"
             for sid, (name, _) in self.info.items():

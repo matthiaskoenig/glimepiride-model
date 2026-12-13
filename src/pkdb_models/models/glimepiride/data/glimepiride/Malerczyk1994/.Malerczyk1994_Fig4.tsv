@@ -1,5 +1,44 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Malerczyk1994	NA	all	12.0	GLI1	auc_end	glimepiride	serum	HPLC	glimepiride_GLI1	36.0	hr	NA	349.31	NA	NA	NA	ng*hr/ml	linear regression analysis of AUDC versus dose
-Malerczyk1994	NA	all	12.0	GLI2	auc_end	glimepiride	serum	HPLC	glimepiride_GLI2	36.0	hr	NA	349.31	NA	NA	NA	ng*hr/ml	linear regression analysis of AUDC versus dose
-Malerczyk1994	NA	all	12.0	GLI4	auc_end	glimepiride	serum	HPLC	glimepiride_GLI4	36.0	hr	NA	1348.71	NA	NA	NA	ng*hr/ml	linear regression analysis of AUDC versus dose
-Malerczyk1994	NA	all	12.0	GLI8	auc_end	glimepiride	serum	HPLC	glimepiride_GLI8	36.0	hr	NA	2633.78	NA	NA	NA	ng*hr/ml	linear regression analysis of AUDC versus dose
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Malerczyk1994	all	NA	12	GLI1	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI1_all_Fig4	36.0	hr	NA	349.31	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	NA	12	GLI2	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_all_Fig4	36.0	hr	NA	349.31	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	NA	12	GLI4	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI4_all_Fig4	36.0	hr	NA	1348.71	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	NA	12	GLI8	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_all_Fig4	36.0	hr	NA	2633.78	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI1_S1	1	GLI1	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI1_AUC_GLI1_S1	36.0	hr	500.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI1_S2	1	GLI1	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI1_AUC_GLI1_S2	36.0	hr	505.26	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI1_S3	1	GLI1	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI1_AUC_GLI1_S3	36.0	hr	373.68	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI1_S4	1	GLI1	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI1_AUC_GLI1_S4	36.0	hr	373.68	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI1_S5	1	GLI1	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI1_AUC_GLI1_S5	36.0	hr	300.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI1_S6	1	GLI1	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI1_AUC_GLI1_S6	36.0	hr	300.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI1_S7	1	GLI1	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI1_AUC_GLI1_S7	36.0	hr	252.63	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI1_S8	1	GLI1	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI1_AUC_GLI1_S8	36.0	hr	189.47	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI2_S1	1	GLI2	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_AUC_GLI2_S1	36.0	hr	900.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI2_S2	1	GLI2	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_AUC_GLI2_S2	36.0	hr	894.74	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI2_S3	1	GLI2	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_AUC_GLI2_S3	36.0	hr	773.68	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI2_S4	1	GLI2	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_AUC_GLI2_S4	36.0	hr	673.68	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI2_S5	1	GLI2	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_AUC_GLI2_S5	36.0	hr	678.95	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI2_S6	1	GLI2	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_AUC_GLI2_S6	36.0	hr	594.74	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI2_S7	1	GLI2	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_AUC_GLI2_S7	36.0	hr	600.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI2_S8	1	GLI2	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_AUC_GLI2_S8	36.0	hr	489.47	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI2_S9	1	GLI2	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_AUC_GLI2_S9	36.0	hr	442.11	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI2_S10	1	GLI2	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_AUC_GLI2_S10	36.0	hr	378.95	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI4_S1	1	GLI4	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI4_AUC_GLI4_S1	36.0	hr	2063.16	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI4_S2	1	GLI4	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI4_AUC_GLI4_S2	36.0	hr	1542.11	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI4_S3	1	GLI4	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI4_AUC_GLI4_S3	36.0	hr	1442.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI4_S4	1	GLI4	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI4_AUC_GLI4_S4	36.0	hr	1384.21	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI4_S5	1	GLI4	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI4_AUC_GLI4_S5	36.0	hr	1305.26	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI4_S6	1	GLI4	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI4_AUC_GLI4_S6	36.0	hr	1210.53	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI4_S7	1	GLI4	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI4_AUC_GLI4_S7	36.0	hr	1157.89	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI4_S8	1	GLI4	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI4_AUC_GLI4_S8	36.0	hr	1052.63	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI4_S9	1	GLI4	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI4_AUC_GLI4_S9	36.0	hr	989.47	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S1	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S1	36.0	hr	4442.11	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S2	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S2	36.0	hr	3794.74	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S3	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S3	36.0	hr	3242.11	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S4	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S4	36.0	hr	2942.11	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S5	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S5	36.0	hr	2863.16	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S6	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S6	36.0	hr	2594.74	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S7	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S7	36.0	hr	2247.37	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S8	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S8	36.0	hr	2163.16	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S9	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S9	36.0	hr	2110.53	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S10	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S10	36.0	hr	2052.63	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S11	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S11	36.0	hr	1942.11	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	AUC_GLI8_S12	1	GLI8	auc_end	NA	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_AUC_GLI8_S12	36.0	hr	1210.53	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA

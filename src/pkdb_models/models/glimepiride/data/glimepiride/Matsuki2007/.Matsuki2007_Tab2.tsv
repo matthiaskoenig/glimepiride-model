@@ -1,7 +1,7 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-Matsuki2007	all	8.0	GLI2	tmax	glimepiride	serum	LC MS/MS	NA	NA	1.88	NA	NA	NA	0.59397	0.21	NA	hr	NA
-Matsuki2007	all	8.0	GLI2	auc_end	glimepiride	serum	LC MS/MS	24.0	hr	706.2	NA	NA	NA	179.039437	63.3	NA	ng/ml*hr	NA
-Matsuki2007	all	8.0	GLI2	thalf	glimepiride	serum	LC MS/MS	NA	NA	3.28	NA	NA	NA	0.59397	0.21	NA	hr	NA
-Matsuki2007	all	8.0	GLI1	tmax	glimepiride	serum	LC MS/MS	NA	NA	2.3	NA	NA	NA	1.414214	0.5	NA	hr	Glimepiride administered in the morning
-Matsuki2007	all	8.0	GLI1	tmax	glimepiride	serum	LC MS/MS	NA	NA	2.0	NA	NA	NA	1.131371	0.4	NA	hr	Glimepiride administered in the evening
-Matsuki2007	all	8.0	GLI1	auc_end	glimepiride	serum	LC MS/MS	24.0	hr	630.8	NA	NA	NA	264.740779	93.6	NA	ng/ml*hr	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Matsuki2007	all	NA	8	GLI1	auc_end	sample mean	NA	glimepiride	serum	LC MS/MS	auc_end_glimepiride_serum_GLI1_all	24.0	hr	NA	630.8	NA	264.7407788762434	93.6	0.41969051819315695	NA	NA	NA	NA	NA	ng/ml*hr	AUC of the 24-hr profile of the last day of the crossover period (time interval assumed from Figure 1).
+Matsuki2007	all	NA	8	GLI1	tmax	sample mean	NA	glimepiride	serum	LC MS/MS	tmax_glimepiride_serum_GLI1_all	NA	NA	NA	2.0	NA	1.1313708498984762	0.4	0.5656854249492381	NA	NA	NA	NA	NA	hr	Table 2 footnote B: glimepiride administered in the evening (18:00, time 10 hr); tmax after the evening dose.
+Matsuki2007	all	NA	8	GLI1	tmax	sample mean	NA	glimepiride	serum	LC MS/MS	tmax_glimepiride_serum_GLI1_all	NA	NA	NA	2.3	NA	1.4142135623730951	0.5	0.6148754619013458	NA	NA	NA	NA	NA	hr	Table 2 footnote A: glimepiride administered in the morning (8:00, time 0).
+Matsuki2007	all	NA	8	GLI2	auc_end	sample mean	NA	glimepiride	serum	LC MS/MS	auc_end_glimepiride_serum_GLI2_all	24.0	hr	NA	706.2	NA	179.03943699643384	63.3	0.25352511610936534	NA	NA	NA	NA	NA	ng/ml*hr	AUC of the 24-hr profile of the last day of the crossover period (time interval assumed from Figure 1).
+Matsuki2007	all	NA	8	GLI2	thalf	sample mean	NA	glimepiride	serum	LC MS/MS	thalf_glimepiride_serum_GLI2_all	NA	NA	NA	3.28	NA	0.5939696961966999	0.21	0.18108832201118902	NA	NA	NA	NA	NA	hr	NA
+Matsuki2007	all	NA	8	GLI2	tmax	sample mean	NA	glimepiride	serum	LC MS/MS	tmax_glimepiride_serum_GLI2_all	NA	NA	NA	1.88	NA	0.5939696961966999	0.21	0.3159413277642021	NA	NA	NA	NA	NA	hr	NA

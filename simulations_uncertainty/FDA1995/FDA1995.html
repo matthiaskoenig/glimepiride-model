@@ -130,10 +130,33 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -154,10 +177,13 @@ td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; t
 }
 
 figure { margin: 0; }
-figure img {
+figure img, figure svg {
   width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
   border-radius: 8px; cursor: zoom-in;
 }
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
 figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
 
 .mapping { }
@@ -181,15 +207,13 @@ pre.code {
   display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
 }
 #lightbox.open { display: flex; }
-#lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
 footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
 </style>
 <style>
-  /* an interactive figure is a page of its own, shown in place of the image */
-  figure iframe { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); }
   /* a figure of one panel is not stretched to the width of the page, a figure
      of many panels still uses it */
-  #figures figure img { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  #figures figure img, #figures figure svg { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
   .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
 </style>
 </head>
@@ -208,8 +232,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
   <nav class="sections">
 <a href="#overview">Overview</a>
 <a href="#figures">Figures</a>
-<a href="#code">Code</a>
-  </nav>
+<a href="#code">Code</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search figures, models, datasets …" autocomplete="off">
     <span id="hits"></span>
@@ -226,7 +249,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <table data-filter="row">
       <thead><tr><th data-sort="text">model</th><th data-sort="text">source</th></tr></thead>
       <tbody>
-      <tr><td class="mono">model</td><td><a href="../../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml" title="../../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml">glimepiride_body_flat.xml</a></td></tr>
+      <tr><td class="mono">model</td><td><a href="../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml" title="../../../src/pkdb_models/models/glimepiride/models/output/models/glimepiride_body_flat.xml">glimepiride_body_flat.xml</a></td></tr>
       </tbody>
     </table>
   </div>
@@ -261,43 +284,43 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <header>
       <span class="name mono">Fig1</span>
       <span class="exp">
-<a href="FDA1995_Fig1.svg">svg</a>      </span>
+<a href="FDA1995_Fig1.svg">svg</a><a href="FDA1995_Fig1.json">spec</a>      </span>
     </header>
-    <figure>
-      <img loading="lazy" src="FDA1995_Fig1.svg" alt="Fig1">
-    </figure>
-  </div>
+<figure data-figure="Fig1" data-figure-spec-src="FDA1995_Fig1.spec.js">
+  <img loading="lazy" src="FDA1995_Fig1.svg" alt="Fig1" width="2016" height="360">
+<figcaption>Glimepiride Serum [μM], M1 Serum [μM], M2 Serum [μM] and M1+M2 Serum [μM] over Time [h] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">Fig2</span>
       <span class="exp">
-<a href="FDA1995_Fig2.svg">svg</a>      </span>
+<a href="FDA1995_Fig2.svg">svg</a><a href="FDA1995_Fig2.json">spec</a>      </span>
     </header>
-    <figure>
-      <img loading="lazy" src="FDA1995_Fig2.svg" alt="Fig2">
-    </figure>
-  </div>
+<figure data-figure="Fig2" data-figure-spec-src="FDA1995_Fig2.spec.js">
+  <img loading="lazy" src="FDA1995_Fig2.svg" alt="Fig2" width="504" height="360">
+<figcaption>M1+M2 Urine [μmol] over Time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">Tab3</span>
       <span class="exp">
-<a href="FDA1995_Tab3.svg">svg</a>      </span>
+<a href="FDA1995_Tab3.svg">svg</a><a href="FDA1995_Tab3.json">spec</a>      </span>
     </header>
-    <figure>
-      <img loading="lazy" src="FDA1995_Tab3.svg" alt="Tab3">
-    </figure>
-  </div>
+<figure data-figure="Tab3" data-figure-spec-src="FDA1995_Tab3.spec.js">
+  <img loading="lazy" src="FDA1995_Tab3.svg" alt="Tab3" width="504" height="360">
+<figcaption>Excretion Feces [μmol] over Time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>  </div>
   <p class="empty hidden" data-empty>No figure matches the search.</p>
 </section>
 
 <section id="code">
   <h2>Code</h2>
   <div class="card">
-    <p><a href="../../../../src/pkdb_models/models/glimepiride/experiments/studies/fda1995.py" title="../../../../src/pkdb_models/models/glimepiride/experiments/studies/fda1995.py">fda1995.py</a></p>
+    <p><a href="../../../src/pkdb_models/models/glimepiride/experiments/studies/fda1995.py" title="../../../src/pkdb_models/models/glimepiride/experiments/studies/fda1995.py">fda1995.py</a></p>
     <pre class="code"><code>&#34;&#34;&#34;Simulation experiment of the study FDA1995.&#34;&#34;&#34;
 
+from collections.abc import Sequence
 from typing import ClassVar, override
 
+import numpy as np
+import pandas as pd
 from pkpdsim.metadata import (
     ApplicationForm,
     Coadministration,
@@ -325,9 +348,13 @@ class FDA1995(GlimepirideSimulationExperiment):
 
     Fig1 and Fig2 are the trial HOE490/1/A/114 of Badian1994 (1 mg tablet and
     injection over 1 min in 12 healthy men, 12 hr fast, serum and urine), a
-    second digitization of the same means (the times are the protocol times of
-    the samples, M1+M2 in serum is the sum of the M1 and M2 curves in nmol/ml,
-    M1+M2 in urine in mg glimepiride equivalents). Tab3 is the 14C pilot study
+    second digitization of the same means (M1+M2 in serum is the sum of the M1
+    and M2 curves in nmol/ml, M1+M2 in urine in mg glimepiride equivalents).
+    The times of Fig1 are digitized, up to 0.1 hr before the samples; the
+    sampling schedule is not in the review, the points are moved to the
+    protocol times of Badian1994 (`sampling_times`). The two IV points of
+    183 ng/ml at 0.24 and 0.26 hr are the samples at 0.25 and 0.33 hr of
+    Badian1994 (192 and 183 ng/ml). Tab3 is the 14C pilot study
     1/ZA/101: about 1.0 mg 14C-glimepiride in capsules in 3 healthy
     volunteers, fasting not reported, the feces of 7 days as glimepiride
     equivalents (midpoints of the reported ranges): parent drug 1-2 % of the
@@ -339,24 +366,91 @@ class FDA1995(GlimepirideSimulationExperiment):
     #: observable: (data label, key of the mapping)
     info: ClassVar[dict[str, tuple[str, str]]] = {
         # Fig1 (serum)
-        &#34;[Cve_gli]&#34;: (&#34;glimepiride&#34;, &#34;gli&#34;),
-        &#34;[Cve_m1]&#34;: (&#34;glimepiride-M1&#34;, &#34;m1&#34;),
-        &#34;[Cve_m2]&#34;: (&#34;glimepiride-M2&#34;, &#34;m2&#34;),
-        &#34;[Cve_m1_m2]&#34;: (&#34;M1+M2&#34;, &#34;m1_m2&#34;),
+        &#34;Carm_gli&#34;: (&#34;glimepiride&#34;, &#34;gli&#34;),
+        &#34;Carm_gli_m1&#34;: (&#34;glimepiride-M1&#34;, &#34;m1&#34;),
+        &#34;Carm_gli_m2&#34;: (&#34;glimepiride-M2&#34;, &#34;m2&#34;),
+        &#34;Carm_gli_m1_m2&#34;: (&#34;M1+M2&#34;, &#34;m1_m2&#34;),
         # Fig2 (urine)
-        &#34;Aurine_m1_m2&#34;: (&#34;urine_M1+M2&#34;, &#34;urine_m1_m2&#34;),
+        &#34;Aurine_gli_m1_m2&#34;: (&#34;urine_M1+M2&#34;, &#34;urine_m1_m2&#34;),
     }
     info_feces: ClassVar[dict[str, tuple[str, str]]] = {
         # Tab3 (feces, capsule)
         &#34;Afeces_gli&#34;: (&#34;feces_glimepiride&#34;, &#34;feces_gli&#34;),
-        &#34;Afeces_m1&#34;: (&#34;feces_glimepiride-M1&#34;, &#34;feces_m1&#34;),
-        &#34;Afeces_m2&#34;: (&#34;feces_glimepiride-M2&#34;, &#34;feces_m2&#34;),
-        &#34;Afeces_m1_m2&#34;: (&#34;feces_M1+M2&#34;, &#34;feces_m1_m2&#34;),
+        &#34;Afeces_gli_m1&#34;: (&#34;feces_glimepiride-M1&#34;, &#34;feces_m1&#34;),
+        &#34;Afeces_gli_m2&#34;: (&#34;feces_glimepiride-M2&#34;, &#34;feces_m2&#34;),
+        &#34;Afeces_gli_m1_m2&#34;: (&#34;feces_M1+M2&#34;, &#34;feces_m1_m2&#34;),
     }
     colors: ClassVar[dict[str, str]] = {
         &#34;iv&#34;: &#34;tab:blue&#34;,
         &#34;po&#34;: &#34;black&#34;,
     }
+    #: the sampling times of Fig1 [hr], the protocol of Badian1994
+    times: ClassVar[list[float]] = [
+        5 / 60,
+        10 / 60,
+        15 / 60,
+        20 / 60,
+        30 / 60,
+        40 / 60,
+        50 / 60,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2.0,
+        2.5,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        24.0,
+    ]
+
+    @staticmethod
+    def sampling_times(df: pd.DataFrame, times: Sequence[float]) -&gt; pd.DataFrame:
+        &#34;&#34;&#34;Move the digitized times of the curves to the sampling times.
+
+        Within a curve (`label`) the points keep their order and go to distinct
+        sampling times, the assignment with the least total shift.
+
+        Args:
+            df: the data of the curves, with the columns `time` and `label`.
+            times: the sampling times in the time unit of the data.
+
+        Returns:
+            A copy of the data with the sampling times, sorted by time within a
+            curve.
+
+        Raises:
+            ValueError: if a curve has more points than sampling times.
+        &#34;&#34;&#34;
+        samples = np.sort(np.asarray(times, dtype=float))
+        df = df.sort_values([&#34;label&#34;, &#34;time&#34;]).copy()
+        for curve, df_curve in df.groupby(&#34;label&#34;):
+            points = df_curve[&#34;time&#34;].to_numpy(dtype=float)
+            n, m = len(points), len(samples)
+            if n &gt; m:
+                raise ValueError(f&#34;&#39;{curve}&#39; has {n} points for {m} sampling times.&#34;)
+            # cost[i, j]: the least shift of the points 0..i with point i at sample j
+            shift = np.abs(points[:, None] - samples[None, :])
+            cost = np.full((n, m), np.inf)
+            cost[0] = shift[0]
+            for i in range(1, n):
+                cost[i, 1:] = np.minimum.accumulate(cost[i - 1])[:-1] + shift[i, 1:]
+            assigned = np.empty(n, dtype=int)
+            j = int(np.argmin(cost[-1]))
+            for i in range(n - 1, -1, -1):
+                assigned[i] = j
+                if i:
+                    j = int(np.argmin(cost[i - 1, :j]))
+            df.loc[df_curve.index, &#34;time&#34;] = samples[assigned]
+        return df
 
     @override
     def datasets(self) -&gt; dict[str, DataSet]:
@@ -365,17 +459,19 @@ class FDA1995(GlimepirideSimulationExperiment):
         # are glimepiride equivalents (recovery x dose), M1+M2 in serum is in
         # nmol/ml
         molecular_weights = {
-            &#34;glimepiride&#34;: self.Mr.gli,
-            &#34;glimepiride-M1&#34;: self.Mr.m1,
-            &#34;glimepiride-M2&#34;: self.Mr.m2,
-            &#34;urine_M1+M2&#34;: self.Mr.gli,
-            &#34;feces_glimepiride&#34;: self.Mr.gli,
-            &#34;feces_glimepiride-M1&#34;: self.Mr.gli,
-            &#34;feces_glimepiride-M2&#34;: self.Mr.gli,
-            &#34;feces_M1+M2&#34;: self.Mr.gli,
+            &#34;glimepiride&#34;: self.Mr[&#34;gli&#34;],
+            &#34;glimepiride-M1&#34;: self.Mr[&#34;gli_m1&#34;],
+            &#34;glimepiride-M2&#34;: self.Mr[&#34;gli_m2&#34;],
+            &#34;urine_M1+M2&#34;: self.Mr[&#34;gli&#34;],
+            &#34;feces_glimepiride&#34;: self.Mr[&#34;gli&#34;],
+            &#34;feces_glimepiride-M1&#34;: self.Mr[&#34;gli&#34;],
+            &#34;feces_glimepiride-M2&#34;: self.Mr[&#34;gli&#34;],
+            &#34;feces_M1+M2&#34;: self.Mr[&#34;gli&#34;],
         }
-        for fig_id in [&#34;Fig1&#34;, &#34;Fig2&#34;, &#34;Tab3A&#34;]:
+        for fig_id in [&#34;Fig1&#34;, &#34;Fig2&#34;, &#34;Tab3&#34;]:
             df = self.load_dataframe(fig_id)
+            if fig_id == &#34;Fig1&#34;:
+                df = self.sampling_times(df, self.times)
             for label, df_label in df.groupby(&#34;label&#34;):
                 name = str(label).rsplit(&#34;_&#34;, 1)[0]
                 if name not in molecular_weights and name != &#34;M1+M2&#34;:
@@ -424,6 +520,7 @@ class FDA1995(GlimepirideSimulationExperiment):
         mappings = {}
         for route in self.colors:
             for sid, (name, key) in self.info.items():
+                tissue = Tissue.URINE if &#34;urine&#34; in name else Tissue.SERUM
                 mappings[f&#34;fm_fda1995_{route}_{key}&#34;] = FitMapping(
                     self,
                     reference=FitData(
@@ -437,7 +534,7 @@ class FDA1995(GlimepirideSimulationExperiment):
                         self, task=f&#34;task_GLI1_{route}&#34;, xid=&#34;time&#34;, yid=sid
                     ),
                     metadata=PKPDMappingMetaData(
-                        tissue=Tissue.URINE if &#34;urine&#34; in name else Tissue.SERUM,
+                        tissue=tissue,
                         route=Route(route),
                         application_form=ApplicationForm.TABLET
                         if route == &#34;po&#34;
@@ -500,7 +597,7 @@ class FDA1995(GlimepirideSimulationExperiment):
 
         for route, color in self.colors.items():
             for k, substance in enumerate([&#34;gli&#34;, &#34;m1&#34;, &#34;m2&#34;, &#34;m1_m2&#34;]):
-                sid = f&#34;[Cve_{substance}]&#34;
+                sid = self.plasma_id(substance)
                 name = self.info[sid][0]
                 plots[k].add_data(
                     task=f&#34;task_GLI1_{route}&#34;,
@@ -537,7 +634,7 @@ class FDA1995(GlimepirideSimulationExperiment):
             plots[0].add_data(
                 task=f&#34;task_GLI1_{route}&#34;,
                 xid=&#34;time&#34;,
-                yid=&#34;Aurine_m1_m2&#34;,
+                yid=&#34;Aurine_gli_m1_m2&#34;,
                 label=f&#34;Sim 1mg {route.upper()}&#34;,
                 color=color,
             )
@@ -571,7 +668,7 @@ class FDA1995(GlimepirideSimulationExperiment):
             &#34;m1_m2&#34;: &#34;tab:brown&#34;,
         }
         for substance, color in colors.items():
-            sid = f&#34;Afeces_{substance}&#34;
+            sid = f&#34;Afeces_{self.substance_ids[substance]}&#34;
             name = self.info_feces[sid][0]
             label = &#34;M1+M2&#34; if substance == &#34;m1_m2&#34; else substance.upper()
             plots[0].add_data(
@@ -604,11 +701,10 @@ if __name__ == &#34;__main__&#34;:
 </main>
 
 <footer>
-<a href="../index.html">all experiments</a> · <a href="../../../../src/pkdb_models/models/glimepiride/experiments/studies/fda1995.py" title="../../../../src/pkdb_models/models/glimepiride/experiments/studies/fda1995.py">fda1995.py</a>
-</footer>
+<a href="../index.html">all experiments</a> · <a href="../../../src/pkdb_models/models/glimepiride/experiments/studies/fda1995.py" title="../../../src/pkdb_models/models/glimepiride/experiments/studies/fda1995.py">fda1995.py</a></footer>
 
-<div id="lightbox"><img alt=""></div>
-
+<div id="lightbox"></div>
+<script src="../figures.js" defer></script>
 <script>
 (function () {
   "use strict";
@@ -722,14 +818,31 @@ if __name__ == &#34;__main__&#34;:
 
   // ---- click a figure to enlarge it ------------------------------------
   const lightbox = document.getElementById("lightbox");
-  const lightboxImage = lightbox.querySelector("img");
-  function closeLightbox() { lightbox.classList.remove("open"); lightboxImage.src = ""; }
-  for (const image of document.querySelectorAll("figure img")) {
-    image.addEventListener("click", () => {
-      lightboxImage.src = image.getAttribute("src");
-      lightbox.classList.add("open");
-    });
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
   }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
   lightbox.addEventListener("click", closeLightbox);
 
   apply();

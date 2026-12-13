@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credibility of Glimepiride PBPK model</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
+  --fg: #1b1f24; --fg-soft: #5b6472; --line: #e3e6ea;
+  --accent: #3b5bdb; --training: #2f9e44; --validation: #1c7ed6; --outlier: #e8590c;
+  --excluded: #868e96;
+  --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --bg-soft: #1a1e24; --bg-card: #1a1e24;
+    --fg: #e6e9ee; --fg-soft: #9aa4b2; --line: #2a3038;
+    --accent: #748ffc; --training: #51cf66; --validation: #4dabf7; --outlier: #ff922b;
+    --excluded: #adb5bd;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.top {
+  position: sticky; top: 0; z-index: 20; background: var(--bg);
+  border-bottom: 1px solid var(--line); padding: 14px 24px 0;
+}
+.top .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.top .sub { color: var(--fg-soft); font-size: 13px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.badge {
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; font-size: 12px; color: var(--fg-soft); white-space: nowrap;
+}
+.badge b { color: var(--fg); font-weight: 600; }
+.badge.failed, .badge.failed b { color: var(--outlier); border-color: var(--outlier); }
+nav.sections { display: flex; gap: 4px; margin-top: 12px; }
+nav.sections a {
+  padding: 8px 14px; border-bottom: 2px solid transparent; color: var(--fg-soft);
+  font-size: 14px; font-weight: 550;
+}
+nav.sections a.active { color: var(--fg); border-bottom-color: var(--accent); }
+.search { display: flex; gap: 8px; align-items: center; padding: 10px 0 12px; }
+.search input {
+  flex: 1; max-width: 460px; padding: 8px 12px; font-size: 14px; color: var(--fg);
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.chip {
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--fg-soft);
+  border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { color: #fff; border-color: transparent; }
+.chip[data-kind="training"][aria-pressed="true"] { background: var(--training); }
+.chip[data-kind="validation"][aria-pressed="true"] { background: var(--validation); }
+.chip[data-kind="outlier"][aria-pressed="true"] { background: var(--outlier); }
+.chip[data-kind="excluded"][aria-pressed="true"] { background: var(--excluded); }
+#hits { color: var(--fg-soft); font-size: 12.5px; margin-left: auto; }
+
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+section { margin-bottom: 44px; scroll-margin-top: 150px; }
+section > h2 {
+  font-size: 17px; font-weight: 650; margin: 0 0 4px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 14px; font-weight: 600; color: var(--fg-soft); margin: 26px 0 10px;
+     text-transform: uppercase; letter-spacing: .04em; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px;
+}
+/* a heading which opens a card sits at the padding of the card */
+.card > h3:first-child { margin-top: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        margin-bottom: 16px; }
+/* the gap of the grid is the space between its cards */
+.grid > .card { margin-bottom: 0; }
+.card.wide { grid-column: 1 / -1; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+/* two tables in one card, e.g. the networks and their arrays */
+table + table { margin-top: 24px; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--fg-soft); font-weight: 600; white-space: nowrap; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--fg); }
+th[data-sort]::after { content: " ⇅"; opacity: .35; }
+th[data-sort].asc::after { content: " ↑"; opacity: 1; }
+th[data-sort].desc::after { content: " ↓"; opacity: 1; }
+td.num, th.num { text-align: right; padding-right: 18px; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--bg-soft); }
+tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
+
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; font-size: 13.5px;
+      margin: 0; }
+.kv dt { color: var(--fg-soft); }
+.kv dd { margin: 0; word-break: break-word; white-space: pre-line; }
+
+.tag { border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 600; color: #fff; }
+.tag.training { background: var(--training); }
+.tag.validation { background: var(--validation); }
+.tag.outlier { background: var(--outlier); }
+.tag.excluded { background: var(--excluded); }
+.warn { color: var(--outlier); }
+
+/* what a value means, on the header of a column or next to a figure */
+.hint {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; margin-left: 4px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--fg-soft);
+  font-size: 10px; font-weight: 700; line-height: 1; cursor: help;
+  position: relative; vertical-align: middle; user-select: none;
+}
+.hint:hover, .hint:focus { border-color: var(--accent); color: var(--accent); }
+.hint::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  width: max-content; max-width: 320px; padding: 8px 10px;
+  border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
+}
+.hint:hover::after, .hint:focus::after { display: block; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a tooltip of the last columns would leave the page */
+td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
+/* on a phone a wide table scrolls inside its card and not the page; the
+   tooltips of its header open downwards, into the table, not above the card */
+@media (max-width: 700px) {
+  .card { overflow-x: auto; }
+  th .hint::after { bottom: auto; top: calc(100% + 8px); }
+  /* the header of a phone is not sticky, it would cover half of the screen,
+     and its rows wrap; the gutter is 16px */
+  header.top { position: static; padding: 12px 16px 0; }
+  main { padding: 16px; }
+  footer { padding: 8px 16px 24px; }
+  section { scroll-margin-top: 16px; }
+  nav.sections { overflow-x: auto; }
+  nav.sections a { padding: 8px 10px; white-space: nowrap; }
+  .search { flex-wrap: wrap; }
+  .search input { flex-basis: 100%; max-width: none; }
+}
+
+figure { margin: 0; }
+figure img, figure svg {
+  width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
+  border-radius: 8px; cursor: zoom-in;
+}
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
+figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
+
+.mapping { }
+.mapping header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.mapping header .name { font-weight: 650; }
+.mapping header .exp { color: var(--fg-soft); font-size: 13px; }
+.mapping .metrics { margin-left: auto; display: flex; gap: 14px; font-size: 12.5px; color: var(--fg-soft); }
+.mapping .metrics b { color: var(--fg); font-weight: 600; }
+.hidden { display: none !important; }
+.failed { color: var(--outlier); }
+.empty { color: var(--fg-soft); font-style: italic; padding: 16px 0; }
+
+pre.code {
+  margin: 0; padding: 14px 16px; overflow-x: auto; max-height: 70vh;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.5; tab-size: 4;
+}
+#lightbox {
+  position: fixed; inset: 0; background: rgba(8,10,14,.86); z-index: 50;
+  display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+#lightbox.open { display: flex; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
+</style>
+<style>
+:root {
+  --supported: #2b8a3e; --extrapolated: #1864ab; --not-supported: #c92a2a;
+  --insufficient: #a35200; --not-verified: #9c36b5; --muted: #5b6472; --on-state: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --supported: #69db7c; --extrapolated: #74c0fc; --not-supported: #ff8787;
+    --insufficient: #ffc078; --not-verified: #e599f7; --muted: #9aa4b2; --on-state: #14171c;
+  }
+}
+.soft { color: var(--fg-soft); }
+.verdict, .state {
+  display: inline-block; border: 1px solid currentColor; border-radius: 999px;
+  padding: 0 9px; font-size: 12px; font-weight: 600; line-height: 1.6; white-space: nowrap;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.verdict.supported, .state.met, .state.validated, .state.covered, .state.assessed { color: var(--supported); }
+.verdict.supported_with_extrapolation, .state.calibrated, .state.platform { color: var(--extrapolated); }
+.verdict.not_supported, .state.not_met, .state.uncovered, .state.failed { color: var(--not-supported); }
+.verdict.insufficient_evidence, .state.not_evaluable, .state.below { color: var(--insufficient); }
+.verdict.not_verified { color: var(--not-verified); }
+.state.passed { color: var(--supported); }
+.state.outside, .state.not_assessed, .state.not_applicable { color: var(--muted); }
+.chip[aria-pressed="true"] { color: var(--on-state); }
+.chip[data-kind="supported"][aria-pressed="true"] { background: var(--supported); }
+.chip[data-kind="supported_with_extrapolation"][aria-pressed="true"] { background: var(--extrapolated); }
+.chip[data-kind="not_supported"][aria-pressed="true"] { background: var(--not-supported); }
+.chip[data-kind="insufficient_evidence"][aria-pressed="true"] { background: var(--insufficient); }
+.chip[data-kind="not_verified"][aria-pressed="true"] { background: var(--not-verified); }
+/* a wide table scrolls inside its card, never the page */
+.scroll { overflow-x: auto; }
+.scroll + h4, .scroll + p { margin-top: 22px; }
+.wrap { overflow-wrap: anywhere; min-width: 14em; }
+/* a limit or a day is read as one */
+.nowrap { white-space: nowrap; }
+/* a name with its description keeps a width to read */
+td.named { min-width: 12em; }
+.cou { scroll-margin-top: 150px; }
+.cou > header { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin-bottom: 8px; }
+.cou > header .name { font-weight: 650; }
+.cou > header .cou-title { font-weight: 600; font-size: 16px; }
+.cou > header .verdict { margin-left: auto; font-size: 13px; }
+.cou .question { font-size: 15.5px; margin: 4px 0 14px; }
+.cou h4 { font-size: 13px; font-weight: 600; color: var(--fg-soft); margin: 22px 0 6px;
+          text-transform: uppercase; letter-spacing: .04em; }
+.cou .kv { margin-bottom: 4px; }
+/* a table of a few columns does not stretch its columns over the card */
+table.compact { width: auto; min-width: min(100%, 560px); }
+td.status { white-space: nowrap; vertical-align: top; width: 1%; padding-right: 18px; }
+td.status .soft { font-size: 12.5px; }
+.factor { font-weight: 600; }
+.cou .empty { padding: 2px 0; margin: 4px 0; }
+.card > ul { margin: 0; padding-left: 1.2em; }
+.card > ul li + li { margin-top: 4px; }
+.text { white-space: pre-line; margin: 6px 0; max-width: 960px; }
+.note { color: var(--fg-soft); font-size: 13.5px; margin: 0 0 12px; max-width: 960px; }
+@media (max-width: 700px) {
+  .cou { scroll-margin-top: 16px; }
+  .cou > header .verdict { margin-left: 0; }
+  .kv { grid-template-columns: 1fr; gap: 0; }
+  .kv dd { margin-bottom: 6px; }
+}
+</style>
+</head>
+<body data-items="contexts of use">
+
+<header class="top">
+  <div class="row">
+    <h1>Credibility</h1>
+    <span class="sub">Glimepiride PBPK model <span class="mono">glimepiride</span></span>
+    <div class="badges">
+<span class="badge">contexts of use <b>6</b></span><span class="badge">not supported <b>5</b></span><span class="badge">insufficient evidence <b>1</b></span>    </div>
+  </div>
+  <nav class="sections">
+    <a href="#overview" class="active">Overview</a>
+    <a href="#contexts">Contexts of use</a>
+    <a href="#limitations">Limitations</a>
+    <a href="#unclaimed">Unclaimed data</a>
+    <a href="#verification">Verification</a>
+<a href="#studies">Study data</a>
+    <a href="#provenance">Provenance</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search contexts of use, evidence, studies …" autocomplete="off">
+    <button class="chip" data-kind="not_supported" aria-pressed="true">not supported</button>
+    <button class="chip" data-kind="insufficient_evidence" aria-pressed="true">insufficient evidence</button>
+    <span id="hits"></span>
+  </div>
+</header>
+
+<main>
+<section id="overview">
+  <h2>Overview</h2>
+  <p class="note">The contexts of use of the model, their model risk from the influence of the model on the decision and the consequence of a wrong decision, and their verdict on the decisive evidence (decided on): the calibration data, the data the model was fitted to, for a description (C1), else the validation data. The evaluable points are the decisive points which the fold criteria can evaluate; a verdict needs at least the minimum of them, by default 5 for a low risk, 10 for a medium risk and 20 for a high risk.</p>
+  <div class="card scroll">
+    <table data-filter="row">
+      <thead><tr>
+        <th data-sort="text">context of use</th><th data-sort="text">verdict</th>
+        <th data-sort="text">decided on</th>
+        <th data-sort="text">title</th>
+        <th data-sort="text">level</th><th data-sort="text">risk</th>
+        <th class="num" data-sort="num">decisive points</th>
+        <th class="num" data-sort="num">evaluable points</th>
+        <th class="num" data-sort="num">minimum points</th>
+      </tr></thead>
+      <tbody>
+      <tr data-kind="not_supported">
+        <td class="mono"><a href="#cou-describe">describe</a></td>
+        <td><span class="verdict not_supported">not supported</span></td>
+        <td><span class="decided">calibration</span></td>
+        <td>Describe the data of the fit</td>
+        <td><span class="mono">C1</span> <span class="soft">describe</span></td>
+        <td>low</td>
+        <td class="num">644</td>
+        <td class="num">608</td>
+        <td class="num">5</td>
+      </tr>
+      <tr data-kind="not_supported">
+        <td class="mono"><a href="#cou-dose">dose</a></td>
+        <td><span class="verdict not_supported">not supported</span></td>
+        <td><span class="decided">validation</span></td>
+        <td>Repeated oral doses</td>
+        <td><span class="mono">C2</span> <span class="soft">interpolate</span></td>
+        <td>low</td>
+        <td class="num">43</td>
+        <td class="num">41</td>
+        <td class="num">5</td>
+      </tr>
+      <tr data-kind="not_supported">
+        <td class="mono"><a href="#cou-renal">renal</a></td>
+        <td><span class="verdict not_supported">not supported</span></td>
+        <td><span class="decided">validation</span></td>
+        <td>Renal impairment</td>
+        <td><span class="mono">C3</span> <span class="soft">extrapolate with data</span></td>
+        <td>medium</td>
+        <td class="num">54</td>
+        <td class="num">51</td>
+        <td class="num">10</td>
+      </tr>
+      <tr data-kind="not_supported">
+        <td class="mono"><a href="#cou-obesity">obesity</a></td>
+        <td><span class="verdict not_supported">not supported</span></td>
+        <td><span class="decided">validation</span></td>
+        <td>Obesity</td>
+        <td><span class="mono">C3</span> <span class="soft">extrapolate with data</span></td>
+        <td>low</td>
+        <td class="num">68</td>
+        <td class="num">63</td>
+        <td class="num">5</td>
+      </tr>
+      <tr data-kind="not_supported">
+        <td class="mono"><a href="#cou-interaction">interaction</a></td>
+        <td><span class="verdict not_supported">not supported</span></td>
+        <td><span class="decided">validation</span></td>
+        <td>Coadministration without an interaction</td>
+        <td><span class="mono">C3</span> <span class="soft">extrapolate with data</span></td>
+        <td>medium</td>
+        <td class="num">43</td>
+        <td class="num">41</td>
+        <td class="num">10</td>
+      </tr>
+      <tr data-kind="insufficient_evidence">
+        <td class="mono"><a href="#cou-genotypes">genotypes</a></td>
+        <td><span class="verdict insufficient_evidence">insufficient evidence</span></td>
+        <td><span class="decided">validation</span></td>
+        <td>CYP2C9 genotypes without data</td>
+        <td><span class="mono">C4</span> <span class="soft">extrapolate without data</span></td>
+        <td>high</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">20</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Limitations of the model</h3>
+  <div class="card">
+    <ul>
+      <li><b>limitations</b>: glimepiride data outside the processes of the model: the glucose loads of Kasichayanula2011c and Liu2010 (240 g glucose over 4 hr, a delayed gastric emptying with a second peak, which the gastric emptying of the library does not have; the dapagliflozin arm is an interaction arm as well) and the glimepiride of severe renal impairment of Rosenkranz1996a (the doubled apparent clearance, attributed to a lower protein binding, which the model raises by less) <span class="soft">(95 points of 3 studies)</span></li>
+    </ul>
+  </div>
+
+  <h3>Notes</h3>
+  <div class="card"><p class="text">Not claimed: hepatic impairment (the cirrhosis scan has no data), hypertension (a health of the training selection without data), the food effect (the fed state slows the gastric emptying of the library, no study of the model compares the fed and the fasted state), CYP2C9 inhibitors and inducers, the volume of distribution and the dominant half-life of the label (strict xfails of the tests), the transdermal films of Ahmed2016. The outliers are the M2 of Badian1994 below the detection limit. TODO.md keeps the open points of the model, P1 and P2.</p></div>
+</section>
+
+<section id="contexts">
+  <h2>Contexts of use</h2>
+  <article class="card cou" id="cou-describe" data-filter="card" data-kind="not_supported">
+    <header>
+      <span class="mono name">describe</span>
+      <span class="cou-title">Describe the data of the fit</span>
+      <span class="verdict not_supported">not supported</span>
+    </header>
+    <p class="question">Does the model describe the pharmacokinetic data of glimepiride, M1 and M2 it was fitted to, in healthy adults and patients with type 2 diabetes of the CYP2C9 genotypes of the studies?</p>
+    <dl class="kv">
+      <dt>level</dt><dd><span class="mono">C1</span> <span class="soft">describe</span></dd>
+      <dt>influence</dt><dd>low</dd>
+      <dt>consequence</dt><dd>low</dd>
+      <dt>model risk</dt><dd>low</dd>
+      <dt>decided on</dt><dd>calibration evidence</dd>
+      <dt>decisive points</dt><dd>644</dd>
+      <dt>evaluable points</dt><dd>608 (minimum 5)</dd>
+<dt>rationale</dt><dd>Glimepiride, M1 and M2 are plotted over the studies they were fitted to, so a figure shows its own misses, the low M1 most (influence low); the description sets no dose of glimepiride, which is titrated on the glucose, and the steady state, the populations and the interactions are judged on studies the fit did not see (consequence low). The fit describes 67 % of its training points within 2-fold (GMFE 1.81, AFE 0.87), below the 70 % of the risk: the plasma M1 is underpredicted (31 % within 2-fold, AFE 0.42; Badian1994, Lehr1990 and Shukla2004 most, TODO.md P1, M1 exposure and distribution), while glimepiride (73 %, AFE 1.07), M2 (71 %, AFE 0.78) and the urine (81 to 93 %) meet it. Of the genotypes *3/*3 is described worst (25 % within 2-fold, AFE 1.55, two single subjects). The studies without a reported genotype are outside the claimed genotypes (NR in the coverage), they are populations of unknown genotypes simulated with the activity of *1/*1. Only glimepiride has points inside the claimed genotypes: M1, M2 and the amounts in urine and feces have training data of studies without a reported genotype only, so they are uncovered quantities, which would keep the COU from `supported` once its acceptance were met.</dd>    </dl>
+
+    <h4>Quantities of interest</h4>
+    <p class="note">A quantity is covered by the evaluable decisive points of its observable inside the claimed domain, a ratio with a pairing by the points its evidence extension derives from them.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>quantity</th><th>description</th><th>kind</th><th>coverage</th><th class="num">points</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">Carm_gli</td><td class="named">the plasma concentration of glimepiride</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">142</td>
+        </tr>
+        <tr>
+          <td class="mono">Carm_gli_m1</td><td class="named">the plasma concentration of hydroxy-glimepiride (M1)</td>
+          <td>absolute</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        <tr>
+          <td class="mono">Carm_gli_m2</td><td class="named">the plasma concentration of carboxy-glimepiride (M2)</td>
+          <td>absolute</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        <tr>
+          <td class="mono">Aurine_gli_m1</td><td class="named">the cumulative amount of M1 in urine</td>
+          <td>absolute</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        <tr>
+          <td class="mono">Aurine_gli_m2</td><td class="named">the cumulative amount of M2 in urine</td>
+          <td>absolute</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        <tr>
+          <td class="mono">Aurine_gli_m1_m2</td><td class="named">the cumulative amount of M1 and M2 in urine</td>
+          <td>absolute</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        <tr>
+          <td class="mono">Afeces_gli</td><td class="named">the cumulative amount of glimepiride in feces</td>
+          <td>absolute</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        <tr>
+          <td class="mono">Afeces_gli_m1</td><td class="named">the cumulative amount of M1 in feces</td>
+          <td>absolute</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        <tr>
+          <td class="mono">Afeces_gli_m2</td><td class="named">the cumulative amount of M2 in feces</td>
+          <td>absolute</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Claimed domain</h4>
+<p class="text">the training data of the fit PK: single oral doses of 0.5 to 8 mg glimepiride (tablet, the capsule of the 14C study), intravenous doses of 0.25 to 1.5 mg glimepiride and 1.5 mg of M1, in healthy adults and patients with type 2 diabetes of normal weight; the genotypes *1/*1, *1/*2, *1/*3 and *3/*3 (*3/*3 two single subjects, Lee2012 and Wang2005); hypertension is a health of the training selection without data <span class="state not_assessed">statement, not assessed</span></p>    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">field</th><th data-sort="text">value</th>
+          <th data-sort="text">coverage</th><th class="num" data-sort="num">points</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">route</td><td class="mono">PO</td>
+          <td><span class="state calibrated">calibrated</span></td>
+          <td class="num">502</td>
+        </tr>
+        <tr>
+          <td class="mono">route</td><td class="mono">IV</td>
+          <td><span class="state calibrated">calibrated</span></td>
+          <td class="num">106</td>
+        </tr>
+        <tr>
+          <td class="mono">health</td><td class="mono">HEALTHY</td>
+          <td><span class="state calibrated">calibrated</span></td>
+          <td class="num">530</td>
+        </tr>
+        <tr>
+          <td class="mono">health</td><td class="mono">T2DM</td>
+          <td><span class="state calibrated">calibrated</span></td>
+          <td class="num">78</td>
+        </tr>
+        <tr>
+          <td class="mono">dosing</td><td class="mono">SINGLE</td>
+          <td><span class="state calibrated">calibrated</span></td>
+          <td class="num">595</td>
+        </tr>
+        <tr>
+          <td class="mono">dosing</td><td class="mono">CONSTANT_INFUSION</td>
+          <td><span class="state calibrated">calibrated</span></td>
+          <td class="num">13</td>
+        </tr>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">CYP2C9_1_1</td>
+          <td><span class="state calibrated">calibrated</span></td>
+          <td class="num">52</td>
+        </tr>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">CYP2C9_1_2</td>
+          <td><span class="state calibrated">calibrated</span></td>
+          <td class="num">11</td>
+        </tr>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">CYP2C9_1_3</td>
+          <td><span class="state calibrated">calibrated</span></td>
+          <td class="num">55</td>
+        </tr>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">CYP2C9_3_3</td>
+          <td><span class="state calibrated">calibrated</span></td>
+          <td class="num">24</td>
+        </tr>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">NR</td>
+          <td><span class="state outside">outside the claim</span></td>
+          <td class="num">491</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Evidence</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th data-sort="text">evidence</th><th data-sort="text">role</th>
+          <th data-sort="text">selection</th>
+          <th class="num" data-sort="num">points</th><th class="num" data-sort="num">mappings</th>
+          <th class="num" data-sort="num">studies</th>
+          <th class="num" data-sort="num">outliers dropped</th>
+          <th class="num" data-sort="num">limitation subtracted</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">pharmacokinetics<br><span class="soft">the fitted glimepiride, M1 and M2 in plasma, urine and feces</span></td>
+          <td>calibration</td>
+          <td class="mono wrap">route in [IV, PO]</td>
+          <td class="num">644</td><td class="num">62</td>
+          <td class="num">15</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Metrics of the evidence</h4>
+    <p class="note">The fold errors (GMFE, AFE) and the percentage of the points within a fold or a number of standard deviations of the data, n/a without an evaluable point.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">evidence</th>
+<th class="num" data-sort="num">GMFE</th><th class="num" data-sort="num">AFE</th><th class="num" data-sort="num">within_1.25fold</th><th class="num" data-sort="num">within_1.5fold</th><th class="num" data-sort="num">within_2fold</th><th class="num" data-sort="num">within_1sd</th><th class="num" data-sort="num">within_2sd</th>        </tr></thead>
+        <tbody>
+        <tr>
+          <td>pharmacokinetics</td>
+<td class="num">1.81</td><td class="num">0.87</td><td class="num">29.8</td><td class="num">45.7</td><td class="num">67.1</td><td class="num">53.2</td><td class="num">80.6</td>        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Acceptance</h4>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>rule</th><th class="num">value</th><th>limit</th><th>result</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">within_2fold</td>
+          <td class="num">67.1</td>
+          <td class="mono nowrap">&gt;= 70</td>
+          <td><span class="state not_met">not met</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+
+    <h4>Inputs</h4>
+<p class="note">The simulated covariates of the subjects and the doses of 62 of the 62 decisive mappings against the groups, individuals and interventions their studies report. A covariate is equivalent within 10&nbsp;% of the reported mean (the value of an individual) and in the range within the reported minimum and maximum (else two standard deviations around the mean), a dose is equivalent within 2&nbsp;% of a reported dose; the simulated range is what the evidence covers.</p>
+<div class="scroll">
+  <table class="compact">
+    <thead><tr><th>input</th><th class="num">mappings</th><th class="num">simulated</th><th class="num">equivalent</th><th class="num">in range</th><th class="num">differ</th><th class="num">not reported</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="mono">BW</td>
+      <td class="num">62</td>
+      <td class="num nowrap">60 to 78 <span class="soft">kg</span></td>
+      <td class="num">43</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">19</td>
+    </tr>
+    <tr>
+      <td class="mono">HEIGHT</td>
+      <td class="num">62</td>
+      <td class="num nowrap">163 to 176 <span class="soft">cm</span></td>
+      <td class="num">27</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">35</td>
+    </tr>
+    <tr>
+      <td class="mono">PODOSE_gli <span class="soft">dose</span></td>
+      <td class="num">46</td>
+      <td class="num nowrap">0.5 to 8 <span class="soft">mg</span></td>
+      <td class="num">46</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+    
+
+    <h4>Verification</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>check</th><th>factor</th>
+          <th class="num">points</th><th class="num">largest difference</th>
+          <th>at</th><th>acceptance</th><th>result</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">tolerances</td>
+          <td class="mono">discretization_error</td>
+          <td class="num">644</td>
+          <td class="num">1.54e-05</td>
+          <td class="mono wrap">Badian1996.fm_badian1996_iv_m1_m1 at 300</td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">second integration method</td>
+          <td class="mono">numerical_solver_error</td>
+          <td class="num">644</td>
+          <td class="num">1.8e-05</td>
+          <td class="mono wrap">Badian1996.fm_badian1996_iv_m1_m1 at 300</td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">setup of the simulations</td>
+          <td class="mono">use_error</td>
+          <td class="num">644</td>
+          <td class="num"></td>
+          <td class="mono wrap"></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named"><a href="#battery">battery of the variants</a>, 8 checks</td>
+          <td class="mono">use_error, numerical_code_verification, software_quality_assurance</td>
+          <td class="num"></td>
+          <td class="num"></td>
+          <td></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Factors of V&amp;V 40</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>status</th><th>factor</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Software quality assurance</b><br><span class="soft">sbmlsim and the libraries of the model are released packages with tests and continuous integration; the model is released reproducibly from its repository with the versions and the commit of the provenance. Rebuild of 4 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 12 cases, largest deviation 5.6e-15 at female IVDOSE_gli_m1: passed. Non-negativity of 330 cases, largest deviation 3e-31 at female PODOSE_gli small at 0 and 720 min: GU__Asolid_ile2_gli: passed. Zero dose of 330 cases, largest deviation 0: passed. Steady state of 326 cases, largest deviation 0: passed. Superposition of 10 cases, largest deviation 5.8e-06 at female IVDOSE_gli twice the dose: LI__Cic_gli_m1: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 1.5e-05 of 644 decisive predictions with the tolerances of the fits divided by 100, at Badian1996.fm_badian1996_iv_m1_m1 at 300, acceptance unchanged: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 1.8e-05 of 644 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Badian1996.fm_badian1996_iv_m1_m1 at 300, acceptance unchanged: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 644 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1637 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Model form</b><br><span class="soft">The structure of the model across studies and drugs: the ratios, the cross-validation and the qualification across models.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 4</span></td>
+          <td><b class="factor">Model inputs</b><br><span class="soft">The uncertainty and the sensitivity of the parameters.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test samples</b><br><span class="soft">644 points of 62 mappings of 15 studies of the calibration evidence decide, 608 of them evaluable (minimum 5).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test conditions</b><br><span class="soft">10 claimed values of the metadata, 1 value of the evidence outside the claim.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Equivalency of input parameters</b><br><span class="soft">The simulated inputs of 62 of the 62 decisive mappings against the subjects and the doses their studies report: BW (43 equivalent, 19 not reported; simulated 60 to 78 kg); HEIGHT (27 equivalent, 35 not reported; simulated 163 to 176 cm); PODOSE_gli (46 equivalent; simulated 0.5 to 8 mg).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Output comparison</b><br><span class="soft">0 of 1 acceptance rule met on the calibration evidence, 0 not evaluable.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Relevance of the quantities of interest</b><br><span class="soft">Whether the quantities of the evidence answer the question, e.g. the ratios of a special population. A context with a ratio quantity and its pairing assesses it by the evidence extension of the pairing; else only that every claimed quantity which is no ratio has decisive points in the claimed domain is checked, see the relevance of the validation activities.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Relevance of the validation activities to the COU</b><br><span class="soft">10 of 10 claimed values and 1 of 9 quantities of interest covered.</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Extrapolation</h4>
+<p class="empty">No extrapolation is argued.</p>  </article>
+  <article class="card cou" id="cou-dose" data-filter="card" data-kind="not_supported">
+    <header>
+      <span class="mono name">dose</span>
+      <span class="cou-title">Repeated oral doses</span>
+      <span class="verdict not_supported">not supported</span>
+    </header>
+    <p class="question">Which plasma concentration of glimepiride follows at the steady state of repeated oral doses of 1 to 4 mg in healthy adults and patients with type 2 diabetes?</p>
+    <dl class="kv">
+      <dt>level</dt><dd><span class="mono">C2</span> <span class="soft">interpolate</span></dd>
+      <dt>influence</dt><dd>medium</dd>
+      <dt>consequence</dt><dd>low</dd>
+      <dt>model risk</dt><dd>low</dd>
+      <dt>decided on</dt><dd>validation evidence</dd>
+      <dt>decisive points</dt><dd>43</dd>
+      <dt>evaluable points</dt><dd>41 (minimum 5)</dd>
+<dt>rationale</dt><dd>C2: 1 to 4 mg lie within the fitted single doses and glimepiride is linear in the dose, so the steady state is the superposition of the fitted single doses; the regimen itself has no training data. The steady state of a regimen which no study measured, e.g. 3 mg once daily, is the superposition the model computes, the three studied regimens are the check (influence medium); a patient&#39;s dose of glimepiride follows the glucose and not the exposure, a simulated steady state serves the design of a study (consequence low). The verdict rests on three regimens of two studies (41 points): the model overpredicts every steady state, 4 mg once daily of Kim2017 (AFE 4.2) and 2 mg once daily (AFE 4.7) and 1 mg twice daily (AFE 2.3) of Matsuki2007, while the single doses of the training are unbiased (AFE 1.07 of the plasma glimepiride). It is consistent with the long terminal phase of the adopted fit (an effective half-life of once daily dosing of 19 hr against 5 to 8 hr of the label, TODO.md P1), with which glimepiride accumulates; whether Kim2017 is an outlier is open (TODO.md P2).</dd>    </dl>
+
+    <h4>Quantities of interest</h4>
+    <p class="note">A quantity is covered by the evaluable decisive points of its observable inside the claimed domain, a ratio with a pairing by the points its evidence extension derives from them.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>quantity</th><th>description</th><th>kind</th><th>coverage</th><th class="num">points</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">Carm_gli</td><td class="named">the plasma concentration of glimepiride</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">41</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Claimed domain</h4>
+<p class="text">repeated oral doses of 1 to 4 mg within the single doses of the training (0.5 to 8 mg), the plasma over a dosing interval at steady state; validated on 4 mg once daily for 7 days in healthy men (Kim2017) and on 2 mg once daily and 1 mg twice daily for 4 weeks in patients with type 2 diabetes (Matsuki2007); single doses have no held-out data and are the description (`describe`) <span class="state not_assessed">statement, not assessed</span></p>    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">field</th><th data-sort="text">value</th>
+          <th data-sort="text">coverage</th><th class="num" data-sort="num">points</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">route</td><td class="mono">PO</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">41</td>
+        </tr>
+        <tr>
+          <td class="mono">dosing</td><td class="mono">MULTIPLE</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">41</td>
+        </tr>
+        <tr>
+          <td class="mono">health</td><td class="mono">HEALTHY</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">15</td>
+        </tr>
+        <tr>
+          <td class="mono">health</td><td class="mono">T2DM</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">26</td>
+        </tr>
+        <tr>
+          <td class="mono">coadministration</td><td class="mono">NONE</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">41</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Evidence</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th data-sort="text">evidence</th><th data-sort="text">role</th>
+          <th data-sort="text">selection</th>
+          <th class="num" data-sort="num">points</th><th class="num" data-sort="num">mappings</th>
+          <th class="num" data-sort="num">studies</th>
+          <th class="num" data-sort="num">outliers dropped</th>
+          <th class="num" data-sort="num">limitation subtracted</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">steady state<br><span class="soft">the repeated doses of Kim2017 and Matsuki2007, which the single doses of the training predict</span></td>
+          <td>validation</td>
+          <td class="mono wrap">Kim2017: fm_kim2017_po_GLI4_gli; Matsuki2007: fm_matsuki2007_po_GLI1_gli, fm_matsuki2007_po_GLI2_gli</td>
+          <td class="num">43</td><td class="num">3</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Metrics of the evidence</h4>
+    <p class="note">The fold errors (GMFE, AFE) and the percentage of the points within a fold or a number of standard deviations of the data, n/a without an evaluable point.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">evidence</th>
+<th class="num" data-sort="num">GMFE</th><th class="num" data-sort="num">AFE</th><th class="num" data-sort="num">within_1.25fold</th><th class="num" data-sort="num">within_1.5fold</th><th class="num" data-sort="num">within_2fold</th><th class="num" data-sort="num">within_1sd</th><th class="num" data-sort="num">within_2sd</th>        </tr></thead>
+        <tbody>
+        <tr>
+          <td>steady state</td>
+<td class="num">4.14</td><td class="num">3.62</td><td class="num">12.2</td><td class="num">19.5</td><td class="num">39</td><td class="num">22</td><td class="num">36.6</td>        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Acceptance</h4>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>rule</th><th class="num">value</th><th>limit</th><th>result</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">within_2fold</td>
+          <td class="num">39</td>
+          <td class="mono nowrap">&gt;= 70</td>
+          <td><span class="state not_met">not met</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Temporal validation</h4>
+<p class="note">The decisive points of the studies the model collected after the day its fit ran, data which did not exist for the model when it was fitted; the day of the collection is the record of the study in the data of the model. The points are part of the acceptance above, the verdict does not change.</p>
+<p class="empty">No decisive study was collected after its fit: 2 collected before.</p>
+
+
+
+    <h4>Inputs</h4>
+<p class="note">The simulated covariates of the subjects and the doses of 3 of the 3 decisive mappings against the groups, individuals and interventions their studies report. A covariate is equivalent within 10&nbsp;% of the reported mean (the value of an individual) and in the range within the reported minimum and maximum (else two standard deviations around the mean), a dose is equivalent within 2&nbsp;% of a reported dose; the simulated range is what the evidence covers.</p>
+<div class="scroll">
+  <table class="compact">
+    <thead><tr><th>input</th><th class="num">mappings</th><th class="num">simulated</th><th class="num">equivalent</th><th class="num">in range</th><th class="num">differ</th><th class="num">not reported</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="mono">BW</td>
+      <td class="num">3</td>
+      <td class="num nowrap">60 to 68.8 <span class="soft">kg</span></td>
+      <td class="num">1</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <td class="mono">HEIGHT</td>
+      <td class="num">3</td>
+      <td class="num nowrap">176 <span class="soft">cm</span></td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <td class="mono">PODOSE_gli <span class="soft">dose</span></td>
+      <td class="num">3</td>
+      <td class="num nowrap">1 to 4 <span class="soft">mg</span></td>
+      <td class="num">3</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+    
+
+    <h4>Verification</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>check</th><th>factor</th>
+          <th class="num">points</th><th class="num">largest difference</th>
+          <th>at</th><th>acceptance</th><th>result</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">tolerances</td>
+          <td class="mono">discretization_error</td>
+          <td class="num">43</td>
+          <td class="num">9.52e-07</td>
+          <td class="mono wrap">Kim2017.fm_kim2017_po_GLI4_gli at 720</td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">second integration method</td>
+          <td class="mono">numerical_solver_error</td>
+          <td class="num">43</td>
+          <td class="num">1.65e-06</td>
+          <td class="mono wrap">Kim2017.fm_kim2017_po_GLI4_gli at 720</td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">setup of the simulations</td>
+          <td class="mono">use_error</td>
+          <td class="num">43</td>
+          <td class="num"></td>
+          <td class="mono wrap"></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named"><a href="#battery">battery of the variants</a>, 8 checks</td>
+          <td class="mono">use_error, numerical_code_verification, software_quality_assurance</td>
+          <td class="num"></td>
+          <td class="num"></td>
+          <td></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Factors of V&amp;V 40</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>status</th><th>factor</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Software quality assurance</b><br><span class="soft">sbmlsim and the libraries of the model are released packages with tests and continuous integration; the model is released reproducibly from its repository with the versions and the commit of the provenance. Rebuild of 4 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 12 cases, largest deviation 5.6e-15 at female IVDOSE_gli_m1: passed. Non-negativity of 330 cases, largest deviation 3e-31 at female PODOSE_gli small at 0 and 720 min: GU__Asolid_ile2_gli: passed. Zero dose of 330 cases, largest deviation 0: passed. Steady state of 326 cases, largest deviation 0: passed. Superposition of 10 cases, largest deviation 5.8e-06 at female IVDOSE_gli twice the dose: LI__Cic_gli_m1: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 9.5e-07 of 43 decisive predictions with the tolerances of the fits divided by 100, at Kim2017.fm_kim2017_po_GLI4_gli at 720, acceptance unchanged: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 1.7e-06 of 43 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Kim2017.fm_kim2017_po_GLI4_gli at 720, acceptance unchanged: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 43 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1637 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Model form</b><br><span class="soft">The structure of the model across studies and drugs: the ratios, the cross-validation and the qualification across models.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 4</span></td>
+          <td><b class="factor">Model inputs</b><br><span class="soft">The uncertainty and the sensitivity of the parameters.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test samples</b><br><span class="soft">43 points of 3 mappings of 2 studies of the validation evidence decide, 41 of them evaluable (minimum 5).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test conditions</b><br><span class="soft">5 claimed values of the metadata, 0 values of the evidence outside the claim.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Equivalency of input parameters</b><br><span class="soft">The simulated inputs of 3 of the 3 decisive mappings against the subjects and the doses their studies report: BW (1 equivalent, 2 not reported; simulated 60 to 68.8 kg); HEIGHT (3 not reported; simulated 176 cm); PODOSE_gli (3 equivalent; simulated 1 to 4 mg).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Output comparison</b><br><span class="soft">0 of 1 acceptance rule met on the validation evidence, 0 not evaluable. No decisive study was collected after its fit (2 collected before).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Relevance of the quantities of interest</b><br><span class="soft">Whether the quantities of the evidence answer the question, e.g. the ratios of a special population. A context with a ratio quantity and its pairing assesses it by the evidence extension of the pairing; else only that every claimed quantity which is no ratio has decisive points in the claimed domain is checked, see the relevance of the validation activities.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Relevance of the validation activities to the COU</b><br><span class="soft">5 of 5 claimed values and 1 of 1 quantity of interest covered.</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Extrapolation</h4>
+<p class="empty">No extrapolation is argued.</p>  </article>
+  <article class="card cou" id="cou-renal" data-filter="card" data-kind="not_supported">
+    <header>
+      <span class="mono name">renal</span>
+      <span class="cou-title">Renal impairment</span>
+      <span class="verdict not_supported">not supported</span>
+    </header>
+    <p class="question">Which plasma concentrations of glimepiride, M1 and M2 and which urinary excretion of M1 and M2 follow from a single oral dose in patients with type 2 diabetes and impaired renal function?</p>
+    <dl class="kv">
+      <dt>level</dt><dd><span class="mono">C3</span> <span class="soft">extrapolate with data</span></dd>
+      <dt>influence</dt><dd>medium</dd>
+      <dt>consequence</dt><dd>medium</dd>
+      <dt>model risk</dt><dd>medium</dd>
+      <dt>decided on</dt><dd>validation evidence</dd>
+      <dt>decisive points</dt><dd>54</dd>
+      <dt>evaluable points</dt><dd>51 (minimum 10)</dd>
+<dt>rationale</dt><dd>C3: the model describes renal impairment by the measured creatinine clearance, the filtration of M1 and M2 and the chronic kidney disease profile of the albumin binding of the library, and the study is the only data of glimepiride in renal impairment. A creatinine clearance between or beside the groups of Rosenkranz1996a is simulated by the filtration of the model, the one study is the check (influence medium); M1 is active and accumulates in renal impairment, and the label starts such a patient at 1 mg, so the simulated exposure informs a starting dose (consequence medium). The ratio of M1 and M2 impaired over normal (`m1_m2_auc_ratio`) is the number of such a reduction, assessed in step 3. Rosenkranz1996a is a small basis: the serum of two patients and three urine values (51 points). The urinary recovery of M1+M2 of the three groups is predicted within 1.2-fold, the serum M1 and M2 are underpredicted (AFE 0.36 to 0.70; M2 accumulates too little in severe impairment, TODO.md P1, Urine and feces), and with the general underprediction of M1 the acceptance is not met.</dd>    </dl>
+
+    <h4>Quantities of interest</h4>
+    <p class="note">A quantity is covered by the evaluable decisive points of its observable inside the claimed domain, a ratio with a pairing by the points its evidence extension derives from them.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>quantity</th><th>description</th><th>kind</th><th>coverage</th><th class="num">points</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">Carm_gli</td><td class="named">the plasma concentration of glimepiride</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">10</td>
+        </tr>
+        <tr>
+          <td class="mono">Carm_gli_m1</td><td class="named">the plasma concentration of hydroxy-glimepiride (M1)</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">18</td>
+        </tr>
+        <tr>
+          <td class="mono">Carm_gli_m2</td><td class="named">the plasma concentration of carboxy-glimepiride (M2)</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">20</td>
+        </tr>
+        <tr>
+          <td class="mono">Aurine_gli_m1_m2</td><td class="named">the cumulative amount of M1 and M2 in urine</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">3</td>
+        </tr>
+        <tr>
+          <td class="mono">m1_m2_auc_ratio</td><td class="named">the AUC of M1 and M2 in renal impairment over the AUC with a normal renal function</td>
+          <td><span class="state not_assessed">ratio, no pairing declared</span></td>
+          <td><span class="soft">n/a</span></td>
+          <td class="num"><span class="soft">n/a</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Claimed domain</h4>
+<p class="text">a single oral dose of 3 mg in type 2 diabetes with diabetic nephropathy, creatinine clearance 9.4 to 77.7 ml/min (the groups of Rosenkranz1996a); validated on the urinary recovery of M1+M2 of the three groups (one value each) and the serum of two patients, one with a normal creatinine clearance (S2) and one below 20 ml/min (S1), whose glimepiride is a limitation; renal impairment without diabetes and repeated doses are not claimed <span class="state not_assessed">statement, not assessed</span></p>    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">field</th><th data-sort="text">value</th>
+          <th data-sort="text">coverage</th><th class="num" data-sort="num">points</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">route</td><td class="mono">PO</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">51</td>
+        </tr>
+        <tr>
+          <td class="mono">dosing</td><td class="mono">SINGLE</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">51</td>
+        </tr>
+        <tr>
+          <td class="mono">health</td><td class="mono">T2DM_RENAL_IMPAIRMENT</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">51</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Evidence</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th data-sort="text">evidence</th><th data-sort="text">role</th>
+          <th data-sort="text">selection</th>
+          <th class="num" data-sort="num">points</th><th class="num" data-sort="num">mappings</th>
+          <th class="num" data-sort="num">studies</th>
+          <th class="num" data-sort="num">outliers dropped</th>
+          <th class="num" data-sort="num">limitation subtracted</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">renal impairment<br><span class="soft">the groups and patients of Rosenkranz1996a, simulated with their measured creatinine clearance, which no fit sees</span></td>
+          <td>validation</td>
+          <td class="mono wrap">Rosenkranz1996a: fm_rosenkranz1996a_po_GLI3_gli_S2, fm_rosenkranz1996a_po_GLI3_m1_S1, fm_rosenkranz1996a_po_GLI3_m1_S2, fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group1, fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group2, fm_rosenkranz1996a_po_GLI3_m1_m2_urine_single_group3, fm_rosenkranz1996a_po_GLI3_m2_S1, fm_rosenkranz1996a_po_GLI3_m2_S2</td>
+          <td class="num">54</td><td class="num">8</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Metrics of the evidence</h4>
+    <p class="note">The fold errors (GMFE, AFE) and the percentage of the points within a fold or a number of standard deviations of the data, n/a without an evaluable point.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">evidence</th>
+<th class="num" data-sort="num">GMFE</th><th class="num" data-sort="num">AFE</th><th class="num" data-sort="num">within_1.25fold</th><th class="num" data-sort="num">within_1.5fold</th><th class="num" data-sort="num">within_2fold</th><th class="num" data-sort="num">within_1sd</th><th class="num" data-sort="num">within_2sd</th>        </tr></thead>
+        <tbody>
+        <tr>
+          <td>renal impairment</td>
+<td class="num">2.25</td><td class="num">0.569</td><td class="num">21.6</td><td class="num">25.5</td><td class="num">54.9</td><td class="num">100</td><td class="num">100</td>        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Acceptance</h4>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>rule</th><th class="num">value</th><th>limit</th><th>result</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">within_2fold</td>
+          <td class="num">54.9</td>
+          <td class="mono nowrap">&gt;= 80</td>
+          <td><span class="state not_met">not met</span></td>
+        </tr>
+        <tr>
+          <td class="mono">GMFE</td>
+          <td class="num">2.25</td>
+          <td class="mono nowrap">&lt;= 1.5</td>
+          <td><span class="state not_met">not met</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Temporal validation</h4>
+<p class="note">The decisive points of the studies the model collected after the day its fit ran, data which did not exist for the model when it was fitted; the day of the collection is the record of the study in the data of the model. The points are part of the acceptance above, the verdict does not change.</p>
+<p class="empty">No decisive study was collected after its fit: 1 collected before.</p>
+
+
+
+    <h4>Inputs</h4>
+<p class="note">The simulated covariates of the subjects and the doses of 8 of the 8 decisive mappings against the groups, individuals and interventions their studies report. A covariate is equivalent within 10&nbsp;% of the reported mean (the value of an individual) and in the range within the reported minimum and maximum (else two standard deviations around the mean), a dose is equivalent within 2&nbsp;% of a reported dose; the simulated range is what the evidence covers.</p>
+<div class="scroll">
+  <table class="compact">
+    <thead><tr><th>input</th><th class="num">mappings</th><th class="num">simulated</th><th class="num">equivalent</th><th class="num">in range</th><th class="num">differ</th><th class="num">not reported</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="mono">BW</td>
+      <td class="num">8</td>
+      <td class="num nowrap">71.4 <span class="soft">kg</span></td>
+      <td class="num">8</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+    <tr>
+      <td class="mono">HEIGHT</td>
+      <td class="num">8</td>
+      <td class="num nowrap">163 <span class="soft">cm</span></td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">8</td>
+    </tr>
+    <tr>
+      <td class="mono">PODOSE_gli <span class="soft">dose</span></td>
+      <td class="num">8</td>
+      <td class="num nowrap">3 <span class="soft">mg</span></td>
+      <td class="num">8</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+    
+
+    <h4>Verification</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>check</th><th>factor</th>
+          <th class="num">points</th><th class="num">largest difference</th>
+          <th>at</th><th>acceptance</th><th>result</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">tolerances</td>
+          <td class="mono">discretization_error</td>
+          <td class="num">54</td>
+          <td class="num">2.05e-06</td>
+          <td class="mono wrap">Rosenkranz1996a.fm_rosenkranz1996a_po_GLI3_m1_S1 at 540</td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">second integration method</td>
+          <td class="mono">numerical_solver_error</td>
+          <td class="num">54</td>
+          <td class="num">1.95e-06</td>
+          <td class="mono wrap">Rosenkranz1996a.fm_rosenkranz1996a_po_GLI3_m1_S1 at 540</td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">setup of the simulations</td>
+          <td class="mono">use_error</td>
+          <td class="num">54</td>
+          <td class="num"></td>
+          <td class="mono wrap"></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named"><a href="#battery">battery of the variants</a>, 8 checks</td>
+          <td class="mono">use_error, numerical_code_verification, software_quality_assurance</td>
+          <td class="num"></td>
+          <td class="num"></td>
+          <td></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Factors of V&amp;V 40</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>status</th><th>factor</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Software quality assurance</b><br><span class="soft">sbmlsim and the libraries of the model are released packages with tests and continuous integration; the model is released reproducibly from its repository with the versions and the commit of the provenance. Rebuild of 4 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 12 cases, largest deviation 5.6e-15 at female IVDOSE_gli_m1: passed. Non-negativity of 330 cases, largest deviation 3e-31 at female PODOSE_gli small at 0 and 720 min: GU__Asolid_ile2_gli: passed. Zero dose of 330 cases, largest deviation 0: passed. Steady state of 326 cases, largest deviation 0: passed. Superposition of 10 cases, largest deviation 5.8e-06 at female IVDOSE_gli twice the dose: LI__Cic_gli_m1: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 2.1e-06 of 54 decisive predictions with the tolerances of the fits divided by 100, at Rosenkranz1996a.fm_rosenkranz1996a_po_GLI3_m1_S1 at 540, acceptance unchanged: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 1.9e-06 of 54 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Rosenkranz1996a.fm_rosenkranz1996a_po_GLI3_m1_S1 at 540, acceptance unchanged: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 54 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1637 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Model form</b><br><span class="soft">The structure of the model across studies and drugs: the ratios, the cross-validation and the qualification across models.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 4</span></td>
+          <td><b class="factor">Model inputs</b><br><span class="soft">The uncertainty and the sensitivity of the parameters.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test samples</b><br><span class="soft">54 points of 8 mappings of 1 study of the validation evidence decide, 51 of them evaluable (minimum 10).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test conditions</b><br><span class="soft">3 claimed values of the metadata, 0 values of the evidence outside the claim.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Equivalency of input parameters</b><br><span class="soft">The simulated inputs of 8 of the 8 decisive mappings against the subjects and the doses their studies report: BW (8 equivalent; simulated 71.4 kg); HEIGHT (8 not reported; simulated 163 cm); PODOSE_gli (8 equivalent; simulated 3 mg).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Output comparison</b><br><span class="soft">0 of 2 acceptance rules met on the validation evidence, 0 not evaluable. No decisive study was collected after its fit (1 collected before).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Relevance of the quantities of interest</b><br><span class="soft">Whether the quantities of the evidence answer the question, e.g. the ratios of a special population. A context with a ratio quantity and its pairing assesses it by the evidence extension of the pairing; else only that every claimed quantity which is no ratio has decisive points in the claimed domain is checked, see the relevance of the validation activities.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Relevance of the validation activities to the COU</b><br><span class="soft">3 of 3 claimed values and 4 of 4 quantities of interest covered.</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Extrapolation</h4>
+<p class="empty">No extrapolation is argued.</p>  </article>
+  <article class="card cou" id="cou-obesity" data-filter="card" data-kind="not_supported">
+    <header>
+      <span class="mono name">obesity</span>
+      <span class="cou-title">Obesity</span>
+      <span class="verdict not_supported">not supported</span>
+    </header>
+    <p class="question">Which plasma concentrations of glimepiride, M1 and M2 and which urinary excretion of M1 and M2 follow from a single oral dose in obese patients with type 2 diabetes?</p>
+    <dl class="kv">
+      <dt>level</dt><dd><span class="mono">C3</span> <span class="soft">extrapolate with data</span></dd>
+      <dt>influence</dt><dd>medium</dd>
+      <dt>consequence</dt><dd>low</dd>
+      <dt>model risk</dt><dd>low</dd>
+      <dt>decided on</dt><dd>validation evidence</dd>
+      <dt>decisive points</dt><dd>68</dd>
+      <dt>evaluable points</dt><dd>63 (minimum 5)</dd>
+<dt>rationale</dt><dd>C3: the model describes obesity by the body weight, which scales the organs and the capacity of CYP2C9 of the liver, and Shukla2004 is the only data of glimepiride in obesity. A body weight between the two groups of Shukla2004 comes from the scaling of the model, the obese group is its one check (influence medium); the label of glimepiride has no adjustment by body weight, a simulated exposure explains why two patients of different weight respond differently (consequence low). The verdict rests on one group at one dose (63 points): glimepiride is within 2-fold at every point but underpredicted (AFE 0.81, the organs and CYP2C9 scale with the body weight more than the data show, TODO.md P1, Body weight), the urine of M1 and M2 is unbiased, and the serum M1 (18 % within 2-fold, AFE 0.35) is the M1 underprediction of the training, which decides the verdict.</dd>    </dl>
+
+    <h4>Quantities of interest</h4>
+    <p class="note">A quantity is covered by the evaluable decisive points of its observable inside the claimed domain, a ratio with a pairing by the points its evidence extension derives from them.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>quantity</th><th>description</th><th>kind</th><th>coverage</th><th class="num">points</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">Carm_gli</td><td class="named">the plasma concentration of glimepiride</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">17</td>
+        </tr>
+        <tr>
+          <td class="mono">Carm_gli_m1</td><td class="named">the plasma concentration of hydroxy-glimepiride (M1)</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">17</td>
+        </tr>
+        <tr>
+          <td class="mono">Carm_gli_m2</td><td class="named">the plasma concentration of carboxy-glimepiride (M2)</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">17</td>
+        </tr>
+        <tr>
+          <td class="mono">Aurine_gli_m1</td><td class="named">the cumulative amount of M1 in urine</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">6</td>
+        </tr>
+        <tr>
+          <td class="mono">Aurine_gli_m2</td><td class="named">the cumulative amount of M2 in urine</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">6</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Claimed domain</h4>
+<p class="text">a single oral dose of 8 mg, body weights of 72 to 130 kg (the organs of the library scale with the fat-free mass); validated on the morbidly obese group of Shukla2004 only (n=14, mean 130 kg, patients with type 2 diabetes), the normal weight group (72.2 kg) is training data; the body weights of the scan beyond 130 kg (to 170 kg) and between the groups are not validated <span class="state not_assessed">statement, not assessed</span></p>    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">field</th><th data-sort="text">value</th>
+          <th data-sort="text">coverage</th><th class="num" data-sort="num">points</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">route</td><td class="mono">PO</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">63</td>
+        </tr>
+        <tr>
+          <td class="mono">dosing</td><td class="mono">SINGLE</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">63</td>
+        </tr>
+        <tr>
+          <td class="mono">health</td><td class="mono">OBESE</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">63</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Evidence</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th data-sort="text">evidence</th><th data-sort="text">role</th>
+          <th data-sort="text">selection</th>
+          <th class="num" data-sort="num">points</th><th class="num" data-sort="num">mappings</th>
+          <th class="num" data-sort="num">studies</th>
+          <th class="num" data-sort="num">outliers dropped</th>
+          <th class="num" data-sort="num">limitation subtracted</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">obesity<br><span class="soft">the morbidly obese group of Shukla2004, simulated with its body weight, which no fit sees</span></td>
+          <td>validation</td>
+          <td class="mono wrap">Shukla2004: fm_shukla2004_gli_obese, fm_shukla2004_m1_obese, fm_shukla2004_m1_urine_obese, fm_shukla2004_m2_obese, fm_shukla2004_m2_urine_obese</td>
+          <td class="num">68</td><td class="num">5</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Metrics of the evidence</h4>
+    <p class="note">The fold errors (GMFE, AFE) and the percentage of the points within a fold or a number of standard deviations of the data, n/a without an evaluable point.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">evidence</th>
+<th class="num" data-sort="num">GMFE</th><th class="num" data-sort="num">AFE</th><th class="num" data-sort="num">within_1.25fold</th><th class="num" data-sort="num">within_1.5fold</th><th class="num" data-sort="num">within_2fold</th><th class="num" data-sort="num">within_1sd</th><th class="num" data-sort="num">within_2sd</th>        </tr></thead>
+        <tbody>
+        <tr>
+          <td>obesity</td>
+<td class="num">1.89</td><td class="num">0.712</td><td class="num">20.6</td><td class="num">41.3</td><td class="num">65.1</td><td class="num">50</td><td class="num">100</td>        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Acceptance</h4>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>rule</th><th class="num">value</th><th>limit</th><th>result</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">within_2fold</td>
+          <td class="num">65.1</td>
+          <td class="mono nowrap">&gt;= 70</td>
+          <td><span class="state not_met">not met</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Temporal validation</h4>
+<p class="note">The decisive points of the studies the model collected after the day its fit ran, data which did not exist for the model when it was fitted; the day of the collection is the record of the study in the data of the model. The points are part of the acceptance above, the verdict does not change.</p>
+<p class="empty">No decisive study was collected after its fit: 1 collected before.</p>
+
+
+
+    <h4>Inputs</h4>
+<p class="note">The simulated covariates of the subjects and the doses of 5 of the 5 decisive mappings against the groups, individuals and interventions their studies report. A covariate is equivalent within 10&nbsp;% of the reported mean (the value of an individual) and in the range within the reported minimum and maximum (else two standard deviations around the mean), a dose is equivalent within 2&nbsp;% of a reported dose; the simulated range is what the evidence covers.</p>
+<div class="scroll">
+  <table class="compact">
+    <thead><tr><th>input</th><th class="num">mappings</th><th class="num">simulated</th><th class="num">equivalent</th><th class="num">in range</th><th class="num">differ</th><th class="num">not reported</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="mono">BW</td>
+      <td class="num">5</td>
+      <td class="num nowrap">130 <span class="soft">kg</span></td>
+      <td class="num">5</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+    <tr>
+      <td class="mono">HEIGHT</td>
+      <td class="num">5</td>
+      <td class="num nowrap">176 <span class="soft">cm</span></td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <td class="mono">PODOSE_gli <span class="soft">dose</span></td>
+      <td class="num">5</td>
+      <td class="num nowrap">8 <span class="soft">mg</span></td>
+      <td class="num">5</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+    
+
+    <h4>Verification</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>check</th><th>factor</th>
+          <th class="num">points</th><th class="num">largest difference</th>
+          <th>at</th><th>acceptance</th><th>result</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">tolerances</td>
+          <td class="mono">discretization_error</td>
+          <td class="num">68</td>
+          <td class="num">1.09e-06</td>
+          <td class="mono wrap">Shukla2004.fm_shukla2004_m2_obese at 30</td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">second integration method</td>
+          <td class="mono">numerical_solver_error</td>
+          <td class="num">68</td>
+          <td class="num">1.38e-06</td>
+          <td class="mono wrap">Shukla2004.fm_shukla2004_gli_obese at 720</td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">setup of the simulations</td>
+          <td class="mono">use_error</td>
+          <td class="num">68</td>
+          <td class="num"></td>
+          <td class="mono wrap"></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named"><a href="#battery">battery of the variants</a>, 8 checks</td>
+          <td class="mono">use_error, numerical_code_verification, software_quality_assurance</td>
+          <td class="num"></td>
+          <td class="num"></td>
+          <td></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Factors of V&amp;V 40</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>status</th><th>factor</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Software quality assurance</b><br><span class="soft">sbmlsim and the libraries of the model are released packages with tests and continuous integration; the model is released reproducibly from its repository with the versions and the commit of the provenance. Rebuild of 4 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 12 cases, largest deviation 5.6e-15 at female IVDOSE_gli_m1: passed. Non-negativity of 330 cases, largest deviation 3e-31 at female PODOSE_gli small at 0 and 720 min: GU__Asolid_ile2_gli: passed. Zero dose of 330 cases, largest deviation 0: passed. Steady state of 326 cases, largest deviation 0: passed. Superposition of 10 cases, largest deviation 5.8e-06 at female IVDOSE_gli twice the dose: LI__Cic_gli_m1: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 1.1e-06 of 68 decisive predictions with the tolerances of the fits divided by 100, at Shukla2004.fm_shukla2004_m2_obese at 30, acceptance unchanged: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 1.4e-06 of 68 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Shukla2004.fm_shukla2004_gli_obese at 720, acceptance unchanged: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 68 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1637 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Model form</b><br><span class="soft">The structure of the model across studies and drugs: the ratios, the cross-validation and the qualification across models.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 4</span></td>
+          <td><b class="factor">Model inputs</b><br><span class="soft">The uncertainty and the sensitivity of the parameters.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test samples</b><br><span class="soft">68 points of 5 mappings of 1 study of the validation evidence decide, 63 of them evaluable (minimum 5).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test conditions</b><br><span class="soft">3 claimed values of the metadata, 0 values of the evidence outside the claim.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Equivalency of input parameters</b><br><span class="soft">The simulated inputs of 5 of the 5 decisive mappings against the subjects and the doses their studies report: BW (5 equivalent; simulated 130 kg); HEIGHT (5 not reported; simulated 176 cm); PODOSE_gli (5 equivalent; simulated 8 mg).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Output comparison</b><br><span class="soft">0 of 1 acceptance rule met on the validation evidence, 0 not evaluable. No decisive study was collected after its fit (1 collected before).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Relevance of the quantities of interest</b><br><span class="soft">Whether the quantities of the evidence answer the question, e.g. the ratios of a special population. A context with a ratio quantity and its pairing assesses it by the evidence extension of the pairing; else only that every claimed quantity which is no ratio has decisive points in the claimed domain is checked, see the relevance of the validation activities.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Relevance of the validation activities to the COU</b><br><span class="soft">3 of 3 claimed values and 5 of 5 quantities of interest covered.</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Extrapolation</h4>
+<p class="empty">No extrapolation is argued.</p>  </article>
+  <article class="card cou" id="cou-interaction" data-filter="card" data-kind="not_supported">
+    <header>
+      <span class="mono name">interaction</span>
+      <span class="cou-title">Coadministration without an interaction</span>
+      <span class="verdict not_supported">not supported</span>
+    </header>
+    <p class="question">Does the model predict the pharmacokinetics of glimepiride with coadministered gemigliptin or rosuvastatin without an interaction?</p>
+    <dl class="kv">
+      <dt>level</dt><dd><span class="mono">C3</span> <span class="soft">extrapolate with data</span></dd>
+      <dt>influence</dt><dd>medium</dd>
+      <dt>consequence</dt><dd>medium</dd>
+      <dt>model risk</dt><dd>medium</dd>
+      <dt>decided on</dt><dd>validation evidence</dd>
+      <dt>decisive points</dt><dd>43</dd>
+      <dt>evaluable points</dt><dd>41 (minimum 10)</dd>
+<dt>rationale</dt><dd>C3: gemigliptin and rosuvastatin are no part of the model and do not act on CYP2C9, so their arms are glimepiride as if given alone, the hypothesis of no interaction. Another drug which spares CYP2C9 rests on that hypothesis, Choi2014 and Kim2017 are its check (influence medium); glimepiride is combined with a DPP-4 inhibitor or a statin in type 2 diabetes, and a prescriber keeps the titrated dose on this statement (consequence medium). The AUC ratio of the arms (`gli_auc_ratio`) belongs to step 3. The verdict rests on three mappings of two studies (41 points), and each arm repeats the bias of its control arm, not an interaction: the rosuvastatin arm of Kim2017 has an AFE of 4.1 against 4.2 without rosuvastatin (`dose`), the gemigliptin arm of Choi2014 1.9 against 1.8 of glimepiride alone (training) and M1 1.6 against 1.6, so the ratios between the arms are close to the GMR of about 1 of the studies, which the later step assesses.</dd>    </dl>
+
+    <h4>Quantities of interest</h4>
+    <p class="note">A quantity is covered by the evaluable decisive points of its observable inside the claimed domain, a ratio with a pairing by the points its evidence extension derives from them.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>quantity</th><th>description</th><th>kind</th><th>coverage</th><th class="num">points</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">Carm_gli</td><td class="named">the plasma concentration of glimepiride</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">28</td>
+        </tr>
+        <tr>
+          <td class="mono">Carm_gli_m1</td><td class="named">the plasma concentration of hydroxy-glimepiride (M1)</td>
+          <td>absolute</td>
+          <td><span class="state covered">covered</span></td>
+          <td class="num">13</td>
+        </tr>
+        <tr>
+          <td class="mono">gli_auc_ratio</td><td class="named">the AUC of glimepiride with the coadministered drug over the AUC without it</td>
+          <td><span class="state not_assessed">ratio, no pairing declared</span></td>
+          <td><span class="soft">n/a</span></td>
+          <td class="num"><span class="soft">n/a</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Claimed domain</h4>
+<p class="text">4 mg glimepiride with drugs which do not act on CYP2C9: a single dose on day 7 of gemigliptin 50 mg once daily (Choi2014) and 4 mg once daily for 7 days with rosuvastatin 20 mg once daily (Kim2017), healthy men; inhibitors and inducers of CYP2C9 are not claimed, the dapagliflozin arm of Kasichayanula2011c is a limitation (glucose load) <span class="state not_assessed">statement, not assessed</span></p>    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">field</th><th data-sort="text">value</th>
+          <th data-sort="text">coverage</th><th class="num" data-sort="num">points</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">route</td><td class="mono">PO</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">41</td>
+        </tr>
+        <tr>
+          <td class="mono">health</td><td class="mono">HEALTHY</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">41</td>
+        </tr>
+        <tr>
+          <td class="mono">coadministration</td><td class="mono">GEMIGLIPTIN</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">26</td>
+        </tr>
+        <tr>
+          <td class="mono">coadministration</td><td class="mono">ROSUVASTATIN</td>
+          <td><span class="state validated">validated</span></td>
+          <td class="num">15</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Evidence</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th data-sort="text">evidence</th><th data-sort="text">role</th>
+          <th data-sort="text">selection</th>
+          <th class="num" data-sort="num">points</th><th class="num" data-sort="num">mappings</th>
+          <th class="num" data-sort="num">studies</th>
+          <th class="num" data-sort="num">outliers dropped</th>
+          <th class="num" data-sort="num">limitation subtracted</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">interactions<br><span class="soft">the coadministration arms of Choi2014 and Kim2017, which no fit sees</span></td>
+          <td>validation</td>
+          <td class="mono wrap">Choi2014: fm_choi2014_po_gli4_gem50_gli, fm_choi2014_po_gli4_gem50_m1; Kim2017: fm_kim2017_po_GLI4_ROS20_gli</td>
+          <td class="num">43</td><td class="num">3</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Metrics of the evidence</h4>
+    <p class="note">The fold errors (GMFE, AFE) and the percentage of the points within a fold or a number of standard deviations of the data, n/a without an evaluable point.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">evidence</th>
+<th class="num" data-sort="num">GMFE</th><th class="num" data-sort="num">AFE</th><th class="num" data-sort="num">within_1.25fold</th><th class="num" data-sort="num">within_1.5fold</th><th class="num" data-sort="num">within_2fold</th><th class="num" data-sort="num">within_1sd</th><th class="num" data-sort="num">within_2sd</th>        </tr></thead>
+        <tbody>
+        <tr>
+          <td>interactions</td>
+<td class="num">2.41</td><td class="num">2.38</td><td class="num">19.5</td><td class="num">29.3</td><td class="num">48.8</td><td class="num">31.7</td><td class="num">48.8</td>        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Acceptance</h4>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>rule</th><th class="num">value</th><th>limit</th><th>result</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">within_2fold</td>
+          <td class="num">48.8</td>
+          <td class="mono nowrap">&gt;= 80</td>
+          <td><span class="state not_met">not met</span></td>
+        </tr>
+        <tr>
+          <td class="mono">GMFE</td>
+          <td class="num">2.41</td>
+          <td class="mono nowrap">&lt;= 1.5</td>
+          <td><span class="state not_met">not met</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Temporal validation</h4>
+<p class="note">The decisive points of the studies the model collected after the day its fit ran, data which did not exist for the model when it was fitted; the day of the collection is the record of the study in the data of the model. The points are part of the acceptance above, the verdict does not change.</p>
+<p class="empty">No decisive study was collected after its fit: 2 collected before.</p>
+
+
+
+    <h4>Inputs</h4>
+<p class="note">The simulated covariates of the subjects and the doses of 3 of the 3 decisive mappings against the groups, individuals and interventions their studies report. A covariate is equivalent within 10&nbsp;% of the reported mean (the value of an individual) and in the range within the reported minimum and maximum (else two standard deviations around the mean), a dose is equivalent within 2&nbsp;% of a reported dose; the simulated range is what the evidence covers.</p>
+<div class="scroll">
+  <table class="compact">
+    <thead><tr><th>input</th><th class="num">mappings</th><th class="num">simulated</th><th class="num">equivalent</th><th class="num">in range</th><th class="num">differ</th><th class="num">not reported</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="mono">BW</td>
+      <td class="num">3</td>
+      <td class="num nowrap">68.8 to 70.8 <span class="soft">kg</span></td>
+      <td class="num">3</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+    <tr>
+      <td class="mono">HEIGHT</td>
+      <td class="num">3</td>
+      <td class="num nowrap">176 <span class="soft">cm</span></td>
+      <td class="num">2</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <td class="mono">PODOSE_gli <span class="soft">dose</span></td>
+      <td class="num">3</td>
+      <td class="num nowrap">4 <span class="soft">mg</span></td>
+      <td class="num">3</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+    
+
+    <h4>Verification</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>check</th><th>factor</th>
+          <th class="num">points</th><th class="num">largest difference</th>
+          <th>at</th><th>acceptance</th><th>result</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">tolerances</td>
+          <td class="mono">discretization_error</td>
+          <td class="num">43</td>
+          <td class="num">1.14e-06</td>
+          <td class="mono wrap">Choi2014.fm_choi2014_po_gli4_gem50_m1 at 30</td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">second integration method</td>
+          <td class="mono">numerical_solver_error</td>
+          <td class="num">43</td>
+          <td class="num">1.65e-06</td>
+          <td class="mono wrap">Kim2017.fm_kim2017_po_GLI4_ROS20_gli at 720</td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">setup of the simulations</td>
+          <td class="mono">use_error</td>
+          <td class="num">43</td>
+          <td class="num"></td>
+          <td class="mono wrap"></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named"><a href="#battery">battery of the variants</a>, 8 checks</td>
+          <td class="mono">use_error, numerical_code_verification, software_quality_assurance</td>
+          <td class="num"></td>
+          <td class="num"></td>
+          <td></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Factors of V&amp;V 40</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>status</th><th>factor</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Software quality assurance</b><br><span class="soft">sbmlsim and the libraries of the model are released packages with tests and continuous integration; the model is released reproducibly from its repository with the versions and the commit of the provenance. Rebuild of 4 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 12 cases, largest deviation 5.6e-15 at female IVDOSE_gli_m1: passed. Non-negativity of 330 cases, largest deviation 3e-31 at female PODOSE_gli small at 0 and 720 min: GU__Asolid_ile2_gli: passed. Zero dose of 330 cases, largest deviation 0: passed. Steady state of 326 cases, largest deviation 0: passed. Superposition of 10 cases, largest deviation 5.8e-06 at female IVDOSE_gli twice the dose: LI__Cic_gli_m1: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 1.1e-06 of 43 decisive predictions with the tolerances of the fits divided by 100, at Choi2014.fm_choi2014_po_gli4_gem50_m1 at 30, acceptance unchanged: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 1.7e-06 of 43 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Kim2017.fm_kim2017_po_GLI4_ROS20_gli at 720, acceptance unchanged: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 43 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1637 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Model form</b><br><span class="soft">The structure of the model across studies and drugs: the ratios, the cross-validation and the qualification across models.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 4</span></td>
+          <td><b class="factor">Model inputs</b><br><span class="soft">The uncertainty and the sensitivity of the parameters.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test samples</b><br><span class="soft">43 points of 3 mappings of 2 studies of the validation evidence decide, 41 of them evaluable (minimum 10).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test conditions</b><br><span class="soft">4 claimed values of the metadata, 0 values of the evidence outside the claim.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Equivalency of input parameters</b><br><span class="soft">The simulated inputs of 3 of the 3 decisive mappings against the subjects and the doses their studies report: BW (3 equivalent; simulated 68.8 to 70.8 kg); HEIGHT (2 equivalent, 1 not reported; simulated 176 cm); PODOSE_gli (3 equivalent; simulated 4 mg).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Output comparison</b><br><span class="soft">0 of 2 acceptance rules met on the validation evidence, 0 not evaluable. No decisive study was collected after its fit (2 collected before).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Relevance of the quantities of interest</b><br><span class="soft">Whether the quantities of the evidence answer the question, e.g. the ratios of a special population. A context with a ratio quantity and its pairing assesses it by the evidence extension of the pairing; else only that every claimed quantity which is no ratio has decisive points in the claimed domain is checked, see the relevance of the validation activities.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Relevance of the validation activities to the COU</b><br><span class="soft">4 of 4 claimed values and 2 of 2 quantities of interest covered.</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Extrapolation</h4>
+<p class="empty">No extrapolation is argued.</p>  </article>
+  <article class="card cou" id="cou-genotypes" data-filter="card" data-kind="insufficient_evidence">
+    <header>
+      <span class="mono name">genotypes</span>
+      <span class="cou-title">CYP2C9 genotypes without data</span>
+      <span class="verdict insufficient_evidence">insufficient evidence</span>
+    </header>
+    <p class="question">Which plasma concentration of glimepiride follows from an oral dose for the CYP2C9 genotypes which no study of the model measured?</p>
+    <dl class="kv">
+      <dt>level</dt><dd><span class="mono">C4</span> <span class="soft">extrapolate without data</span></dd>
+      <dt>influence</dt><dd>high</dd>
+      <dt>consequence</dt><dd>medium</dd>
+      <dt>model risk</dt><dd>high</dd>
+      <dt>decided on</dt><dd>validation evidence</dd>
+      <dt>decisive points</dt><dd>0</dd>
+      <dt>evaluable points</dt><dd>0 (minimum 20) <span class="state below">below the minimum</span></dd>
+<dt>rationale</dt><dd>C4: no data of these genotypes. The exposure of a *2/*2 or *2/*3 carrier comes from the allele activities alone (influence high); a simulated exposure of a poor metabolizer could make a prescriber start glimepiride on a lower dose (consequence medium). The genotypes with data are described with 63 % of the points within 2-fold and an overprediction (AFE 1.22), *3/*3 worst (25 %, AFE 1.55), so the extrapolation starts from a biased description of the poor metabolizers.</dd>    </dl>
+
+    <h4>Quantities of interest</h4>
+    <p class="note">A quantity is covered by the evaluable decisive points of its observable inside the claimed domain, a ratio with a pairing by the points its evidence extension derives from them.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>quantity</th><th>description</th><th>kind</th><th>coverage</th><th class="num">points</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">Carm_gli</td><td class="named">the plasma concentration of glimepiride</td>
+          <td>absolute</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Claimed domain</h4>
+<p class="text">the diplotypes of the CYP2C9 analyses and the population scan without data: *2/*2, *2/*3 and the diplotypes of the rare alleles (*8, *11, *13 and others, of which only *1/*13 is a term of the vocabulary), single oral doses within 0.5 to 8 mg <span class="state not_assessed">statement, not assessed</span></p>    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">field</th><th data-sort="text">value</th>
+          <th data-sort="text">coverage</th><th class="num" data-sort="num">points</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">CYP2C9_2_2</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">CYP2C9_2_3</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">CYP2C9_1_13</td>
+          <td><span class="state uncovered">uncovered</span></td>
+          <td class="num">0</td>
+        </tr>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">CYP2C9_1_1</td>
+          <td><span class="state outside">outside the claim</span></td>
+          <td class="num">56</td>
+        </tr>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">CYP2C9_1_2</td>
+          <td><span class="state outside">outside the claim</span></td>
+          <td class="num">12</td>
+        </tr>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">CYP2C9_1_3</td>
+          <td><span class="state outside">outside the claim</span></td>
+          <td class="num">60</td>
+        </tr>
+        <tr>
+          <td class="mono">genotype</td><td class="mono">CYP2C9_3_3</td>
+          <td><span class="state outside">outside the claim</span></td>
+          <td class="num">25</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Evidence</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th data-sort="text">evidence</th><th data-sort="text">role</th>
+          <th data-sort="text">selection</th>
+          <th class="num" data-sort="num">points</th><th class="num" data-sort="num">mappings</th>
+          <th class="num" data-sort="num">studies</th>
+          <th class="num" data-sort="num">outliers dropped</th>
+          <th class="num" data-sort="num">limitation subtracted</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">genotypes with data<br><span class="soft">the genotyped training data (*1/*1, *1/*2, *1/*3, *3/*3), the basis of the extrapolation, outside the claim by definition and reported, not deciding</span></td>
+          <td>calibration</td>
+          <td class="mono wrap">genotype in [CYP2C9_1_1, CYP2C9_1_2, CYP2C9_1_3, CYP2C9_3_3]</td>
+          <td class="num">153</td><td class="num">14</td>
+          <td class="num">5</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Metrics of the evidence</h4>
+    <p class="note">The fold errors (GMFE, AFE) and the percentage of the points within a fold or a number of standard deviations of the data, n/a without an evaluable point.</p>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr>
+          <th data-sort="text">evidence</th>
+<th class="num" data-sort="num">GMFE</th><th class="num" data-sort="num">AFE</th><th class="num" data-sort="num">within_1.25fold</th><th class="num" data-sort="num">within_1.5fold</th><th class="num" data-sort="num">within_2fold</th><th class="num" data-sort="num">within_1sd</th><th class="num" data-sort="num">within_2sd</th>        </tr></thead>
+        <tbody>
+        <tr>
+          <td>genotypes with data</td>
+<td class="num">1.96</td><td class="num">1.19</td><td class="num">19</td><td class="num">38</td><td class="num">62</td><td class="num">56.1</td><td class="num">79.3</td>        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Acceptance</h4>
+    <div class="scroll">
+      <table class="compact">
+        <thead><tr><th>rule</th><th class="num">value</th><th>limit</th><th>result</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">within_2fold</td>
+          <td class="num">n/a</td>
+          <td class="mono nowrap">&gt;= 90</td>
+          <td><span class="state not_evaluable">not evaluable</span></td>
+        </tr>
+        <tr>
+          <td class="mono">within_1.5fold</td>
+          <td class="num">n/a</td>
+          <td class="mono nowrap">&gt;= 70</td>
+          <td><span class="state not_evaluable">not evaluable</span></td>
+        </tr>
+        <tr>
+          <td class="mono">GMFE</td>
+          <td class="num">n/a</td>
+          <td class="mono nowrap">&lt;= 1.3</td>
+          <td><span class="state not_evaluable">not evaluable</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Temporal validation</h4>
+<p class="note">The decisive points of the studies the model collected after the day its fit ran, data which did not exist for the model when it was fitted; the day of the collection is the record of the study in the data of the model. The points are part of the acceptance above, the verdict does not change.</p>
+<p class="empty">No decisive study was collected after its fit: 0 collected before.</p>
+
+
+
+    
+
+
+    
+
+    <h4>Verification</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>check</th><th>factor</th>
+          <th class="num">points</th><th class="num">largest difference</th>
+          <th>at</th><th>acceptance</th><th>result</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td class="named">tolerances</td>
+          <td class="mono">discretization_error</td>
+          <td class="num">0</td>
+          <td class="num">n/a</td>
+          <td class="mono wrap"></td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">second integration method</td>
+          <td class="mono">numerical_solver_error</td>
+          <td class="num">0</td>
+          <td class="num">n/a</td>
+          <td class="mono wrap"></td>
+          <td>unchanged</td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named">setup of the simulations</td>
+          <td class="mono">use_error</td>
+          <td class="num">0</td>
+          <td class="num"></td>
+          <td class="mono wrap"></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        <tr>
+          <td class="named"><a href="#battery">battery of the variants</a>, 8 checks</td>
+          <td class="mono">use_error, numerical_code_verification, software_quality_assurance</td>
+          <td class="num"></td>
+          <td class="num"></td>
+          <td></td>
+          <td></td>
+          <td><span class="state passed">passed</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Factors of V&amp;V 40</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>status</th><th>factor</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Software quality assurance</b><br><span class="soft">sbmlsim and the libraries of the model are released packages with tests and continuous integration; the model is released reproducibly from its repository with the versions and the commit of the provenance. Rebuild of 4 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 12 cases, largest deviation 5.6e-15 at female IVDOSE_gli_m1: passed. Non-negativity of 330 cases, largest deviation 3e-31 at female PODOSE_gli small at 0 and 720 min: GU__Asolid_ile2_gli: passed. Zero dose of 330 cases, largest deviation 0: passed. Steady state of 326 cases, largest deviation 0: passed. Superposition of 10 cases, largest deviation 5.8e-06 at female IVDOSE_gli twice the dose: LI__Cic_gli_m1: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">No decisive prediction to compare: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">No decisive prediction to compare: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 0 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1637 cases: passed.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Model form</b><br><span class="soft">The structure of the model across studies and drugs: the ratios, the cross-validation and the qualification across models.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 4</span></td>
+          <td><b class="factor">Model inputs</b><br><span class="soft">The uncertainty and the sensitivity of the parameters.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test samples</b><br><span class="soft">0 points of 0 mappings of 0 studies of the validation evidence decide, 0 of them evaluable (minimum 20).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Test conditions</b><br><span class="soft">3 claimed values of the metadata, 4 values of the evidence outside the claim.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 4</span></td>
+          <td><b class="factor">Equivalency of input parameters</b><br><span class="soft">Whether the inputs of the simulations of the evidence are the ones of the context of use: the individuals and their variability.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Output comparison</b><br><span class="soft">0 of 3 acceptance rules met on the validation evidence, 3 not evaluable. No decisive study was collected after its fit (0 collected before).</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
+          <td><b class="factor">Relevance of the quantities of interest</b><br><span class="soft">Whether the quantities of the evidence answer the question, e.g. the ratios of a special population. A context with a ratio quantity and its pairing assesses it by the evidence extension of the pairing; else only that every claimed quantity which is no ratio has decisive points in the claimed domain is checked, see the relevance of the validation activities.</span></td>
+        </tr>
+        <tr>
+          <td class="status"><span class="state assessed">assessed</span></td>
+          <td><b class="factor">Relevance of the validation activities to the COU</b><br><span class="soft">0 of 3 claimed values and 0 of 1 quantity of interest covered.</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+
+    <h4>Extrapolation</h4>
+<p class="text">The activity of a diplotype is the mean of the activities of its alleles (`cyp2c9_allele_activity`, in vitro activities of Dai2014 and others, not fitted). The model describes the genotypes of the training with these activities (Lee2012, Niemi2002, Suzuki2006, Wang2005, Yoo2011), so the allele *2 is calibrated in *1/*2 (one group of Niemi2002, 0.5 mg) and *3 in *1/*3 (five studies) and *3/*3 (two single subjects, Lee2012 and Wang2005), and *2/*2 and *2/*3 follow from the same alleles by the same rule; the group *1/*3 of Niemi2002 holds one *2/*3 subject. The rare alleles rest on their in vitro activity alone. No held-out data of a genotype exists.</p>  </article>
+  <p class="empty hidden" data-empty>No context of use matches the search.</p>
+</section>
+
+<section id="limitations">
+  <h2>Limitations</h2>
+  <p class="note">The data the model does not describe, of the model and of a context of use. Their metrics are reported for information and are outside every acceptance; their points are subtracted from the evidence.</p>
+  <div class="card scroll">
+    <table data-filter="row">
+      <thead><tr>
+        <th data-sort="text">context of use</th><th data-sort="text">limitation</th>
+        <th data-sort="text">selection</th>
+        <th class="num" data-sort="num">points</th><th class="num" data-sort="num">mappings</th>
+        <th class="num" data-sort="num">studies</th>
+      </tr></thead>
+      <tbody>
+      <tr>
+        <td><span class="soft">the model</span></td>
+        <td class="named">limitations<br><span class="soft">glimepiride data outside the processes of the model: the glucose loads of Kasichayanula2011c and Liu2010 (240 g glucose over 4 hr, a delayed gastric emptying with a second peak, which the gastric emptying of the library does not have; the dapagliflozin arm is an interaction arm as well) and the glimepiride of severe renal impairment of Rosenkranz1996a (the doubled apparent clearance, attributed to a lower protein binding, which the model raises by less)</span></td>
+        <td class="mono wrap">Kasichayanula2011c: fm_kasichayanula2011c_po_DAP20_GLI4, fm_kasichayanula2011c_po_GLI4; Liu2010: fm_liu2010_po_GLI2ref_gli, fm_liu2010_po_GLI2ref_m1, fm_liu2010_po_GLI2test_gli, fm_liu2010_po_GLI2test_m1; Rosenkranz1996a: fm_rosenkranz1996a_po_GLI3_gli_S1</td>
+        <td class="num">95</td><td class="num">7</td>
+        <td class="num">3</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Metrics of the limitations</h3>
+  <div class="card scroll">
+    <table data-filter="row" class="compact">
+      <thead><tr>
+        <th data-sort="text">context of use</th><th data-sort="text">limitation</th>
+<th class="num" data-sort="num">GMFE</th><th class="num" data-sort="num">AFE</th><th class="num" data-sort="num">within_1.25fold</th><th class="num" data-sort="num">within_1.5fold</th><th class="num" data-sort="num">within_2fold</th><th class="num" data-sort="num">within_1sd</th><th class="num" data-sort="num">within_2sd</th>      </tr></thead>
+      <tbody>
+      <tr>
+        <td><span class="soft">the model</span></td>
+        <td>limitations</td>
+<td class="num">2.29</td><td class="num">1.49</td><td class="num">17.6</td><td class="num">30.8</td><td class="num">50.5</td><td class="num">41.5</td><td class="num">62.2</td>      </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="unclaimed">
+  <h2>Unclaimed validation data</h2>
+  <p class="note">The validation points of the adopted fits which no evidence and no limitation selects.</p>
+  <div class="card scroll">
+    <p class="empty">Every validation point is claimed.</p>
+  </div>
+</section>
+
+<section id="verification">
+  <h2>Verification</h2>
+  <p class="note">Every adopted fit is evaluated again at its reference parameters with the tolerances divided by 100 (discretization error) and with the BDF of CVODE of at most order 2 instead of 5 at the tightened tolerances (numerical solver error). A check of a context of use passes when the largest relative difference of its decisive predictions is at most 0.01 and its acceptance does not change; a difference below 1e-06 of the largest prediction of the mapping is none. The setup (use error) passes when the variants are valid SBML with consistent units and every decisive prediction is finite.</p>
+  <div class="card scroll">
+    <table class="compact">
+      <thead><tr><th>fit</th><th>reference</th><th>tolerances</th><th>second integration method</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">PK</td><td class="mono wrap">CVODE BDF, rtol 1e-06, atol amount 1.0e-10, concentration 1.0e-10, other 1.0e-06</td><td class="mono wrap">CVODE BDF, rtol 1e-08, atol amount 1.0e-12, concentration 1.0e-12, other 1.0e-08</td><td class="mono wrap">CVODE BDF of order at most 2, rtol 1e-08, atol amount 1.0e-12, concentration 1.0e-12, other 1.0e-08</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Variants</h3>
+  <div class="card">
+    <p class="empty">Every variant is valid SBML with consistent units.</p>
+  </div>
+
+  <h3 id="battery">Battery of the variants</h3>
+  <p class="note">The variants of the model are checked without data, the same for every context of use: sbmlsim-core CVODE BDF, rtol 1e-10, atol 1e-16; every simulation from 0 to 2880 on a grid of 288 intervals. The model starts at its steady state, which is checked. The time in min, 48 h on a grid of 10 min; a dose of 10 mg, an infusion over 60 min; the superposition of 0.01 mg at 0 and 720 min. A check which is not applicable assesses nothing.</p>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>check</th><th>factor</th><th class="num">cases</th><th class="num">largest deviation</th><th>at</th><th>result</th></tr></thead>
+      <tbody>
+      <tr>
+        <td class="named">dose states of the model<br><span class="soft">Every state in mg which a reaction reads is a dose state the battery knows, so every dose of the model is checked.</span></td>
+        <td class="mono">use_error</td>
+        <td class="num">2</td>
+        <td class="num"></td>
+        <td class="mono wrap"></td>
+        <td><span class="state passed">passed</span></td>
+      </tr>
+      <tr>
+        <td class="named">mass balance<br><span class="soft">The amounts of the substances, of their sinks and doses change by the infusion and the flows of the reactions which read no dose alone, at most 1e-06 of the largest term.</span></td>
+        <td class="mono">numerical_code_verification</td>
+        <td class="num">12</td>
+        <td class="num">5.62e-15</td>
+        <td class="mono wrap">female IVDOSE_gli_m1</td>
+        <td><span class="state passed">passed</span></td>
+      </tr>
+      <tr>
+        <td class="named">non-negativity<br><span class="soft">No species becomes negative beyond 1e-06 of its largest value.</span></td>
+        <td class="mono">numerical_code_verification</td>
+        <td class="num">330</td>
+        <td class="num">3.01e-31</td>
+        <td class="mono wrap">female PODOSE_gli small at 0 and 720 min: GU__Asolid_ile2_gli</td>
+        <td><span class="state passed">passed</span></td>
+      </tr>
+      <tr>
+        <td class="named">zero dose<br><span class="soft">Without a dose the species of a substance which starts at zero stay zero.</span></td>
+        <td class="mono">numerical_code_verification</td>
+        <td class="num">330</td>
+        <td class="num">0</td>
+        <td class="mono wrap"></td>
+        <td><span class="state passed">passed</span></td>
+      </tr>
+      <tr>
+        <td class="named">steady state<br><span class="soft">Without a change every state but the sinks stays at its start, within 1e-06 of it.</span></td>
+        <td class="mono">numerical_code_verification</td>
+        <td class="num">326</td>
+        <td class="num">0</td>
+        <td class="mono wrap"></td>
+        <td><span class="state passed">passed</span></td>
+      </tr>
+      <tr>
+        <td class="named">superposition<br><span class="soft">Twice a dose of 0.01 mg gives twice the response, and two doses at 0 and 720 min the sum of their responses, within 0.01 of the largest response.</span></td>
+        <td class="mono">numerical_code_verification</td>
+        <td class="num">10</td>
+        <td class="num">5.79e-06</td>
+        <td class="mono wrap">female IVDOSE_gli twice the dose: LI__Cic_gli_m1</td>
+        <td><span class="state passed">passed</span></td>
+      </tr>
+      <tr>
+        <td class="named">plausibility of the values<br><span class="soft">The initial state has finite values, positive compartments and species which are not negative, and no fitted value lies within 0.001 of the range of a bound.</span></td>
+        <td class="mono">use_error</td>
+        <td class="num">1637</td>
+        <td class="num"></td>
+        <td class="mono wrap"></td>
+        <td><span class="state passed">passed</span></td>
+      </tr>
+      <tr>
+        <td class="named">rebuild<br><span class="soft">The factory builds the models of the project again, equal but for the dates of the model history.</span></td>
+        <td class="mono">software_quality_assurance</td>
+        <td class="num">4</td>
+        <td class="num"></td>
+        <td class="mono wrap"></td>
+        <td><span class="state passed">passed</span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Fate of the doses</h3>
+<p class="note">Where a dose is at the end of the simulation, as a share of the dose, relative to the simulation without a dose: in the body, in the urine and the feces (the unabsorbed part of a rectal dose among them), in the loss of an injected depot (what it does not absorb), not yet applied (dose) and moved by every reaction which reads no dose (negative an elimination, positive a production, e.g. of a metabolite).</p>
+<div class="card scroll">
+  <table class="compact">
+    <thead><tr><th>build</th><th>dose</th><th class="num">mmole</th><th>parts</th><th class="num">imbalance</th></tr></thead>
+    <tbody>
+    <tr>
+      <td>male</td>
+      <td class="mono">IVDOSE_gli</td>
+      <td class="num">0.0204</td>
+      <td class="mono wrap">body 0.436, urine 0.49, feces 0.0734</td>
+      <td class="num">4.09e-15</td>
+    </tr>
+    <tr>
+      <td>male</td>
+      <td class="mono">Ri_gli</td>
+      <td class="num">0.0204</td>
+      <td class="mono wrap">body 0.44, urine 0.488, feces 0.0717</td>
+      <td class="num">6.81e-16</td>
+    </tr>
+    <tr>
+      <td>male</td>
+      <td class="mono">PODOSE_gli</td>
+      <td class="num">0.0204</td>
+      <td class="mono wrap">body 0.442, urine 0.472, feces 0.0863</td>
+      <td class="num">2.72e-15</td>
+    </tr>
+    <tr>
+      <td>male</td>
+      <td class="mono">IVDOSE_gli_m1</td>
+      <td class="num">0.0197</td>
+      <td class="mono wrap">body 0.132, urine 0.802, feces 0.066</td>
+      <td class="num">5.27e-16</td>
+    </tr>
+    <tr>
+      <td>male</td>
+      <td class="mono">Ri_gli_m1</td>
+      <td class="num">0.0197</td>
+      <td class="mono wrap">body 0.134, urine 0.801, feces 0.0648</td>
+      <td class="num">4.22e-15</td>
+    </tr>
+    <tr>
+      <td>female</td>
+      <td class="mono">IVDOSE_gli</td>
+      <td class="num">0.0204</td>
+      <td class="mono wrap">body 0.465, urine 0.498, feces 0.036</td>
+      <td class="num">1.02e-15</td>
+    </tr>
+    <tr>
+      <td>female</td>
+      <td class="mono">Ri_gli</td>
+      <td class="num">0.0204</td>
+      <td class="mono wrap">body 0.469, urine 0.496, feces 0.0349</td>
+      <td class="num">2.38e-15</td>
+    </tr>
+    <tr>
+      <td>female</td>
+      <td class="mono">PODOSE_gli</td>
+      <td class="num">0.0204</td>
+      <td class="mono wrap">body 0.477, urine 0.48, feces 0.0432</td>
+      <td class="num">2.04e-15</td>
+    </tr>
+    <tr>
+      <td>female</td>
+      <td class="mono">IVDOSE_gli_m1</td>
+      <td class="num">0.0197</td>
+      <td class="mono wrap">body 0.142, urine 0.824, feces 0.0339</td>
+      <td class="num">5.62e-15</td>
+    </tr>
+    <tr>
+      <td>female</td>
+      <td class="mono">Ri_gli_m1</td>
+      <td class="num">0.0197</td>
+      <td class="mono wrap">body 0.144, urine 0.823, feces 0.033</td>
+      <td class="num">2.64e-15</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+</section>
+
+
+<section id="studies">
+  <h2>Study data</h2>
+  <p class="note">The data of every study with points in the adopted fits, as the simulations read it from the data folders of the model, and the record of its collection from pkdb_data: the day of the first collection (from the collection itself or from the git history of the model), the day of the latest collection, the release in PK-DB and the commit of the checkout. A table which differs from the record was changed after the collection.</p>
+<p class="text">20 studies, 20 with a record of their collection.</p>
+<div class="card scroll">
+  <table class="compact">
+    <thead><tr><th>study</th><th class="num">points</th><th>first collected</th><th>latest collection</th><th>released</th><th>pkdb_data</th><th>source digest</th><th>tables</th></tr></thead>
+    <tbody>
+    <tr>
+      <td>Ahmed2016<div class="soft mono">data/glimepiride/Ahmed2016</div></td>
+      <td class="num">14</td>
+      <td class="nowrap">2024-10-18 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-10-11 <span class="soft mono">PKDB00904</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>5 as collected</td>
+    </tr>
+    <tr>
+      <td>Badian1994<div class="soft mono">data/glimepiride/Badian1994</div></td>
+      <td class="num">126</td>
+      <td class="nowrap">2024-10-18 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-10-11 <span class="soft mono">PKDB00907</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>9 as collected</td>
+    </tr>
+    <tr>
+      <td>Badian1996<div class="soft mono">data/glimepiride/Badian1996</div></td>
+      <td class="num">45</td>
+      <td class="nowrap">2024-10-18 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-10-11 <span class="soft mono">PKDB00908</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>13 as collected</td>
+    </tr>
+    <tr>
+      <td>Choi2014<div class="soft mono">data/glimepiride/Choi2014</div></td>
+      <td class="num">56</td>
+      <td class="nowrap">2024-10-18 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-10-11 <span class="soft mono">PKDB00903</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>7 as collected</td>
+    </tr>
+    <tr>
+      <td>FDA1995<div class="soft mono">data/glimepiride/FDA1995</div></td>
+      <td class="num">6</td>
+      <td class="nowrap">2024-12-05 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-06 <span class="soft mono">PKDB00946</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>8 as collected</td>
+    </tr>
+    <tr>
+      <td>Helmy2013<div class="soft mono">data/glimepiride/Helmy2013</div></td>
+      <td class="num">75</td>
+      <td class="nowrap">2024-10-18 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-10-11 <span class="soft mono">PKDB00905</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>7 as collected</td>
+    </tr>
+    <tr>
+      <td>Kasichayanula2011c<div class="soft mono">data/dapagliflozin/Kasichayanula2011c</div></td>
+      <td class="num">26</td>
+      <td class="nowrap">2024-11-29 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-11-13 <span class="soft mono">PKDB00924</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>7 as collected</td>
+    </tr>
+    <tr>
+      <td>Kim2017<div class="soft mono">data/glimepiride/Kim2017</div></td>
+      <td class="num">30</td>
+      <td class="nowrap">2024-12-02 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-06 <span class="soft mono">PKDB00947</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>9 as collected</td>
+    </tr>
+    <tr>
+      <td>Lee2012<div class="soft mono">data/glimepiride/Lee2012</div></td>
+      <td class="num">36</td>
+      <td class="nowrap">2024-10-18 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-06 <span class="soft mono">PKDB00948</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>7 as collected</td>
+    </tr>
+    <tr>
+      <td>Lehr1990<div class="soft mono">data/glimepiride/Lehr1990</div></td>
+      <td class="num">38</td>
+      <td class="nowrap">2024-10-18 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-06 <span class="soft mono">PKDB00949</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>5 as collected</td>
+    </tr>
+    <tr>
+      <td>Liu2010<div class="soft mono">data/glimepiride/Liu2010</div></td>
+      <td class="num">60</td>
+      <td class="nowrap">2024-11-28 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-06 <span class="soft mono">PKDB00950</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>6 as collected</td>
+    </tr>
+    <tr>
+      <td>Malerczyk1994<div class="soft mono">data/glimepiride/Malerczyk1994</div></td>
+      <td class="num">104</td>
+      <td class="nowrap">2024-10-18 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-10-11 <span class="soft mono">PKDB00906</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>8 as collected</td>
+    </tr>
+    <tr>
+      <td>Matsuki2007<div class="soft mono">data/glimepiride/Matsuki2007</div></td>
+      <td class="num">28</td>
+      <td class="nowrap">2024-11-26 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-06 <span class="soft mono">PKDB00951</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>9 as collected</td>
+    </tr>
+    <tr>
+      <td>Niemi2002<div class="soft mono">data/glimepiride/Niemi2002</div></td>
+      <td class="num">36</td>
+      <td class="nowrap">2024-11-26 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-06 <span class="soft mono">PKDB00952</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>7 as collected</td>
+    </tr>
+    <tr>
+      <td>Ratheiser1993<div class="soft mono">data/glimepiride/Ratheiser1993</div></td>
+      <td class="num">14</td>
+      <td class="nowrap">2025-07-26 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2025-08-11 <span class="soft mono">PKDB01022</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>6 as collected</td>
+    </tr>
+    <tr>
+      <td>Rosenkranz1996a<div class="soft mono">data/glimepiride/Rosenkranz1996a</div></td>
+      <td class="num">63</td>
+      <td class="nowrap">2024-12-05 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-13 <span class="soft mono">PKDB00954</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>9 as collected</td>
+    </tr>
+    <tr>
+      <td>Shukla2004<div class="soft mono">data/glimepiride/Shukla2004</div></td>
+      <td class="num">136</td>
+      <td class="nowrap">2024-11-28 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-13 <span class="soft mono">PKDB00955</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>7 as collected</td>
+    </tr>
+    <tr>
+      <td>Suzuki2006<div class="soft mono">data/glimepiride/Suzuki2006</div></td>
+      <td class="num">18</td>
+      <td class="nowrap">2024-12-10 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-13 <span class="soft mono">PKDB00956</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>6 as collected</td>
+    </tr>
+    <tr>
+      <td>Wang2005<div class="soft mono">data/glimepiride/Wang2005</div></td>
+      <td class="num">39</td>
+      <td class="nowrap">2024-11-28 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-13 <span class="soft mono">PKDB00957</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>5 as collected</td>
+    </tr>
+    <tr>
+      <td>Yoo2011<div class="soft mono">data/glimepiride/Yoo2011</div></td>
+      <td class="num">24</td>
+      <td class="nowrap">2024-11-28 <span class="soft">(git)</span></td>
+      <td class="nowrap">2026-10-25</td>
+      <td class="nowrap">2024-12-13 <span class="soft mono">PKDB00958</span></td>
+      <td class="mono nowrap"><span class="soft">unknown</span></td>
+      <td class="mono"></td>
+      <td>4 as collected</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+</section>
+
+<section id="provenance">
+  <h2>Provenance</h2>
+  <div class="card">
+    <dl class="kv">
+      <dt>model</dt><dd class="mono">glimepiride</dd>
+      <dt>title</dt><dd>Glimepiride PBPK model</dd>
+      <dt>adopted fits</dt><dd class="mono">PK_20261031_024416__3c43d</dd>
+      <dt>sbmlsim</dt><dd class="mono">0.79.2</dd>
+      <dt>sbmlutils</dt><dd class="mono">0.23.0</dd>
+      <dt>sbmlsim-core</dt><dd class="mono">0.87.0</dd>
+      <dt>pkpdsim</dt><dd class="mono">0.67.0</dd>
+      <dt>commit</dt><dd class="mono">2e80016d6be368900f0a7cb242e9669da1df4553</dd>
+      <dt>date</dt><dd class="mono">2026-12-13T18:00:57+01:00</dd>
+      <dt>lock</dt><dd><span class="soft">the declaration has no lock</span></dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+created by sbmlsim 0.79.2 on 2026-12-13T18:00:57+01:00</footer>
+
+<div id="lightbox"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- search and the filter chips ------------------------------------
+  const search = document.getElementById("search");
+  const hits = document.getElementById("hits");
+  const chips = Array.from(document.querySelectorAll(".chip"));
+  const cards = Array.from(document.querySelectorAll('[data-filter="card"]'));
+  const rows = Array.from(document.querySelectorAll('table[data-filter="row"] tbody tr'));
+  const empty = document.querySelector("[data-empty]");
+  const itemLabel = document.body.dataset.items || "items";
+
+  const haystack = new Map();
+  for (const node of [...cards, ...rows]) {
+    haystack.set(node, node.textContent.toLowerCase());
+  }
+
+  function activeKinds() {
+    return new Set(chips.filter((c) => c.getAttribute("aria-pressed") === "true")
+                        .map((c) => c.dataset.kind));
+  }
+
+  function matches(node, query, kinds) {
+    const kind = node.dataset.kind;
+    if (kind && !kinds.has(kind)) return false;
+    return !query || haystack.get(node).includes(query);
+  }
+
+  function apply() {
+    const query = search.value.trim().toLowerCase();
+    const kinds = activeKinds();
+    let shownCards = 0;
+    for (const node of cards) {
+      const show = matches(node, query, kinds);
+      node.classList.toggle("hidden", !show);
+      if (show) shownCards += 1;
+    }
+    for (const node of rows) {
+      node.classList.toggle("hidden", !matches(node, query, kinds));
+    }
+    if (empty) empty.classList.toggle("hidden", shownCards > 0 || cards.length === 0);
+    const filtering = Boolean(query) || (chips.length > 0 && kinds.size < chips.length);
+    hits.textContent = filtering
+      ? shownCards + " / " + cards.length + " " + itemLabel
+      : "";
+  }
+
+  search.addEventListener("input", apply);
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      apply();
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== search) {
+      event.preventDefault();
+      search.focus();
+    } else if (event.key === "Escape") {
+      if (document.activeElement === search && search.value) { search.value = ""; apply(); }
+      closeLightbox();
+    }
+  });
+
+  // ---- sortable tables -------------------------------------------------
+  function cellValue(row, index, kind) {
+    const text = row.cells[index] ? row.cells[index].textContent.trim() : "";
+    if (kind !== "num") return text.toLowerCase();
+    // the AIC of a perfect fit is -inf, a cell without a value sorts last
+    if (text === "-inf") return Number.NEGATIVE_INFINITY;
+    const value = parseFloat(text);
+    return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
+  }
+
+  for (const table of document.querySelectorAll("table")) {
+    const headers = Array.from(table.querySelectorAll("th[data-sort]"));
+    headers.forEach((th, index) => {
+      th.addEventListener("click", () => {
+        const body = table.tBodies[0];
+        if (!body) return;
+        const kind = th.dataset.sort;
+        const descending = th.classList.contains("asc");
+        for (const other of headers) other.classList.remove("asc", "desc");
+        th.classList.add(descending ? "desc" : "asc");
+        const sorted = Array.from(body.rows).sort((a, b) => {
+          const left = cellValue(a, index, kind);
+          const right = cellValue(b, index, kind);
+          if (left < right) return descending ? 1 : -1;
+          if (left > right) return descending ? -1 : 1;
+          return 0;
+        });
+        for (const row of sorted) body.appendChild(row);
+      });
+    });
+  }
+
+  // ---- the section the page is scrolled to -----------------------------
+  // a tab (data-tab) is not a section, its page marks the tab which is shown
+  const links = Array.from(document.querySelectorAll("nav.sections a:not([data-tab])"));
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  function scrollspy() {
+    let current = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top < 200) current = index;
+    });
+    links.forEach((link, index) => link.classList.toggle("active", index === current));
+  }
+  window.addEventListener("scroll", scrollspy, { passive: true });
+  scrollspy();
+
+  // ---- click a figure to enlarge it ------------------------------------
+  const lightbox = document.getElementById("lightbox");
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
+  }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
+  lightbox.addEventListener("click", closeLightbox);
+
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,21 +1,21 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	value	mean	median	min	max	sd	se	cv	unit	comments
-Kim2017	NA	all	22.0	GLI4	cmax	glimepiride	plasma	HPLC MS/MS	NA	NA	171.4	NA	NA	NA	NA	57.3	NA	NA	ng/ml	NA
-Kim2017	NA	all	22.0	GLI4	auc_end	glimepiride	plasma	HPLC MS/MS	48.0	hr	955.8	NA	NA	NA	NA	284.5	NA	NA	ng*hr/ml	NA
-Kim2017	NA	all	22.0	GLI4, ROS20	cmax	glimepiride	plasma	HPLC MS/MS	NA	NA	176.9	NA	NA	NA	NA	63.1	NA	NA	ng/ml	NA
-Kim2017	NA	all	22.0	GLI4, ROS20	auc_end	glimepiride	plasma	HPLC MS/MS	48.0	hr	1006.6	NA	NA	NA	NA	369.3	NA	NA	ng*hr/ml	NA
-Kim2017	NA	SLCOIBI_TT_GLI	17.0	GLI4	cmax	glimepiride	plasma	HPLC MS/MS	NA	NA	171.8	NA	NA	NA	NA	61.6	NA	NA	ng/ml	NA
-Kim2017	NA	SLCOIBI_TT_GLI	17.0	GLI4	auc_end	glimepiride	plasma	HPLC MS/MS	48.0	hr	170.1	NA	NA	NA	NA	45.7	NA	NA	ng*hr/ml	NA
-Kim2017	NA	SLCOIBI_TT_GLI	17.0	GLI4, ROS20	cmax	glimepiride	plasma	HPLC MS/MS	NA	NA	168.4	NA	NA	NA	NA	64.7	NA	NA	ng/ml	NA
-Kim2017	NA	SLCOIBI_TT_GLI	17.0	GLI4, ROS20	auc_end	glimepiride	plasma	HPLC MS/MS	48.0	hr	950.8	NA	NA	NA	NA	385.4	NA	NA	ng*hr/ml	NA
-Kim2017	NA	SLCOIBI_TC_GLI	5.0	GLI4	cmax	glimepiride	plasma	HPLC MS/MS	NA	NA	170.1	NA	NA	NA	NA	45.7	NA	NA	ng/ml	NA
-Kim2017	NA	SLCOIBI_TC_GLI	5.0	GLI4	auc_end	glimepiride	plasma	HPLC MS/MS	48.0	hr	989.8	NA	NA	NA	NA	250.9	NA	NA	ng*hr/ml	NA
-Kim2017	NA	SLCOIBI_TC_GLI	5.0	GLI4, ROS20	cmax	glimepiride	plasma	HPLC MS/MS	NA	NA	205.9	NA	NA	NA	NA	52.9	NA	NA	ng/ml	NA
-Kim2017	NA	SLCOIBI_TC_GLI	5.0	GLI4, ROS20	auc_end	glimepiride	plasma	HPLC MS/MS	48.0	hr	1196.2	NA	NA	NA	NA	252.4	NA	NA	ng*hr/ml	NA
-Kim2017	NA	CYP2C9_*1*1	17.0	GLI4	cmax	glimepiride	plasma	HPLC MS/MS	NA	NA	159.7	NA	NA	NA	NA	48.9	NA	NA	ng/ml	NA
-Kim2017	NA	CYP2C9_*1*1	17.0	GLI4	auc_end	glimepiride	plasma	HPLC MS/MS	48.0	hr	884.0	NA	NA	NA	NA	232.3	NA	NA	ng*hr/ml	NA
-Kim2017	NA	CYP2C9_*1*1	17.0	GLI4, ROS20	cmax	glimepiride	plasma	HPLC MS/MS	NA	NA	174.1	NA	NA	NA	NA	66.3	NA	NA	ng/ml	NA
-Kim2017	NA	CYP2C9_*1*1	17.0	GLI4, ROS20	auc_end	glimepiride	plasma	HPLC MS/MS	48.0	hr	948.5	NA	NA	NA	NA	363.0	NA	NA	ng*hr/ml	NA
-Kim2017	NA	CYP2C9_*1*3	5.0	GLI4	cmax	glimepiride	plasma	HPLC MS/MS	NA	NA	245.3	NA	NA	NA	NA	59.5	NA	NA	ng/ml	NA
-Kim2017	NA	CYP2C9_*1*3	5.0	GLI4	auc_end	glimepiride	plasma	HPLC MS/MS	48.0	hr	1410.5	NA	NA	NA	NA	71.7	NA	NA	ng*hr/ml	NA
-Kim2017	NA	CYP2C9_*1*3	5.0	GLI4, ROS20	cmax	glimepiride	plasma	HPLC MS/MS	NA	NA	194.8	NA	NA	NA	NA	40.9	NA	NA	ng/ml	NA
-Kim2017	NA	CYP2C9_*1*3	5.0	GLI4, ROS20	auc_end	glimepiride	plasma	HPLC MS/MS	48.0	hr	1374.3	NA	NA	NA	NA	103.9	NA	NA	ng*hr/ml	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Kim2017	all	NA	22	GLI4	auc_end	sample mean	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI4_all_Tab4	24.0	hr	NA	955.8	NA	284.5	60.65560380317117	0.29765641347562255	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	all	NA	22	GLI4	cmax	sample mean	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI4_all_Tab4	NA	NA	NA	171.4	NA	57.3	12.216401047176477	0.33430571761960326	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	22	GLI4,ROS20	auc_end	sample mean	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI4_ROS20_all_Tab4	24.0	hr	NA	1006.6	NA	369.3	78.73502455012694	0.36687860123186966	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	all	NA	22	GLI4,ROS20	cmax	sample mean	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI4_ROS20_all_Tab4	NA	NA	NA	176.9	NA	63.1	13.452965202039017	0.35669869983041264	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	CYP2C9_*1*1	NA	19	GLI4	auc_end	sample mean	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI4_CYP2C9_1_1	24.0	hr	NA	884.0	NA	232.3	53.29327497813149	0.26278280542986426	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	CYP2C9_*1*1	NA	19	GLI4	cmax	sample mean	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI4_CYP2C9_1_1	NA	NA	NA	159.7	NA	48.9	11.218429386270468	0.30619912335629307	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	CYP2C9_*1*1	NA	19	GLI4,ROS20	auc_end	sample mean	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI4_ROS20_CYP2C9_1_1	24.0	hr	NA	948.5	NA	363.0	83.27791139501392	0.3827095413811281	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	CYP2C9_*1*1	NA	19	GLI4,ROS20	cmax	sample mean	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI4_ROS20_CYP2C9_1_1	NA	NA	NA	174.1	NA	66.3	15.210263155618243	0.3808156232050546	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	CYP2C9_*1*3	NA	3	GLI4	auc_end	sample mean	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI4_CYP2C9_1_3	24.0	hr	NA	1410.5	NA	71.7	41.39601430089617	0.05083303792981213	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	CYP2C9_*1*3	NA	3	GLI4	cmax	sample mean	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI4_CYP2C9_1_3	NA	NA	NA	245.3	NA	59.5	34.35234101678274	0.24256013045250713	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	CYP2C9_*1*3	NA	3	GLI4,ROS20	auc_end	sample mean	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI4_ROS20_CYP2C9_1_3	24.0	hr	NA	1374.3	NA	103.9	59.986692968802124	0.07560212471803827	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	CYP2C9_*1*3	NA	3	GLI4,ROS20	cmax	sample mean	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI4_ROS20_CYP2C9_1_3	NA	NA	NA	194.8	NA	40.9	23.613626009855693	0.209958932238193	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	SLCO1B1_TC_GLI	NA	5	GLI4	auc_end	sample mean	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI4_SLCO1B1_TC_GLI	24.0	hr	NA	989.8	NA	250.9	112.20589111093945	0.25348555263689637	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	SLCO1B1_TC_GLI	NA	5	GLI4	cmax	sample mean	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI4_SLCO1B1_TC_GLI	NA	NA	NA	170.1	NA	45.7	20.437661314348077	0.26866549088771313	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	SLCO1B1_TC_GLI	NA	5	GLI4,ROS20	auc_end	sample mean	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI4_ROS20_SLCO1B1_TC_GLI	24.0	hr	NA	1196.2	NA	252.4	112.87671150418939	0.21100150476508944	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	SLCO1B1_TC_GLI	NA	5	GLI4,ROS20	cmax	sample mean	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI4_ROS20_SLCO1B1_TC_GLI	NA	NA	NA	205.9	NA	52.9	23.65759920194777	0.2569208353569694	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	SLCO1B1_TT_GLI	NA	17	GLI4	auc_end	sample mean	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI4_SLCO1B1_TT_GLI	24.0	hr	NA	945.8	NA	300.0	72.76068751089988	0.31719179530556146	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	SLCO1B1_TT_GLI	NA	17	GLI4	cmax	sample mean	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI4_SLCO1B1_TT_GLI	NA	NA	NA	171.8	NA	61.6	14.94019450223811	0.3585564610011641	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	SLCO1B1_TT_GLI	NA	17	GLI4,ROS20	auc_end	sample mean	NA	glimepiride	plasma	HPLC MS/MS	auc_end_glimepiride_plasma_GLI4_ROS20_SLCO1B1_TT_GLI	24.0	hr	NA	950.8	NA	385.4	93.47322988900272	0.40534286916281026	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Kim2017	SLCO1B1_TT_GLI	NA	17	GLI4,ROS20	cmax	sample mean	NA	glimepiride	plasma	HPLC MS/MS	cmax_glimepiride_plasma_GLI4_ROS20_SLCO1B1_TT_GLI	NA	NA	NA	168.4	NA	64.7	15.692054939850744	0.3842042755344418	NA	NA	NA	NA	NA	ng/ml	NA

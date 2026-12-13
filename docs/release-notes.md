@@ -1,5 +1,188 @@
 # Release notes
 
+## Release notes for glimepiride-model 0.8.0
+
+Made from pkdb_models 2e80016d6b with pkpdsim 0.67.0.
+
+App: <https://matthiaskoenig.github.io/glimepiride-model/glimepiride_app.html>
+
+This release rebuilds the model on the PBPK library of pkpdsim and refits it. 0.7.0 was the hand-written model of the publication; 0.8.0 is the same drug with the physiology, the organs and the impairments of the library, fitted again to the data of 20 studies, which are now collected from pkdb_data.
+
+**The PBPK library of pkpdsim.** The model is built with `pkpdsim.pbpk` (`models/definition.py`): the physiology of the reference man and of the reference woman, a build each, with the organs scaled by the fat-free mass; the segmented intestine with the dissolution of the tablet; glimepiride in the tissues in its full form (permeability limited); CYP2C9 metabolizing the unbound glimepiride with the in vitro Km, so the pharmacokinetics are linear in the dose; M1 and M2 excreted from the liver into the bile and filtered by the kidneys. Niemi2002, Rosenkranz1996a and case 1 of Suzuki2006 run on the female build. The model figure is the body of the library (`glimepiride_body.svg`).
+
+**The renal clearance scales with the body.** In 0.7.0 the GFR was `f_renal * GFR_base` with a fixed `GFR_base` of 101 ml/min, so a small child cleared M1 and M2 like an adult. The GFR is now `f_renal_function * GFR_base`, and `GFR_base`, the healthy GFR of the individual, scales with the body surface area (the same GFR per 1.73 m2, 125 ml/min for the reference man) and with the factor of the age `fage_GFR` of the library (the maturation of the children and the decline of the adults; 1 for the reference adults). A measured creatinine clearance, as in Rosenkranz1996a, is taken relative to the healthy GFR of the individual of the study. The renal clearance of M1 and M2 is `fu*GFR` with the fitted renal factors `fu_ref_gli_m1` and `fu_ref_gli_m2`.
+
+**Chronic kidney disease and cirrhosis.** Chronic kidney disease lowers the binding of glimepiride to albumin with the albumin profile of the library (fraction unbound up to x1.65 in end stage disease), which raises the apparent clearance of glimepiride in renal impairment; the renal factors of M1 and M2 are not changed by it. The Child-Pugh severity of cirrhosis (`CP_severity`) is the one of the library.
+
+**The data from pkdb_data.** The 20 studies read the tables collected from pkdb_data with the corrections of the review (`data/collect_data.py`); the experiments encode the protocols of the publications, the molecular weights of what was measured, serum and plasma, and the health, fasting and dosing of the groups.
+
+**The adopted fit `PK_20261031_024416__3c43d`.** The 10 parameters are fitted with differential evolution on the female build and the CKD profile, all of them identifiable. The fit selection names the validation data by question (interactions, doses, populations, limitations), the aggregates and the outliers. The scans and the sensitivity analysis run with the draws of the fitted parameters, and the tables of the CYP2C9 population scan are those of the fitted model.
+
+**Contexts of use.** The model declares six contexts of use (description of the data, doses, renal impairment, obesity, interactions, CYP2C9 genotypes) with the evidence of their credibility, shown on the page Credibility of the site. The assessment of this release supports none of them yet: the first five are not supported by their calibration and validation data, and the CYP2C9 genotypes have no evaluable points (insufficient evidence). The verification of all six passes.
+
+**The app and the figures.** The release carries the web app of the model, its body figure with the uncertainty of the fit, and the figures of the simulations and of the fit as interactive SVGs; the models are simulated with the engine core of sbmlsim.
+
+**Known limitations.** The terminal phase of glimepiride follows the late samples of five studies (half-lives of 9-28 hr after 12 hr), so the effective half-life of once daily dosing is about 19 hr against 5-8 hr of the label, and the volume of distribution is above the label; M1 is two to three times below several studies; M2 accumulates less than measured in severe renal impairment. The model TODO lists them with the decisions they need.
+
+The changes since 0.7.0.
+
+### Core libraries
+
+pkpdsim 0.11.0 → 0.67.0 (latest 5 of 401):
+
+- **The engine is only permissive code.**
+- The default app of a model, written by sbmlsim 0.78.0, embeds sbmlsim-web 0.15.0 and ends in the footer of the lab.
+- **The form fields of the lobes explorer have an id and a name** (#401).
+- **The body of the cardiovascular dashboard starts below its heading** (#401).
+- The libsbml document stays bound while its model is read (`accumulating_states` and the tests of the proteins), which crashed a worker of the tests on windows (#400).
+
+sbmlsim 0.13.0 → 0.79.2 (latest 5 of 740):
+
+- The fit report names its paths relative to itself (#978).
+- Hidden tooltips take no room (#978).
+- The start of a fit is named, not located (#976).
+- The provenance of a fit names the remote of its repository (#974).
+- The JSON of an experiment names its paths relative to itself (#974).
+
+sbmlutils 0.17.0 → 0.23.0 (latest 5 of 61):
+
+- **sbmlsim-core 0.82.0 or newer is required**, formerly 0.74.0.
+- `jinja2` and `xmltodict` are no longer dependencies (#558).
+- **Removed:** `Model.get_json` and the deprecated name `sbmlutils.factory.xmltodict` (#558).
+- The citation information carries the release 0.22.0 (#559), and a test of the downloads closes the connections of its responses, so the tests pass with warnings treated as errors.
+- Nothing changes in the written SBML or in what is read back.
+
+### Libraries
+
+| Package | Previous | New |
+| --- | --- | --- |
+| `numpy` | 2.5.3 | 2.5.5 |
+| `pandas` | 3.0.6 | 3.1.2 |
+| `petab` | 0.9.0 | 0.11.0 |
+| `pillow` | 12.3.0 | 13.0.0 |
+| `pint` | 0.26.1 | 0.26.2 |
+| `pkpdsim` | 0.11.0 | 0.67.0 |
+| `pkpdutils` | 1.3.0 | 2.0.2 |
+| `pymetadata` | 0.8.1 | 0.10.0 |
+| `python-libsbml` | 5.21.2 | 5.22.0 |
+| `sbmlsim` | 0.13.0 | 0.79.2 |
+| `sbmlsim-core` | - | 0.87.0 |
+| `sbmlutils` | 0.17.0 | 0.23.0 |
+| `typst` | 0.15.0 | 0.15.2 |
+| `xarray` | 2026.9.0 | 2026.12.0 |
+
+61 other packages changed.
+
+<details>
+<summary>All changed packages</summary>
+
+| Package | Previous | New |
+| --- | --- | --- |
+| `antimony` | 3.1.3 | 3.3.0 |
+| `anyio` | - | 4.16.0 |
+| `backoff` | 2.2.1 | - |
+| `certifi` | 2026.10.19 | - |
+| `chardet` | 7.6.0 | - |
+| `charset-normalizer` | 3.5.2 | - |
+| `click` | 8.5.0 | 8.5.1 |
+| `cloudpickle` | 3.1.2 | 3.1.3 |
+| `colorbrewer` | 0.3 | - |
+| `colour` | 0.1.5 | - |
+| `cycler` | 0.12.1 | - |
+| `decorator` | 5.3.1 | - |
+| `deepmerge` | 3.0.1 | - |
+| `dill` | 0.4.1 | - |
+| `fastexcel` | - | 0.21.0 |
+| `fonttools` | 4.66.1 | - |
+| `h11` | - | 0.16.0 |
+| `h5netcdf` | 1.8.1 | 1.8.3 |
+| `hdf5plugin` | - | 7.1.0 |
+| `httpcore2` | - | 2.18.1 |
+| `httpx2` | - | 2.18.1 |
+| `httpx2-jsfetch` | - | 1.0 |
+| `igraph` | 1.0.0 | - |
+| `kiwisolver` | 1.5.1 | - |
+| `libroadrunner` | 2.11.0 | - |
+| `markdown` | 3.11 | 3.11.3 |
+| `markdown-it-py` | 4.2.0 | 4.3.0 |
+| `matplotlib` | 3.11.2 | - |
+| `multiprocess` | 0.70.19 | - |
+| `narwhals` | 2.26.0 | 2.29.0 |
+| `networkx` | 3.7 | - |
+| `numpy` | 2.5.3 | 2.5.5 |
+| `packaging` | 26.3 | 26.4 |
+| `pandas` | 3.0.6 | 3.1.2 |
+| `petab` | 0.9.0 | 0.11.0 |
+| `pillow` | 12.3.0 | 13.0.0 |
+| `pint` | 0.26.1 | 0.26.2 |
+| `pkdb` | - | 0.12.20 |
+| `pkpdsim` | 0.11.0 | 0.67.0 |
+| `pkpdutils` | 1.3.0 | 2.0.2 |
+| `pkpdutils-core` | - | 0.8.0 |
+| `platformdirs` | 4.12.4 | 4.14.8 |
+| `polars` | - | 1.44.2 |
+| `polars-runtime-32` | - | 1.44.2 |
+| `py4cytoscape` | 1.13.0 | - |
+| `pydantic` | 2.14.1 | 2.14.4 |
+| `pydantic-core` | 2.50.1 | 2.50.5 |
+| `pymdown-extensions` | 12.1 | 13.1.2 |
+| `pymetadata` | 0.8.1 | 0.10.0 |
+| `pymetadata-core` | - | 0.5.0 |
+| `pyparsing` | 3.3.3 | - |
+| `python-dateutil` | 2.9.0.post0 | 4.0.0 |
+| `python-libsbml` | 5.21.2 | 5.22.0 |
+| `pyyaml` | 6.0.3 | 6.0.4 |
+| `requests` | 2.34.2 | - |
+| `salib` | 1.6.0 | - |
+| `sbmlmath` | 0.4.1 | 0.6.0 |
+| `sbmlode` | 0.3.0 | - |
+| `sbmlsim` | 0.13.0 | 0.79.2 |
+| `sbmlsim-core` | - | 0.87.0 |
+| `sbmlutils` | 0.17.0 | 0.23.0 |
+| `seaborn` | 0.13.2 | - |
+| `simrun` | - | 0.7.0 |
+| `six` | 1.17.0 | - |
+| `texttable` | 1.7.0 | - |
+| `threadpoolctl` | 3.7.0 | 3.8.0 |
+| `truststore` | - | 0.10.5 |
+| `typing-inspection` | 0.4.4 | 0.4.5 |
+| `typst` | 0.15.0 | 0.15.2 |
+| `tzdata` | 2026.5 | 2026.6 |
+| `urllib3` | 2.8.0 | - |
+| `xarray` | 2026.9.0 | 2026.12.0 |
+| `xmltodict` | 1.0.4 | - |
+| `zensical` | 0.0.70 | 0.1.3 |
+| `zensical-ui` | - | 0.0.43 |
+
+</details>
+
+### Data
+
+- Changed: `dapagliflozin/Kasichayanula2011c`, `glimepiride/Ahmed2016`, `glimepiride/Badian1994`, `glimepiride/Badian1996`, `glimepiride/Cho2011`, `glimepiride/Choi2014`, `glimepiride/FDA1995`, `glimepiride/Helmy2013`, `glimepiride/Kim2017`, `glimepiride/Lee2012`, `glimepiride/Lehr1990`, `glimepiride/Liu2010`, `glimepiride/Malerczyk1994`, `glimepiride/Matsuki2007`, `glimepiride/Niemi2002`, `glimepiride/Ratheiser1993`, `glimepiride/Rosenkranz1996a`, `glimepiride/Shukla2004`, `glimepiride/Suzuki2006`, `glimepiride/Wang2005`, `glimepiride/Yoo2011`
+
+### Analysis
+
+#### Models
+
+- `glimepiride_body.xml`: added 14 species, 2 reactions, 308 parameters; removed 39 species, 51 reactions, 43 parameters; changed values `BW` 75 → 73, `BW_ref` 75 → 73, `HEIGHT` 170 → 176, `Kp_gli` 0.666515 → 0.587707, `ftissue_gli` 0.0444515 → 6.00566
+- `glimepiride_body_female.xml`: new, 18 species, 2 reactions, 332 parameters
+- `glimepiride_body_female_flat.xml`: new, 165 species, 255 reactions, 571 parameters
+- `glimepiride_body_flat.xml`: added 161 species, 251 reactions, 542 parameters; removed 44 species, 61 reactions, 60 parameters; changed values `BW` 75 → 73, `BW_ref` 75 → 73, `HEIGHT` 170 → 176, `Kp_gli` 0.666515 → 0.587707, `LI__GLI2M1_Vmax` 0.0072143 → 0.00420173, `LI__M12M2_k` 0.0209464 → 0.0244949, `LI__M1BIL_k` 0.00495759 → 0.00562568, `LI__M2BIL_k` 0.0157487 → 0.0313356, `ftissue_gli` 0.0444515 → 6.00566
+- `glimepiride_intestine.xml`: removed
+- `glimepiride_kidney.xml`: removed
+- `glimepiride_liver.xml`: removed
+
+#### Experiments
+
+- Changed data, figures: `Ahmed2016`, `Badian1994`, `BodyweightExperiment`, `Choi2014`, `DoseDependencyExperiment`, `FDA1995`, `GeneticVariantExperiment`, `Helmy2013`, `Kim2017`, `Lee2012`, `Lehr1990`, `Malerczyk1994`, `Ratheiser1993`, `Shukla2004`, `Wang2005`, `Yoo2011`
+- Changed simulations, data: `GlimepirideBodyweightScan`, `GlimepirideCirrhosisScan`, `GlimepirideCrClScan`, `GlimepirideDoseScan`, `GlimepirideParameterScan`
+- Changed simulations, data, figures: `Badian1996`, `HepaticRenalImpairmentExperiment`, `Kasichayanula2011c`, `Liu2010`, `Matsuki2007`, `Niemi2002`, `Rosenkranz1996a`
+- Changed simulations, tasks, data, figures: `Suzuki2006`
+
+#### Fits
+
+- `PK`: `PK_20261018_052121__96f1e` → `PK_20261031_024416__3c43d`, moved `GU__GLIABS_k` 0.0112791 → none, `KI__M1EX_f` 0.595986 → none, `KI__M2EX_f` 0.400311 → none, `Kp_gli` 0.666515 → 0.587707, `LI__GLI2M1_Vmax` 0.0072143 → 0.00420173, `LI__M12M2_k` 0.0209464 → 0.0244949, `LI__M1BIL_k` 0.00495759 → 0.00562568, `LI__M1EX_k` 0.0538898 → none, `LI__M2BIL_k` 0.0157487 → 0.0313356, `LI__kps_gli_m1` none → 0.0582838, `ftissue_gli` 0.0444515 → 6.00566, `fu_ref_gli_m1` none → 0.4141, `fu_ref_gli_m2` none → 0.319367, `ka_gli` none → 1.28073
+
 ## Release notes for glimepiride-model 0.7.0
 
 Made from pkdb_models 3a0b49144b with pkpdsim 0.11.0.

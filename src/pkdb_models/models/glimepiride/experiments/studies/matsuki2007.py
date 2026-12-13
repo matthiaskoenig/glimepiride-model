@@ -34,6 +34,7 @@ class Matsuki2007(GlimepirideSimulationExperiment):
     Serum glimepiride over 24 hr on the last day (14 samples at 8:00, 8:30,
     9, 10, 11, 12, 14, 16, 18, 18:30, 19, 20, 22 and 8:00). The regimens are
     simulated for 7 days, the time is relative to the morning dose of day 7.
+    Most patients are men: the male build of the model (`sex`).
     """
 
     # not reported: BMI 22.9 kg/m^2 at a height of about 1.61 m (6 men,
@@ -57,7 +58,7 @@ class Matsuki2007(GlimepirideSimulationExperiment):
                 label = str(label)
                 if label.startswith("glimepiride_"):
                     dset = DataSet.from_df(df_label, self.ureg)
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
                     dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -75,6 +76,8 @@ class Matsuki2007(GlimepirideSimulationExperiment):
                     **self.default_changes(),
                     "BW": Q(self.bodyweight, "kg"),
                     "PODOSE_gli": Q(dose, "mg"),
+                    # the doses before breakfast (and dinner)
+                    "FED": Q(1, "dimensionless"),
                 },
                 changes=[self.add_doses(dose_times, {"PODOSE_gli": Q(dose, "mg")})],
                 time_shift=-shift,
@@ -101,7 +104,7 @@ class Matsuki2007(GlimepirideSimulationExperiment):
                         self,
                         task=self.to_sid(f"task_po_{intervention}"),
                         xid="time",
-                        yid=f"[Cve_{sid}]",
+                        yid=self.plasma_id(sid),
                     ),
                     metadata=PKPDMappingMetaData(
                         tissue=Tissue.SERUM,
@@ -137,7 +140,7 @@ class Matsuki2007(GlimepirideSimulationExperiment):
                 plots[0].add_data(
                     task=self.to_sid(f"task_po_{intervention}"),
                     xid="time",
-                    yid=f"[Cve_{sid}]",
+                    yid=self.plasma_id(sid),
                     label="Sim 2mg QD PO"
                     if intervention == "GLI2"
                     else "Sim 1mg BID PO",

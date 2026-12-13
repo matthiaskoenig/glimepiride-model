@@ -42,7 +42,7 @@ class Ahmed2016(GlimepirideSimulationExperiment):
         dsets = {}
         df = self.load_dataframe("Fig5")
         dset = DataSet.from_df(df[df.label == "glimepiride_GLI3"], self.ureg)
-        dset.unit_conversion("mean", 1 / self.Mr.gli)
+        dset.unit_conversion("mean", 1 / self.Mr["gli"])
         dsets["glimepiride_GLI3"] = dset
         return dsets
 
@@ -73,7 +73,7 @@ class Ahmed2016(GlimepirideSimulationExperiment):
                     count="count",
                 ),
                 observable=FitData(
-                    self, task="task_po_gli1", xid="time", yid="[Cve_gli]"
+                    self, task="task_po_gli1", xid="time", yid="Carm_gli"
                 ),
                 metadata=PKPDMappingMetaData(
                     tissue=Tissue.PLASMA,
@@ -103,7 +103,7 @@ class Ahmed2016(GlimepirideSimulationExperiment):
         plots[0].add_data(
             task="task_po_gli1",
             xid="time",
-            yid="[Cve_gli]",
+            yid="Carm_gli",
             label="Sim 1mg PO",
             color="black",
         )

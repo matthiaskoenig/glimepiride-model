@@ -1,0 +1,24 @@
+{
+  "study": "Rosenkranz1996a",
+  "collected": "2024-12-05",
+  "dating": "git",
+  "dating_commit": "b217a5037569e690ccb84e5308b92da1b7b2f011",
+  "updated": "2026-10-25",
+  "released": "2024-12-13",
+  "pkdb_id": "PKDB00954",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Rosenkranz1996a_Fig1A.tsv": "db157454f5fbf78dd34fd9bfe4173c6321bd93bb55f516a3f3c7d2f7f0935278",
+    ".Rosenkranz1996a_Fig1B.tsv": "7fb9bc44cc40b868641382de412b663ef3db58edb7c3e5f8bc48ff93b8fd430f",
+    ".Rosenkranz1996a_Fig2.tsv": "eee35c5a1a3a6783caca749b7213d535f44634d68686dd80fd97a154bffddd93",
+    ".Rosenkranz1996a_Fig3.tsv": "6ec51985d0a833bc61ce25348d59d58ec6b126c173f22b0b62389807f90c55ec",
+    ".Rosenkranz1996a_Fig4.tsv": "fd3d58fcfd036eae5edbb71501221e1a978677833e9baefb057c1798ca38f532",
+    ".Rosenkranz1996a_Tab2.tsv": "f90bceba28c1b9a128a972e89fc3c85eeaea0fe866d351b5a062e6b989bd2c4a",
+    ".Rosenkranz1996a_TabGroups.tsv": "4492cf985270a0595cd595fe6fb9ce79ab269e8c89b4cb0d6fd44967611d2673",
+    ".Rosenkranz1996a_TabIndividuals.tsv": "92ce495adbdd376eaed20ae1fa19e2746f16ab4bb16767e77fb17b50379d3eae",
+    ".Rosenkranz1996a_TabInterventions.tsv": "f52d85f50bec13171a8bb9c709365a917fb046e03bdbec829e8d08161d2a1fc6"
+  },
+  "versions": {}
+}

@@ -1,7 +1,6 @@
 """Dose scan of the glimepiride pharmacokinetics.
 
-The oral dose of glimepiride is scanned from 0.25 to 9 mg. The matplotlib figure
-shows the pharmacokinetic parameters of glimepiride and its metabolites M1 and
+The oral dose of glimepiride is scanned from 0.25 to 9 mg. The figure shows the pharmacokinetic parameters of glimepiride and its metabolites M1 and
 M2 over the dose together with the data of the studies
 (`dose_dependency_data.xlsx`).
 """
@@ -10,13 +9,9 @@ from typing import ClassVar, TypedDict, override
 
 import numpy as np
 import pandas as pd
-from matplotlib import pyplot as plt
-from matplotlib.axes import Axes
-from matplotlib.figure import Figure
-from matplotlib.lines import Line2D
 from sbmlsim import Q
 from sbmlsim.data import Data
-from sbmlsim.plot.serialization_matplotlib import FigureMPL
+from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot
 from sbmlsim.simulation import Dimension, Scan, Simulation
 
 from pkdb_models.models.glimepiride import DATA_PATH_GLIMEPIRIDE, MODEL
@@ -28,8 +23,8 @@ from pkdb_models.models.glimepiride.experiments.base_experiment import (
 class PlotConfig(TypedDict):
     """Configuration of the figure."""
 
+    #: width and height in inches
     figure_size: tuple[float, float]
-    dpi: int
     #: compounds of the rows
     compounds: list[str]
     #: PK parameters of the columns and their labels
@@ -52,7 +47,6 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
     # Plotting configuration
     plot_config: ClassVar[PlotConfig] = {
         "figure_size": (16, 12),
-        "dpi": 600,
         "compounds": ["glimepiride", "M1", "M2"],
         "pk_params": ["cmax", "tmax", "auc_last", "thalf"],
         "param_labels": ["Cmax", "Tmax", "AUC", "Half-life"],
@@ -69,8 +63,8 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
                     # the dimension would replace it
                     preinit_changes={
                         **self.default_changes(),
-                        "KI__f_renal_function": Q(1.0, "dimensionless"),
-                        "f_cirrhosis": Q(0.0, "dimensionless"),
+                        "f_renal_function": Q(1.0, "dimensionless"),
+                        "CP_severity": Q(0.0, "dimensionless"),
                     },
                 ),
                 dimensions=[
@@ -88,20 +82,20 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
             selections=[
                 "time",
                 "PODOSE_gli",
-                "[Cve_gli]",
-                "[Cve_m1]",
-                "[Cve_m2]",
-                "Aurine_m1",
-                "Aurine_m2",
+                "Carm_gli",
+                "Carm_gli_m1",
+                "Carm_gli_m2",
+                "Aurine_gli_m1",
+                "Aurine_gli_m2",
                 "Afeces_gli",
-                "Afeces_m1",
-                "Afeces_m2",
+                "Afeces_gli_m1",
+                "Afeces_gli_m2",
             ]
         )
         return {}
 
     @override
-    def figures_mpl(self) -> dict[str, FigureMPL]:
+    def charts(self) -> dict[str, Chart]:
         # Calculate PK parameters
         pk_df = self._calculate_pk_data()
 
@@ -119,11 +113,10 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
         pk_df = self.scan_pk(res, "dose", self.dose_range)
 
         # Convert units for all compounds
-        mr_values = self.Mr
         compound_mr = {
-            "glimepiride": mr_values.gli.m,
-            "M1": mr_values.m1.m,
-            "M2": mr_values.m2.m,
+            "glimepiride": self.Mr["gli"].m,
+            "M1": self.Mr["gli_m1"].m,
+            "M2": self.Mr["gli_m2"].m,
         }
         for compound, mr in compound_mr.items():
             self._convert_units(pk_df, compound, mr)
@@ -166,64 +159,75 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
 
     def _create_dose_dependency_figure(
         self, pk_df: pd.DataFrame, df_study: pd.DataFrame
-    ) -> FigureMPL:
-        """Create the dose dependency figure."""
+    ) -> Chart:
+        """Create the dose dependency figure.
+
+        The legend of the simulation and the study data is below the panels,
+        in two columns, as matplotlib's legend of the figure.
+        """
         config = self.plot_config
-
-        # Create figure
-        fig, axes = plt.subplots(
-            nrows=len(config["compounds"]),
-            ncols=len(config["pk_params"]),
-            figsize=config["figure_size"],
-            dpi=config["dpi"],
-        )
-
-        fig.suptitle(
-            "Glimepiride Pharmacokinetics - Dose Dependency",
-            fontsize=20,
-            fontweight="bold",
+        width, height = config["figure_size"]
+        chart = Chart(
+            width * 72.0,
+            height * 72.0,
+            title="Glimepiride Pharmacokinetics - Dose Dependency",
+            rows=len(config["compounds"]),
+            columns=len(config["pk_params"]),
+            # the fonts of the matplotlib figure
+            fonts={
+                "title": 20,
+                "title_weight": "bold",
+                "plot_title": 16,
+                "label": 14,
+                "label_weight": "bold",
+                "tick": 10,
+                "legend": 15,
+            },
+            # the legend of the figure below the panels
+            legend_position="bottom",
+            legend_columns=2,
         )
 
         # Data by compound
         df_by_compound = {c: pk_df[pk_df["compound"] == c] for c in config["compounds"]}
-
-        # Set column titles
-        for col, param_label in enumerate(config["param_labels"]):
-            axes[0, col].set_title(param_label, fontsize=16, fontweight="bold")
 
         # Plot each compound and parameter
         for row, compound in enumerate(config["compounds"]):
             df_compound = df_by_compound.get(compound, pd.DataFrame())
 
             for col, param in enumerate(config["pk_params"]):
-                ax: Axes = axes[row, col]
-                # Add grid
-                ax.grid(True, alpha=0.4, color="lightgrey", linestyle="--")
+                plot = chart.plot(
+                    row,
+                    col,
+                    # column titles
+                    title=config["param_labels"][col] if row == 0 else None,
+                    x=self._x_axis(row),
+                    y=self._y_axis(col, compound, param, df_compound),
+                    legend=row == 0 and col == 0,
+                )
                 # Plot data
                 if not df_compound.empty:
-                    self._plot_simulation_line(ax, df_compound, param)
-                self._plot_study_data(ax, df_study, compound, param)
-                self._configure_axis(ax, row, col, compound, param, df_compound)
+                    self._plot_simulation_line(plot, df_compound, param)
+                self._plot_study_data(plot, df_study, compound, param)
 
-        # Add legend
-        self._add_legend(fig)
-        fig.tight_layout(rect=(0, 0.05, 1, 0.96))
-        return fig
+        return chart
 
-    def _configure_axis(
-        self,
-        ax: Axes,
-        row: int,
-        col: int,
-        compound: str,
-        param: str,
-        df_compound: pd.DataFrame,
-    ) -> None:
-        """Configure axis settings.
+    def _x_axis(self, row: int) -> ChartAxis:
+        """Get the dose axis of a panel, labeled in the last row."""
+        return ChartAxis(
+            label="Glimepiride Dose [mg]",
+            min=0.0,
+            max=float(self.dose_range.max()) * 1.05,
+            grid=True,
+            label_visible=row == len(self.plot_config["compounds"]) - 1,
+        )
+
+    def _y_axis(
+        self, col: int, compound: str, param: str, df_compound: pd.DataFrame
+    ) -> ChartAxis:
+        """Get the axis of the PK parameter of a panel.
 
         Args:
-            ax: axes of the subplot.
-            row: row of the subplot, the index of the compound.
             col: column of the subplot, the index of the PK parameter.
             compound: compound of the subplot.
             param: PK parameter of the subplot.
@@ -236,36 +240,35 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
             if not valid_units.empty:
                 unit = valid_units.iloc[0]
 
-        # Labels
-        if row == len(self.plot_config["compounds"]) - 1:
-            ax.set_xlabel("Glimepiride Dose [mg]", fontsize=14, fontweight="bold")
-
         param_label = self.plot_config["param_labels"][col]
         y_label = f"{compound} {param_label}"
         if unit:
             y_label += f" [{unit}]"
-        ax.set_ylabel(y_label, fontsize=14, fontweight="bold")
-
-        # Axis limits
-        ax.set_xlim(0, self.dose_range.max() * 1.05)
-        ax.set_ylim(bottom=0)
-
-        # Tick parameters
-        ax.tick_params(axis="both", which="major", labelsize=10)
+        return ChartAxis(label=y_label, min=0.0, grid=True)
 
     def _plot_simulation_line(
-        self, ax: Axes, df_compound: pd.DataFrame, param: str
+        self, plot: ChartPlot, df_compound: pd.DataFrame, param: str
     ) -> None:
         """Plot simulation line."""
         if "dose" in df_compound.columns and param in df_compound.columns:
             df_sorted = df_compound.sort_values(by="dose")
-            self.fill_band(ax, df_sorted["dose"], df_sorted, param, "black")
-            ax.plot(df_sorted["dose"], df_sorted[param], color="black", linewidth=2)
+            self.fill_band(plot, df_sorted["dose"], df_sorted, param, "black")
+            plot.curve(
+                df_sorted["dose"].to_numpy(dtype=float),
+                df_sorted[param].to_numpy(dtype=float),
+                color="black",
+                width=2.0,
+                label="Simulation",
+                legend="Simulation",
+            )
 
     def _plot_study_data(
-        self, ax: Axes, df_study: pd.DataFrame, compound: str, param: str
+        self, plot: ChartPlot, df_study: pd.DataFrame, compound: str, param: str
     ) -> None:
-        """Plot study data points, colored by dose."""
+        """Plot study data points, colored by dose.
+
+        The legend shows the study data as an open square.
+        """
         compound_prefixes = {"glimepiride": "gli", "M1": "m1", "M2": "m2"}
         if compound not in compound_prefixes:
             return
@@ -285,43 +288,31 @@ class GlimepirideDoseScan(GlimepirideSimulationExperiment):
             color = self.dose_colors.get(row["Dose"], "gray")
             yerr = row[sd_col] if sd_col in row and pd.notna(row[sd_col]) else None
 
-            ax.errorbar(
-                x=row["Dose"],
-                y=row[mean_col],
-                yerr=yerr,
-                fmt="s",
-                markersize=8,
-                markerfacecolor=color,
-                markeredgecolor="black",
-                ecolor="black",
-                capsize=3,
-                linestyle="None",
+            plot.curve(
+                [row["Dose"]],
+                [row[mean_col]],
+                yerr=None if yerr is None else [yerr],
+                error_cap=3.0,
+                error_width=1.5,
+                line="none",
+                marker="square",
+                size=8.0,
+                color="black",
+                marker_fill=color,
+                marker_edge="black",
             )
-
-    def _add_legend(self, fig: Figure) -> None:
-        """Add legend to the figure."""
-        legend_elements = [
-            Line2D([0], [0], color="black", lw=2, label="Simulation"),
-            Line2D(
-                [0],
-                [0],
-                marker="s",
-                color="w",
-                markerfacecolor="w",
-                markeredgecolor="black",
-                markersize=8,
-                label="Study Data",
-                linestyle="None",
-            ),
-        ]
-
-        fig.legend(
-            handles=legend_elements,
-            loc="lower center",
-            ncol=2,
-            bbox_to_anchor=(0.5, 0.02),
-            frameon=True,
-            fontsize=15,
+        # the entry of the study data
+        plot.curve(
+            [np.nan],
+            [np.nan],
+            line="none",
+            marker="square",
+            size=8.0,
+            color="black",
+            marker_fill="white",
+            marker_edge="black",
+            label="Study Data",
+            legend="Study Data",
         )
 
 

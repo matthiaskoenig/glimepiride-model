@@ -1,25 +1,25 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-Liu2010	all	23.0	GLI2test	cmax	glimepiride	plasma	LC MS/MS	NA	NA	75.71	NA	NA	NA	21.11	NA	NA	µg/l	NA
-Liu2010	all	23.0	GLI2test	tmax	glimepiride	plasma	LC MS/MS	NA	NA	5.76	NA	NA	NA	2.07	NA	NA	hr	NA
-Liu2010	all	23.0	GLI2test	auc_end	glimepiride	plasma	LC MS/MS	48.0	hr	605.1	NA	NA	NA	179.55	NA	NA	µg*hr/l	NA
-Liu2010	all	23.0	GLI2test	auc_inf	glimepiride	plasma	LC MS/MS	NA	NA	627.25	NA	NA	NA	184.61	NA	NA	µg*hr/l	NA
-Liu2010	all	23.0	GLI2test	thalf	glimepiride	plasma	LC MS/MS	NA	NA	4.74	NA	NA	NA	1.66	NA	NA	hr	NA
-Liu2010	all	23.0	GLI2test	vd	glimepiride	plasma	LC MS/MS	NA	NA	23.2	NA	NA	NA	9.12	NA	NA	l	NA
-Liu2010	all	23.0	GLI2ref	cmax	glimepiride	plasma	LC MS/MS	NA	NA	74.05	NA	NA	NA	24.95	NA	NA	µg/l	NA
-Liu2010	all	23.0	GLI2ref	tmax	glimepiride	plasma	LC MS/MS	NA	NA	4.93	NA	NA	NA	2.81	NA	NA	hr	NA
-Liu2010	all	23.0	GLI2ref	auc_end	glimepiride	plasma	LC MS/MS	48.0	hr	632.9	NA	NA	NA	235.52	NA	NA	µg*hr/l	NA
-Liu2010	all	23.0	GLI2ref	auc_inf	glimepiride	plasma	LC MS/MS	NA	NA	646.98	NA	NA	NA	238.92	NA	NA	µg*hr/l	NA
-Liu2010	all	23.0	GLI2ref	thalf	glimepiride	plasma	LC MS/MS	NA	NA	4.08	NA	NA	NA	1.18	NA	NA	hr	NA
-Liu2010	all	23.0	GLI2ref	vd	glimepiride	plasma	LC MS/MS	NA	NA	19.31	NA	NA	NA	5.53	NA	NA	l	NA
-Liu2010	all	23.0	GLI2test	cmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	25.13	NA	NA	NA	5.06	NA	NA	µg/l	NA
-Liu2010	all	23.0	GLI2test	tmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	7.07	NA	NA	NA	2.45	NA	NA	hr	NA
-Liu2010	all	23.0	GLI2test	auc_end	glimepiride-M1	plasma	LC MS/MS	48.0	hr	282.25	NA	NA	NA	62.99	NA	NA	µg*hr/l	NA
-Liu2010	all	23.0	GLI2test	auc_inf	glimepiride-M1	plasma	LC MS/MS	NA	NA	288.76	NA	NA	NA	63.09	NA	NA	µg*hr/l	NA
-Liu2010	all	23.0	GLI2test	thalf	glimepiride-M1	plasma	LC MS/MS	NA	NA	5.74	NA	NA	NA	1.45	NA	NA	hr	NA
-Liu2010	all	23.0	GLI2test	vd	glimepiride-M1	plasma	LC MS/MS	NA	NA	60.78	NA	NA	NA	24.75	NA	NA	l	NA
-Liu2010	all	23.0	GLI2ref	cmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	24.83	NA	NA	NA	5.13	NA	NA	µg/l	NA
-Liu2010	all	23.0	GLI2ref	tmax	glimepiride-M1	plasma	LC MS/MS	NA	NA	6.78	NA	NA	NA	2.43	NA	NA	hr	NA
-Liu2010	all	23.0	GLI2ref	auc_end	glimepiride-M1	plasma	LC MS/MS	48.0	hr	290.66	NA	NA	NA	62.61	NA	NA	µg*hr/l	NA
-Liu2010	all	23.0	GLI2ref	auc_inf	glimepiride-M1	plasma	LC MS/MS	NA	NA	303.46	NA	NA	NA	61.86	NA	NA	µg*hr/l	NA
-Liu2010	all	23.0	GLI2ref	thalf	glimepiride-M1	plasma	LC MS/MS	NA	NA	5.05	NA	NA	NA	1.13	NA	NA	hr	NA
-Liu2010	all	23.0	GLI2ref	vd	glimepiride-M1	plasma	LC MS/MS	NA	NA	48.85	NA	NA	NA	10.46	NA	NA	l	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	auc_end	sample mean	NA	glimepiride	plasma	LC MS/MS	auc_end_glimepiride_plasma_FASTED_GLI2ref_GLU12_GLU48_all	48.0	hr	NA	632.9	NA	235.52	49.10931479872225	0.3721282983093696	NA	NA	NA	NA	NA	µg*hr/l	NA
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	auc_end	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	auc_end_glimepiride_M1_plasma_FASTED_GLI2ref_GLU12_GLU48_all	48.0	hr	NA	290.66	NA	62.61	13.055087464113452	0.21540631665863894	NA	NA	NA	NA	NA	µg*hr/l	NA
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	auc_inf	sample mean	NA	glimepiride	plasma	LC MS/MS	auc_inf_glimepiride_plasma_FASTED_GLI2ref_GLU12_GLU48_all	NA	NA	NA	646.98	NA	238.92	49.818263806516306	0.36928498562552164	NA	NA	NA	NA	NA	µg*hr/l	NA
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	auc_inf	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	auc_inf_glimepiride_M1_plasma_FASTED_GLI2ref_GLU12_GLU48_all	NA	NA	NA	303.46	NA	61.86	12.898701653570646	0.20384894219996047	NA	NA	NA	NA	NA	µg*hr/l	NA
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	cmax	sample mean	NA	glimepiride	plasma	LC MS/MS	cmax_glimepiride_plasma_FASTED_GLI2ref_GLU12_GLU48_all	NA	NA	NA	74.05	NA	24.95	5.2024346307240155	0.336934503713707	NA	NA	NA	NA	NA	µg/l	NA
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	cmax	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	cmax_glimepiride_M1_plasma_FASTED_GLI2ref_GLU12_GLU48_all	NA	NA	NA	24.83	NA	5.13	1.0696789441127936	0.20660491341119613	NA	NA	NA	NA	NA	µg/l	NA
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	thalf	sample mean	NA	glimepiride	plasma	LC MS/MS	thalf_glimepiride_plasma_FASTED_GLI2ref_GLU12_GLU48_all	NA	NA	NA	4.08	NA	1.18	0.24604700858734824	0.2892156862745098	NA	NA	NA	NA	NA	hr	NA
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	thalf	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	thalf_glimepiride_M1_plasma_FASTED_GLI2ref_GLU12_GLU48_all	NA	NA	NA	5.05	NA	1.13	0.2356212878844945	0.22376237623762374	NA	NA	NA	NA	NA	hr	NA
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	tmax	sample mean	NA	glimepiride	plasma	LC MS/MS	tmax_glimepiride_plasma_FASTED_GLI2ref_GLU12_GLU48_all	NA	NA	NA	4.93	NA	2.81	0.5859255035003802	0.5699797160243408	NA	NA	NA	NA	NA	hr	NA
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	tmax	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	tmax_glimepiride_M1_plasma_FASTED_GLI2ref_GLU12_GLU48_all	NA	NA	NA	6.78	NA	2.43	0.5066900261586917	0.3584070796460177	NA	NA	NA	NA	NA	hr	NA
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	vd	sample mean	NA	glimepiride	plasma	LC MS/MS	vd_glimepiride_plasma_FASTED_GLI2ref_GLU12_GLU48_all	NA	NA	NA	19.31	NA	5.53	1.1530847097356236	0.2863801139306059	NA	NA	NA	NA	NA	l	NA
+Liu2010	all	NA	23	FASTED,GLI2ref,GLU12,GLU48	vd	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	vd_glimepiride_M1_plasma_FASTED_GLI2ref_GLU12_GLU48_all	NA	NA	NA	48.85	NA	10.46	2.1810607710370022	0.21412487205731834	NA	NA	NA	NA	NA	l	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	auc_end	sample mean	NA	glimepiride	plasma	LC MS/MS	auc_end_glimepiride_plasma_FASTED_GLI2test_GLU12_GLU48_all	48.0	hr	NA	605.1	NA	179.55	37.43876304394778	0.2967278135845315	NA	NA	NA	NA	NA	µg*hr/l	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	auc_end	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	auc_end_glimepiride_M1_plasma_FASTED_GLI2test_GLU12_GLU48_all	48.0	hr	NA	282.25	NA	62.99	13.13432294145514	0.22317094774136403	NA	NA	NA	NA	NA	µg*hr/l	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	auc_inf	sample mean	NA	glimepiride	plasma	LC MS/MS	auc_inf_glimepiride_plasma_FASTED_GLI2test_GLU12_GLU48_all	NA	NA	NA	627.25	NA	184.61	38.493845979076575	0.2943164607413312	NA	NA	NA	NA	NA	µg*hr/l	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	auc_inf	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	auc_inf_glimepiride_M1_plasma_FASTED_GLI2test_GLU12_GLU48_all	NA	NA	NA	288.76	NA	63.09	13.15517438286085	0.21848593988086995	NA	NA	NA	NA	NA	µg*hr/l	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	cmax	sample mean	NA	glimepiride	plasma	LC MS/MS	cmax_glimepiride_plasma_FASTED_GLI2test_GLU12_GLU48_all	NA	NA	NA	75.71	NA	21.11	4.401739280744849	0.27882710342094835	NA	NA	NA	NA	NA	µg/l	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	cmax	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	cmax_glimepiride_M1_plasma_FASTED_GLI2test_GLU12_GLU48_all	NA	NA	NA	25.13	NA	5.06	1.0550829351287982	0.20135296458416235	NA	NA	NA	NA	NA	µg/l	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	thalf	sample mean	NA	glimepiride	plasma	LC MS/MS	thalf_glimepiride_plasma_FASTED_GLI2test_GLU12_GLU48_all	NA	NA	NA	4.74	NA	1.66	0.34613392733474413	0.35021097046413496	NA	NA	NA	NA	NA	hr	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	thalf	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	thalf_glimepiride_M1_plasma_FASTED_GLI2test_GLU12_GLU48_all	NA	NA	NA	5.74	NA	1.45	0.30234590038275844	0.25261324041811845	NA	NA	NA	NA	NA	hr	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	tmax	sample mean	NA	glimepiride	plasma	LC MS/MS	tmax_glimepiride_plasma_FASTED_GLI2test_GLU12_GLU48_all	NA	NA	NA	5.76	NA	2.07	0.43162483709814475	0.359375	NA	NA	NA	NA	NA	hr	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	tmax	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	tmax_glimepiride_M1_plasma_FASTED_GLI2test_GLU12_GLU48_all	NA	NA	NA	7.07	NA	2.45	0.5108603144398333	0.34653465346534656	NA	NA	NA	NA	NA	hr	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	vd	sample mean	NA	glimepiride	plasma	LC MS/MS	vd_glimepiride_plasma_FASTED_GLI2test_GLU12_GLU48_all	NA	NA	NA	23.2	NA	9.12	1.9016514562005218	0.393103448275862	NA	NA	NA	NA	NA	l	NA
+Liu2010	all	NA	23	FASTED,GLI2test,GLU12,GLU48	vd	sample mean	NA	glimepiride-M1	plasma	LC MS/MS	vd_glimepiride_M1_plasma_FASTED_GLI2test_GLU12_GLU48_all	NA	NA	NA	60.78	NA	24.75	5.1607317479126005	0.40720631786771966	NA	NA	NA	NA	NA	l	NA

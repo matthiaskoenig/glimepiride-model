@@ -41,34 +41,34 @@ class Badian1996(GlimepirideSimulationExperiment):
     #: observable: (data label, key of the mapping)
     info: ClassVar[dict[str, tuple[str, str]]] = {
         # Fig2
-        "[Cve_m1]": ("glimepiride-M1", "m1"),
-        "[Cve_m2]": ("glimepiride-M2", "m2"),
+        "Carm_gli_m1": ("glimepiride-M1", "m1"),
+        "Carm_gli_m2": ("glimepiride-M2", "m2"),
         # Fig3
-        "Aurine_m1": ("glimepiride-M1_urine", "urine_m1"),
-        "Aurine_m2": ("glimepiride-M2_urine", "urine_m2"),
+        "Aurine_gli_m1": ("glimepiride-M1_urine", "urine_m1"),
+        "Aurine_gli_m2": ("glimepiride-M2_urine", "urine_m2"),
         # Fig4
-        "Aurine_m1_m2": ("glimepiride-M1+M2_urine", "urine_m1_m2"),
+        "Aurine_gli_m1_m2": ("glimepiride-M1+M2_urine", "urine_m1_m2"),
     }
     panels: ClassVar[dict[str, int]] = {
-        "[Cve_m1]": 0,
-        "[Cve_m2]": 1,
-        "Aurine_m1": 2,
-        "Aurine_m2": 2,
-        "Aurine_m1_m2": 2,
+        "Carm_gli_m1": 0,
+        "Carm_gli_m2": 1,
+        "Aurine_gli_m1": 2,
+        "Aurine_gli_m2": 2,
+        "Aurine_gli_m1_m2": 2,
     }
     colors: ClassVar[dict[str, str]] = {
-        "[Cve_m1]": "tab:blue",
-        "[Cve_m2]": "tab:orange",
-        "Aurine_m1": "tab:blue",
-        "Aurine_m2": "tab:orange",
-        "Aurine_m1_m2": "black",
+        "Carm_gli_m1": "tab:blue",
+        "Carm_gli_m2": "tab:orange",
+        "Aurine_gli_m1": "tab:blue",
+        "Aurine_gli_m2": "tab:orange",
+        "Aurine_gli_m1_m2": "black",
     }
     legend_suffixes: ClassVar[dict[str, str]] = {
-        "[Cve_m1]": "",
-        "[Cve_m2]": "",
-        "Aurine_m1": " M1",
-        "Aurine_m2": " M2",
-        "Aurine_m1_m2": " M1+M2",
+        "Carm_gli_m1": "",
+        "Carm_gli_m2": "",
+        "Aurine_gli_m1": " M1",
+        "Aurine_gli_m2": " M2",
+        "Aurine_gli_m1_m2": " M1+M2",
     }
 
     @override
@@ -76,10 +76,10 @@ class Badian1996(GlimepirideSimulationExperiment):
         dsets = {}
         # molecular weight of the data by name, M1+M2 in urine is in µmole
         molecular_weights = {
-            "glimepiride-M1": self.Mr.m1,
-            "glimepiride-M2": self.Mr.m2,
-            "glimepiride-M1_urine": self.Mr.m1,
-            "glimepiride-M2_urine": self.Mr.m2,
+            "glimepiride-M1": self.Mr["gli_m1"],
+            "glimepiride-M2": self.Mr["gli_m2"],
+            "glimepiride-M1_urine": self.Mr["gli_m1"],
+            "glimepiride-M2_urine": self.Mr["gli_m2"],
         }
         for fig_id in ["Fig2", "Fig3", "Fig4"]:
             df = self.load_dataframe(fig_id)
@@ -106,9 +106,9 @@ class Badian1996(GlimepirideSimulationExperiment):
             preinit_changes={
                 **self.default_changes(),
                 "BW": Q(self.bodyweight, "kg"),
-                "Ri_m1": Q(1.5, "mg/min"),
+                "Ri_gli_m1": Q(1.5, "mg/min"),
             },
-            changes=[Change(1, {"Ri_m1": Q(0, "mg/min")})],
+            changes=[Change(1, {"Ri_gli_m1": Q(0, "mg/min")})],
         )
         return simulations
 
@@ -116,6 +116,7 @@ class Badian1996(GlimepirideSimulationExperiment):
     def fit_mappings(self) -> dict[str, FitMapping]:
         mappings = {}
         for sid, (name, key) in self.info.items():
+            tissue = Tissue.URINE if "urine" in name else Tissue.SERUM
             mappings[f"fm_badian1996_iv_m1_{key}"] = FitMapping(
                 self,
                 reference=FitData(
@@ -127,7 +128,7 @@ class Badian1996(GlimepirideSimulationExperiment):
                 ),
                 observable=FitData(self, task="task_iv_m1_1p5", xid="time", yid=sid),
                 metadata=PKPDMappingMetaData(
-                    tissue=Tissue.URINE if "urine" in name else Tissue.SERUM,
+                    tissue=tissue,
                     route=Route.IV,
                     application_form=ApplicationForm.SOLUTION,
                     dosing=Dosing.SINGLE,

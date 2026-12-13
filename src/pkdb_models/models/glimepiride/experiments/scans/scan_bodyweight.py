@@ -1,7 +1,7 @@
 """Bodyweight scan of the glimepiride pharmacokinetics.
 
 The bodyweight is scanned from 45 to 170 kg after a single oral dose of 8 mg
-glimepiride. The matplotlib figure shows the pharmacokinetic parameters of
+glimepiride. The figure shows the pharmacokinetic parameters of
 glimepiride and its metabolites M1 and M2 over the bodyweight together with
 the data of normal weight and morbidly obese subjects (Shukla2004) and the AUC
 of glimepiride over the bodyweight (Gu2010).
@@ -12,19 +12,15 @@ from typing import ClassVar, NotRequired, TypedDict, override
 
 import numpy as np
 import pandas as pd
-from matplotlib import pyplot as plt
-from matplotlib.axes import Axes
-from matplotlib.colors import Colormap, LinearSegmentedColormap, Normalize
-from matplotlib.figure import Figure
-from matplotlib.lines import Line2D
 from sbmlsim import Q
 from sbmlsim.data import Data
-from sbmlsim.plot.serialization_matplotlib import FigureMPL
+from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot
 from sbmlsim.simulation import Dimension, Scan, Simulation
 
 from pkdb_models.models.glimepiride import MODEL
 from pkdb_models.models.glimepiride.experiments.base_experiment import (
     GlimepirideSimulationExperiment,
+    map_color,
 )
 
 
@@ -62,13 +58,12 @@ class GlimepirideBodyweightScan(GlimepirideSimulationExperiment):
     # every 5 kg
     bodyweight_range = np.linspace(45, 170, 26)
 
-    # Plotting
+    # Plotting: the size in inches, the sizes of the markers in pixels
     figure_size = (16, 12)
-    dpi = 300
-    marker_size = 8
-    line_width = 2
-    error_cap_size = 5
-    scatter_size = 25
+    marker_size = 8.0
+    line_width = 2.0
+    error_cap_size = 5.0
+    scatter_size = 5.0
     scatter_alpha = 0.8
     y_axis_padding = 1.2
     x_axis_padding = 0.05
@@ -77,7 +72,11 @@ class GlimepirideBodyweightScan(GlimepirideSimulationExperiment):
     color_palette: ClassVar[list[str]] = ["#F5C6D0", "#BB4681", "#601038"]
 
     # Compounds
-    compounds: ClassVar[dict[str, str]] = {"glimepiride": "gli", "M1": "m1", "M2": "m2"}
+    compounds: ClassVar[dict[str, str]] = {
+        "glimepiride": "gli",
+        "M1": "gli_m1",
+        "M2": "gli_m2",
+    }
 
     # PK parameters
     pk_parameters: ClassVar[list[str]] = ["cmax", "tmax", "auc_last", "thalf"]
@@ -227,8 +226,8 @@ class GlimepirideBodyweightScan(GlimepirideSimulationExperiment):
                     end=24,
                     preinit_changes={
                         **self.default_changes(),
-                        "KI__f_renal_function": Q(1.0, "dimensionless"),
-                        "f_cirrhosis": Q(0.0, "dimensionless"),
+                        "f_renal_function": Q(1.0, "dimensionless"),
+                        "CP_severity": Q(0.0, "dimensionless"),
                         "PODOSE_gli": Q(8, "mg"),
                     },
                 ),
@@ -248,20 +247,20 @@ class GlimepirideBodyweightScan(GlimepirideSimulationExperiment):
                 "time",
                 "PODOSE_gli",
                 "BW",
-                "[Cve_gli]",
-                "[Cve_m1]",
-                "[Cve_m2]",
-                "Aurine_m1",
-                "Aurine_m2",
+                "Carm_gli",
+                "Carm_gli_m1",
+                "Carm_gli_m2",
+                "Aurine_gli_m1",
+                "Aurine_gli_m2",
                 "Afeces_gli",
-                "Afeces_m1",
-                "Afeces_m2",
+                "Afeces_gli_m1",
+                "Afeces_gli_m2",
             ]
         )
         return {}
 
     @override
-    def figures_mpl(self) -> dict[str, FigureMPL]:
+    def charts(self) -> dict[str, Chart]:
         # Calculate PK parameters
         pk_df = self._calculate_pk_parameters()
 
@@ -285,11 +284,11 @@ class GlimepirideBodyweightScan(GlimepirideSimulationExperiment):
         """Convert PK parameters to standard units."""
         df = pk_df.copy()
 
-        for compound, mr_attr in self.compounds.items():
+        for compound, substance in self.compounds.items():
             mask = df["compound"] == compound
 
             # Get molecular weight
-            mr = getattr(self.Mr, mr_attr).magnitude
+            mr = self.Mr[substance].magnitude
 
             # Apply conversions
             for param, conversion in self.unit_conversions.items():
@@ -311,90 +310,103 @@ class GlimepirideBodyweightScan(GlimepirideSimulationExperiment):
         adjusted_data[:, 1] *= dose_ratio
         return adjusted_data
 
-    def _create_pk_vs_bodyweight_figure(self, pk_df: pd.DataFrame) -> FigureMPL:
-        """Create main figure showing PK parameters vs bodyweight."""
-        fig, axes = plt.subplots(
-            nrows=3, ncols=4, figsize=self.figure_size, dpi=self.dpi
-        )
+    def _create_pk_vs_bodyweight_figure(self, pk_df: pd.DataFrame) -> Chart:
+        """Create main figure showing PK parameters vs bodyweight.
 
-        fig.suptitle(
-            "Glimepiride Pharmacokinetics - Bodyweight", fontsize=20, fontweight="bold"
-        )
-
-        # Setup colormap
-        cmap = LinearSegmentedColormap.from_list("bodyweight", self.color_palette)
-        norm = Normalize(
-            vmin=self.bodyweight_range.min(), vmax=self.bodyweight_range.max()
+        The legend of the simulation and the data is below the panels, in four
+        columns, as matplotlib's legend of the figure.
+        """
+        width, height = self.figure_size
+        chart = Chart(
+            width * 72.0,
+            height * 72.0,
+            title="Glimepiride Pharmacokinetics - Bodyweight",
+            rows=3,
+            columns=4,
+            # the fonts of the matplotlib figure
+            fonts={
+                "title": 20,
+                "title_weight": "bold",
+                "plot_title": 14,
+                "label": 12,
+                "label_weight": "bold",
+                "tick": 10,
+                "legend": 12,
+            },
+            # the legend of the figure below the panels
+            legend_position="bottom",
+            legend_columns=4,
         )
 
         # Plot each compound
         compounds = ["glimepiride", "M1", "M2"]
         for row_idx, compound in enumerate(compounds):
-            self._plot_compound_row(axes[row_idx], row_idx, pk_df, compound, cmap, norm)
+            self._plot_compound_row(chart, row_idx, pk_df, compound)
 
-        # Add legend
-        self._add_figure_legend(fig, cmap, norm)
+        return chart
 
-        # Adjust layout
-        fig.tight_layout(rect=(0, 0.05, 1, 0.95))
-
-        return fig
+    def _bodyweight_color(self, bodyweight: float) -> str:
+        """Get the color of a bodyweight in the colormap of the scanned range."""
+        bw_min = float(self.bodyweight_range.min())
+        bw_max = float(self.bodyweight_range.max())
+        return map_color(self.color_palette, (bodyweight - bw_min) / (bw_max - bw_min))
 
     def _plot_compound_row(
         self,
-        axes_row: np.ndarray,
+        chart: Chart,
         row_idx: int,
         pk_df: pd.DataFrame,
         compound: str,
-        cmap: Colormap,
-        norm: Normalize,
     ) -> None:
         """Plot PK parameters for a compound.
 
         Args:
-            axes_row: axes of the row of the compound.
+            chart: the figure.
             row_idx: index of the row in the figure.
             pk_df: PK parameters of all compounds.
             compound: compound of the row.
-            cmap: colormap of the bodyweight.
-            norm: normalization of the bodyweight for the colormap.
         """
         # Filter data for this compound
         df_compound = pk_df[pk_df["compound"] == compound].sort_values("bodyweight")
 
         for col_idx, param in enumerate(self.pk_parameters):
             label = self.pk_labels[param]
-            ax: Axes = axes_row[col_idx]
+            plot = chart.plot(
+                row_idx,
+                col_idx,
+                # Title (first row only)
+                title=label if row_idx == 0 else None,
+                x=self._x_axis(row_idx),
+                y=self._y_axis(df_compound, compound, param, label),
+                legend=row_idx == 0 and col_idx == 0,
+            )
 
             # Plot simulation line
             if param in df_compound.columns:
                 self.fill_band(
-                    ax, df_compound["bodyweight"], df_compound, param, "black"
+                    plot, df_compound["bodyweight"], df_compound, param, "black"
                 )
-                ax.plot(
-                    df_compound["bodyweight"],
-                    df_compound[param],
-                    "-",
+                plot.curve(
+                    df_compound["bodyweight"].to_numpy(dtype=float),
+                    df_compound[param].to_numpy(dtype=float),
                     color="black",
-                    linewidth=self.line_width,
-                    zorder=100,
+                    width=self.line_width,
+                    label="Simulation",
+                    legend="Simulation",
                 )
-
-            # Plot study data
-            self._add_study_data_points(ax, compound, param, cmap, norm)
 
             # Add scatter data for glimepiride AUC
             if compound == "glimepiride" and param == "auc_last":
-                self._add_gu2010_scatter(ax, cmap, norm)
+                self._add_gu2010_scatter(plot)
 
-            # Configure axis
-            self._configure_axis(ax, row_idx, compound, param, label)
+            # Plot study data
+            self._add_study_data_points(plot, compound, param)
 
-            # Set y-limits
-            self._set_y_limits(ax, df_compound, compound, param)
+            if row_idx == 0 and col_idx == 0:
+                self._add_legend_entries(plot)
 
     def _add_study_data_points(
-        self, ax: Axes, compound: str, param: str, cmap: Colormap, norm: Normalize
+        self, plot: ChartPlot, compound: str, param: str
     ) -> None:
         """Add Shukla2004 study data points."""
         for group_data in self.shukla_data.values():
@@ -404,75 +416,61 @@ class GlimepirideBodyweightScan(GlimepirideSimulationExperiment):
             if compound in group_data["pk"] and param in group_data["pk"][compound]:
                 value_mean, value_std = group_data["pk"][compound][param]
                 # Get color
-                color = cmap(norm(weight_mean))
+                color = self._bodyweight_color(weight_mean)
                 # Plot point with error bars
-                ax.errorbar(
-                    weight_mean,
-                    value_mean,
-                    xerr=weight_std,
-                    yerr=value_std,
-                    fmt="s",
-                    markersize=self.marker_size,
+                plot.curve(
+                    [weight_mean],
+                    [value_mean],
+                    xerr=[weight_std],
+                    yerr=[value_std],
+                    error_cap=self.error_cap_size,
+                    error_width=1.5,
+                    line="none",
+                    marker="square",
+                    size=self.marker_size,
                     color=color,
-                    ecolor=color,
-                    capsize=self.error_cap_size,
-                    markeredgecolor="black",
-                    markeredgewidth=1.5,
-                    zorder=150,
+                    marker_edge="black",
+                    marker_edge_width=1.5,
                 )
 
-    def _add_gu2010_scatter(self, ax: Axes, cmap: Colormap, norm: Normalize) -> None:
-        """Add Gu2010 AUC scatter data."""
+    def _add_gu2010_scatter(self, plot: ChartPlot) -> None:
+        """Add Gu2010 AUC scatter data, colored by bodyweight."""
         gu2010_data = self._get_dose_adjusted_gu2010_data()
-        ax.scatter(
-            gu2010_data[:, 0],
-            gu2010_data[:, 1],
-            c=gu2010_data[:, 0],
-            cmap=cmap,
-            norm=norm,
-            marker="s",
-            s=self.scatter_size,
-            alpha=self.scatter_alpha,
-            edgecolor="black",
-            linewidth=0.5,
-            zorder=125,
+        for bodyweight, auc in gu2010_data:
+            plot.curve(
+                [bodyweight],
+                [auc],
+                line="none",
+                marker="square",
+                size=self.scatter_size,
+                color=self._bodyweight_color(bodyweight),
+                opacity=self.scatter_alpha,
+                marker_edge="black",
+                marker_edge_width=0.5,
+            )
+
+    def _x_axis(self, row_idx: int) -> ChartAxis:
+        """Get the bodyweight axis of a panel, labeled in the last row."""
+        x_range = self.bodyweight_range.max() - self.bodyweight_range.min()
+        x_padding = x_range * self.x_axis_padding
+        return ChartAxis(
+            label="Bodyweight [kg]",
+            min=float(self.bodyweight_range.min() - x_padding),
+            max=float(self.bodyweight_range.max() + x_padding),
+            grid=True,
+            label_visible=row_idx == 2,
         )
 
-    def _configure_axis(
-        self, ax: Axes, row_idx: int, compound: str, param: str, label: str
-    ) -> None:
-        """Configure axis labels and appearance."""
-        # Title (first row only)
-        if row_idx == 0:
-            ax.set_title(label, fontsize=14, fontweight="bold")
-
-        # X-label (last row only)
-        if row_idx == 2:
-            ax.set_xlabel("Bodyweight [kg]", fontsize=12, fontweight="bold")
-
-        # Y-label
+    def _y_axis(
+        self, df_compound: pd.DataFrame, compound: str, param: str, label: str
+    ) -> ChartAxis:
+        """Get the axis of a PK parameter, from 0 to above its values and data."""
         conversion = self.unit_conversions.get(param)
         unit = conversion["unit"] if conversion else ""
         ylabel = f"{compound.capitalize()} {label}"
         if unit:
             ylabel += f" [{unit}]"
-        ax.set_ylabel(ylabel, fontsize=12, fontweight="bold")
 
-        # Grid
-        ax.grid(True, linestyle="--", alpha=0.4)
-
-        # X-axis limits
-        x_range = self.bodyweight_range.max() - self.bodyweight_range.min()
-        x_padding = x_range * self.x_axis_padding
-        ax.set_xlim(
-            self.bodyweight_range.min() - x_padding,
-            self.bodyweight_range.max() + x_padding,
-        )
-
-    def _set_y_limits(
-        self, ax: Axes, df_compound: pd.DataFrame, compound: str, param: str
-    ) -> None:
-        """Set appropriate y-axis limits."""
         y_values = []
 
         # Add simulation values
@@ -492,62 +490,44 @@ class GlimepirideBodyweightScan(GlimepirideSimulationExperiment):
             gu2010_data = self._get_dose_adjusted_gu2010_data()
             y_values.extend(gu2010_data[:, 1])
 
-        # Set limits
-        if y_values:
-            ax.set_ylim(0, max(y_values) * self.y_axis_padding)
-        else:
-            ax.set_ylim(0, 1)
+        y_max = max(y_values) * self.y_axis_padding if y_values else 1.0
+        return ChartAxis(label=ylabel, min=0.0, max=float(y_max), grid=True)
 
-    def _add_figure_legend(self, fig: Figure, cmap: Colormap, norm: Normalize) -> None:
-        """Add legend to the figure."""
-        # Create legend elements
-        handles = [
-            Line2D([0], [0], color="black", lw=self.line_width, label="Simulation"),
-            Line2D(
-                [0],
-                [0],
-                marker="s",
-                color="w",
-                markerfacecolor=cmap(norm(self.shukla_data["normal"]["weight"][0])),
-                markeredgecolor="black",
-                markersize=self.marker_size,
-                linestyle="None",
-                label="Normal weight (Shukla2004)",
+    def _add_legend_entries(self, plot: ChartPlot) -> None:
+        """Add the entries of the data to the legend of a panel."""
+        entries = [
+            (
+                "Normal weight (Shukla2004)",
+                self._bodyweight_color(self.shukla_data["normal"]["weight"][0]),
+                self.marker_size,
+                1.5,
             ),
-            Line2D(
-                [0],
-                [0],
-                marker="s",
-                color="w",
-                markerfacecolor=cmap(norm(self.shukla_data["obese"]["weight"][0])),
-                markeredgecolor="black",
-                markersize=self.marker_size,
-                linestyle="None",
-                label="Morbidly obese (Shukla2004)",
+            (
+                "Morbidly obese (Shukla2004)",
+                self._bodyweight_color(self.shukla_data["obese"]["weight"][0]),
+                self.marker_size,
+                1.5,
             ),
-            Line2D(
-                [0],
-                [0],
-                marker="s",
-                color="w",
-                markerfacecolor=cmap(norm(60.0)),
-                markeredgecolor="black",
-                markeredgewidth=0.5,
-                markersize=6,
-                linestyle="None",
-                label="AUC data (Gu2010)",
+            (
+                "AUC data (Gu2010)",
+                self._bodyweight_color(60.0),
+                6.0,
+                0.5,
             ),
         ]
-
-        # Add legend
-        fig.legend(
-            handles=handles,
-            loc="lower center",
-            bbox_to_anchor=(0.5, 0.01),
-            ncol=4,
-            fontsize=12,
-            frameon=True,
-        )
+        for label, color, size, edge_width in entries:
+            plot.curve(
+                [np.nan],
+                [np.nan],
+                line="none",
+                marker="square",
+                size=size,
+                color=color,
+                marker_edge="black",
+                marker_edge_width=edge_width,
+                label=label,
+                legend=label,
+            )
 
 
 if __name__ == "__main__":

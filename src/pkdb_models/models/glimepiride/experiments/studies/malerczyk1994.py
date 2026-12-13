@@ -40,7 +40,8 @@ class Malerczyk1994(GlimepirideSimulationExperiment):
     info: ClassVar[dict[str, str]] = {
         "gli": "glimepiride",
         "m1_m2": "M1+M2",
-        "mean_m1_m2": "amount_mean_M1+M2",
+        # the means of the individual amounts at 48 hr (Fig6)
+        "mean_m1_m2": "cumulative_amount_glimepiride_M1_glimepiride_M2_urine",
     }
     interventions: ClassVar[list[str]] = ["GLI1", "GLI2", "GLI4", "GLI8"]
 
@@ -51,12 +52,14 @@ class Malerczyk1994(GlimepirideSimulationExperiment):
             df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
                 label = str(label)
+                if fig_id == "Fig6" and not label.endswith("_all"):
+                    continue  # the individual amounts
                 dset = DataSet.from_df(df_label, self.ureg)
                 # unit conversion
                 if label.startswith("glimepiride_"):
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
-                if label.startswith("amount_mean_M1+M2"):
-                    dset.unit_conversion("mean", 1 / self.Mr.m1_m2)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
+                if fig_id == "Fig6":
+                    dset.unit_conversion("mean", 1 / self.Mr["gli_m1_m2"])
                 dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -81,17 +84,17 @@ class Malerczyk1994(GlimepirideSimulationExperiment):
         for sid, name in self.info.items():
             for dose in self.doses:
                 if sid == "gli":
-                    observable_yid = f"[Cve_{sid}]"
+                    observable_yid = self.plasma_id(sid)
                     tissue = Tissue.SERUM
                     dataset_label = f"{name}_GLI{dose}"
                 elif sid == "m1_m2":
-                    observable_yid = f"Aurine_{sid}"
+                    observable_yid = "Aurine_gli_m1_m2"
                     tissue = Tissue.URINE
                     dataset_label = f"{name}_GLI{dose}"
                 elif sid == "mean_m1_m2":
-                    observable_yid = "Aurine_m1_m2"
+                    observable_yid = "Aurine_gli_m1_m2"
                     tissue = Tissue.URINE
-                    dataset_label = f"{name}_GLI{dose}"
+                    dataset_label = f"{name}_GLI{dose}_all"
                 else:
                     continue
 
@@ -146,7 +149,7 @@ class Malerczyk1994(GlimepirideSimulationExperiment):
             plots[0].add_data(
                 task=self.to_sid(f"task_po_gli{dose}"),
                 xid="time",
-                yid="[Cve_gli]",
+                yid="Carm_gli",
                 label=f"Sim {dose}mg PO",
                 color=self.dose_colors[dose],
             )
@@ -163,7 +166,7 @@ class Malerczyk1994(GlimepirideSimulationExperiment):
             plots[1].add_data(
                 task=self.to_sid(f"task_po_gli{dose}"),
                 xid="time",
-                yid="Aurine_m1_m2",
+                yid="Aurine_gli_m1_m2",
                 label=f"Sim {dose}mg PO",
                 color=self.dose_colors[dose],
             )
@@ -177,7 +180,7 @@ class Malerczyk1994(GlimepirideSimulationExperiment):
                 color=self.dose_colors[dose],
             )
             plots[1].add_data(
-                dataset=self.to_sid(f"amount_mean_M1+M2_GLI{dose}"),
+                dataset=self.to_sid(f"{self.info['mean_m1_m2']}_GLI{dose}_all"),
                 xid="time",
                 yid="mean",
                 yid_sd="mean_sd",

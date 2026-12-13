@@ -52,7 +52,7 @@ class Yoo2011(GlimepirideSimulationExperiment):
                 label = str(label)
                 dset = DataSet.from_df(df_label, self.ureg)
                 if label.startswith("glimepiride_"):
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
                 dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -91,7 +91,7 @@ class Yoo2011(GlimepirideSimulationExperiment):
                     self,
                     task=self.to_sid(f"task_po_gli2_{group}"),
                     xid="time",
-                    yid="[Cve_gli]",
+                    yid="Carm_gli",
                 ),
                 metadata=PKPDMappingMetaData(
                     tissue=Tissue.SERUM,
@@ -123,7 +123,7 @@ class Yoo2011(GlimepirideSimulationExperiment):
             plot.add_data(
                 task=self.to_sid(f"task_po_gli2_{group}"),
                 xid="time",
-                yid="[Cve_gli]",
+                yid="Carm_gli",
                 label=f"Sim 2mg PO ({genotype})",
                 color=self.cyp2c9_colors[genotype],
             )

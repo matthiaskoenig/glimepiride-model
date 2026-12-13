@@ -1,45 +1,45 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Malerczyk1994	NA	all	12.0	GLI1	cmax	glimepiride	serum	HPLC	glimepiride_GLI1	NA	NA	NA	103.2	NA	34.3	NA	ng/ml	NA
-Malerczyk1994	NA	all	12.0	GLI1	tmax	glimepiride	serum	HPLC	glimepiride_GLI1	NA	NA	NA	2.3	NA	0.5	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI1	thalf	glimepiride	serum	HPLC	glimepiride_GLI1	NA	NA	NA	1.2	NA	0.5	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI1	dominant thalf	glimepiride	serum	HPLC	glimepiride_GLI1	NA	NA	NA	3.2	NA	1.4	NA	hr	terminal half-life
-Malerczyk1994	NA	all	12.0	GLI1	auc_end	glimepiride	serum	HPLC	glimepiride_GLI1	36.0	hr	NA	326.0	NA	9.7	NA	ng*hr/ml	NA
-Malerczyk1994	NA	all	12.0	GLI1	clearance	glimepiride	serum	HPLC	glimepiride_GLI1	NA	NA	NA	55.3	NA	16.3	NA	ml/min	NA
-Malerczyk1994	NA	all	12.0	GLI2	cmax	glimepiride	serum	HPLC	glimepiride_GLI2	NA	NA	NA	176.8	NA	44.1	NA	ng/ml	NA
-Malerczyk1994	NA	all	12.0	GLI2	tmax	glimepiride	serum	HPLC	glimepiride_GLI2	NA	NA	NA	2.4	NA	0.5	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI2	thalf	glimepiride	serum	HPLC	glimepiride_GLI2	NA	NA	NA	1.3	NA	0.4	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI2	dominant thalf	glimepiride	serum	HPLC	glimepiride_GLI2	NA	NA	NA	3.6	NA	1.4	NA	hr	terminal half-life
-Malerczyk1994	NA	all	12.0	GLI2	auc_end	glimepiride	serum	HPLC	glimepiride_GLI2	36.0	hr	NA	668.0	NA	178.0	NA	ng*hr/ml	NA
-Malerczyk1994	NA	all	12.0	GLI2	clearance	glimepiride	serum	HPLC	glimepiride_GLI2	NA	NA	NA	53.5	NA	15.5	NA	ml/min	NA
-Malerczyk1994	NA	all	12.0	GLI4	cmax	glimepiride	serum	HPLC	glimepiride_GLI4	NA	NA	NA	307.8	NA	69.4	NA	ng/ml	NA
-Malerczyk1994	NA	all	12.0	GLI4	tmax	glimepiride	serum	HPLC	glimepiride_GLI4	NA	NA	NA	2.1	NA	0.6	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI4	thalf	glimepiride	serum	HPLC	glimepiride_GLI4	NA	NA	NA	1.5	NA	0.5	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI4	dominant thalf	glimepiride	serum	HPLC	glimepiride_GLI4	NA	NA	NA	5.6	NA	4.1	NA	hr	terminal half-life
-Malerczyk1994	NA	all	12.0	GLI4	auc_end	glimepiride	serum	HPLC	glimepiride_GLI4	36.0	hr	NA	1297.0	NA	303.0	NA	ng*hr/ml	NA
-Malerczyk1994	NA	all	12.0	GLI4	clearance	glimepiride	serum	HPLC	glimepiride_GLI4	NA	NA	NA	53.6	NA	10.6	NA	ml/min	NA
-Malerczyk1994	NA	all	12.0	GLI8	cmax	glimepiride	serum	HPLC	glimepiride_GLI8	NA	NA	NA	550.8	NA	151.9	NA	ng/ml	NA
-Malerczyk1994	NA	all	12.0	GLI8	tmax	glimepiride	serum	HPLC	glimepiride_GLI8	NA	NA	NA	2.8	NA	1.2	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI8	thalf	glimepiride	serum	HPLC	glimepiride_GLI8	NA	NA	NA	1.5	NA	0.4	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI8	dominant thalf	glimepiride	serum	HPLC	glimepiride_GLI8	NA	NA	NA	8.8	NA	4.1	NA	hr	terminal half-life
-Malerczyk1994	NA	all	12.0	GLI8	auc_end	glimepiride	serum	HPLC	glimepiride_GLI8	36.0	hr	NA	2634.0	NA	89.0	NA	ng*hr/ml	NA
-Malerczyk1994	NA	all	12.0	GLI8	clearance	glimepiride	serum	HPLC	glimepiride_GLI8	NA	NA	NA	56.5	NA	21.1	NA	ml/min	NA
-Malerczyk1994	NA	all	12.0	GLI1	cmax	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI1	NA	NA	NA	24.0	NA	5.7	NA	ng/ml	NA
-Malerczyk1994	NA	all	12.0	GLI1	tmax	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI1	NA	NA	NA	2.8	NA	0.8	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI1	thalf	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI1	NA	NA	NA	3.1	NA	0.9	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI1	auc_end	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI1	36.0	hr	NA	133.0	NA	48.0	NA	ng*hr/ml	NA
-Malerczyk1994	NA	all	12.0	GLI1	clearance	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI1	NA	NA	NA	146.0	NA	72.0	NA	ml/min	NA
-Malerczyk1994	NA	all	12.0	GLI2	cmax	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI2	NA	NA	NA	42.1	NA	9.6	NA	ng/ml	NA
-Malerczyk1994	NA	all	12.0	GLI2	tmax	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI2	NA	NA	NA	2.8	NA	0.5	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI2	thalf	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI2	NA	NA	NA	2.5	NA	0.7	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI2	auc_end	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI2	36.0	hr	NA	210.0	NA	56.0	NA	ng*hr/ml	NA
-Malerczyk1994	NA	all	12.0	GLI2	clearance	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI2	NA	NA	NA	170.0	NA	48.0	NA	ml/min	NA
-Malerczyk1994	NA	all	12.0	GLI4	cmax	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI4	NA	NA	NA	76.7	NA	19.9	NA	ng/ml	NA
-Malerczyk1994	NA	all	12.0	GLI4	tmax	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI4	NA	NA	NA	3.3	NA	0.7	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI4	thalf	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI4	NA	NA	NA	3.0	NA	0.8	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI4	auc_end	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI4	36.0	hr	NA	479.0	NA	172.0	NA	ng*hr/ml	NA
-Malerczyk1994	NA	all	12.0	GLI4	clearance	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI4	NA	NA	NA	166.0	NA	90.0	NA	ml/min	NA
-Malerczyk1994	NA	all	12.0	GLI8	cmax	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI8	NA	NA	NA	135.9	NA	40.4	NA	ng/ml	NA
-Malerczyk1994	NA	all	12.0	GLI8	tmax	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI8	NA	NA	NA	3.4	NA	1.1	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI8	thalf	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI8	NA	NA	NA	3.2	NA	1.1	NA	hr	NA
-Malerczyk1994	NA	all	12.0	GLI8	auc_end	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI8	36.0	hr	NA	853.0	NA	250.0	NA	ng*hr/ml	NA
-Malerczyk1994	NA	all	12.0	GLI8	clearance	glimepiride-M1	serum	HPLC	glimepiride-M1_GLI8	NA	NA	NA	169.0	NA	47.0	NA	ml/min	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Malerczyk1994	all	NA	12	GLI1	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI1_all_Tab1	36.0	hr	NA	326.0	NA	9.7	2.800148805569685	0.029754601226993863	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	NA	12	GLI1	auc_end	sample mean	NA	glimepiride-M1	serum	HPLC	auc_end_glimepiride_M1_serum_GLI1_all	36.0	hr	NA	133.0	NA	48.0	13.85640646055102	0.3609022556390977	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	NA	12	GLI1	clearance	sample mean	NA	glimepiride	serum	HPLC	clearance_glimepiride_serum_GLI1_all	NA	NA	NA	55.3	NA	16.3	4.70540469389545	0.29475587703435807	NA	NA	NA	NA	NA	ml/min	NA
+Malerczyk1994	all	NA	12	GLI1	clearance	sample mean	NA	glimepiride-M1	serum	HPLC	clearance_glimepiride_M1_serum_GLI1_all	NA	NA	NA	146.0	NA	72.0	20.784609690826528	0.4931506849315068	NA	NA	NA	NA	NA	ml/min	NA
+Malerczyk1994	all	NA	12	GLI1	cmax	sample mean	NA	glimepiride	serum	HPLC	cmax_glimepiride_serum_GLI1_all	NA	NA	NA	103.2	NA	34.3	9.901557116602081	0.3323643410852713	NA	NA	NA	NA	NA	ng/ml	NA
+Malerczyk1994	all	NA	12	GLI1	cmax	sample mean	NA	glimepiride-M1	serum	HPLC	cmax_glimepiride_M1_serum_GLI1_all	NA	NA	NA	24.0	NA	5.7	1.6454482671904336	0.23750000000000002	NA	NA	NA	NA	NA	ng/ml	NA
+Malerczyk1994	all	NA	12	GLI1	dominant thalf	sample mean	NA	glimepiride	serum	HPLC	dominant_thalf_glimepiride_serum_GLI1_all	NA	NA	NA	3.2	NA	1.4	0.40414518843273806	0.43749999999999994	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI1	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI1_all	NA	NA	NA	1.2	NA	0.5	0.14433756729740646	0.4166666666666667	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI1	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI1_all	NA	NA	NA	3.1	NA	0.9	0.2598076211353316	0.2903225806451613	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI1	tmax	sample mean	NA	glimepiride	serum	HPLC	tmax_glimepiride_serum_GLI1_all	NA	NA	NA	2.3	NA	0.5	0.14433756729740646	0.2173913043478261	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI1	tmax	sample mean	NA	glimepiride-M1	serum	HPLC	tmax_glimepiride_M1_serum_GLI1_all	NA	NA	NA	2.8	NA	0.8	0.23094010767585033	0.28571428571428575	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI2	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI2_all_Tab1	36.0	hr	NA	668.0	NA	178.0	51.3841739578767	0.26646706586826346	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	NA	12	GLI2	auc_end	sample mean	NA	glimepiride-M1	serum	HPLC	auc_end_glimepiride_M1_serum_GLI2_all	36.0	hr	NA	210.0	NA	56.0	16.165807537309522	0.26666666666666666	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	NA	12	GLI2	clearance	sample mean	NA	glimepiride	serum	HPLC	clearance_glimepiride_serum_GLI2_all	NA	NA	NA	53.5	NA	15.5	4.4744645862196	0.2897196261682243	NA	NA	NA	NA	NA	ml/min	NA
+Malerczyk1994	all	NA	12	GLI2	clearance	sample mean	NA	glimepiride-M1	serum	HPLC	clearance_glimepiride_M1_serum_GLI2_all	NA	NA	NA	170.0	NA	48.0	13.85640646055102	0.2823529411764706	NA	NA	NA	NA	NA	ml/min	NA
+Malerczyk1994	all	NA	12	GLI2	cmax	sample mean	NA	glimepiride	serum	HPLC	cmax_glimepiride_serum_GLI2_all	NA	NA	NA	176.8	NA	44.1	12.73057343563125	0.2494343891402715	NA	NA	NA	NA	NA	ng/ml	NA
+Malerczyk1994	all	NA	12	GLI2	cmax	sample mean	NA	glimepiride-M1	serum	HPLC	cmax_glimepiride_M1_serum_GLI2_all	NA	NA	NA	42.1	NA	9.6	2.7712812921102037	0.22802850356294535	NA	NA	NA	NA	NA	ng/ml	NA
+Malerczyk1994	all	NA	12	GLI2	dominant thalf	sample mean	NA	glimepiride	serum	HPLC	dominant_thalf_glimepiride_serum_GLI2_all	NA	NA	NA	3.6	NA	1.4	0.40414518843273806	0.38888888888888884	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI2	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI2_all	NA	NA	NA	1.3	NA	0.4	0.11547005383792516	0.3076923076923077	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI2	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI2_all	NA	NA	NA	2.5	NA	0.7	0.20207259421636903	0.27999999999999997	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI2	tmax	sample mean	NA	glimepiride	serum	HPLC	tmax_glimepiride_serum_GLI2_all	NA	NA	NA	2.4	NA	0.5	0.14433756729740646	0.20833333333333334	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI2	tmax	sample mean	NA	glimepiride-M1	serum	HPLC	tmax_glimepiride_M1_serum_GLI2_all	NA	NA	NA	2.8	NA	0.5	0.14433756729740646	0.17857142857142858	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI4	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI4_all_Tab1	36.0	hr	NA	1297.0	NA	303.0	87.46856578222831	0.2336160370084811	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	NA	12	GLI4	auc_end	sample mean	NA	glimepiride-M1	serum	HPLC	auc_end_glimepiride_M1_serum_GLI4_all	36.0	hr	NA	479.0	NA	172.0	49.652123150307816	0.35908141962421714	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	NA	12	GLI4	clearance	sample mean	NA	glimepiride	serum	HPLC	clearance_glimepiride_serum_GLI4_all	NA	NA	NA	53.6	NA	10.6	3.0599564267050168	0.19776119402985073	NA	NA	NA	NA	NA	ml/min	NA
+Malerczyk1994	all	NA	12	GLI4	clearance	sample mean	NA	glimepiride-M1	serum	HPLC	clearance_glimepiride_M1_serum_GLI4_all	NA	NA	NA	166.0	NA	90.0	25.98076211353316	0.5421686746987951	NA	NA	NA	NA	NA	ml/min	NA
+Malerczyk1994	all	NA	12	GLI4	cmax	sample mean	NA	glimepiride	serum	HPLC	cmax_glimepiride_serum_GLI4_all	NA	NA	NA	307.8	NA	69.4	20.034054340880015	0.22547108512020794	NA	NA	NA	NA	NA	ng/ml	NA
+Malerczyk1994	all	NA	12	GLI4	cmax	sample mean	NA	glimepiride-M1	serum	HPLC	cmax_glimepiride_M1_serum_GLI4_all	NA	NA	NA	76.7	NA	19.9	5.744635178436776	0.25945241199478486	NA	NA	NA	NA	NA	ng/ml	NA
+Malerczyk1994	all	NA	12	GLI4	dominant thalf	sample mean	NA	glimepiride	serum	HPLC	dominant_thalf_glimepiride_serum_GLI4_all	NA	NA	NA	5.6	NA	4.1	1.1835680518387328	0.7321428571428571	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI4	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI4_all	NA	NA	NA	1.5	NA	0.5	0.14433756729740646	0.3333333333333333	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI4	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI4_all	NA	NA	NA	3.0	NA	0.8	0.23094010767585033	0.26666666666666666	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI4	tmax	sample mean	NA	glimepiride	serum	HPLC	tmax_glimepiride_serum_GLI4_all	NA	NA	NA	2.1	NA	0.6	0.17320508075688773	0.2857142857142857	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI4	tmax	sample mean	NA	glimepiride-M1	serum	HPLC	tmax_glimepiride_M1_serum_GLI4_all	NA	NA	NA	3.3	NA	0.7	0.20207259421636903	0.21212121212121213	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI8	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI8_all_Tab1	36.0	hr	NA	2634.0	NA	89.0	25.69208697893835	0.03378891419893698	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	NA	12	GLI8	auc_end	sample mean	NA	glimepiride-M1	serum	HPLC	auc_end_glimepiride_M1_serum_GLI8_all	36.0	hr	NA	853.0	NA	250.0	72.16878364870323	0.29308323563892147	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Malerczyk1994	all	NA	12	GLI8	clearance	sample mean	NA	glimepiride	serum	HPLC	clearance_glimepiride_serum_GLI8_all	NA	NA	NA	56.5	NA	21.1	6.091045339950552	0.37345132743362836	NA	NA	NA	NA	NA	ml/min	NA
+Malerczyk1994	all	NA	12	GLI8	clearance	sample mean	NA	glimepiride-M1	serum	HPLC	clearance_glimepiride_M1_serum_GLI8_all	NA	NA	NA	169.0	NA	47.0	13.567731325956206	0.2781065088757396	NA	NA	NA	NA	NA	ml/min	NA
+Malerczyk1994	all	NA	12	GLI8	cmax	sample mean	NA	glimepiride	serum	HPLC	cmax_glimepiride_serum_GLI8_all	NA	NA	NA	550.8	NA	151.9	43.84975294495208	0.27578068264342775	NA	NA	NA	NA	NA	ng/ml	NA
+Malerczyk1994	all	NA	12	GLI8	cmax	sample mean	NA	glimepiride-M1	serum	HPLC	cmax_glimepiride_M1_serum_GLI8_all	NA	NA	NA	135.9	NA	40.4	11.662475437630441	0.2972774098601913	NA	NA	NA	NA	NA	ng/ml	NA
+Malerczyk1994	all	NA	12	GLI8	dominant thalf	sample mean	NA	glimepiride	serum	HPLC	dominant_thalf_glimepiride_serum_GLI8_all	NA	NA	NA	8.8	NA	4.1	1.1835680518387328	0.46590909090909083	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI8	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI8_all	NA	NA	NA	1.5	NA	0.4	0.11547005383792516	0.26666666666666666	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI8	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI8_all	NA	NA	NA	3.2	NA	1.1	0.3175426480542942	0.34375	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI8	tmax	sample mean	NA	glimepiride	serum	HPLC	tmax_glimepiride_serum_GLI8_all	NA	NA	NA	2.8	NA	1.2	0.34641016151377546	0.4285714285714286	NA	NA	NA	NA	NA	hr	NA
+Malerczyk1994	all	NA	12	GLI8	tmax	sample mean	NA	glimepiride-M1	serum	HPLC	tmax_glimepiride_M1_serum_GLI8_all	NA	NA	NA	3.4	NA	1.1	0.3175426480542942	0.3235294117647059	NA	NA	NA	NA	NA	hr	NA

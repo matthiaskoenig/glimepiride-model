@@ -1,0 +1,4 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Lehr1990	NA	all	1	GLI3	recovery	NA	NA	glimepiride-M1	urine	HPLC	recovery_glimepiride_M1_urine_GLI3_all	24.0	hr	25.43	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	Computed by the curator: 37.9 percent of the dose as M1+M2 times the printed proportion of I (67.1 percent).
+Lehr1990	NA	all	1	GLI3	recovery	NA	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	recovery_glimepiride_M1_glimepiride_M2_urine_GLI3_all	24.0	hr	37.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	Recovered in urine within 24 h of dosing, percent of the dose.
+Lehr1990	NA	all	1	GLI3	recovery	NA	NA	glimepiride-M2	urine	HPLC	recovery_glimepiride_M2_urine_GLI3_all	24.0	hr	12.47	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	Computed by the curator: 37.9 percent of the dose as M1+M2 times the printed proportion of II (32.9 percent).

@@ -1,0 +1,19 @@
+{
+  "study": "Yoo2011",
+  "collected": "2024-11-28",
+  "dating": "git",
+  "dating_commit": "3e3e8907550a6a1c1f67e1f4fbf354a44fb8ae5a",
+  "updated": "2026-10-25",
+  "released": "2024-12-13",
+  "pkdb_id": "PKDB00958",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Yoo2011_Fig1.tsv": "a6157bbe5caf05c8c99b7ffd1fe6c2771fd2c4bc62efbeca7f76f1114543e16b",
+    ".Yoo2011_TabGroups.tsv": "5d37b41c1b72c4623bf90c0328acf80c708339b00ae0d375672404c2d78652af",
+    ".Yoo2011_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Yoo2011_TabInterventions.tsv": "c372c877ccdbd07c16f837398603f414e15c11eced1ccf0e06b8095858d75a02"
+  },
+  "versions": {}
+}

@@ -1,94 +1,106 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-Rosenkranz1996a	single_group1	5.0	GLI3	clearance	creatinine	urine	HPLC	NA	NA	77.7	NA	NA	NA	21.9	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	cmax	glimepiride	serum	HPLC	NA	NA	359.2	NA	NA	NA	98.3	NA	NA	ng/ml	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	tmax	glimepiride	serum	HPLC	NA	NA	1.9	NA	NA	NA	0.2	NA	NA	hr	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	auc_end	glimepiride	serum	HPLC	48.0	hr	1357.0	NA	NA	NA	452.0	NA	NA	ng*hr/ml	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	oral clearance	glimepiride	serum	HPLC	NA	NA	41.6	NA	NA	NA	18.5	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	vd	glimepiride	serum	HPLC	NA	NA	8.47	NA	NA	NA	2.05	NA	NA	l	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	thalf	glimepiride	serum	HPLC	NA	NA	2.28	NA	NA	NA	0.79	NA	NA	hr	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	mrt	glimepiride	serum	HPLC	NA	NA	3.6	NA	NA	NA	0.9	NA	NA	hr	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	fractional excretion	glimepiride-M1+glimepiride-M2	urine	HPLC	NA	NA	44.4	NA	NA	NA	28.0	NA	NA	percent	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	cmax	glimepiride-M1	serum	HPLC	NA	NA	70.8	NA	NA	NA	14.0	NA	NA	ng/ml	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	tmax	glimepiride-M1	serum	HPLC	NA	NA	3.8	NA	NA	NA	0.8	NA	NA	hr	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	oral clearance	glimepiride-M1	serum	HPLC	NA	NA	132.1	NA	NA	NA	66.4	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	thalf	glimepiride-M1	serum	HPLC	NA	NA	2.79	NA	NA	NA	0.86	NA	NA	hr	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	clearance_renal	glimepiride-M1	serum	HPLC	NA	NA	49.6	NA	NA	NA	48.9	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	cmax	glimepiride-M2	serum	HPLC	NA	NA	21.8	NA	NA	NA	8.5	NA	NA	ng/ml	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	tmax	glimepiride-M2	serum	HPLC	NA	NA	4.8	NA	NA	NA	1.5	NA	NA	hr	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	oral clearance	glimepiride-M2	serum	HPLC	NA	NA	306.5	NA	NA	NA	63.6	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	thalf	glimepiride-M2	serum	HPLC	NA	NA	4.91	NA	NA	NA	2.94	NA	NA	hr	NA
-Rosenkranz1996a	single_group1	5.0	GLI3	clearance_renal	glimepiride-M2	serum	HPLC	NA	NA	52.7	NA	NA	NA	40.7	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	clearance	creatinine	urine	HPLC	NA	NA	63.9	NA	NA	NA	13.8	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	oral clearance	glimepiride	serum	HPLC	NA	NA	68.1	NA	NA	NA	26.4	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	vd	glimepiride	serum	HPLC	NA	NA	16.9	NA	NA	NA	5.3	NA	NA	l	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	thalf	glimepiride	serum	HPLC	NA	NA	5.6	NA	NA	NA	3.0	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	mrt	glimepiride	serum	HPLC	NA	NA	4.6	NA	NA	NA	2.2	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	fractional excretion	glimepiride-M1+glimepiride-M2	urine	HPLC	NA	NA	40.4	NA	NA	NA	7.2	NA	NA	percent	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	oral clearance	glimepiride-M1	serum	HPLC	NA	NA	100.2	NA	NA	NA	30.4	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	thalf	glimepiride-M1	serum	HPLC	NA	NA	3.75	NA	NA	NA	1.3	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	clearance_renal	glimepiride-M1	serum	HPLC	NA	NA	31.8	NA	NA	NA	21.1	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	oral clearance	glimepiride-M2	serum	HPLC	NA	NA	184.2	NA	NA	NA	51.8	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	thalf	glimepiride-M2	serum	HPLC	NA	NA	3.5	NA	NA	NA	1.1	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group1	4.0	GLI3	clearance_renal	glimepiride-M2	serum	HPLC	NA	NA	89.7	NA	NA	NA	61.0	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	clearance	creatinine	urine	HPLC	NA	NA	27.4	NA	NA	NA	8.0	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	cmax	glimepiride	serum	HPLC	NA	NA	205.3	NA	NA	NA	29.0	NA	NA	ng/ml	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	tmax	glimepiride	serum	HPLC	NA	NA	2.7	NA	NA	NA	1.3	NA	NA	hr	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	auc_end	glimepiride	serum	HPLC	48.0	hr	622.0	NA	NA	NA	106.0	NA	NA	ng*hr/ml	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	oral clearance	glimepiride	serum	HPLC	NA	NA	81.1	NA	NA	NA	12.8	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	vd	glimepiride	serum	HPLC	NA	NA	13.36	NA	NA	NA	1.89	NA	NA	l	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	thalf	glimepiride	serum	HPLC	NA	NA	1.06	NA	NA	NA	0.23	NA	NA	hr	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	mrt	glimepiride	serum	HPLC	NA	NA	2.8	NA	NA	NA	0.5	NA	NA	hr	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	fractional excretion	glimepiride-M1+glimepiride-M2	urine	HPLC	NA	NA	21.9	NA	NA	NA	12.8	NA	NA	percent	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	cmax	glimepiride-M1	serum	HPLC	NA	NA	93.0	NA	NA	NA	12.5	NA	NA	ng/ml	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	tmax	glimepiride-M1	serum	HPLC	NA	NA	3.2	NA	NA	NA	0.8	NA	NA	hr	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	oral clearance	glimepiride-M1	serum	HPLC	NA	NA	107.0	NA	NA	NA	33.7	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	thalf	glimepiride-M1	serum	HPLC	NA	NA	2.32	NA	NA	NA	0.93	NA	NA	hr	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	clearance_renal	glimepiride-M1	serum	HPLC	NA	NA	9.2	NA	NA	NA	7.0	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	cmax	glimepiride-M2	serum	HPLC	NA	NA	42.0	NA	NA	NA	2.6	NA	NA	ng/ml	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	tmax	glimepiride-M2	serum	HPLC	NA	NA	5.7	NA	NA	NA	1.2	NA	NA	hr	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	oral clearance	glimepiride-M2	serum	HPLC	NA	NA	140.8	NA	NA	NA	36.5	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	thalf	glimepiride-M2	serum	HPLC	NA	NA	3.06	NA	NA	NA	0.5	NA	NA	hr	NA
-Rosenkranz1996a	single_group2	3.0	GLI3	clearance_renal	glimepiride-M2	serum	HPLC	NA	NA	20.5	NA	NA	NA	12.7	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	clearance	creatinine	urine	HPLC	NA	NA	33.2	NA	NA	NA	9.7	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	oral clearance	glimepiride	serum	HPLC	NA	NA	71.4	NA	NA	NA	17.5	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	vd	glimepiride	serum	HPLC	NA	NA	16.1	NA	NA	NA	2.5	NA	NA	l	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	thalf	glimepiride	serum	HPLC	NA	NA	3.2	NA	NA	NA	2.2	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	mrt	glimepiride	serum	HPLC	NA	NA	3.9	NA	NA	NA	0.8	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	fractional excretion	glimepiride-M1+glimepiride-M2	urine	HPLC	NA	NA	26.2	NA	NA	NA	11.8	NA	NA	percent	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	oral clearance	glimepiride-M1	serum	HPLC	NA	NA	80.6	NA	NA	NA	21.1	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	thalf	glimepiride-M1	serum	HPLC	NA	NA	3.96	NA	NA	NA	1.8	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	clearance_renal	glimepiride-M1	serum	HPLC	NA	NA	11.8	NA	NA	NA	8.3	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	oral clearance	glimepiride-M2	serum	HPLC	NA	NA	111.9	NA	NA	NA	38.3	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	thalf	glimepiride-M2	serum	HPLC	NA	NA	4.2	NA	NA	NA	1.2	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group2	7.0	GLI3	clearance_renal	glimepiride-M2	serum	HPLC	NA	NA	27.6	NA	NA	NA	9.4	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	clearance	creatinine	urine	HPLC	NA	NA	9.4	NA	NA	NA	5.9	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	cmax	glimepiride	serum	HPLC	NA	NA	194.0	NA	NA	NA	42.4	NA	NA	ng/ml	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	tmax	glimepiride	serum	HPLC	NA	NA	2.2	NA	NA	NA	1.0	NA	NA	hr	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	auc_end	glimepiride	serum	HPLC	48.0	hr	622.0	NA	NA	NA	226.0	NA	NA	ng*hr/ml	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	oral clearance	glimepiride	serum	HPLC	NA	NA	91.1	NA	NA	NA	36.5	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	vd	glimepiride	serum	HPLC	NA	NA	14.98	NA	NA	NA	3.47	NA	NA	l	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	thalf	glimepiride	serum	HPLC	NA	NA	2.19	NA	NA	NA	1.13	NA	NA	hr	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	mrt	glimepiride	serum	HPLC	NA	NA	3.0	NA	NA	NA	1.0	NA	NA	hr	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	fractional excretion	glimepiride-M1+glimepiride-M2	urine	HPLC	NA	NA	9.3	NA	NA	NA	10.6	NA	NA	percent	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	cmax	glimepiride-M1	serum	HPLC	NA	NA	103.6	NA	NA	NA	24.1	NA	NA	ng/ml	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	tmax	glimepiride-M1	serum	HPLC	NA	NA	4.1	NA	NA	NA	2.3	NA	NA	hr	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	oral clearance	glimepiride-M1	serum	HPLC	NA	NA	67.5	NA	NA	NA	39.6	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	thalf	glimepiride-M1	serum	HPLC	NA	NA	4.88	NA	NA	NA	2.92	NA	NA	hr	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	clearance_renal	glimepiride-M1	serum	HPLC	NA	NA	4.9	NA	NA	NA	7.5	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	cmax	glimepiride-M2	serum	HPLC	NA	NA	61.7	NA	NA	NA	25.9	NA	NA	ng/ml	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	tmax	glimepiride-M2	serum	HPLC	NA	NA	7.0	NA	NA	NA	1.2	NA	NA	hr	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	oral clearance	glimepiride-M2	serum	HPLC	NA	NA	61.5	NA	NA	NA	30.6	NA	NA	ml/min	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	thalf	glimepiride-M2	serum	HPLC	NA	NA	8.37	NA	NA	NA	1.9	NA	NA	hr	NA
-Rosenkranz1996a	single_group3	7.0	GLI3	clearance_renal	glimepiride-M2	serum	HPLC	NA	NA	3.7	NA	NA	NA	7.5	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	clearance	creatinine	urine	HPLC	NA	NA	8.5	NA	NA	NA	3.6	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	oral clearance	glimepiride	serum	HPLC	NA	NA	97.8	NA	NA	NA	48.7	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	vd	glimepiride	serum	HPLC	NA	NA	22.6	NA	NA	NA	8.9	NA	NA	l	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	thalf	glimepiride	serum	HPLC	NA	NA	3.6	NA	NA	NA	1.9	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	mrt	glimepiride	serum	HPLC	NA	NA	4.5	NA	NA	NA	1.9	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	fractional excretion	glimepiride-M1+glimepiride-M2	urine	HPLC	NA	NA	10.6	NA	NA	NA	8.2	NA	NA	percent	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	oral clearance	glimepiride-M1	serum	HPLC	NA	NA	59.7	NA	NA	NA	33.3	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	thalf	glimepiride-M1	serum	HPLC	NA	NA	8.0	NA	NA	NA	4.6	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	clearance_renal	glimepiride-M1	serum	HPLC	NA	NA	2.1	NA	NA	NA	NA	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	oral clearance	glimepiride-M2	serum	HPLC	NA	NA	62.0	NA	NA	NA	32.9	NA	NA	ml/min	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	thalf	glimepiride-M2	serum	HPLC	NA	NA	14.9	NA	NA	NA	12.3	NA	NA	hr	NA
-Rosenkranz1996a	multiple_group3	5.0	GLI3	clearance_renal	glimepiride-M2	serum	HPLC	NA	NA	3.9	NA	NA	NA	3.5	NA	NA	ml/min	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	clearance	sample mean	NA	creatinine	urine	HPLC	clearance_creatinine_urine_GLI3_multiple_group1	NA	NA	NA	63.9	NA	13.8	6.9	0.215962441314554	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	clearance_renal	sample mean	NA	glimepiride-M1	serum	HPLC	clearance_renal_glimepiride_M1_serum_GLI3_multiple_group1	NA	NA	NA	31.8	NA	21.1	10.55	0.6635220125786164	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	clearance_renal	sample mean	NA	glimepiride-M2	serum	HPLC	clearance_renal_glimepiride_M2_serum_GLI3_multiple_group1	NA	NA	NA	89.7	NA	61.0	30.5	0.6800445930880713	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	fractional excretion	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	fractional_excretion_glimepiride_M1_glimepiride_M2_urine_GLI3_multiple_group1	NA	NA	NA	40.4	NA	7.2	3.6	0.17821782178217824	NA	NA	NA	NA	NA	percent	NA
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	mrt	sample mean	NA	glimepiride	serum	HPLC	mrt_glimepiride_serum_GLI3_multiple_group1	NA	NA	NA	4.6	NA	2.2	1.1	0.47826086956521746	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	oral clearance	sample mean	NA	glimepiride	serum	HPLC	oral_clearance_glimepiride_serum_GLI3_multiple_group1	NA	NA	NA	68.1	NA	26.4	13.2	0.3876651982378855	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	oral clearance	sample mean	NA	glimepiride-M1	serum	HPLC	oral_clearance_glimepiride_M1_serum_GLI3_multiple_group1	NA	NA	NA	100.2	NA	30.4	15.2	0.30339321357285426	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	oral clearance	sample mean	NA	glimepiride-M2	serum	HPLC	oral_clearance_glimepiride_M2_serum_GLI3_multiple_group1	NA	NA	NA	184.2	NA	51.8	25.9	0.28121606948968514	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI3_multiple_group1	NA	NA	NA	5.6	NA	3.0	1.5	0.5357142857142857	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI3_multiple_group1	NA	NA	NA	3.75	NA	1.3	0.65	0.3466666666666667	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	thalf	sample mean	NA	glimepiride-M2	serum	HPLC	thalf_glimepiride_M2_serum_GLI3_multiple_group1	NA	NA	NA	3.5	NA	1.1	0.55	0.31428571428571433	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group1	NA	4	GLI3	vd	sample mean	NA	glimepiride	serum	HPLC	vd_glimepiride_serum_GLI3_multiple_group1	NA	NA	NA	16.9	NA	5.3	2.65	0.3136094674556213	NA	NA	NA	NA	NA	l	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	clearance	sample mean	NA	creatinine	urine	HPLC	clearance_creatinine_urine_GLI3_multiple_group2	NA	NA	NA	33.2	NA	9.7	3.6662553881895037	0.29216867469879515	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	clearance_renal	sample mean	NA	glimepiride-M1	serum	HPLC	clearance_renal_glimepiride_M1_serum_GLI3_multiple_group2	NA	NA	NA	11.8	NA	8.3	3.137105125976586	0.7033898305084746	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	clearance_renal	sample mean	NA	glimepiride-M2	serum	HPLC	clearance_renal_glimepiride_M2_serum_GLI3_multiple_group2	NA	NA	NA	27.6	NA	9.4	3.552866046286736	0.34057971014492755	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	fractional excretion	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	fractional_excretion_glimepiride_M1_glimepiride_M2_urine_GLI3_multiple_group2	NA	NA	NA	26.2	NA	11.8	4.459980781508881	0.450381679389313	NA	NA	NA	NA	NA	percent	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	mrt	sample mean	NA	glimepiride	serum	HPLC	mrt_glimepiride_serum_GLI3_multiple_group2	NA	NA	NA	3.9	NA	0.8	0.30237157840738177	0.20512820512820515	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	oral clearance	sample mean	NA	glimepiride	serum	HPLC	oral_clearance_glimepiride_serum_GLI3_multiple_group2	NA	NA	NA	71.4	NA	17.5	6.614378277661476	0.24509803921568626	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	oral clearance	sample mean	NA	glimepiride-M1	serum	HPLC	oral_clearance_glimepiride_M1_serum_GLI3_multiple_group2	NA	NA	NA	80.6	NA	21.1	7.975050380494695	0.26178660049627794	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	oral clearance	sample mean	NA	glimepiride-M2	serum	HPLC	oral_clearance_glimepiride_M2_serum_GLI3_multiple_group2	NA	NA	NA	111.9	NA	38.3	14.4760393162534	0.3422698838248436	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI3_multiple_group2	NA	NA	NA	3.2	NA	2.2	0.8315218406202999	0.6875	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI3_multiple_group2	NA	NA	NA	3.96	NA	1.8	0.680336051416609	0.4545454545454546	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	thalf	sample mean	NA	glimepiride-M2	serum	HPLC	thalf_glimepiride_M2_serum_GLI3_multiple_group2	NA	NA	NA	4.2	NA	1.2	0.4535573676110726	0.2857142857142857	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group2	NA	7	GLI3	vd	sample mean	NA	glimepiride	serum	HPLC	vd_glimepiride_serum_GLI3_multiple_group2	NA	NA	NA	16.1	NA	2.5	0.944911182523068	0.15527950310559005	NA	NA	NA	NA	NA	l	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	clearance	sample mean	NA	creatinine	urine	HPLC	clearance_creatinine_urine_GLI3_multiple_group3	NA	NA	NA	8.5	NA	3.6	1.6099689437998486	0.4235294117647059	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	clearance_renal	sample mean	NA	glimepiride-M1	serum	HPLC	clearance_renal_glimepiride_M1_serum_GLI3_multiple_group3	NA	NA	NA	2.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	clearance_renal	sample mean	NA	glimepiride-M2	serum	HPLC	clearance_renal_glimepiride_M2_serum_GLI3_multiple_group3	NA	NA	NA	3.9	NA	3.5	1.5652475842498528	0.8974358974358975	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	fractional excretion	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	fractional_excretion_glimepiride_M1_glimepiride_M2_urine_GLI3_multiple_group3	NA	NA	NA	10.6	NA	8.2	3.6671514830996546	0.7735849056603773	NA	NA	NA	NA	NA	percent	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	mrt	sample mean	NA	glimepiride	serum	HPLC	mrt_glimepiride_serum_GLI3_multiple_group3	NA	NA	NA	4.5	NA	1.9	0.84970583144992	0.4222222222222222	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	oral clearance	sample mean	NA	glimepiride	serum	HPLC	oral_clearance_glimepiride_serum_GLI3_multiple_group3	NA	NA	NA	97.8	NA	48.7	21.779302100847953	0.4979550102249489	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	oral clearance	sample mean	NA	glimepiride-M1	serum	HPLC	oral_clearance_glimepiride_M1_serum_GLI3_multiple_group3	NA	NA	NA	59.7	NA	33.3	14.892212730148598	0.5577889447236181	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	oral clearance	sample mean	NA	glimepiride-M2	serum	HPLC	oral_clearance_glimepiride_M2_serum_GLI3_multiple_group3	NA	NA	NA	62.0	NA	32.9	14.713327291948614	0.5306451612903226	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI3_multiple_group3	NA	NA	NA	3.6	NA	1.9	0.84970583144992	0.5277777777777778	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI3_multiple_group3	NA	NA	NA	8.0	NA	4.6	2.057182539299806	0.575	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	thalf	sample mean	NA	glimepiride-M2	serum	HPLC	thalf_glimepiride_M2_serum_GLI3_multiple_group3	NA	NA	NA	14.9	NA	12.3	5.5007272246494825	0.825503355704698	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	multiple_group3	NA	5	GLI3	vd	sample mean	NA	glimepiride	serum	HPLC	vd_glimepiride_serum_GLI3_multiple_group3	NA	NA	NA	22.6	NA	8.9	3.9802009999496257	0.3938053097345133	NA	NA	NA	NA	NA	l	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI3_single_group1	48.0	hr	NA	1357.0	NA	452.0	202.14054516598097	0.33308769344141487	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	clearance	sample mean	NA	creatinine	urine	HPLC	clearance_creatinine_urine_GLI3_single_group1	NA	NA	NA	77.7	NA	21.9	9.793977741449078	0.28185328185328185	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	clearance_renal	sample mean	NA	glimepiride-M1	serum	HPLC	clearance_renal_glimepiride_M1_serum_GLI3_single_group1	NA	NA	NA	49.6	NA	48.9	21.868744819947942	0.9858870967741935	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	clearance_renal	sample mean	NA	glimepiride-M2	serum	HPLC	clearance_renal_glimepiride_M2_serum_GLI3_single_group1	NA	NA	NA	52.7	NA	40.7	18.201593336848287	0.7722960151802657	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	cmax	sample mean	NA	glimepiride	serum	HPLC	cmax_glimepiride_serum_GLI3_single_group1	NA	NA	NA	359.2	NA	98.3	43.961096437645864	0.2736636971046771	NA	NA	NA	NA	NA	ng/ml	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	cmax	sample mean	NA	glimepiride-M1	serum	HPLC	cmax_glimepiride_M1_serum_GLI3_single_group1	NA	NA	NA	70.8	NA	14.0	6.260990336999411	0.1977401129943503	NA	NA	NA	NA	NA	ng/ml	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	cmax	sample mean	NA	glimepiride-M2	serum	HPLC	cmax_glimepiride_M2_serum_GLI3_single_group1	NA	NA	NA	21.8	NA	8.5	3.801315561749642	0.38990825688073394	NA	NA	NA	NA	NA	ng/ml	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	fractional excretion	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	fractional_excretion_glimepiride_M1_glimepiride_M2_urine_GLI3_single_group1	NA	NA	NA	44.4	NA	28.0	12.521980673998822	0.6306306306306306	NA	NA	NA	NA	NA	percent	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	mrt	sample mean	NA	glimepiride	serum	HPLC	mrt_glimepiride_serum_GLI3_single_group1	NA	NA	NA	3.6	NA	0.9	0.40249223594996214	0.25	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	oral clearance	sample mean	NA	glimepiride	serum	HPLC	oral_clearance_glimepiride_serum_GLI3_single_group1	NA	NA	NA	41.6	NA	18.5	8.27345151674922	0.44471153846153844	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	oral clearance	sample mean	NA	glimepiride-M1	serum	HPLC	oral_clearance_glimepiride_M1_serum_GLI3_single_group1	NA	NA	NA	132.1	NA	66.4	29.694982741197208	0.5026495079485239	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	oral clearance	sample mean	NA	glimepiride-M2	serum	HPLC	oral_clearance_glimepiride_M2_serum_GLI3_single_group1	NA	NA	NA	306.5	NA	63.6	28.442784673797323	0.2075040783034258	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI3_single_group1	NA	NA	NA	2.28	NA	0.79	0.3532987404449668	0.34649122807017546	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI3_single_group1	NA	NA	NA	2.79	NA	0.86	0.3846036921299638	0.3082437275985663	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	thalf	sample mean	NA	glimepiride-M2	serum	HPLC	thalf_glimepiride_M2_serum_GLI3_single_group1	NA	NA	NA	4.91	NA	2.94	1.3148079707698763	0.5987780040733197	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	tmax	sample mean	NA	glimepiride	serum	HPLC	tmax_glimepiride_serum_GLI3_single_group1	NA	NA	NA	1.9	NA	0.2	0.08944271909999159	0.10526315789473685	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	tmax	sample mean	NA	glimepiride-M1	serum	HPLC	tmax_glimepiride_M1_serum_GLI3_single_group1	NA	NA	NA	3.8	NA	0.8	0.35777087639996635	0.2105263157894737	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	tmax	sample mean	NA	glimepiride-M2	serum	HPLC	tmax_glimepiride_M2_serum_GLI3_single_group1	NA	NA	NA	4.8	NA	1.5	0.6708203932499369	0.3125	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	vd	sample mean	NA	glimepiride	serum	HPLC	vd_glimepiride_serum_GLI3_single_group1	NA	NA	NA	8.47	NA	2.05	0.9167878707749136	0.2420306965761511	NA	NA	NA	NA	NA	l	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI3_single_group2	48.0	hr	NA	622.0	NA	106.0	61.19912853410033	0.17041800643086816	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	clearance	sample mean	NA	creatinine	urine	HPLC	clearance_creatinine_urine_GLI3_single_group2	NA	NA	NA	27.4	NA	8.0	4.618802153517007	0.29197080291970806	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	clearance_renal	sample mean	NA	glimepiride-M1	serum	HPLC	clearance_renal_glimepiride_M1_serum_GLI3_single_group2	NA	NA	NA	9.2	NA	7.0	4.041451884327381	0.7608695652173914	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	clearance_renal	sample mean	NA	glimepiride-M2	serum	HPLC	clearance_renal_glimepiride_M2_serum_GLI3_single_group2	NA	NA	NA	20.5	NA	12.7	7.332348418708247	0.6195121951219512	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	cmax	sample mean	NA	glimepiride	serum	HPLC	cmax_glimepiride_serum_GLI3_single_group2	NA	NA	NA	205.3	NA	29.0	16.74315780649915	0.14125669751583048	NA	NA	NA	NA	NA	ng/ml	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	cmax	sample mean	NA	glimepiride-M1	serum	HPLC	cmax_glimepiride_M1_serum_GLI3_single_group2	NA	NA	NA	93.0	NA	12.5	7.216878364870323	0.13440860215053763	NA	NA	NA	NA	NA	ng/ml	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	cmax	sample mean	NA	glimepiride-M2	serum	HPLC	cmax_glimepiride_M2_serum_GLI3_single_group2	NA	NA	NA	42.0	NA	2.6	1.501110699893027	0.06190476190476191	NA	NA	NA	NA	NA	ng/ml	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	fractional excretion	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	fractional_excretion_glimepiride_M1_glimepiride_M2_urine_GLI3_single_group2	NA	NA	NA	21.9	NA	12.8	7.39008344562721	0.5844748858447489	NA	NA	NA	NA	NA	percent	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	mrt	sample mean	NA	glimepiride	serum	HPLC	mrt_glimepiride_serum_GLI3_single_group2	NA	NA	NA	2.8	NA	0.5	0.2886751345948129	0.17857142857142858	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	oral clearance	sample mean	NA	glimepiride	serum	HPLC	oral_clearance_glimepiride_serum_GLI3_single_group2	NA	NA	NA	81.1	NA	12.8	7.39008344562721	0.15782983970406908	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	oral clearance	sample mean	NA	glimepiride-M1	serum	HPLC	oral_clearance_glimepiride_M1_serum_GLI3_single_group2	NA	NA	NA	107.0	NA	33.7	19.456704071690393	0.3149532710280374	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	oral clearance	sample mean	NA	glimepiride-M2	serum	HPLC	oral_clearance_glimepiride_M2_serum_GLI3_single_group2	NA	NA	NA	140.8	NA	36.5	21.073284825421343	0.25923295454545453	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI3_single_group2	NA	NA	NA	1.06	NA	0.23	0.13279056191361394	0.2169811320754717	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI3_single_group2	NA	NA	NA	2.32	NA	0.93	0.536935750346352	0.4008620689655173	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	thalf	sample mean	NA	glimepiride-M2	serum	HPLC	thalf_glimepiride_M2_serum_GLI3_single_group2	NA	NA	NA	3.06	NA	0.5	0.2886751345948129	0.16339869281045752	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	tmax	sample mean	NA	glimepiride	serum	HPLC	tmax_glimepiride_serum_GLI3_single_group2	NA	NA	NA	2.7	NA	1.3	0.7505553499465135	0.48148148148148145	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	tmax	sample mean	NA	glimepiride-M1	serum	HPLC	tmax_glimepiride_M1_serum_GLI3_single_group2	NA	NA	NA	3.2	NA	0.8	0.46188021535170065	0.25	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	tmax	sample mean	NA	glimepiride-M2	serum	HPLC	tmax_glimepiride_M2_serum_GLI3_single_group2	NA	NA	NA	5.7	NA	1.2	0.6928203230275509	0.21052631578947367	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	vd	sample mean	NA	glimepiride	serum	HPLC	vd_glimepiride_serum_GLI3_single_group2	NA	NA	NA	13.36	NA	1.89	1.0911920087683926	0.14146706586826346	NA	NA	NA	NA	NA	l	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	auc_end	sample mean	NA	glimepiride	serum	HPLC	auc_end_glimepiride_serum_GLI3_single_group3	48.0	hr	NA	622.0	NA	226.0	85.41997090008535	0.3633440514469453	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	clearance	sample mean	NA	creatinine	urine	HPLC	clearance_creatinine_urine_GLI3_single_group3	NA	NA	NA	9.4	NA	5.9	2.2299903907544407	0.6276595744680851	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	clearance_renal	sample mean	NA	glimepiride-M1	serum	HPLC	clearance_renal_glimepiride_M1_serum_GLI3_single_group3	NA	NA	NA	4.9	NA	7.5	2.834733547569204	1.530612244897959	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	clearance_renal	sample mean	NA	glimepiride-M2	serum	HPLC	clearance_renal_glimepiride_M2_serum_GLI3_single_group3	NA	NA	NA	3.7	NA	7.5	2.834733547569204	2.0270270270270268	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	cmax	sample mean	NA	glimepiride	serum	HPLC	cmax_glimepiride_serum_GLI3_single_group3	NA	NA	NA	194.0	NA	42.4	16.025693655591233	0.21855670103092784	NA	NA	NA	NA	NA	ng/ml	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	cmax	sample mean	NA	glimepiride-M1	serum	HPLC	cmax_glimepiride_M1_serum_GLI3_single_group3	NA	NA	NA	103.6	NA	24.1	9.108943799522375	0.23262548262548266	NA	NA	NA	NA	NA	ng/ml	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	cmax	sample mean	NA	glimepiride-M2	serum	HPLC	cmax_glimepiride_M2_serum_GLI3_single_group3	NA	NA	NA	61.7	NA	25.9	9.789279850938984	0.419773095623987	NA	NA	NA	NA	NA	ng/ml	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	fractional excretion	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	fractional_excretion_glimepiride_M1_glimepiride_M2_urine_GLI3_single_group3	NA	NA	NA	9.3	NA	10.6	4.006423413897808	1.139784946236559	NA	NA	NA	NA	NA	percent	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	mrt	sample mean	NA	glimepiride	serum	HPLC	mrt_glimepiride_serum_GLI3_single_group3	NA	NA	NA	3.0	NA	1.0	0.3779644730092272	0.3333333333333333	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	oral clearance	sample mean	NA	glimepiride	serum	HPLC	oral_clearance_glimepiride_serum_GLI3_single_group3	NA	NA	NA	91.1	NA	36.5	13.795703264836794	0.40065861690450055	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	oral clearance	sample mean	NA	glimepiride-M1	serum	HPLC	oral_clearance_glimepiride_M1_serum_GLI3_single_group3	NA	NA	NA	67.5	NA	39.6	14.967393131165398	0.5866666666666667	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	oral clearance	sample mean	NA	glimepiride-M2	serum	HPLC	oral_clearance_glimepiride_M2_serum_GLI3_single_group3	NA	NA	NA	61.5	NA	30.6	11.565712874082353	0.4975609756097561	NA	NA	NA	NA	NA	ml/min	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	thalf	sample mean	NA	glimepiride	serum	HPLC	thalf_glimepiride_serum_GLI3_single_group3	NA	NA	NA	2.19	NA	1.13	0.4270998545004267	0.5159817351598173	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	thalf	sample mean	NA	glimepiride-M1	serum	HPLC	thalf_glimepiride_M1_serum_GLI3_single_group3	NA	NA	NA	4.88	NA	2.92	1.1036562611869434	0.5983606557377049	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	thalf	sample mean	NA	glimepiride-M2	serum	HPLC	thalf_glimepiride_M2_serum_GLI3_single_group3	NA	NA	NA	8.37	NA	1.9	0.7181324987175317	0.22700119474313024	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	tmax	sample mean	NA	glimepiride	serum	HPLC	tmax_glimepiride_serum_GLI3_single_group3	NA	NA	NA	2.2	NA	1.0	0.3779644730092272	0.45454545454545453	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	tmax	sample mean	NA	glimepiride-M1	serum	HPLC	tmax_glimepiride_M1_serum_GLI3_single_group3	NA	NA	NA	4.1	NA	2.3	0.8693182879212226	0.5609756097560976	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	tmax	sample mean	NA	glimepiride-M2	serum	HPLC	tmax_glimepiride_M2_serum_GLI3_single_group3	NA	NA	NA	7.0	NA	1.2	0.4535573676110726	0.17142857142857143	NA	NA	NA	NA	NA	hr	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	vd	sample mean	NA	glimepiride	serum	HPLC	vd_glimepiride_serum_GLI3_single_group3	NA	NA	NA	14.98	NA	3.47	1.3115367213420186	0.23164218958611482	NA	NA	NA	NA	NA	l	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_urine_GLI3_single_group1	0.0	hr	NA	0.0	NA	0.0	0.0	NA	NA	NA	NA	NA	NA	mg	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_urine_GLI3_single_group1	48.0	hr	NA	1.332	NA	0.84	0.3756594202199646	0.6306306306306305	NA	NA	NA	NA	NA	mg	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_urine_GLI3_single_group2	0.0	hr	NA	0.0	NA	0.0	0.0	NA	NA	NA	NA	NA	NA	mg	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_urine_GLI3_single_group2	48.0	hr	NA	0.657	NA	0.384	0.2217025033688163	0.5844748858447488	NA	NA	NA	NA	NA	mg	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_urine_GLI3_single_group3	0.0	hr	NA	0.0	NA	0.0	0.0	NA	NA	NA	NA	NA	NA	mg	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	cumulative amount	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	M1+M2_urine_GLI3_single_group3	48.0	hr	NA	0.279	NA	0.318	0.12019270241693425	1.139784946236559	NA	NA	NA	NA	NA	mg	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	recovery	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	recovery_urine_single_group1	0.0	hr	NA	0.0	NA	0.0	0.0	NA	NA	NA	NA	NA	NA	percent	NA
+Rosenkranz1996a	single_group1	NA	5	GLI3	recovery	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	recovery_urine_single_group1	48.0	hr	NA	44.4	NA	28.0	12.521980673998822	0.6306306306306306	NA	NA	NA	NA	NA	percent	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	recovery	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	recovery_urine_single_group2	0.0	hr	NA	0.0	NA	0.0	0.0	NA	NA	NA	NA	NA	NA	percent	NA
+Rosenkranz1996a	single_group2	NA	3	GLI3	recovery	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	recovery_urine_single_group2	48.0	hr	NA	21.9	NA	12.8	7.39008344562721	0.5844748858447489	NA	NA	NA	NA	NA	percent	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	recovery	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	recovery_urine_single_group3	0.0	hr	NA	0.0	NA	0.0	0.0	NA	NA	NA	NA	NA	NA	percent	NA
+Rosenkranz1996a	single_group3	NA	7	GLI3	recovery	sample mean	NA	glimepiride-M1+glimepiride-M2	urine	HPLC	recovery_urine_single_group3	48.0	hr	NA	9.3	NA	10.6	4.006423413897808	1.139784946236559	NA	NA	NA	NA	NA	percent	NA

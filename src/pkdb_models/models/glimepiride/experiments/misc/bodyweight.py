@@ -54,15 +54,15 @@ class BodyweightExperiment(GlimepirideSimulationExperiment):
 
                 # Define plot contents (plasma, urine, feces)
                 sids = [
-                    "[Cve_gli]",
-                    "[Cve_m1]",
-                    "[Cve_m2]",  # plasma
-                    "Aurine_m1_m2",
-                    "Aurine_m1",
-                    "Aurine_m2",  # urine
-                    "Afeces_m1_m2",
-                    "Afeces_m1",
-                    "Afeces_m2",  # feces
+                    "Carm_gli",
+                    "Carm_gli_m1",
+                    "Carm_gli_m2",  # plasma
+                    "Aurine_gli_m1_m2",
+                    "Aurine_gli_m1",
+                    "Aurine_gli_m2",  # urine
+                    "Afeces_gli_m1_m2",
+                    "Afeces_gli_m1",
+                    "Afeces_gli_m2",  # feces
                 ]
 
                 # Set axis labels and units

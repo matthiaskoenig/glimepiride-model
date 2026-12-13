@@ -1,22 +1,22 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	mean_sd	mean_se	comments	mean_unit	value_unit	count_unit
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	0.25	hr		1.915958713127986e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	0.3333	hr		3.532294095585957e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	0.5	hr		4.2130709149314335e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	0.6667	hr		5.690805028780146e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	0.8333	hr		6.930063430462928e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	1.0	hr		7.93084611997978e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	1.25	hr		0.00010278914670536631					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	1.5	hr		0.00011642506563177719					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	1.75	hr		0.00012518955761736268					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	2.0	hr		0.0001291437702806268					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	2.5	hr		0.00013886624162277625					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	3.0	hr		0.0001213576401911067					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	4.0	hr		9.55941102613857e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	5.0	hr		7.608801995858269e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	6.0	hr		6.648784385344138e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	7.0	hr		5.4034112218109484e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	8.0	hr		4.9223832895788146e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	9.0	hr		4.255874247884292e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	10.0	hr		4.0846609160728555e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	11.0	hr		3.91752409216169e-05					mole/meter^3	ng/ml	dimensionless
-Badian1994		all	12.0	GLI1po	concentration	glimepiride	serum	HPLC	glimepiride_GLI1po	12.0	hr		3.495605524483506e-05					mole/meter^3	ng/ml	dimensionless
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	0.25	hr		ng/ml	1.915958713127986e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	0.3333	hr		ng/ml	3.532294095585957e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	0.5	hr		ng/ml	4.2130709149314335e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	0.6667	hr		ng/ml	5.690805028780146e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	0.8333	hr		ng/ml	6.930063430462928e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	1.0	hr		ng/ml	7.93084611997978e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	1.25	hr		ng/ml	0.00010278914670536631			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	1.5	hr		ng/ml	0.00011642506563177719			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	1.75	hr		ng/ml	0.00012518955761736268			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	2.0	hr		ng/ml	0.0001291437702806268			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	2.5	hr		ng/ml	0.00013886624162277625			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	3.0	hr		ng/ml	0.0001213576401911067			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	4.0	hr		ng/ml	9.55941102613857e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	5.0	hr		ng/ml	7.608801995858269e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	6.0	hr		ng/ml	6.648784385344138e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	7.0	hr		ng/ml	5.4034112218109484e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	8.0	hr		ng/ml	4.9223832895788146e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	9.0	hr		ng/ml	4.255874247884292e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	10.0	hr		ng/ml	4.0846609160728555e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	11.0	hr		ng/ml	3.91752409216169e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Badian1994	all		12	dimensionless	GLI1po	concentration	sample mean		glimepiride	serum	HPLC	glimepiride_GLI1po	12.0	hr		ng/ml	3.495605524483506e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		

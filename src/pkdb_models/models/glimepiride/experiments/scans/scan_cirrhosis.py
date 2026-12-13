@@ -1,7 +1,8 @@
 """Cirrhosis scan of the glimepiride pharmacokinetics.
 
-The degree of cirrhosis is scanned from 0 to 0.99 after a single oral dose of
-1 mg glimepiride. The matplotlib figure shows the pharmacokinetic parameters of
+The Child-Pugh severity of cirrhosis (`CP_severity`, 0 healthy, 1 to 3 the
+classes A to C) is scanned from 0 to 3 after a single oral dose of 1 mg
+glimepiride. The figure shows the pharmacokinetic parameters of
 glimepiride and its metabolites M1 and M2 and the urinary excretion of the
 metabolites over the degree of cirrhosis together with the ranges of patients
 with cirrhosis and the data of healthy subjects.
@@ -12,16 +13,9 @@ from typing import ClassVar, Literal, TypedDict, override
 
 import numpy as np
 import pandas as pd
-from matplotlib import pyplot as plt
-from matplotlib.artist import Artist
-from matplotlib.axes import Axes
-from matplotlib.container import ErrorbarContainer
-from matplotlib.figure import Figure
-from matplotlib.lines import Line2D
-from matplotlib.patches import Rectangle
 from sbmlsim import Q
 from sbmlsim.data import Data
-from sbmlsim.plot.serialization_matplotlib import FigureMPL
+from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot
 from sbmlsim.simulation import Dimension, Scan, Simulation
 
 from pkdb_models.models.glimepiride import MODEL
@@ -42,15 +36,6 @@ class ColumnParameter(TypedDict):
     ylim: tuple[float, float] | None
 
 
-class LegendHandles(TypedDict):
-    """Handles of the legend of the figure, collected while plotting."""
-
-    simulation: Line2D | None
-    reference: ErrorbarContainer | None
-    #: the regions of the severity of cirrhosis and their labels
-    regions: list[tuple[Rectangle, str]]
-
-
 class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
     """Scan of cirrhosis effects on glimepiride pharmacokinetics.
 
@@ -60,14 +45,14 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
     band of their quantiles.
     """
 
-    # every 0.03
-    cirrhosis_range = np.linspace(0, 0.99, 34)
+    # the Child-Pugh severity, every 0.1
+    cirrhosis_range = np.linspace(0, 3, 31)
 
-    # Cirrhosis severity regions
+    # Cirrhosis severity regions, the classes around their severity
     cirrhosis_regions: ClassVar[list[tuple[float, float, str, str]]] = [
-        (0.3, 0.6, "#74a9cf", "Mild cirrhosis (CTP A)"),
-        (0.6, 0.8, "#2b8cbe", "Moderate cirrhosis (CTP B)"),
-        (0.8, 1.01, "#045a8d", "Severe cirrhosis (CTP C)"),
+        (0.5, 1.5, "#74a9cf", "Mild cirrhosis (CTP A)"),
+        (1.5, 2.5, "#2b8cbe", "Moderate cirrhosis (CTP B)"),
+        (2.5, 3.05, "#045a8d", "Severe cirrhosis (CTP C)"),
     ]
 
     # PK parameters
@@ -88,7 +73,11 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
     }
 
     # Compounds
-    compounds: ClassVar[dict[str, str]] = {"glimepiride": "gli", "M1": "m1", "M2": "m2"}
+    compounds: ClassVar[dict[str, str]] = {
+        "glimepiride": "gli",
+        "M1": "gli_m1",
+        "M2": "gli_m2",
+    }
 
     # Clinical reference data
     clinical_data: ClassVar[dict[str, dict[str, float]]] = {
@@ -108,17 +97,23 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
     }
 
     # Plot configuration
+    #: the size in inches, the sizes of the lines and markers in pixels
     figure_size = (20, 15)
     line_width = 2.0
-    marker_size = 8
-    capsize = 7
+    marker_size = 8.0
+    capsize = 7.0
+    #: the width of the error bars and their caps [px]
     capthick = 1.5
+    #: the margin of an axis without limits above its largest value
+    y_margin = 1.05
     reference_color = "black"
+    #: the entry of the study data in the legend
+    reference_text = "Study Data (Range/Mean ± SD)"
 
-    # Reference cirrhosis data positioning
-    cirrhosis_vertical_position = 0.65
-    cirrhosis_horizontal_start = 0.3
-    cirrhosis_horizontal_end = 1.0
+    # Reference cirrhosis data positioning: the patients of the classes A to C
+    cirrhosis_vertical_position = 1.75
+    cirrhosis_horizontal_start = 0.5
+    cirrhosis_horizontal_end = 3.0
 
     @override
     def simulations(self) -> dict[str, Scan]:
@@ -131,7 +126,7 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
                     # the dimension would replace it
                     preinit_changes={
                         **self.default_changes(),
-                        "KI__f_renal_function": Q(1.0, "dimensionless"),
+                        "f_renal_function": Q(1.0, "dimensionless"),
                         "PODOSE_gli": Q(1, "mg"),
                     },
                 ),
@@ -139,7 +134,7 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
                     Dimension(
                         "dim_scan",
                         values={
-                            "f_cirrhosis": Q(self.cirrhosis_range, "dimensionless")
+                            "CP_severity": Q(self.cirrhosis_range, "dimensionless")
                         },
                     )
                 ],
@@ -152,21 +147,21 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
             selections=[
                 "time",
                 "PODOSE_gli",
-                "f_cirrhosis",
-                "[Cve_gli]",
-                "[Cve_m1]",
-                "[Cve_m2]",
-                "Aurine_m1",
-                "Aurine_m2",
+                "CP_severity",
+                "Carm_gli",
+                "Carm_gli_m1",
+                "Carm_gli_m2",
+                "Aurine_gli_m1",
+                "Aurine_gli_m2",
                 "Afeces_gli",
-                "Afeces_m1",
-                "Afeces_m2",
+                "Afeces_gli_m1",
+                "Afeces_gli_m2",
             ]
         )
         return {}
 
     @override
-    def figures_mpl(self) -> dict[str, FigureMPL]:
+    def charts(self) -> dict[str, Chart]:
         # Calculate PK parameters and urinary excretion
         pk_df, urinary_df = self._calculate_pk_and_urinary_data()
 
@@ -189,13 +184,13 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
         """Convert PK parameters to standard units."""
         df = pk_df.copy()
 
-        for compound, mr_attr in self.compounds.items():
+        for compound, substance in self.compounds.items():
             mask = df["compound"] == compound
             if not mask.any():
                 continue
 
             # Get molecular weight
-            mr = getattr(self.Mr, mr_attr).magnitude
+            mr = self.Mr[substance].magnitude
 
             # Apply conversions
             for param, conversion in self.unit_conversions.items():
@@ -219,68 +214,77 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
 
         Args:
             pk_df: PK parameters of the scan with the amounts excreted
-                (`Aurine_m1` of M1, `Aurine_m2` of M2, in mmole), and their
+                (`Aurine_gli_m1` of M1, `Aurine_gli_m2` of M2, in mmole), and their
                 bands in a run over the draws.
         """
         urinary: dict[str, np.ndarray] = {}
         for compound, sid in [("M1", "m1"), ("M2", "m2")]:
             df = pk_df[pk_df["compound"] == compound].sort_values("cirrhosis")
             urinary["cirrhosis"] = df["cirrhosis"].to_numpy()
-            mr = getattr(self.Mr, sid).magnitude
+            mr = self.Mr[f"gli_{sid}"].magnitude
+            # the median always, the band columns in a run over the draws
             for suffix in ["", "_lower", "_upper"]:
-                column = f"Aurine_{sid}{suffix}"
-                if column in df.columns:
-                    urinary[f"aurine_{sid}{suffix}"] = (
-                        df[column].to_numpy(dtype=float) * mr * 1000
-                    )
+                column = f"Aurine_gli_{sid}{suffix}"
+                if suffix and column not in df.columns:
+                    continue
+                urinary[f"aurine_{sid}{suffix}"] = (
+                    df[column].to_numpy(dtype=float) * mr * 1000
+                )
         return pd.DataFrame(urinary)
 
     def _create_cirrhosis_figure(
         self, pk_df: pd.DataFrame, urinary_df: pd.DataFrame
-    ) -> FigureMPL:
-        """Create main cirrhosis dependency figure."""
-        fig, axes = plt.subplots(nrows=3, ncols=4, figsize=self.figure_size)
+    ) -> Chart:
+        """Create main cirrhosis dependency figure.
+
+        The legend of the simulation, the study data and the regions of the
+        severity of cirrhosis is below the panels, in one row, as matplotlib's
+        legend of the figure.
+        """
+        width, height = self.figure_size
+        chart = Chart(
+            width * 72.0,
+            height * 72.0,
+            title="Glimepiride Pharmacokinetics - Cirrhosis",
+            rows=3,
+            columns=4,
+            # the fonts of the matplotlib figure
+            fonts={
+                "title": 20,
+                "title_weight": "bold",
+                "label": 16,
+                "label_weight": "bold",
+                "tick": 10,
+                "legend": 16,
+            },
+            # the legend of the figure below the panels, in one row
+            legend_position="bottom",
+            legend_columns=2 + len(self.cirrhosis_regions),
+        )
 
         # Plot each compound
         compounds = ["glimepiride", "M1", "M2"]
-        legend_handles: LegendHandles = {
-            "simulation": None,
-            "reference": None,
-            "regions": [],
-        }
-
         for row_idx, compound in enumerate(compounds):
-            self._plot_compound_row(
-                axes[row_idx], pk_df, urinary_df, compound, row_idx, legend_handles
-            )
+            self._plot_compound_row(chart, pk_df, urinary_df, compound, row_idx)
 
-        # Add figure elements
-        self._add_figure_legend(fig, legend_handles)
-        fig.suptitle(
-            "Glimepiride Pharmacokinetics - Cirrhosis", fontsize=20, fontweight="bold"
-        )
-        fig.tight_layout(rect=(0, 0.05, 1, 0.95))
-
-        return fig
+        return chart
 
     def _plot_compound_row(
         self,
-        axes_row: np.ndarray,
+        chart: Chart,
         pk_df: pd.DataFrame,
         urinary_df: pd.DataFrame,
         compound: str,
         row_idx: int,
-        legend_handles: LegendHandles,
     ) -> None:
         """Plot all parameters for a single compound.
 
         Args:
-            axes_row: axes of the row of the compound.
+            chart: the figure.
             pk_df: PK parameters of all compounds.
             urinary_df: urinary excretion of the metabolites.
             compound: compound of the row.
             row_idx: index of the row in the figure.
-            legend_handles: handles of the legend, completed while plotting.
         """
         # Filter PK data for this compound
         df_compound = pk_df[pk_df["compound"] == compound].sort_values("cirrhosis")
@@ -289,26 +293,46 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
         col_params = self._get_column_parameters(compound, row_idx)
 
         for col_idx, param_info in enumerate(col_params):
-            ax: Axes = axes_row[col_idx]
+            keyed = row_idx == 0 and col_idx == 0
+            df = df_compound if param_info["type"] == "pk" else urinary_df
+            # the study data of the metabolites are their urinary excretion
+            references = compound == "glimepiride" or param_info["type"] == "urinary"
+            low, high = self._y_limits(df, param_info, references)
+            plot = chart.plot(
+                row_idx,
+                col_idx,
+                x=ChartAxis(
+                    label="Child-Pugh Severity",
+                    min=-0.05,
+                    max=3.05,
+                    grid=True,
+                    label_visible=row_idx == 2,
+                ),
+                y=ChartAxis(
+                    label=self._y_label(compound, param_info),
+                    min=low,
+                    max=high,
+                    grid=True,
+                ),
+                legend=keyed,
+                legend_order=[
+                    "Simulation",
+                    self.reference_text,
+                    *(label for *_, label in self.cirrhosis_regions),
+                ],
+            )
 
             # Add cirrhosis regions
-            if row_idx == 0 and col_idx == 0:
-                legend_handles["regions"] = self._add_cirrhosis_regions(ax)
-            else:
-                self._add_cirrhosis_regions(ax)
+            self._add_cirrhosis_regions(plot, low, high, keyed)
 
             # Plot data
             if param_info["type"] == "pk":
-                self._plot_pk_parameter(
-                    ax, df_compound, compound, param_info, legend_handles
-                )
+                self._plot_pk_parameter(plot, df_compound, compound, param_info)
             else:  # urinary
-                self._plot_urinary_parameter(
-                    ax, urinary_df, compound, param_info, legend_handles
-                )
+                self._plot_urinary_parameter(plot, urinary_df, param_info)
 
-            # Configure axis
-            self._configure_axis(ax, compound, param_info, row_idx)
+            if keyed:
+                self._add_legend_entries(plot)
 
     def _get_column_parameters(
         self, compound: str, row_idx: int
@@ -319,9 +343,7 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
             {"type": "pk", "name": "cmax", "ylim": (0, 200) if row_idx == 0 else None},
             {"type": "pk", "name": "tmax", "ylim": (0, 5) if row_idx == 0 else (0, 6)},
             {"type": "pk", "name": "auc_last", "ylim": None},
-            # the half-life of the 24 hr simulations rises steeply in
-            # severe cirrhosis, the axis shows the range up to it
-            {"type": "pk", "name": "thalf", "ylim": (0, 150)},
+            {"type": "pk", "name": "thalf", "ylim": None},
         ]
 
         # M1 and M2 have urinary excretion in column 3
@@ -336,11 +358,10 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
 
     def _plot_pk_parameter(
         self,
-        ax: Axes,
+        plot: ChartPlot,
         df_compound: pd.DataFrame,
         compound: str,
         param_info: ColumnParameter,
-        legend_handles: LegendHandles,
     ) -> None:
         """Plot PK parameter data."""
         param = param_info["name"]
@@ -348,33 +369,17 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
             return
 
         # Plot simulation line
-        self.fill_band(
-            ax, df_compound["cirrhosis"], df_compound, param, self.reference_color
-        )
-        (line,) = ax.plot(
-            df_compound["cirrhosis"],
-            df_compound[param],
-            color=self.reference_color,
-            linewidth=self.line_width,
-            linestyle="-",
-        )
-
-        if legend_handles["simulation"] is None:
-            legend_handles["simulation"] = line
+        self._plot_simulation(plot, df_compound, param)
 
         # Add reference data for glimepiride
         if compound == "glimepiride" and self._reference_data(param):
-            ref_handle = self._add_clinical_data_reference(ax, param)
-            if legend_handles["reference"] is None and ref_handle is not None:
-                legend_handles["reference"] = ref_handle
+            self._add_clinical_data_reference(plot, param)
 
     def _plot_urinary_parameter(
         self,
-        ax: Axes,
+        plot: ChartPlot,
         urinary_df: pd.DataFrame,
-        compound: str,
         param_info: ColumnParameter,
-        legend_handles: LegendHandles,
     ) -> None:
         """Plot urinary excretion data."""
         param = param_info["name"]
@@ -382,167 +387,143 @@ class GlimepirideCirrhosisScan(GlimepirideSimulationExperiment):
             return
 
         # Plot simulation line
-        self.fill_band(
-            ax, urinary_df["cirrhosis"], urinary_df, param, self.reference_color
-        )
-        (line,) = ax.plot(
-            urinary_df["cirrhosis"],
-            urinary_df[param],
-            color=self.reference_color,
-            linewidth=self.line_width,
-            linestyle="-",
-        )
-
-        if legend_handles["simulation"] is None:
-            legend_handles["simulation"] = line
+        self._plot_simulation(plot, urinary_df, param)
 
         # Add reference data
         if self._reference_data(param):
-            ref_handle = self._add_clinical_data_reference(ax, param)
-            if legend_handles["reference"] is None and ref_handle is not None:
-                legend_handles["reference"] = ref_handle
+            self._add_clinical_data_reference(plot, param)
+
+    def _plot_simulation(self, plot: ChartPlot, df: pd.DataFrame, param: str) -> None:
+        """Plot the simulation line of a parameter with the band of the draws."""
+        self.fill_band(plot, df["cirrhosis"], df, param, self.reference_color)
+        plot.curve(
+            df["cirrhosis"].to_numpy(dtype=float),
+            df[param].to_numpy(dtype=float),
+            color=self.reference_color,
+            width=self.line_width,
+        )
 
     def _reference_data(self, param: str) -> bool:
         """Check if reference data should be shown for this parameter."""
         return param in self.clinical_data or param in self.healthy_data
 
-    def _add_cirrhosis_regions(self, ax: Axes) -> list[tuple[Rectangle, str]]:
-        """Add cirrhosis region markers."""
-        patches: list[tuple[Rectangle, str]] = []
+    def _add_cirrhosis_regions(
+        self, plot: ChartPlot, low: float, high: float, keyed: bool
+    ) -> None:
+        """Add cirrhosis region markers over the height of the axis."""
         for start, end, color, label in self.cirrhosis_regions:
-            patch = ax.axvspan(start, end, alpha=0.4, color=color, zorder=-10)
-            patches.append((patch, label))
-        ax.set_xlim(-0.02, 1.01)
-        return patches
+            plot.area(
+                [start, end],
+                [low, low],
+                [high, high],
+                color=color,
+                fill_opacity=0.4,
+                label=label if keyed else None,
+                legend=label if keyed else None,
+            )
 
-    def _add_clinical_data_reference(
-        self, ax: Axes, param_name: str
-    ) -> ErrorbarContainer | None:
+    def _add_clinical_data_reference(self, plot: ChartPlot, param_name: str) -> None:
         """Add clinical data reference lines/points."""
         clinical_ref = self.clinical_data.get(param_name)
         healthy_ref = self.healthy_data.get(param_name)
-        legend_handle = None
 
         # Add clinical range (cirrhosis patients)
         if clinical_ref:
             min_val, max_val = clinical_ref["min"], clinical_ref["max"]
             mid_val = (min_val + max_val) / 2
 
-            # Vertical error bar
-            yerr_vertical = [[mid_val - min_val], [max_val - mid_val]]
-            ax.errorbar(
-                self.cirrhosis_vertical_position,
-                mid_val,
-                yerr=yerr_vertical,
-                fmt="none",
+            # Vertical error bar of the range
+            plot.curve(
+                [self.cirrhosis_vertical_position],
+                [mid_val],
+                yerr=[max_val - mid_val],
+                error_cap=self.capsize,
+                error_width=self.capthick,
+                line="none",
                 color=self.reference_color,
-                capsize=self.capsize,
-                capthick=self.capthick,
-                linewidth=self.capthick,
-                alpha=1.0,
-                zorder=5,
             )
 
-            # Horizontal error bar
+            # Horizontal error bar of the classes
             x_mid = (
                 self.cirrhosis_horizontal_start + self.cirrhosis_horizontal_end
             ) / 2
-            x_err = [
-                [x_mid - self.cirrhosis_horizontal_start],
-                [self.cirrhosis_horizontal_end - x_mid],
-            ]
-            ax.errorbar(
-                x_mid,
-                mid_val,
-                xerr=x_err,
-                fmt="none",
+            plot.curve(
+                [x_mid],
+                [mid_val],
+                xerr=[self.cirrhosis_horizontal_end - x_mid],
+                error_cap=self.capsize,
+                error_width=self.capthick,
+                line="none",
                 color=self.reference_color,
-                capsize=self.capsize,
-                capthick=self.capthick,
-                linewidth=self.capthick,
-                alpha=1.0,
-                zorder=5,
             )
 
         # Add healthy reference
         if healthy_ref:
             mean_val, sd_val = healthy_ref["mean"], healthy_ref["sd"]
-            healthy_point = ax.errorbar(
-                0,
-                mean_val,
-                yerr=sd_val,
-                fmt="s",
+            plot.curve(
+                [0.0],
+                [mean_val],
+                yerr=[sd_val],
+                error_cap=self.capsize,
+                error_width=self.capthick,
+                line="none",
+                marker="square",
+                size=self.marker_size,
                 color=self.reference_color,
-                capsize=self.capsize,
-                capthick=self.capthick,
-                linewidth=self.capthick,
-                alpha=1.0,
-                markersize=self.marker_size,
-                markerfacecolor=self.reference_color,
-                markeredgecolor=self.reference_color,
-                zorder=5,
             )
-            if legend_handle is None:
-                legend_handle = healthy_point
 
-        return legend_handle
+    def _add_legend_entries(self, plot: ChartPlot) -> None:
+        """Add the entries of the simulation and the study data to the legend."""
+        plot.curve(
+            [np.nan],
+            [np.nan],
+            color=self.reference_color,
+            width=self.line_width,
+            label="Simulation",
+            legend="Simulation",
+        )
+        plot.curve(
+            [np.nan],
+            [np.nan],
+            yerr=[np.nan],
+            error_cap=self.capsize,
+            error_width=self.capthick,
+            line="none",
+            marker="square",
+            size=self.marker_size,
+            color=self.reference_color,
+            label=self.reference_text,
+            legend=self.reference_text,
+        )
 
-    def _configure_axis(
-        self, ax: Axes, compound: str, param_info: ColumnParameter, row_idx: int
-    ) -> None:
-        """Configure axis labels and appearance."""
-        # X-label (bottom row only)
-        if row_idx == 2:
-            ax.set_xlabel("Cirrhosis Severity", fontsize=16, fontweight="bold")
-
-        # Y-label
+    def _y_label(self, compound: str, param_info: ColumnParameter) -> str:
+        """Get the label of the y axis of a panel."""
         if param_info["type"] == "pk":
-            ylabel = f"{compound.capitalize()} {self.pk_labels[param_info['name']]}"
-        else:
-            ylabel = f"{compound} Urinary Excretion [µg]"
-        ax.set_ylabel(ylabel, fontsize=16, fontweight="bold")
+            return f"{compound.capitalize()} {self.pk_labels[param_info['name']]}"
+        return f"{compound} Urinary Excretion [µg]"
 
-        # Grid
-        ax.grid(True, linestyle="--", alpha=0.7)
+    def _y_limits(
+        self, df: pd.DataFrame, param_info: ColumnParameter, references: bool
+    ) -> tuple[float, float]:
+        """Get the limits of the y axis of a panel.
 
-        # Y-limits
+        The limits of the parameter or from 0 to above the simulation, its
+        band and the reference data (`references`, whether the panel draws
+        them); the regions of cirrhosis span them.
+        """
         ylim = param_info["ylim"]
         if ylim:
-            ax.set_ylim(*ylim)
-        else:
-            ax.set_ylim(0, None)
-
-    def _add_figure_legend(self, fig: Figure, legend_handles: LegendHandles) -> None:
-        """Add legend to the figure."""
-        handles: list[Artist | ErrorbarContainer] = []
-        labels: list[str] = []
-
-        # Add simulation line
-        if legend_handles["simulation"]:
-            handles.append(legend_handles["simulation"])
-            labels.append("Simulation")
-
-        # Add reference data
-        if legend_handles["reference"]:
-            handles.append(legend_handles["reference"])
-            labels.append("Study Data (Range/Mean ± SD)")
-
-        # Add region patches
-        for patch, label in legend_handles["regions"]:
-            handles.append(patch)
-            labels.append(label)
-
-        # Create legend; the stubs of matplotlib type the handles as artists,
-        # but the legend handles containers such as the error bars as well
-        fig.legend(
-            handles,  # ty: ignore[invalid-argument-type]
-            labels,
-            loc="lower center",
-            bbox_to_anchor=(0.5, 0.02),
-            ncol=len(handles),
-            fontsize=16,
-            frameon=True,
-        )
+            return float(ylim[0]), float(ylim[1])
+        param = param_info["name"]
+        values: list[float] = []
+        for column in [param, f"{param}_upper"]:
+            if column in df.columns:
+                values.extend(df[column].dropna().to_numpy(dtype=float).tolist())
+        if references and (clinical_ref := self.clinical_data.get(param)):
+            values.append(clinical_ref["max"])
+        if references and (healthy_ref := self.healthy_data.get(param)):
+            values.append(healthy_ref["mean"] + healthy_ref["sd"])
+        return 0.0, (max(values) if values else 1.0) * self.y_margin
 
 
 if __name__ == "__main__":

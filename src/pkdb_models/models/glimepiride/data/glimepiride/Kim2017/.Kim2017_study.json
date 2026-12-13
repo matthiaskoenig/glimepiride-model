@@ -1,0 +1,24 @@
+{
+  "study": "Kim2017",
+  "collected": "2024-12-02",
+  "dating": "git",
+  "dating_commit": "cb71e30d45584ebc37575ed65039cddf4d1511a8",
+  "updated": "2026-10-25",
+  "released": "2024-12-06",
+  "pkdb_id": "PKDB00947",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Kim2017_Fig1.tsv": "a9c64333a8db3a7170fe8742370ad4ead3b9ef8cae50fb575be42d92df0d915b",
+    ".Kim2017_Fig2.tsv": "2f67ab4ab7c29eb56d7e421c5823f451932208342fb568f30c95437777c3cba4",
+    ".Kim2017_Tab2.tsv": "7e1ac0f12a9c761c000ed91773e0d85d0096799995ee7f2a6d9e88702b74181d",
+    ".Kim2017_Tab3.tsv": "0168ba4de91586b01484502b499cf9311c6cda477aec68a480853f9ee0da47f7",
+    ".Kim2017_Tab4.tsv": "3e412a30e78bc9a76619a36c8314704206cdeb4b526a434338edbe3ac31f745b",
+    ".Kim2017_Tab5.tsv": "db7ae7a45bae0372761f43fa25f8b9931816fc611ad3fa1e4d736efdf8c2b431",
+    ".Kim2017_TabGroups.tsv": "83f9e290e10fad76aec523b38d9411c7a8d15879a1dfb8d3fb014017f8b14a70",
+    ".Kim2017_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Kim2017_TabInterventions.tsv": "de124daa324cd8ce5760650dc6175e1c44cec5a8742d028a9abc8a6e1badcc6d"
+  },
+  "versions": {}
+}

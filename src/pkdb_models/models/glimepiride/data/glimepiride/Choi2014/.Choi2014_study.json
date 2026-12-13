@@ -1,0 +1,22 @@
+{
+  "study": "Choi2014",
+  "collected": "2024-10-18",
+  "dating": "git",
+  "dating_commit": "c1a212236a52a5556d66c1bcf04eb1e81f7cd813",
+  "updated": "2026-10-25",
+  "released": "2024-10-11",
+  "pkdb_id": "PKDB00903",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Choi2014_Fig1.tsv": "a263e69afb64bfd4e861ea8c26272ab7621980abff676853343a207c932ab2b7",
+    ".Choi2014_Fig2.tsv": "c49b62aa7c24d559cf16eaf62c1f2d1a5175c6214a3e43acfc20931cf0efd860",
+    ".Choi2014_Tab2.tsv": "9391275a9a2a3ff488b8a4f936fbfb35be2079b890bc189bd63db67a09fcf682",
+    ".Choi2014_Tab5.tsv": "ae289524f6a7cc7e303bb904a8d27b209d72c81b43ce764e6e795ccc2ce2531b",
+    ".Choi2014_TabGroups.tsv": "43d145ddc101e48cd7e3d6a9558eb0c8c0f6c5f77902000287ba7aed79d594c1",
+    ".Choi2014_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Choi2014_TabInterventions.tsv": "874b0370888194325a384c98247d653ee978647bdb1a67ddc66c1cad5f4c9ff2"
+  },
+  "versions": {}
+}

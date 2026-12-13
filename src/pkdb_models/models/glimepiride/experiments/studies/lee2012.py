@@ -40,7 +40,7 @@ class Lee2012(GlimepirideSimulationExperiment):
         "S23": "*1/*3",  # individual data
         "S21": "*3/*3",  # individual data
     }
-    # body weight of the groups (all 24: 71.8 kg, 59-84 kg)
+    # body weight of the groups (TabText1; all 24: 71.8 kg, 59-84 kg)
     group_bodyweights: ClassVar[dict[str, float]] = {
         "group1": 72.0,
         "S23": 71.0,
@@ -50,14 +50,14 @@ class Lee2012(GlimepirideSimulationExperiment):
     @override
     def datasets(self) -> dict[str, DataSet]:
         dsets = {}
-        for fig_id in ["Fig2", "Fig2b"]:
+        for fig_id in ["Fig2"]:
             df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
                 label = str(label)
                 dset = DataSet.from_df(df_label, self.ureg)
                 if label.startswith("glimepiride_"):
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
-                    dset.unit_conversion("value", 1 / self.Mr.gli)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
+                    dset.unit_conversion("value", 1 / self.Mr["gli"])
                 dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -95,7 +95,7 @@ class Lee2012(GlimepirideSimulationExperiment):
                     self,
                     task=self.to_sid(f"task_po_gli2_{group}"),
                     xid="time",
-                    yid="[Cve_gli]",
+                    yid="Carm_gli",
                 ),
                 metadata=PKPDMappingMetaData(
                     tissue=Tissue.PLASMA,
@@ -127,7 +127,7 @@ class Lee2012(GlimepirideSimulationExperiment):
         plot.add_data(
             task="task_po_gli2_group1",
             xid="time",
-            yid="[Cve_gli]",
+            yid="Carm_gli",
             label="Sim 2mg PO (*1/*1)",
             color=self.cyp2c9_colors["*1/*1"],
         )
@@ -148,7 +148,7 @@ class Lee2012(GlimepirideSimulationExperiment):
             plot.add_data(
                 task=self.to_sid(f"task_po_gli2_{group}"),
                 xid="time",
-                yid="[Cve_gli]",
+                yid="Carm_gli",
                 label=f"Sim 2mg PO ({genotype})",
                 color=self.cyp2c9_colors[genotype],
             )

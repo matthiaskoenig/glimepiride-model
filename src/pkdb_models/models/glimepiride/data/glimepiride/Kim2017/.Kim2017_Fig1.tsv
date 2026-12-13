@@ -1,31 +1,31 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	0.0	hr	NA	4.16666	8.92857	4.76191	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	0.5	hr	NA	17.0764926655355	36.1327858476002	19.0562931820647	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	1.0	hr	NA	47.1311328894428	75.9779386780839	28.8468057886411	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	1.5	hr	NA	87.4316906002793	134.94881301994	47.5171224196607	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	2.0	hr	NA	107.057176855122	164.434231951194	57.377055096072	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	2.5	hr	NA	127.776681132931	186.747555474788	58.970874341857	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	3.0	hr	NA	138.933342894728	204.279421261027	65.346078366299	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	4.0	hr	NA	144.511655535952	200.294891386239	55.783235850287	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	5.0	hr	NA	133.354993774155	179.575423587779	46.220429813624	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	6.0	hr	NA	89.525311068884	125.385970503928	35.860659435044	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	8.0	hr	NA	36.1327858476002	54.461543017057	18.3287571694568	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	10.0	hr	NA	22.5854134568002	35.3358579850331	12.7504445282329	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	12.0	hr	NA	16.2101729530091	24.9761240858032	8.7659511327941	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	24.0	hr	NA	8.24114968278229	13.0225709407882	4.78142125800591	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	48.0	hr	NA	1.86590917899124	2.66283704155837	0.79692786256713	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	0.0	hr	NA	4.16666	8.92857	4.76191	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	0.5	hr	NA	21.7885220735823	36.1327858476002	14.3442637740179	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	1.0	hr	NA	60.8367835208481	90.3222024521019	29.4854189312538	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	1.5	hr	NA	95.1036237101079	138.136415032161	43.0327913220531	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	2.0	hr	NA	119.807657862704	167.621870442764	47.81421258006	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	2.5	hr	NA	135.745704403158	192.325868116012	56.580163712854	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	3.0	hr	NA	150.886896039743	206.67013189003	55.783235850287	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	4.0	hr	NA	150.886896039743	214.639155160257	63.752259120514	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	5.0	hr	NA	146.105474781737	223.405106293051	77.299631511314	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	6.0	hr	NA	95.1036237101079	150.886896039743	55.7832723296351	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	8.0	hr	NA	38.5234964766032	63.227494149851	24.7039976732478	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	10.0	hr	NA	22.5854134568002	36.9296772308181	14.3442637740179	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	12.0	hr	NA	16.2101729530091	26.5699433315882	10.3597703785791	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	24.0	hr	NA	7.44425829956435	13.8194623240062	6.37520402444185	NA	ng/ml	NA
-Kim2017	NA	all	24.0	GLI4, ROS20	concentration	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	48.0	hr	NA	1.06901779577331	2.66283704155837	1.59381924578506	NA	ng/ml	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	0.0	hr	NA	4.16666	NA	4.76191	0.9720208084213872	1.1428602285763658	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	0.5	hr	NA	17.0764926655355	NA	19.0562931820647	3.8898495570780414	1.115937186593645	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	1.0	hr	NA	47.1311328894428	NA	28.8468057886411	5.888329574277899	0.612054156565854	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	1.5	hr	NA	87.4316906002793	NA	47.5171224196607	9.69939199779429	0.5434771087396646	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	2.0	hr	NA	107.057176855122	NA	57.377055096072	11.712042327411137	0.535947769047927	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	2.5	hr	NA	127.776681132931	NA	58.970874341857	12.037379318611203	0.461515151426631	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	3.0	hr	NA	138.933342894728	NA	65.346078366299	13.338712390779595	0.4703412226668493	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	4.0	hr	NA	144.511655535952	NA	55.783235850287	11.386705336211072	0.38601201850053607	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	5.0	hr	NA	133.354993774155	NA	46.220429813624	9.434705727958484	0.3465969177869798	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	6.0	hr	NA	89.525311068884	NA	35.860659435044	7.320026454631757	0.4005644773180572	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	8.0	hr	NA	36.1327858476002	NA	18.3287571694568	3.741341890379006	0.5072611131276534	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	10.0	hr	NA	22.5854134568002	NA	12.7504445282329	2.6026735906526994	0.5645433302614122	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	12.0	hr	NA	16.2101729530091	NA	8.7659511327941	1.7893422821264777	0.5407685135874429	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	24.0	hr	NA	8.24114968278229	NA	4.78142125800591	0.9760035272842431	0.5801886195557677	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4	48.0	hr	NA	1.86590917899124	NA	0.79692786256713	0.16267221875802562	0.427098956122811	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	0.0	hr	NA	4.16666	NA	4.76191	0.9720208084213872	1.1428602285763658	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	0.5	hr	NA	21.7885220735823	NA	14.3442637740179	2.928010581852764	0.6583403741463373	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	1.0	hr	NA	60.8367835208481	NA	29.4854189312538	6.018685936147594	0.48466433011123067	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	1.5	hr	NA	95.1036237101079	NA	43.0327913220531	8.78403174555817	0.45248319299824374	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	2.0	hr	NA	119.807657862704	NA	47.81421258006	9.760035272842615	0.3990914556968776	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	2.5	hr	NA	135.745704403158	NA	56.580163712854	11.549377554969073	0.4168099753993963	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	3.0	hr	NA	150.886896039743	NA	55.783235850287	11.386705336211072	0.36970232216582893	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	4.0	hr	NA	150.886896039743	NA	63.752259120514	13.01337539957953	0.42251687054203774	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	5.0	hr	NA	146.105474781737	NA	77.299631511314	15.77872120899025	0.5290673167914469	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	6.0	hr	NA	95.1036237101079	NA	55.7832723296351	11.386712782526823	0.5865525429364506	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	8.0	hr	NA	38.5234964766032	NA	24.7039976732478	5.042682408863333	0.641270910812872	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	10.0	hr	NA	22.5854134568002	NA	14.3442637740179	2.928010581852764	0.6351118522339476	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	12.0	hr	NA	16.2101729530091	NA	10.3597703785791	2.1146792733265425	0.6390906752574785	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	24.0	hr	NA	7.44425829956435	NA	6.37520402444185	1.3013330721683627	0.856392103537694	NA	NA	NA	NA	NA	ng/ml	NA
+Kim2017	all	NA	24	GLI4,ROS20	concentration	sample mean	NA	glimepiride	plasma	HPLC MS/MS	glimepiride_GLI4_ROS20	48.0	hr	NA	1.06901779577331	NA	1.59381924578506	0.32533699120007714	1.4909192831837912	NA	NA	NA	NA	NA	ng/ml	NA

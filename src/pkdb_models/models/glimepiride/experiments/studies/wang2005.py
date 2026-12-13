@@ -32,6 +32,7 @@ class Wang2005(GlimepirideSimulationExperiment):
     (n=9) and *3/*3 (n=1), single oral dose of 4 mg glimepiride (fasting not
     reported), plasma glimepiride to 48 hr (Fig1, mean +- SD of *1/*1). The
     axis of Fig1 reads ng/L, the values are ng/ml (Cmax 260.3 ug/l, Table I).
+    The *3/*3 subject is an individual (`value`).
     """
 
     info: ClassVar[dict[str, str]] = {"gli": "glimepiride"}
@@ -47,6 +48,11 @@ class Wang2005(GlimepirideSimulationExperiment):
         "group3": "^",
     }
 
+    @staticmethod
+    def yid(group: str) -> str:
+        """The column of the data of a group, the individual has a value."""
+        return "value" if group.endswith("group3") else "mean"
+
     @override
     def datasets(self) -> dict[str, DataSet]:
         dsets = {}
@@ -56,7 +62,7 @@ class Wang2005(GlimepirideSimulationExperiment):
                 label = str(label)
                 dset = DataSet.from_df(df_label, self.ureg)
                 if label.startswith("glimepiride_"):
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                    dset.unit_conversion(self.yid(label), 1 / self.Mr["gli"])
                 dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -86,7 +92,7 @@ class Wang2005(GlimepirideSimulationExperiment):
                     self,
                     dataset=self.to_sid(dataset_label),
                     xid="time",
-                    yid="mean",
+                    yid=self.yid(group),
                     yid_sd="mean_sd" if group == "group1" else None,
                     count="count",
                 ),
@@ -94,7 +100,7 @@ class Wang2005(GlimepirideSimulationExperiment):
                     self,
                     task=self.to_sid(f"task_po_gli4_{group}"),
                     xid="time",
-                    yid="[Cve_gli]",
+                    yid="Carm_gli",
                 ),
                 metadata=PKPDMappingMetaData(
                     tissue=Tissue.PLASMA,
@@ -130,14 +136,14 @@ class Wang2005(GlimepirideSimulationExperiment):
             plot.add_data(
                 task=self.to_sid(f"task_po_gli4_{group}"),
                 xid="time",
-                yid="[Cve_gli]",
+                yid="Carm_gli",
                 label=f"Sim 4mg PO ({genotype})",
                 color=self.cyp2c9_colors[genotype],
             )
             plot.add_data(
                 dataset=self.to_sid(f"glimepiride_{group}"),
                 xid="time",
-                yid="mean",
+                yid=self.yid(group),
                 yid_sd="mean_sd" if group == "group1" else None,
                 count="count",
                 label=f"Data 4mg PO ({genotype})",

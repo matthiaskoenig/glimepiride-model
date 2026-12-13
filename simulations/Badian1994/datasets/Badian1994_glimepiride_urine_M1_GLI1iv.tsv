@@ -1,3 +1,3 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	mean	median	min	max	mean_sd	mean_se	cv	comments	mean_unit	median_unit	count_unit
-Badian1994	all	12.0	GLI1iv	cumulative amount	glimepiride-M1	urine	HPLC	glimepiride_urine-M1_GLI1iv	0.0	hr	0.0								mole	mg	dimensionless
-Badian1994	all	12.0	GLI1iv	cumulative amount	glimepiride-M1	urine	HPLC	glimepiride_urine-M1_GLI1iv	48.0	hr	7.303304251707395e-07				1.1843196083849828e-07				mole	mg	dimensionless
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+Badian1994	all		12	dimensionless	GLI1iv	cumulative amount	sample mean		glimepiride-M1	urine	HPLC	glimepiride_urine-M1_GLI1iv	0.0	hr		mg	0.0			mole		mg					mg		dimensionless		
+Badian1994	all		12	dimensionless	GLI1iv	cumulative amount	sample mean		glimepiride-M1	urine	HPLC	glimepiride_urine-M1_GLI1iv	48.0	hr		mg	7.303304251707395e-07	1.1843196083849828e-07	3.4188362235381103e-08	mole		mg	0.16216216216216217				mg		dimensionless		

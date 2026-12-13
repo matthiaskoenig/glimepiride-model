@@ -1,0 +1,20 @@
+{
+  "study": "Ahmed2016",
+  "collected": "2024-10-18",
+  "dating": "git",
+  "dating_commit": "c1a212236a52a5556d66c1bcf04eb1e81f7cd813",
+  "updated": "2026-10-25",
+  "released": "2024-10-11",
+  "pkdb_id": "PKDB00904",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Ahmed2016_Fig5.tsv": "f228137598fe95645aa123b0d4a3ce9327ea3d89e9ada12a2e758bdd121de501",
+    ".Ahmed2016_Tab4.tsv": "2e41329cd4b0b495e8c6e7f8c8452df253709506ccfe1c6c5ca19ab1c47d1de7",
+    ".Ahmed2016_TabGroups.tsv": "a10e480f59ec83bb745e287b4e594ce302abfe189a1cdbc32ac241e3cb14b853",
+    ".Ahmed2016_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Ahmed2016_TabInterventions.tsv": "c610a9ff48fd87432e467ad1c489f901d3bb067e1a340b87735b2d7f3e1b50f0"
+  },
+  "versions": {}
+}

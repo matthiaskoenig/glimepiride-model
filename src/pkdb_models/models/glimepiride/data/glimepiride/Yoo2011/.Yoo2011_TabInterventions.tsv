@@ -1,2 +1,3 @@
-study	name	time	time_end	time_unit	route	application	measurement_type	form	substance	value	unit	comments
-Yoo2011	GLI2	0	NA	hr	oral	single dose	dosing	tablet	glimepiride	2	mg	NA
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Yoo2011	FASTED	0.0	NA	hr	NA	NA	NA	NA	fasting	NA	NA	NA	NA	Dose after an overnight fast.
+Yoo2011	GLI2	0.0	NA	hr	NA	NA	oral	single dose	dosing	tablet	glimepiride	2.0	mg	NA

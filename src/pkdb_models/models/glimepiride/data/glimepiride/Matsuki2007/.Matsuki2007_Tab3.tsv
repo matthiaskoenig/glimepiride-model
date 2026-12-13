@@ -1,13 +1,9 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	value	mean	median	sd	se	unit	comments
-Matsuki2007	all	8.0	GLI2	bmi	NA	NA	NA	NA	NA	NA	23.0	NA	NA	1.0	kg/m^2	parameters of last day
-Matsuki2007	all	8.0	GLI2	concentration	glucose	plasma	LC MS/MS	NA	NA	NA	199.8	NA	NA	17.2	mg/dl	24hr mean; parameters of last day
-Matsuki2007	all	8.0	GLI2	auc_end	glucose	plasma	LC MS/MS	NA	NA	NA	4775.0	NA	NA	400.0	mg*hr/dl	parameters of last day
-Matsuki2007	all	8.0	GLI2	hba1c	NA	plasma	LC MS/MS	NA	NA	NA	6.9	NA	NA	0.2	percent	parameters of last day
-Matsuki2007	all	8.0	GLI2	concentration	insulin	plasma	LC MS/MS	NA	NA	NA	226.9	NA	NA	25.9	µIU/ml	sum of responce;  parameters of last day
-Matsuki2007	all	8.0	GLI2	concentration	c-peptide	plasma	LC MS/MS	NA	NA	NA	54.9	NA	NA	2.1	ng/ml	sum of responce;  parameters of last day
-Matsuki2007	all	8.0	GLI1	bmi	NA	NA	NA	NA	NA	NA	22.9	NA	NA	1.0	kg/m^2	parameters of last day
-Matsuki2007	all	8.0	GLI1	concentration	glucose	plasma	LC MS/MS	NA	NA	NA	195.3	NA	NA	15.0	mg/dl	24hr mean; parameters of last day
-Matsuki2007	all	8.0	GLI1	auc_end	glucose	plasma	LC MS/MS	NA	NA	NA	4101.0	NA	NA	269.0	mg*hr/dl	parameters of last day
-Matsuki2007	all	8.0	GLI1	hba1c	NA	plasma	LC MS/MS	NA	NA	NA	7.1	NA	NA	0.1	percent	parameters of last day
-Matsuki2007	all	8.0	GLI1	concentration	insulin	plasma	LC MS/MS	NA	NA	NA	200.1	NA	NA	23.4	µIU/ml	sum of responce;  parameters of last day
-Matsuki2007	all	8.0	GLI1	concentration	c-peptide	plasma	LC MS/MS	NA	NA	NA	51.8	NA	NA	2.4	ng/ml	sum of responce;  parameters of last day
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Matsuki2007	all	NA	8	GLI1	auc_end	sample mean	NA	glucose	plasma	NR	auc_end_glucose_plasma_GLI1_all	24.0	hr	NA	4101.0	NA	760.8468965567251	269.0	0.1855271632666972	NA	NA	NA	NA	NA	mg/dl*hr	Plasma glucose AUC over 24 hr at the last day of the crossover period.
+Matsuki2007	all	NA	8	GLI1	bmi	sample mean	NA	NA	NA	NA	bmi_GLI1_all	NA	NA	NA	22.9	NA	2.8284271247461903	1.0	0.1235121015173009	NA	NA	NA	NA	NA	kg/m^2	At the last day of the crossover period.
+Matsuki2007	all	NA	8	GLI1	caverage	sample mean	NA	glucose	plasma	NR	caverage_glucose_plasma_GLI1_all	24.0	hr	NA	195.3	NA	42.42640687119285	15.0	0.21723710635531412	NA	NA	NA	NA	NA	mg/dl	24-hr mean plasma glucose at the last day of the crossover period.
+Matsuki2007	all	NA	8	GLI1	hba1c	sample mean	NA	NA	blood	NR	hba1c_blood_GLI1_all	NA	NA	NA	7.1	NA	0.28284271247461906	0.1	0.0398370017569886	NA	NA	NA	NA	NA	percent	At the last day of the crossover period.
+Matsuki2007	all	NA	8	GLI2	auc_end	sample mean	NA	glucose	plasma	NR	auc_end_glucose_plasma_GLI2_all	24.0	hr	NA	4775.0	NA	1131.370849898476	400.0	0.23693630364365992	NA	NA	NA	NA	NA	mg/dl*hr	Plasma glucose AUC over 24 hr at the last day of the crossover period.
+Matsuki2007	all	NA	8	GLI2	bmi	sample mean	NA	NA	NA	NA	bmi_GLI2_all	NA	NA	NA	23.0	NA	2.8284271247461903	1.0	0.12297509238026914	NA	NA	NA	NA	NA	kg/m^2	At the last day of the crossover period.
+Matsuki2007	all	NA	8	GLI2	caverage	sample mean	NA	glucose	plasma	NR	caverage_glucose_plasma_GLI2_all	24.0	hr	NA	199.8	NA	48.64894654563447	17.2	0.24348822094912148	NA	NA	NA	NA	NA	mg/dl	24-hr mean plasma glucose at the last day of the crossover period.
+Matsuki2007	all	NA	8	GLI2	hba1c	sample mean	NA	NA	blood	NR	hba1c_blood_GLI2_all	NA	NA	NA	6.9	NA	0.5656854249492381	0.2	0.08198339492017943	NA	NA	NA	NA	NA	percent	At the last day of the crossover period.

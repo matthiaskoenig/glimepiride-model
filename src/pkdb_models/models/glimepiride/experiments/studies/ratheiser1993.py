@@ -44,14 +44,20 @@ class Ratheiser1993(GlimepirideSimulationExperiment):
     @override
     def datasets(self) -> dict[str, DataSet]:
         dsets = {}
-        for fig_id in ["Fig1", "Tab1B"]:
+        # Fig1: the digitized means of 0.5 to 1.25 mg, TabText1: the values of
+        # the text of 0.25 and 1.5 mg, Tab1: the urinary recovery
+        for fig_id in ["Fig1", "TabText1", "Tab1"]:
             df = self.load_dataframe(fig_id)
             for label, df_label in df.groupby("label"):
                 label = str(label)
+                if fig_id == "Tab1" and not label.startswith(
+                    "glimepiride-M1+glimepiride-M2_urine_"
+                ):
+                    continue  # the pharmacokinetic parameters
                 dset = DataSet.from_df(df_label, self.ureg)
                 # unit conversion
                 if label.startswith("glimepiride_"):
-                    dset.unit_conversion("mean", 1 / self.Mr.gli)
+                    dset.unit_conversion("mean", 1 / self.Mr["gli"])
                 dsets[self.to_sid(label)] = dset
         return dsets
 
@@ -102,7 +108,7 @@ class Ratheiser1993(GlimepirideSimulationExperiment):
                     self,
                     task=self.to_sid(f"task_iv_gli_{dose}"),
                     xid="time",
-                    yid="[Cve_gli]",
+                    yid="Carm_gli",
                 ),
                 metadata=self.metadata(Tissue.SERUM),
             )
@@ -125,7 +131,7 @@ class Ratheiser1993(GlimepirideSimulationExperiment):
                     self,
                     task=self.to_sid(f"task_iv_gli_{dose}"),
                     xid="time",
-                    yid="Aurine_m1_m2",
+                    yid="Aurine_gli_m1_m2",
                 ),
                 metadata=self.metadata(Tissue.URINE),
             )
@@ -136,7 +142,7 @@ class Ratheiser1993(GlimepirideSimulationExperiment):
     def figures(self) -> dict[str, Figure]:
         fig = Figure(
             experiment=self,
-            sid="Fig1_Tab1B",
+            sid="Fig1_Tab1",
             num_rows=1,
             num_cols=2,
             name=f"{self.__class__.__name__} (Healthy)",
@@ -156,7 +162,7 @@ class Ratheiser1993(GlimepirideSimulationExperiment):
             plots[0].add_data(
                 task=self.to_sid(f"task_iv_gli_{dose}"),
                 xid="time",
-                yid="[Cve_gli]",
+                yid="Carm_gli",
                 label=f"Sim {dose} mg IV",
                 color=self.dose_colors[dose],
             )
@@ -175,7 +181,7 @@ class Ratheiser1993(GlimepirideSimulationExperiment):
             plots[1].add_data(
                 task=self.to_sid(f"task_iv_gli_{dose}"),
                 xid="time",
-                yid="Aurine_m1_m2",
+                yid="Aurine_gli_m1_m2",
                 label=f"Sim {dose} mg IV",
                 color=self.dose_colors[dose],
             )

@@ -1,9 +1,17 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-Cho2011	NA	all	46.0	GLI2	auc_end	glimepiride	plasma	HPLC	12.0	hr	827.9	NA	NA	NA	338.438266157951	49.9	NA	ng*hr/ml	NA
-Cho2011	NA	all	46.0	GLI2	cmax	glimepiride	plasma	HPLC	NA	NA	188.3	NA	NA	NA	64.4321348396901	9.5	NA	ng/ml	NA
-Cho2011	NA	all	46.0	GLI2	tmax	glimepiride	plasma	HPLC	NA	NA	2.6	NA	NA	NA	0.678232998312527	0.1	NA	hr	NA
-Cho2011	NA	all	46.0	GLI2	thalf	glimepiride	plasma	HPLC	NA	NA	6.1	NA	NA	NA	2.03469899493758	0.3	NA	hr	NA
-Cho2011	NA	CYP2C9_*1*1	44.0	GLI2	auc_end	glimepiride	plasma	HPLC	12.0	hr	806.1	NA	NA	NA	324.365904496758	48.9	NA	ng*hr/ml	NA
-Cho2011	NA	CYP2C9_*1*1	44.0	GLI2	cmax	glimepiride	plasma	HPLC	NA	NA	184.6	NA	NA	NA	60.3625711844683	9.1	NA	ng/ml	NA
-Cho2011	NA	CYP2C9_*1*1	44.0	GLI2	tmax	glimepiride	plasma	HPLC	NA	NA	2.5	NA	NA	NA	0.66332495807108	0.1	NA	hr	NA
-Cho2011	NA	CYP2C9_*1*1	44.0	GLI2	thalf	glimepiride	plasma	HPLC	NA	NA	6.2	NA	NA	NA	2.65329983228432	0.4	NA	hr	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Cho2011	all	NA	46	GLI2	auc_end	sample mean	NA	glimepiride	plasma	HPLC	auc_end_glimepiride_plasma_GLI2_all	12.0	hr	NA	827.9	NA	338.438266157951	49.9	0.40879123826301605	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Cho2011	all	NA	46	GLI2	cmax	sample mean	NA	glimepiride	plasma	HPLC	cmax_glimepiride_plasma_GLI2_all	NA	NA	NA	188.3	NA	64.4321348396901	9.5	0.34217809261651666	NA	NA	NA	NA	NA	ng/ml	NA
+Cho2011	all	NA	46	GLI2	thalf	sample mean	NA	glimepiride	plasma	HPLC	thalf_glimepiride_plasma_GLI2_all	NA	NA	NA	6.1	NA	2.03469899493758	0.3	0.3335572122848492	NA	NA	NA	NA	NA	hr	NA
+Cho2011	all	NA	46	GLI2	tmax	sample mean	NA	glimepiride	plasma	HPLC	tmax_glimepiride_plasma_GLI2_all	NA	NA	NA	2.6	NA	0.678232998312527	0.1	0.2608588455048181	NA	NA	NA	NA	NA	hr	NA
+Cho2011	CYP2C9_*1*1	NA	44	GLI2	auc_end	sample mean	NA	glimepiride	plasma	HPLC	auc_end_glimepiride_plasma_GLI2_CYP2C9_1_1	12.0	hr	NA	806.1	NA	324.365904496758	48.9	0.4023891632511574	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Cho2011	CYP2C9_*1*1	NA	44	GLI2	cmax	sample mean	NA	glimepiride	plasma	HPLC	cmax_glimepiride_plasma_GLI2_CYP2C9_1_1	NA	NA	NA	184.6	NA	60.3625711844683	9.1	0.3269911765139128	NA	NA	NA	NA	NA	ng/ml	NA
+Cho2011	CYP2C9_*1*1	NA	44	GLI2	thalf	sample mean	NA	glimepiride	plasma	HPLC	thalf_glimepiride_plasma_GLI2_CYP2C9_1_1	NA	NA	NA	6.2	NA	2.65329983228432	0.4	0.4279515858523097	NA	NA	NA	NA	NA	hr	NA
+Cho2011	CYP2C9_*1*1	NA	44	GLI2	tmax	sample mean	NA	glimepiride	plasma	HPLC	tmax_glimepiride_plasma_GLI2_CYP2C9_1_1	NA	NA	NA	2.5	NA	0.66332495807108	0.1	0.26532998322843204	NA	NA	NA	NA	NA	hr	NA
+Cho2011	all	CYP2C9_S1	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC	auc_end_glimepiride_plasma_GLI2_CYP2C9_S1	12.0	hr	1055.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Cho2011	all	CYP2C9_S1	1	GLI2	cmax	NA	NA	glimepiride	plasma	HPLC	cmax_glimepiride_plasma_GLI2_CYP2C9_S1	NA	NA	186.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Cho2011	all	CYP2C9_S1	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC	thalf_glimepiride_plasma_GLI2_CYP2C9_S1	NA	NA	5.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Cho2011	all	CYP2C9_S1	1	GLI2	tmax	NA	NA	glimepiride	plasma	HPLC	tmax_glimepiride_plasma_GLI2_CYP2C9_S1	NA	NA	4.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Cho2011	all	CYP2C9_S2	1	GLI2	auc_end	NA	NA	glimepiride	plasma	HPLC	auc_end_glimepiride_plasma_GLI2_CYP2C9_S2	12.0	hr	1564.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Cho2011	all	CYP2C9_S2	1	GLI2	cmax	NA	NA	glimepiride	plasma	HPLC	cmax_glimepiride_plasma_GLI2_CYP2C9_S2	NA	NA	355.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Cho2011	all	CYP2C9_S2	1	GLI2	thalf	NA	NA	glimepiride	plasma	HPLC	thalf_glimepiride_plasma_GLI2_CYP2C9_S2	NA	NA	5.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Cho2011	all	CYP2C9_S2	1	GLI2	tmax	NA	NA	glimepiride	plasma	HPLC	tmax_glimepiride_plasma_GLI2_CYP2C9_S2	NA	NA	2.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA

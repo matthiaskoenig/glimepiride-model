@@ -1,4 +1,4 @@
-study	name	time	time_end	time_unit	route	application	measurement_type	form	substance	value	unit	comments
-FDA1995	GLI1po	0	NA	hr	oral	single dose	dosing	tablet	glimepiride	1.0	mg	14C-Glimepiride
-FDA1995	GLI1iv	0	1.0	min	iv	constant infusion	dosing	solution	glimepiride	1.0	mg	14C-Glimepiride
-FDA1995	GLI1.5iv	0	1.0	min	iv	constant infusion	dosing	solution	glimepiride	1.5	mg	NA
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+FDA1995	GLI1iv	0.0	1.0	min	NA	NA	iv	constant infusion	dosing	solution	glimepiride	1.0	mg	NA
+FDA1995	GLI1po	0.0	NA	hr	NA	NA	oral	single dose	dosing	tablet	glimepiride	1.0	mg	NA
+FDA1995	M1_1.5iv	0.0	1.0	min	NA	NA	iv	constant infusion	dosing	solution	glimepiride-M1	1.5	mg	Study No. M1/1/A/102: single dose of 1.5 mg of M1 given IV

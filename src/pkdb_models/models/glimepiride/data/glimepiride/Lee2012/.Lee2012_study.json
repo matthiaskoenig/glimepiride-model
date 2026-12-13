@@ -1,0 +1,22 @@
+{
+  "study": "Lee2012",
+  "collected": "2024-10-18",
+  "dating": "git",
+  "dating_commit": "c1a212236a52a5556d66c1bcf04eb1e81f7cd813",
+  "updated": "2026-10-25",
+  "released": "2024-12-06",
+  "pkdb_id": "PKDB00948",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Lee2012_Fig2.tsv": "933c9956b092dbdd5945c0eae024e847719350a800064933472264ba222f1192",
+    ".Lee2012_Tab3.tsv": "81e48c7a96c0ad674981971b8515f3da1e9237a1540b4e6de92baa3542548042",
+    ".Lee2012_Tab4.tsv": "f7837ce3f3d8b9acdb1df856c704c062420fcc1ade3b69174fe0ffe1e56e3f92",
+    ".Lee2012_TabGroups.tsv": "dc3191d1cdbe6948c7a5f30f7a3c2e7f182f32784722da8d25446edb42f3ed41",
+    ".Lee2012_TabIndividuals.tsv": "e046235b50e038867bd093b0e0692163b6c77fa98295f3676c923f9fe18dc988",
+    ".Lee2012_TabInterventions.tsv": "7d3353d66187b96f8b4d9421bccf20c06a67e97363c22550cfb4259d89702c3c",
+    ".Lee2012_TabText2.tsv": "812a420beb6adeb9bc9e12a3784dd77ec6450ec581ecb5a4194a8ab8a58f80cf"
+  },
+  "versions": {}
+}

@@ -1,7 +1,7 @@
-study	group	count	intervention	measurement_type	substance	tissue	method	time	time_unit	mean	median	min	max	sd	se	cv	unit	comments
-Badian1996	all	12.0	GLIM1	cmax	c-peptide	serum	RIA	NA	NA	2.2	NA	NA	NA	0.3	0.08660254037844387	NA	µg/l	NA
-Badian1996	all	12.0	GLIM1	tmax	c-peptide	serum	RIA	NA	NA	0.8	NA	NA	NA	0.6	0.17320508075688773	NA	hr	NA
-Badian1996	all	12.0	GLIM1	caverage	c-peptide	serum	RIA	NA	NA	1.8	NA	NA	NA	0.2	0.05773502691896258	NA	µg/l	average serum concentration of glucose over the first four hours
-Badian1996	all	12.0	PLA	cmax	c-peptide	serum	RIA	NA	NA	2.0	NA	NA	NA	0.2	0.05773502691896258	NA	µg/l	NA
-Badian1996	all	12.0	PLA	tmax	c-peptide	serum	RIA	NA	NA	0.4	NA	NA	NA	0.5	0.14433756729740646	NA	hr	NA
-Badian1996	all	12.0	PLA	caverage	c-peptide	serum	RIA	NA	NA	1.7	NA	NA	NA	0.2	0.05773502691896258	NA	µg/l	average serum concentration of glucose over the first four hours
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Badian1996	all	NA	12	GLIM1	caverage	sample mean	NA	c-peptide	serum	RIA	caverage_c_peptide_serum_GLIM1_all	NA	NA	NA	1.8	NA	0.2	0.05773502691896258	0.11111111111111112	NA	NA	NA	NA	NA	µg/l	NA
+Badian1996	all	NA	12	GLIM1	cmax	sample mean	NA	c-peptide	serum	RIA	cmax_c_peptide_serum_GLIM1_all	NA	NA	NA	2.2	NA	0.3	0.08660254037844387	0.13636363636363635	NA	NA	NA	NA	NA	µg/l	NA
+Badian1996	all	NA	12	GLIM1	tmax	sample mean	NA	c-peptide	serum	RIA	tmax_c_peptide_serum_GLIM1_all	NA	NA	NA	0.8	NA	0.6	0.17320508075688773	0.7499999999999999	NA	NA	NA	NA	NA	hr	NA
+Badian1996	all	NA	12	PLA	caverage	sample mean	NA	c-peptide	serum	RIA	caverage_c_peptide_serum_PLA_all	NA	NA	NA	1.7	NA	0.2	0.05773502691896258	0.11764705882352942	NA	NA	NA	NA	NA	µg/l	NA
+Badian1996	all	NA	12	PLA	cmax	sample mean	NA	c-peptide	serum	RIA	cmax_c_peptide_serum_PLA_all	NA	NA	NA	2.0	NA	0.2	0.05773502691896258	0.1	NA	NA	NA	NA	NA	µg/l	NA
+Badian1996	all	NA	12	PLA	tmax	sample mean	NA	c-peptide	serum	RIA	tmax_c_peptide_serum_PLA_all	NA	NA	NA	0.4	NA	0.5	0.14433756729740646	1.25	NA	NA	NA	NA	NA	hr	NA

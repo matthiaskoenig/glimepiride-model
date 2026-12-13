@@ -1,40 +1,40 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	0.5	hr	NA	74.7297952011052	137.579626135958	62.8498309348528	NA	ng/ml	NA
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	1.0	hr	NA	155.873035284197	NA	NA	NA	ng/ml	error bar not assignable (cap of 2 h)
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	2.0	hr	NA	217.44493984776	275.270097154873	57.825157307113	NA	ng/ml	NA
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	3.0	hr	NA	205.708866932149	271.478071804727	65.769204872578	NA	ng/ml	NA
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	4.0	hr	NA	143.425513718348	202.875092954449	59.449579236101	NA	ng/ml	NA
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	6.0	hr	NA	72.6851654152068	108.678689907168	35.9935244919612	NA	ng/ml	NA
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	8.0	hr	NA	36.3279483925498	52.8313215323674	16.5033731398176	NA	ng/ml	NA
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	10.0	hr	NA	29.0974829034902	38.9369066353756	9.8394237318854	NA	ng/ml	NA
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	12.0	hr	NA	20.570877985372	35.3339823075741	14.7631043222021	NA	ng/ml	NA
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	16.0	hr	NA	12.3129205765625	20.8582134975065	8.545292920944	NA	ng/ml	NA
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	24.0	hr	NA	7.6832005360045	11.6483674004512	3.9651668644467	NA	ng/ml	NA
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	36.0	hr	NA	4.00321827746036	6.97225576615477	2.96903748869441	NA	ng/ml	NA
-Wang2005	NA	group1	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group1	48.0	hr	NA	2.75269864106265	4.29071946480093	1.53802082373828	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	0.5	hr	NA	75.7736263876535	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	1.0	hr	NA	123.129257887356	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	2.0	hr	NA	184.102696290033	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	3.0	hr	NA	229.850577520276	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	4.0	hr	NA	167.067343199542	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	6.0	hr	NA	85.8489405100029	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	8.0	hr	NA	55.8454465478753	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	10.0	hr	NA	42.3161379345088	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	12.0	hr	NA	35.8275299290863	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	16.0	hr	NA	21.7444985870983	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	24.0	hr	NA	13.9501289256406	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	36.0	hr	NA	10.5705163354125	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group2	9.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group2	48.0	hr	NA	6.23994444168981	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	0.5	hr	NA	123.129257887356	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	1.0	hr	NA	220.482086502914	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	2.0	hr	NA	389.368983942019	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	3.0	hr	NA	264.050349698218	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	4.0	hr	NA	94.6026980428898	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	6.0	hr	NA	36.3279483925498	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	8.0	hr	NA	35.8275299290863	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	10.0	hr	NA	24.6357770456108	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	12.0	hr	NA	24.2964031287086	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	16.0	hr	NA	18.1566599851977	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	24.0	hr	NA	15.8050214215341	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	36.0	hr	NA	11.6483674004512	NA	NA	NA	ng/ml	NA
-Wang2005	NA	group3	1.0	GLI4	concentration	glimepiride	plasma	HPLC	glimepiride_group3	48.0	hr	NA	8.46662794518369	NA	NA	NA	ng/ml	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	0.5	hr	NA	74.7297952011052	NA	62.84983093485279	20.94994364495093	0.8410277422240718	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	1.0	hr	NA	155.873035284197	NA	119.397061870676	39.79902062355867	0.7659892017434842	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	2.0	hr	NA	217.44493984776	NA	57.82515730711299	19.27505243570433	0.2659301124578856	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	3.0	hr	NA	205.708866932149	NA	65.769204872578	21.923068290859334	0.31971983441176266	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	4.0	hr	NA	143.425513718348	NA	59.449579236101016	19.81652641203367	0.41449793481545544	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	6.0	hr	NA	72.6851654152068	NA	35.99352449196121	11.997841497320403	0.4951976691027911	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	8.0	hr	NA	36.3279483925498	NA	16.503373139817597	5.501124379939199	0.45428860891032696	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	10.0	hr	NA	29.0974829034902	NA	9.8394237318854	3.2798079106284668	0.3381537765490078	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	12.0	hr	NA	20.570877985372	NA	14.763104322202096	4.9210347740673654	0.7176701127049694	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	16.0	hr	NA	12.3129205765625	NA	8.545292920944002	2.8484309736480005	0.6940102364673632	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	24.0	hr	NA	7.6832005360045	NA	3.9651668644467	1.3217222881489	0.5160826983319518	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	36.0	hr	NA	4.00321827746036	NA	2.9690374886944104	0.9896791628981368	0.741662653123668	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group1	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group1	48.0	hr	NA	2.75269864106265	NA	1.5380208237382802	0.5126736079127601	0.5587320024049358	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	0.5	hr	NA	75.7736263876535	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	1.0	hr	NA	123.129257887356	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	2.0	hr	NA	184.102696290033	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	3.0	hr	NA	229.850577520276	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	4.0	hr	NA	167.067343199542	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	6.0	hr	NA	85.8489405100029	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	8.0	hr	NA	55.8454465478753	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	10.0	hr	NA	42.3161379345088	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	12.0	hr	NA	35.8275299290863	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	16.0	hr	NA	21.7444985870983	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	24.0	hr	NA	13.9501289256406	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	36.0	hr	NA	10.5705163354125	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	group2	NA	9	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC	glimepiride_group2	48.0	hr	NA	6.23994444168981	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	0.5	hr	123.129257887356	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	1.0	hr	220.482086502914	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	2.0	hr	389.368983942019	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	3.0	hr	264.050349698218	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	4.0	hr	94.6026980428898	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	6.0	hr	36.3279483925498	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	8.0	hr	35.8275299290863	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	10.0	hr	24.6357770456108	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	12.0	hr	24.2964031287086	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	16.0	hr	18.1566599851977	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	24.0	hr	15.8050214215341	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	36.0	hr	11.6483674004512	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Wang2005	all	group3	1	GLI4	concentration	NA	NA	glimepiride	plasma	HPLC	glimepiride_group3	48.0	hr	8.46662794518369	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA

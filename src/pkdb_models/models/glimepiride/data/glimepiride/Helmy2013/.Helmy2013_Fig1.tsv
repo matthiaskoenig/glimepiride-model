@@ -1,76 +1,76 @@
-study	individual	group	count	intervention	measurement_type	substance	tissue	method	label	time	time_unit	value	mean	mean_pm	sd	se	unit	comments
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	0.0	hr	NA	0.0	NA	NA	NA	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	0.25	hr	NA	8.14	12.21	4.07	0.8307852710939614	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	0.5	hr	NA	21.17	27.69	6.52	1.3308894269121934	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	0.75	hr	NA	34.2	62.7	28.5	5.817538139110049	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	1.0	hr	NA	45.6	83.06	37.46	7.646490480388155	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	1.5	hr	NA	61.07	90.39	29.32	5.984919938200233	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	2.0	hr	NA	61.89	91.21	29.319999999999993	5.984919938200231	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	2.5	hr	NA	71.66	96.09	24.430000000000007	4.986752868016088	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	3.0	hr	NA	65.96	89.58	23.620000000000005	4.821412310378223	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	4.0	hr	NA	52.93	75.73	22.800000000000004	4.65403051128804	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	6.0	hr	NA	35.02	55.37	20.349999999999994	4.153926355469806	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	8.0	hr	NA	21.17	35.02	13.850000000000001	2.827119411462252	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	10.0	hr	NA	12.21	18.73	6.52	1.3308894269121934	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	12.0	hr	NA	9.77	18.73	8.96	1.8289523412781066	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI1	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	24.0	hr	NA	4.07	7.33	3.26	0.6654447134560967	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	0.0	hr	NA	0.0	NA	NA	NA	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	0.25	hr	NA	25.24	36.64	11.400000000000002	2.32701525564402	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	0.5	hr	NA	50.49	65.96	15.469999999999992	3.157800526737979	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	0.75	hr	NA	79.8	90.39	10.590000000000003	2.1616746980061556	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	1.0	hr	NA	99.35	133.55	34.20000000000002	6.981045766932062	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	1.5	hr	NA	133.55	152.28	18.72999999999999	3.8232452401940753	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	2.0	hr	NA	137.62	167.75	30.129999999999995	6.150260495838096	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	2.5	hr	NA	155.54	173.45	17.909999999999997	3.655863441103893	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	3.0	hr	NA	149.02	180.78	31.75999999999999	6.482982852566144	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	4.0	hr	NA	120.52	144.14	23.61999999999999	4.8214123103782205	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	6.0	hr	NA	78.99	102.61	23.620000000000005	4.821412310378223	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	8.0	hr	NA	46.42	65.96	19.539999999999992	3.9885857978319406	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	10.0	hr	NA	30.13	39.09	8.960000000000004	1.8289523412781075	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	12.0	hr	NA	26.06	33.39	7.330000000000002	1.4962299845500584	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI2	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	24.0	hr	NA	8.96	12.21	3.25	0.6634034720037775	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	0.0	hr	NA	0.0	NA	NA	NA	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	0.25	hr	NA	6.51466	17.92	11.405340000000002	2.3281052785795584	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	0.5	hr	NA	14.65798	39.09	24.43202	4.987165198789456	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	0.75	hr	NA	28.50163	78.99	50.488369999999996	10.305895370403494	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	1.0	hr	NA	56.18893	96.09	39.901070000000004	8.144771807589468	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	1.5	hr	NA	95.27687	113.19	17.913129999999995	3.6565023496784685	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	2.0	hr	NA	166.93811	210.91	43.97189	8.975724460482517	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	2.5	hr	NA	201.9544	234.53	32.57560000000001	6.64946650541731	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	3.0	hr	NA	217.42671	250.81	33.38328999999999	6.814335536279685	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	4.0	hr	NA	210.09772	225.57	15.472279999999984	3.1582659297891063	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	6.0	hr	NA	139.25081	168.57	29.319189999999992	5.984754597642593	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	8.0	hr	NA	95.27687	108.31	13.03313	2.660376520946644	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	10.0	hr	NA	69.21824	84.69	15.471760000000003	3.1581597852335896	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	12.0	hr	NA	51.30293	59.45	8.14707	1.6630136998947123	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI3	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	24.0	hr	NA	16.28	22.8	6.52	1.3308894269121934	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	0.0	hr	NA	0.0	NA	NA	NA	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	0.25	hr	NA	10.58632	28.5	17.91368	3.656614617958347	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	0.5	hr	NA	24.42997	65.96	41.53003	8.477281875206472	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	0.75	hr	NA	40.71661	84.69	43.973389999999995	8.976030646700364	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	1.0	hr	NA	74.10423	118.89	44.78577	9.141857019803881	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	1.5	hr	NA	126.2215	153.09	26.868499999999997	5.484509596164152	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	2.0	hr	NA	215.79805	245.93	30.131950000000018	6.150658537921303	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	2.5	hr	NA	254.07166	280.94	26.86833999999999	5.484476936300913	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	3.0	hr	NA	280.94463	304.56	23.615369999999984	4.820467215585795	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	4.0	hr	NA	267.10098	290.72	23.619020000000035	4.821212268715902	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	6.0	hr	NA	175.89577	195.44	19.54423	3.989449242966273	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	8.0	hr	NA	118.89251	132.74	13.847490000000008	2.826607059857721	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	10.0	hr	NA	89.57655	95.28	5.703450000000004	1.1642118561230606	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	12.0	hr	NA	65.14658	71.66	6.513419999999996	1.3295462900365667	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI4	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	24.0	hr	NA	22.8	26.06	3.259999999999998	0.6654447134560963	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	0.0	hr	NA	0.0	NA	NA	NA	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	0.25	hr	NA	29.32	37.46	8.14	1.6615705421879228	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	0.5	hr	NA	54.56	69.22	14.659999999999997	2.9924599691001155	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	0.75	hr	NA	83.06	95.28	12.219999999999999	2.494397054734203	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	1.0	hr	NA	118.08	136.81	18.730000000000004	3.8232452401940784	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	1.5	hr	NA	206.03	229.64	23.609999999999985	4.8193710689259	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	2.0	hr	NA	285.83	309.45	23.620000000000005	4.821412310378223	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	2.5	hr	NA	324.92	347.72	22.80000000000001	4.654030511288041	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	3.0	hr	NA	368.08	393.32	25.24000000000001	5.152093425653954	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	4.0	hr	NA	415.31	447.07	31.75999999999999	6.482982852566144	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	6.0	hr	NA	303.75	329.8	26.05000000000001	5.317433983291819	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	8.0	hr	NA	216.61	238.6	21.98999999999998	4.48868995365017	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	10.0	hr	NA	139.25	152.28	13.030000000000001	2.659737612372068	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	12.0	hr	NA	105.05	119.71	14.659999999999997	2.9924599691001155	ng/ml	NA
-Helmy2013	NA	all	24.0	GLI6	concentration	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	24.0	hr	NA	35.02	40.72	5.699999999999996	1.163507627822009	ng/ml	NA
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	0.25	hr	NA	8.14	NA	4.07	0.8307852710939614	0.5	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	0.5	hr	NA	21.17	NA	6.52	1.3308894269121934	0.30798299480396785	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	0.75	hr	NA	34.2	NA	28.5	5.817538139110049	0.8333333333333333	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	1.0	hr	NA	45.6	NA	37.46	7.646490480388155	0.8214912280701754	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	1.5	hr	NA	61.07	NA	29.32	5.984919938200233	0.4801047977730473	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	2.0	hr	NA	61.89	NA	29.319999999999993	5.984919938200231	0.4737437388915817	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	2.5	hr	NA	71.66	NA	24.430000000000007	4.986752868016088	0.34091543399386	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	3.0	hr	NA	65.96	NA	23.620000000000005	4.821412310378223	0.3580958156458461	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	4.0	hr	NA	52.93	NA	22.800000000000004	4.65403051128804	0.43075760438314764	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	6.0	hr	NA	35.02	NA	20.349999999999994	4.153926355469806	0.5810965162764132	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	8.0	hr	NA	21.17	NA	13.850000000000001	2.827119411462252	0.6542276806802079	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	10.0	hr	NA	12.21	NA	6.52	1.3308894269121934	0.533988533988534	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	12.0	hr	NA	9.77	NA	8.96	1.8289523412781066	0.9170931422722621	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI1	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI1	24.0	hr	NA	4.07	NA	3.26	0.6654447134560967	0.8009828009828008	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	0.25	hr	NA	25.24	NA	11.400000000000002	2.32701525564402	0.45166402535657696	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	0.5	hr	NA	50.49	NA	15.469999999999992	3.157800526737979	0.3063973063973062	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	0.75	hr	NA	79.8	NA	10.590000000000003	2.1616746980061556	0.13270676691729327	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	1.0	hr	NA	99.35	NA	34.20000000000002	6.981045766932062	0.34423754403623574	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	1.5	hr	NA	133.55	NA	18.72999999999999	3.8232452401940753	0.1402470984649943	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	2.0	hr	NA	137.62	NA	30.129999999999995	6.150260495838096	0.21893620113355614	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	2.5	hr	NA	155.54	NA	17.909999999999997	3.655863441103893	0.11514722900861513	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	3.0	hr	NA	149.02	NA	31.75999999999999	6.482982852566144	0.2131257549322238	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	4.0	hr	NA	120.52	NA	23.61999999999999	4.8214123103782205	0.1959840690341851	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	6.0	hr	NA	78.99	NA	23.620000000000005	4.821412310378223	0.29902519306241304	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	8.0	hr	NA	46.42	NA	19.539999999999992	3.9885857978319406	0.4209392503231364	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	10.0	hr	NA	30.13	NA	8.960000000000004	1.8289523412781075	0.29737802854298057	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	12.0	hr	NA	26.06	NA	7.330000000000002	1.4962299845500584	0.28127398311588653	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI2	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI2	24.0	hr	NA	8.96	NA	3.25	0.6634034720037775	0.36272321428571425	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	0.25	hr	NA	6.51466	NA	11.405340000000002	2.3281052785795584	1.7507191472770647	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	0.5	hr	NA	14.65798	NA	24.43202	4.987165198789456	1.6668067496339878	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	0.75	hr	NA	28.50163	NA	50.488369999999996	10.305895370403494	1.771420441567728	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	1.0	hr	NA	56.18893	NA	39.901070000000004	8.144771807589468	0.7101233285631174	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	1.5	hr	NA	95.27687	NA	17.913129999999995	3.6565023496784685	0.18801131901163415	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	2.0	hr	NA	166.93811	NA	43.97189	8.975724460482517	0.2634023471333179	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	2.5	hr	NA	201.9544	NA	32.57560000000001	6.64946650541731	0.1613017592090096	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	3.0	hr	NA	217.42671	NA	33.38328999999999	6.814335536279685	0.15353812785926801	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	4.0	hr	NA	210.09772	NA	15.472279999999984	3.1582659297891063	0.07364325514812813	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	6.0	hr	NA	139.25081	NA	29.319189999999992	5.984754597642593	0.2105495113457508	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	8.0	hr	NA	95.27687	NA	13.03313	2.660376520946644	0.13679217211900432	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	10.0	hr	NA	69.21824	NA	15.471760000000003	3.1581597852335896	0.22352143018949924	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	12.0	hr	NA	51.30293	NA	8.14707	1.6630136998947123	0.15880321065483002	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI3	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI3	24.0	hr	NA	16.28	NA	6.52	1.3308894269121934	0.4004914004914004	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	0.25	hr	NA	10.58632	NA	17.91368	3.656614617958347	1.6921536473486536	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	0.5	hr	NA	24.42997	NA	41.53003	8.477281875206472	1.699962382270629	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	0.75	hr	NA	40.71661	NA	43.973389999999995	8.976030646700364	1.0799865214712125	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	1.0	hr	NA	74.10423	NA	44.78577	9.141857019803881	0.6043618562665046	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	1.5	hr	NA	126.2215	NA	26.868499999999997	5.484509596164152	0.2128678553178341	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	2.0	hr	NA	215.79805	NA	30.131950000000018	6.150658537921303	0.1396303163999861	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	2.5	hr	NA	254.07166	NA	26.86833999999999	5.484476936300913	0.10575103102801779	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	3.0	hr	NA	280.94463	NA	23.615369999999984	4.820467215585795	0.08405702575628508	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	4.0	hr	NA	267.10098	NA	23.619020000000035	4.821212268715902	0.08842730565795766	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	6.0	hr	NA	175.89577	NA	19.54423	3.989449242966273	0.11111256399173214	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	8.0	hr	NA	118.89251	NA	13.847490000000008	2.826607059857721	0.11647066749621156	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	10.0	hr	NA	89.57655	NA	5.703450000000004	1.1642118561230606	0.06367123985016172	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	12.0	hr	NA	65.14658	NA	6.513419999999996	1.3295462900365667	0.09998099670005696	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI4	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI4	24.0	hr	NA	22.8	NA	3.259999999999998	0.6654447134560963	0.1429824561403508	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	0.25	hr	NA	29.32	NA	8.14	1.6615705421879228	0.2776261937244202	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	0.5	hr	NA	54.56	NA	14.659999999999997	2.9924599691001155	0.2686950146627565	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	0.75	hr	NA	83.06	NA	12.219999999999999	2.494397054734203	0.14712256200337104	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	1.0	hr	NA	118.08	NA	18.730000000000004	3.8232452401940784	0.15862127371273715	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	1.5	hr	NA	206.03	NA	23.609999999999985	4.8193710689259	0.11459496189875254	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	2.0	hr	NA	285.83	NA	23.620000000000005	4.821412310378223	0.08263653220445721	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	2.5	hr	NA	324.92	NA	22.80000000000001	4.654030511288041	0.07017111904468795	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	3.0	hr	NA	368.08	NA	25.24000000000001	5.152093425653954	0.06857204955444471	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	4.0	hr	NA	415.31	NA	31.75999999999999	6.482982852566144	0.0764729960752209	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	6.0	hr	NA	303.75	NA	26.05000000000001	5.317433983291819	0.08576131687242802	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	8.0	hr	NA	216.61	NA	21.98999999999998	4.48868995365017	0.10151885877844966	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	10.0	hr	NA	139.25	NA	13.030000000000001	2.659737612372068	0.09357271095152604	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	12.0	hr	NA	105.05	NA	14.659999999999997	2.9924599691001155	0.13955259400285575	NA	NA	NA	NA	NA	ng/ml	NA
+Helmy2013	all	NA	24	GLI6	concentration	sample mean	NA	glimepiride	plasma	HPLC/UV	glimepiride_GLI6	24.0	hr	NA	35.02	NA	5.699999999999996	1.163507627822009	0.1627641347801255	NA	NA	NA	NA	NA	ng/ml	NA

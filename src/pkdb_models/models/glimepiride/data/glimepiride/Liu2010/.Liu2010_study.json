@@ -1,0 +1,21 @@
+{
+  "study": "Liu2010",
+  "collected": "2024-11-28",
+  "dating": "git",
+  "dating_commit": "c255f220312219e1e64f5d1ad4913cbf493ef770",
+  "updated": "2026-10-25",
+  "released": "2024-12-06",
+  "pkdb_id": "PKDB00950",
+  "source_digest": null,
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Liu2010_Fig1A.tsv": "bacd6b25f0b4787c68d96d88a0c66d1aa9363987aa2c6967dc8779b33520c470",
+    ".Liu2010_Fig1B.tsv": "600e4420bdd75123cd5d72ff5748940ce4d48d051f0ba81683bd112871872ff9",
+    ".Liu2010_Tab3.tsv": "2207f5a89edc9600dad5864a9be58b99ed7d1d5553af79f56056866b90fdba17",
+    ".Liu2010_TabGroups.tsv": "aaac980f818053195cd3accf6cafcc4a44eb7ed0df0fe303dad46a7df50bddb7",
+    ".Liu2010_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Liu2010_TabInterventions.tsv": "76435588863b5cb2b4d6b4afecfeb8c8ac0d029e18b5f87fa81e8495da501bb5"
+  },
+  "versions": {}
+}
